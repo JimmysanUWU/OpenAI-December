@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on Zilber–Pink §individual (choosing a point on an optimum, the dimension inequality, proof of `thm:main`)](#round-9-adversarial-pass-on-zilberpink-individual-choosing-a-point-on-an-optimum-the-dimension-inequality-proof-of-thmmain-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §M5 (recovering the horizontal section, `prop:extension`)](#round-9-adversarial-pass-on-zilberpink-m5-recovering-the-horizontal-section-propextension-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §§M2–M3 (`thm:qualMT`, the 2-adic image and the generic Mumford–Tate group; short generic tensors)](#round-9-adversarial-pass-on-zilberpink-m2m3-thmqualmt-the-2-adic-image-and-the-generic-mumfordtate-group-short-generic-tensors-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §J3 (mean jet order, the change of lattice and the final contradiction)](#round-9-adversarial-pass-on-zilberpink-j3-mean-jet-order-the-change-of-lattice-and-the-final-contradiction-c-2026-12-13)
@@ -1419,6 +1420,18 @@ Target: ZP TeX L11821–11905, which closes `thm:period`(i).
 2. **Degree independent of the resolution.** The map uses sections of π*𝒪(m) with no common zero (the monomials), is generically one to one (a graph over X°), so deg Z = (π*𝒪(m))^{dim X} = m^{dim X} deg X̄. No complexity bound on π is used, as the paper says.
 3. **Jet order.** If a degree-Δ form is nonzero on Z, cut Z by general hyperplanes through the point down to a curve of degree ≤ Δ on which the form is still nonzero; Bézout on that curve bounds the vanishing order at the point by Δ·Δ. So testing through order Δ² decides vanishing on Z (Z is irreducible as an image of an irreducible variety).
 4. **Inputs.** The initial value comes from `thm:low-comparison` (checked in the §B entry addendum) and the polynomial size of the transported vector from `prop:small-tensors` (entry above).
+
+Verdict: no gap.
+
+## Round 9: adversarial pass on Zilber–Pink §individual (choosing a point on an optimum, the dimension inequality, proof of `thm:main`), C, 2026-12-13
+
+Target: ZP TeX L2943–3230, where `thm:period` is turned into the individual bounds of `prop:one`. Round 6 read it once.
+
+1. **Measure count in `lem:sample`.** On a line in direction j, an interval of length τ^{1/4} that meets {|f| < τ, |∂_j f| > τ^{1/8}} keeps the projected derivative above τ^{1/8}/2, because τ^{1/4}e^{u^{C₁}} < τ^{1/8}/2 once r > C₁. So {|f| < τ} has length at most 2τ/(τ^{1/8}/2) = 4τ^{7/8} there, at most 2τ^{−1/4} intervals give 8τ^{5/8} per line, and Fubini gives 8τ^{5/8} in volume. Times the list length e^{u^{C₁}} this is e^{u^{C₁} − (5/8)u^r}, infinitesimal for r > C₁. The upper bound counts all of {|f| < τ}, a superset of the excluded set, so it is safe.
+2. **Negligible to negligible.** At the chosen point, |f| < e^{−u^r} forces |∂f| ≤ e^{−u^r/8} < e^{−u^{r′}} for any standard r′ in (g, r). Since r > g strictly, such r′ exists. Countable saturation over the standard rationals r > g gives one point for all r.
+3. **Grid avoidance in `lem:sample-ball`.** A product of at most e^{u^{O(1)}} hypersurface equations has degree e^{u^{O(1)}}, and a grid with more points per direction contains a point off all of them by successive univariate interpolation. Offsets k/N with N = e^{u^{O(1)}} have logarithmic height u^{O(1)}, as needed for the product formula lower bound.
+4. **The rank chain.** dπ maps T_qT onto im dπ, and v ↦ dF(ξ) − η factors through dπ with rank d_Y on T_qT. So rk dπ = d_Y + dim(ker ∩ im dπ) ≥ d_Y + s, since the s corrected vectors have Ω_q(v) = 0 and independent base components. The upper bound uses π(T) ⊂ (base locus) × A with dim A = d_Z. Together d_Y − dim Y ≤ d_Z − s, so δ(Y) ≤ δ(Z) with Z ⊆ Y, and optimality gives Y = Z.
+5. **Closing the contradiction.** Y = Z has low equations, so B ≤ u^{o(1)}, and `thm:period`(i) at b gives H ≤ u^{o(1)}; for infinite u, u ≤ u^{o(1)} is false. The order is right: B and H are defined from Z and b before the sampling.
 
 Verdict: no gap.
 
