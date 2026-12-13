@@ -21,6 +21,8 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `vojta_geobound_check.py` | Vojta §14: inverse-series denominators d^(2ν−1) with control, Teichmüller scaling and log normalisation in Witt arithmetic mod p, the pole and twist exponent inequalities | ALL PASS |
 | `vojta_ambient_check.py` | Vojta App B: twist loss in `lem:lift`, (Q − [q])^s = 0 and [q]^s scaling, `prop:witness` degree and divisor bookkeeping | ALL PASS |
 | `vojta_arith_check.py` | Vojta App C: digit encoding bounds, exact product formula with per-place omitted maxima, probe and certificate bookkeeping down to −γh/2 | ALL PASS |
+| `vojta_transport_check.py` | Vojta §4: box count, interpolation parameters, exact Hermite matrices and the Taylor correction (congruence, integrality, row relation), repair words of first-superdiagonal moves, path sums, offset sizes, sampled box estimate | ALL PASS |
+| `vojta_adelic_check.py` | Vojta §5 and `lem:thresholds`: entropy bound of the local approximation lemma, (pr:cheap) in logs, exact geometry and (pr:detours) at 200 digits, every R-power threshold, rank-cut and final contradiction arithmetic | ALL PASS |
 | `derivbound.py`, `db_more.py` | Lean `Line.DerivativeBound`, exact, 16 cases up to p = 23, s = 4 | long; earlier: 0 failures, bound attained; controls with T > p fail |
 | `invderiv_random.py` | the same bound, random, s = 2 | 0 failures in 40 |
 | `invderiv_test.py` | shape test of the same bound | control (T > p) fails as it should |
