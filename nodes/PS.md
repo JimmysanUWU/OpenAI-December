@@ -123,3 +123,4 @@ Next: Effective Zilber–Pink paper (node ZP).
 - 2026-12-13 Round 9 (C): third pass on §8, every exponent inequality tested on 200k random draws (`tools/ps_exponents.py`), selection lemma reproved. No gap. Still one reader. [HUNT entry](../HUNT.md#round-9-adversarial-pass-on-p-adic-schanuel-8-comparison-of-solution-lengths-exponent-bookkeeping-tested-selection-lemma-reproved-c-2026-12-13)
 - 2026-12-13 Round 9 (C): adversarial pass on §§2–4 (rank formula, descent, witness formula, examples, geometry, contact), with tools/ps_jet_count.py: no gap. See HUNT.
 - 2026-12-13 Round 9 (C): adversarial pass on §5 (division and graph lemmas, kernels, packet determinant, final contradiction), with tools/ps_endgame_check.py: no gap. See HUNT.
+- 2026-12-13 Round 9 (C): adversarial pass on §6 (transcendental selection, Gauss norm lemma, vertical divisors and Ikoma, conjugate counting, Kummer grid, sampling), with tools/ps_approx_check.py: no gap. See HUNT.
