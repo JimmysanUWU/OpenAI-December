@@ -10,6 +10,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 |---|---|---|
 | `abc_rational_test.py` | abc §4: factorization, digit degrees, saving ledger | ALL PASS |
 | `witcount_test.py` | abc §3 `wit:count` constants | ALL PASS |
+| `witt_wronskian_check.py` | Witt level step (round 10b): exact Taylor-series check that the monic operators P_i kill x_1..x_i, A_i is the product of pivots, and the δⁿ expansion gives c_(i−1)(n) = B_(i,n)/A_i; a control shows the identity fails at a wrong index | ALL PASS |
 | `witzero_test.py` | abc `wit:zero`: D^p = d/dY on W₂ over F_p, invariant derivation formula | ALL PASS |
 | `polar_test.py` | abc §5 polarization: sign matrices, commutator identity, Koszul freeness | ALL PASS |
 | `decoder_test.py` | abc §6: central translation, packet ratios, decoder budget | ALL PASS |

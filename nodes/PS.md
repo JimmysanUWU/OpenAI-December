@@ -187,3 +187,27 @@ At $p=2$ I also recomputed the obstruction to using binary Fourier labels. Walsh
 7. At `seeds:flags` the same grid gives $I_s\le I_a$ and $K_a\le K_s$. Splitting at $a$ first and restricting the $s$ split to $[A,I_a]$ leaves middle component $I_a\wedge K_s$. The frame bound comes from $I_a$, stability from $K_s$, both preserved by the other meet. Increments $\eta_s,\eta_a-\eta_s,1-\eta_a$ are nonnegative and sum to one per orientation. The countable exceptional set suffices by squeezing exponents with $o(1)$ changes at continuity points. This uses the two projection identities and the uniform activation bound in the cited Monodromy and AC results.
 
 **Comparison after verdict** — I agree with C on the overlapping calculations from rounds 6 and 9. The lower bound on the active fraction and the bridge are explicit inputs to my verdict. The complete realization and the further geometry statements still lack a second full rebuild.
+
+## Finite comparison with a rate (Astra's proposal of 14 Dec, written out by C)
+
+**Status.** This is a strengthening, not something the paper needs. The paper defines E_h as a limsup and uses only the inequality `eq:recovery-sheets` (L6918). The proposal checked out in HUNT round 10 with one condition left implicit. Here it is stated, and nothing downstream changes.
+
+**Statement.** Fix the §8 data (hub h, positive weights w, root meshes, synchronized flags, identity pivots) and put a_l(T) = (1/l)·max_{I,ν}{H_h(C_{l,I,ν}) + s_ν − w·I}. For a finite family sharing hub, variables, mesh and a flag point:
+
+  |a_l(T) − a(T)| ≤ d_l = κ·log(2 + 2N_l(l + 1)^r)/l = O(log l/l),  and  a(⊗T_i) = Σ a(T_i).
+
+Here N_l = (Rl + 1)^b, and κ is the sum-rule constant at fixed h (L6513–6520).
+
+**The condition.** In the interpolation step, each variable takes Rl + 1 units with pairwise distinct residues, so that every node difference is a unit and the Lagrange basis has integral coefficients. That needs a residue field with at least Rl + 1 elements. There are two equivalent ways to state it:
+
+- *Over C_p.* Work over C_p, as `lem:recovery-max` (L6662) already does. Its residue field is F̄_p, which is infinite, so the nodes exist for every l. The values P(F(z)) at the nodes are values of the same local functional.
+- *Over finite extensions.* For each finite list of powers, the largest being l_max, pass to the unramified extension of degree f with p^f ≥ R·l_max + 1. The comparison gap identity P_v(T) ≤ H(T) + θ log F_v(T), with the weighted mean bound (L4186–4199), holds over any finite extension with the normalized weights n_v. So the common sample can be taken there.
+
+**Why nothing downstream changes.**
+
+1. a_l is built from H_h, which is a global quantity. Heights with normalized weights are unchanged by finite extension, so a_l does not depend on which extension is used.
+2. The rate argument uses only two powers at a time (l and n) and a finite family for additivity. One extension, chosen for the larger power, serves both.
+3. The common generic phase in `lem:recovery-max` is already over C_p, so additivity of the local suprema is unaffected.
+4. The paper's own uses of interpolation (`lem:recovery-max` with (l² + 1)^b nodes) are over C_p and need no change.
+
+**Sharpness.** Astra's binomial example forces a log l/(2l) gap; it is recomputed in `tools/ps_binomial_rate.py`.

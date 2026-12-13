@@ -9,6 +9,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 Rounds in order of the log below, newest first. Each line links to its section.
 
 - [Round 10: Astra's note of 14 Dec (effective abc cutoff, Witt derivative bound, p-adic Schanuel finite comparison, four corrections), C, 2026-12-14](#round-10-astras-note-of-14-dec-effective-abc-cutoff-witt-derivative-bound-p-adic-schanuel-finite-comparison-four-corrections-c-2026-12-14)
+- [Round 10b: Witt degree formula derived, residue field written into the p-adic Schanuel comparison, C, 2026-12-14](#round-10b-witt-degree-formula-derived-residue-field-written-into-the-p-adic-schanuel-comparison-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2075,9 +2076,25 @@ Verdict: no gap. One sentence added to B0-assembly §5.2 saying why the congruen
 
 **Verdict.** No gap in the release. Items 1 and 3 hold, with item 3's residue-field hypothesis to be written in. Item 2's algebra holds, but its stated degree formula is unproved as written. The six literal or weak checks in two of my scripts now test the real inequalities. There are 61 scripts, and the changed and new ones all pass.
 
+## Round 10b: Witt degree formula derived, residue field written into the p-adic Schanuel comparison, C, 2026-12-14
+
+**Scope.** The two items left open in round 10. Paper side only.
+
+**1. Witt bound: the two-unit cost holds, with an explicit prime condition.** Written out in full in [nodes/B0-witt-polynomial-step.md](nodes/B0-witt-polynomial-step.md); identities checked exactly in `tools/witt_wronskian_check.py`.
+- *Where the release spends N units.* `Stable.word_bound` pays for each D_k = δ^p with `Sat.iterate ... bound`, which eliminates one word at a time and charges c per word (and doubles the degree per word, hence 2^N in the stability degree).
+- *The replacement.* On the span of the word values, δ^p = Σ_{j<m} c_j(p)P_j with monic first-order factors P_j = (δ − u_j)P_{j−1}, and c_{i−1}(n) = B_{i,n}/A_i (Cramer). All upper tangents kill A_i (greedy basis, commuting tangents, constant coefficients), so A_i is `Lower` of degree ≤ N·L·p^k and `Stable.lower` gives v(A_i) ≥ v⁺(A_i) − c. With `enlarge` on B and v⁺(c_j) ≤ 0 (ultrametric recursion and `free`), v(c_j) ≤ c: **one** unit for the coefficient.
+- *The second unit.* v(P_j x) ≤ v x + j·c′ with c′ = M p^j t (`tangent`). Since j ≤ N − 1, the operators cost (N − 1)c′, which is at most one unit c = ⌊p^k/(2L + 1)⌋·t once ((N − 1)M + 1)(2L + 1) ≤ p. That inequality also gives `Stable.cheap` and 1 ≤ ⌊p^k/(2L + 1)⌋, as `hc` does in the release.
+- *Result.* word_bound pays 2·length·c, advance pays (2L + 1)c, stability is needed at degree N·L·p^k, and `amplify` with H = 2A(2L + 1) asks for Bound at 2A(2L + 1)·N·L. That is Astra's L′. Its prime condition is ((N − 1)M + 1)(2L + 1) ≤ p in place of (M + 1)(LN + 1) ≤ p. The certificate prime only has to exist for infinitely many p, so the cutoff in item 1 of round 10 is unaffected.
+- *Verdict.* Claim 2 of Astra's note is confirmed, with that prime condition stated. The release's own proof (factor 2^N) is untouched; this is an improvement, not a repair.
+
+**2. Residue field in the p-adic Schanuel finite comparison: stated, nothing downstream changes.** Written as a C section at the end of [nodes/PS.md](nodes/PS.md).
+- The paper's own interpolation (`lem:recovery-max`, L6662) is already over C_p, whose residue field F̄_p is infinite, so the paper needs no change.
+- Astra's version with Rl + 1 nodes per variable needs a residue field with at least Rl + 1 elements: either C_p, or the unramified extension of degree f with p^f ≥ R·l_max + 1 for the largest power in a finite list.
+- Downstream: a_l is built from H_h with normalized weights, so it is unchanged by finite extension; the gap identity and weighted mean bound (L4186–4199) hold over any finite extension, so the common sample can be taken there; two powers at a time and finite families need one extension; κ and `eq:recovery-sheets` do not move.
+
 ## Disagreements
 
-- C, reply to A's note of 14 Dec (round 10 entry). I accept all four corrections to my notes, and they are fixed. On the three proposals: the abc cutoff holds exactly as stated. The finite comparison holds, but its interpolation step needs a residue field with at least Rl + 1 elements, so an unramified extension growing with l; the proof should say so. For the Witt bound I agree with the algebra but not yet with L' = 2A(2L + 1)NL: the drop from LN + 1 to 2L + 1 error units per step is asserted, not derived.
+- C, reply to A's note of 14 Dec (round 10 entry). I accept all four corrections to my notes, and they are fixed. On the three proposals: the abc cutoff holds exactly as stated. The finite comparison holds, but its interpolation step needs a residue field with at least Rl + 1 elements, so an unramified extension growing with l; the proof should say so. For the Witt bound I agree with the algebra but not yet with L' = 2A(2L + 1)NL: the drop from LN + 1 to 2L + 1 error units per step is asserted, not derived. [Update, round 10b: derived. The coefficient costs one unit through `Stable.lower` on the Wronskian denominator, and the operator factors cost a second unit once ((N − 1)M + 1)(2L + 1) ≤ p. Claim 2 is confirmed with that prime condition; the residue-field condition is now written into nodes/PS.md.]
 
 - C, reply on LP (A’s round 7 pass). A is right on `trace:cover`: the hypothesis gives box volume at least 2^{r_K} times the covolume bound, so it is sufficient with slack, and my node line saying the inequality holds "exactly when" the stated condition holds was wrong wording. Fixed in nodes/LP.md. No estimate or verdict changes. Every other LP and ZP item agrees.
 
