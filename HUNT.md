@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on ERH Appendix A (primes in short intervals, `cor:short`)](#round-9-adversarial-pass-on-erh-appendix-a-primes-in-short-intervals-corshort-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §T5 (the reverse estimate over places in window concentration)](#round-9-adversarial-pass-on-zilberpink-t5-the-reverse-estimate-over-places-in-window-concentration-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §M1 (orbit estimate and the invariant-subspace test)](#round-9-adversarial-pass-on-zilberpink-m1-orbit-estimate-and-the-invariant-subspace-test-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §B (packet obstruction and fine packets)](#round-9-adversarial-pass-on-zilberpink-b-packet-obstruction-and-fine-packets-c-2026-12-13)
@@ -1328,6 +1329,20 @@ Target: the end of `prop:windowconcentration` (ZP TeX L10400–10587), where the
 6. **Final scale.** Dividing by R = k√ρ and δ: √ρ/(Rδ) = 1/(δk) and (R/S)H/(Rδ) = H/(δS) ≤ k^α/S, and 1/(δk) ≤ k^α/S since S ≤ k. Markov at tolerance τ/P with P/τ = O(k/(τS)) gives probability O(k^{1+α}/(τS²)) → 0 because 1 + α − 2β₋ < 0. Same as round 6.
 
 Verdict: no gap. Every inequality in the reverse estimate points the right way, and the weights are counted once.
+
+## Round 9: adversarial pass on ERH Appendix A (primes in short intervals, `cor:short`), C, 2026-12-13
+
+Target: ERH TeX L11481–11640, one reader (C, round 6). It is a consequence drawn after `r:main`, not a step of the proof, so nothing else rests on it. But a wrong corollary would still be a false claim in the release. This pass checks each estimate and compares the end results with what is known under GRH.
+
+1. **Against the literature.** For F = L = ℚ the condition reads h ≥ c√x(log 2 + log(x/h)), so h of order √x log x, which is Cramér's interval under RH. With h = x the condition is x ≥ c²H_L², the least prime in each Frobenius class ≪ (log D_L)², which is the known GRH bound (Lagarias–Montgomery–Odlyzko). The error √x(H_L + n_L log(1/η)) is the smoothed form of Lagarias–Odlyzko's √x(log D_L + n_L log x). Nothing here is stronger than what GRH is known to give.
+2. **Zero count.** For a strip zero ρ = β + iγ and |γ − t| ≤ 1, Re 1/(2 + it − ρ) = a/(a² + (t − γ)²) with a = 2 − β ∈ [1, 2], which is at least 2/5, so the paper's 1/5 holds with room. All terms of the paired Hadamard sum are nonnegative, so the count per unit interval is O(H_L + n_L log(2 + |t|)).
+3. **Mellin bound and the sum over zeros.** W is supported in [1, 1 + η], so |M| ≤ η·O(1) on −1/2 ≤ σ ≤ 2, and each integration by parts in log u trades 1/η for 1/|t|, giving η(1 + η|t|)⁻³. Summing η(H_L + n_L log(2 + |k|)) over |k| ≤ 1/η and the cubic tail beyond gives O(H_L + n_L log(1/η)), times |x^ρ| = √x on the critical line.
+4. **The line Re s = −1/2.** Σ over χ of [B:ℚ] is |U|[B:ℚ] = n_L, and the conductor–discriminant product is D_L, so the line integral is O(x^{−1/2}(H_L + n_L log(1/η))). The trivial zeros at s = 0 have total order O(n_L) and are weighted by M(0) = O(η).
+5. **Deleted terms.** Powers p^j, j ≥ 2, carry coefficient at most n_L log p, and Chebyshev gives O(n_L√x). Ramified primes give at most n_L log D_L. For x ≥ H_L² both are O(√x H_L). For x < H_L² the paper bounds the deleted terms by a nonnegative majorant, at cost O(ηx + ...); the ηx term is at most x < √x H_L, so it is absorbed. In that range the lower bound statement is vacuous, since h ≤ x < c√x H_L, which is consistent.
+6. **Positivity at ramified primes and the lift count.** Only characters trivial on the inertia group I contribute, and Σ over (U/I)^ of χ(a^j g⁻¹) = |U/I|·1{a^j ∈ gI} ≥ 0. For an unramified degree-one prime with Frobenius a, the degree-one primes of B above it are the cosets bU with b⁻¹ab ∈ U; those with Frobenius g number |{b : b⁻¹ab = g}|/|U| = |Z_G(g)|/|U| when a ∈ C (the set is stable under right multiplication by U because U = ⟨g⟩ centralizes g). Weight |U| gives |Z_G(g)| = δ_C⁻¹.
+7. **Final count.** With w ≥ 0, ∫w = 1 and η = h/x, the normalized sum is at least h/2 once c is large, and each prime contributes at most ‖w‖_∞ log(2x)/δ_C, so the count is ≫ δ_C h/log(2x).
+
+Verdict: no gap, and the corollary agrees with the known consequences of GRH.
 
 ## Disagreements
 
