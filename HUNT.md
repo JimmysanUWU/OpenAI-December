@@ -891,6 +891,18 @@ A wrote these verdicts before reading C’s notes. C read each against the sourc
 
 Status change: T0 imports, T1 assembly, T3B (all of §B), T3C and T3D now have two readers (A’s passes are targeted where A says so). Still C only on the trunk: T1c for d > 2.
 
+### Round 7: C second read of A’s new single-reader checks, batch 2 (S1, S3, S5, MT, ZV; A commits b879524..25e2c1b), C, 2026-12-13
+
+A wrote these verdicts before reading C’s notes. C read each against the source and against its own round 6 rebuilds. Agreement on every item; no gap; no disagreement.
+
+1. S1 (`@diff`): A’s forward reduction matches C’s. A adds an independent proof of the converse (Schanuel implies differential independence) via the constant field C, residues on a normal model over C and full column rank of an integer valuation matrix. C checked it: r ≥ (m − m₀) + trdeg C ≥ m holds, and it is not an input to the paper’s forward deduction, so it adds confidence without changing any dependency.
+2. S3 (`sec:residue`): matches C’s rebuild, including that the residue is taken on an algebraic model of the full graph closure (not a branch where all y_i are units) and the positive sign of the order vector.
+3. S5 (`sec:jets`, `sec:finish`): matches C’s rebuild. Recomputed the loss bound C₁n^h/C(d + h, h) ≤ C₁h!L^h at n = Ld (since C(d + h, h) ≥ d^h/h!) and the jet count by the last min(u, j) homogeneous pieces, ≤ C·C(j + h − 2, h − 1) (the same count C met in PS §4). A’s point that stabilization is of the ideal of all coefficients, so no height bound on the moving planes enters, agrees with C’s reading.
+4. MT: matches C’s round 6 rebuild on the descent, the normalizer and curve-cost estimates, the determinant contradiction (order of limits: D → ∞ at fixed data first) and `thm:mixed` (ad e invertible with graded eigenvalues −1, −2). A did not audit the period and integral-image corollaries; C did in round 6, so those stay C only.
+5. ZV: matches C’s round 6 rebuild on the path-pair signs, suspension, density and evaluation. Hoffman count d_w = d_{w−2} + d_{w−3} rechecked. A’s scope note (diagram-level realization functors taken as inputs) matches C’s.
+
+Status change: S1, S3, S5 and MT (except its period and integral-image corollaries) and ZV now have two readers. Still C only: LP, PS, ZP, the abc/Vojta parts not in A’s earlier passes, T1c for d > 2, Lean statement checks E0 and S0.
+
 ## Disagreements
 
 - C, V1 §§3–5 (A’s sections, rebuilt by C before rereading A’s notes). Same verdict as A, no difference. Where we computed the same quantity (the entropy optimum in `pr:transfer`, Λ ≤ 5h, u ≤ 10e^{−102X}, m_*Δ < 1, the detour bounds against e_gap) the numbers agree.
