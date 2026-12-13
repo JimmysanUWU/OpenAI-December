@@ -3,7 +3,7 @@
 - **Paper** — Adelic comparison for tensors and Hodge filtrations (AC), §B1–B5: Definition B.1, Lemma B.2, Definition B.3, Prop B.4 (presentation calculus), Lemmas B.5, B.6, Thm B.7 (cloud metric, CAT(0)), Lemma B.8, Prop B.9, Lemma B.10, Prop B.11, Thm B.12.
 - **Tag** — NEW
 - **Owner** — C (second line on an input that [T3](T3.md) lists as open; A owns T3).
-- **Status** — **checked:C** for §B1–B10, conditional on ATG Thm B.1 and T2.
+- **Status** — **checked:C** for §B1–B10, conditional on T2 (ATG Thm B.1 checked below).
 
 ## Why this node matters
 
@@ -42,3 +42,12 @@ Every distance in AC §H and Monodromy §§10–14 is a distance in this metric,
 **External inputs of §B not checked here.** (i) ATG App. B Thm B.1 (scored exterior powers, with the finite-length error 0 ≤ NF − M_N ≤ nW log(N+1)): used in §B7 and not tracked in PROOF_MAP. (ii) ATG Thm A.1 (Gaussian cut formula): T1b, checked:2. (iii) §A1 and §A10 (bridge inequality): T2, checked:A. (iv) Bridson–Haefliger II.1.9, Reshetnyak, Andrews–Mallows, Birkhoff two-chain distributivity: standard.
 
 **Verdict.** **checked:C** for AC §B (Thms B.7, B.12, B.13), conditional on ATG Thm B.1 and T2. No gap found.
+
+2026-12-13 C. External input (i) read: **ATG App. B, Thm B.1 (scored exterior powers)**, ATG extract lines 4990–5300. Logged here since it feeds only §B7; row T1d added to PROOF_MAP.
+
+16. Lemma B.2: superadditivity by grouping colors into blocks (sign (−1)^{Σ_{i>j} k_i l_j}); the reverse bound M_{jn} ≤ jM_n + sj∆x ln(n+1) from at most (n+1)^{sj} degree tables. Gives 0 ≤ nF − M_n ≤ s∆x ln(n+1). Correct. The paper's own example (two copies of one column at unit distance, F = ∫₀^∞(1+e^u)^{−1}du = ln 2, M₁ = 0) checks out.
+17. Lemma B.3 span rule and submodularity (B.3) via the shear (a,b) ↦ (a+b,b) on V ⊕ V. Correct. Lemma B.4 (common segment adds rΦ₁(S)) by telescoping translates with (B.3). Correct.
+18. Lemma B.5 (scalar formula). Two-point value: max_a [ln C(n,a) − az] = n ln(1 + e^{−z}) + O(ln(n+1)), and E(v·Z − z)⁺ = ∫_z^∞ (1+e^u)^{−1}du = ln(1 + e^{−z}). Consistent. Hahn–Banach plus Riesz gives a supporting measure exact on K₀ and the ball; exactness on segments by spherical averaging; the equator is null by letting z → ∞; right derivatives give Pr(v·Z > z) = (1+e^z)^{−1}. Correct.
+19. Prop B.6. ℓ_S = h_Q + min_{i∈S} b_i·u is a support function: the pairwise maxima within S plus the minimum equal Σ y_j with nondecreasing weights 1, 1, 2, …, l−1, a maximum over permutations. The increment for each span is pinned between two (B.3) comparisons that agree pointwise. The layer-cake integrand rh∗ + ∫ dim span{v_i : h_i ≥ z} dz equals the greedy maximum basis sum. Correct.
+
+**Verdict on (i).** checked:C. So AC §B is **checked:C conditional only on T2** (and the T1b cut formula, already checked:2).
