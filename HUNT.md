@@ -782,6 +782,27 @@ Rebuilt line by line (my earlier PS notes were a first pass; this is still one r
 
 On trust here: [Estimates] (Monodromy) §§5.1, 9–11, 14, Lemma 9.2, Prop 11.2, Thm 5.2; [Adelic] H4, H10; the cited p-adic and complex outside results. Still to rebuild in the second pass: §§6–9 (approximation and Kummer, cloud, comparison, seeds), §10 frames (L9535–10230), Appendix A.
 
+### Round 6 continued: PS second C pass, part 2: approximation, Kummer translations, the cloud and its calculus, lengths of solutions (L2897–5958), C, 2026-12-13
+
+Line by line, every estimate redone. No gap.
+
+1. §6 root separation: with ε = 1/8 the scales satisfy 3ε < 1 − 2ε, so the separation radius beats the packet radius. Newton continuation needs M²R_0^{1/2} < 1, and the variation bound e^{−K}R_0^{−1/2} follows from the quadratic convergence step as written.
+2. Resultant identity |l|^{m−1}∏|P′(β)| and the elimination through the characteristic polynomial in `approx:packets` (ii): checked.
+3. `approx:ball`: the weight of {v_i ≥ L_0} is ≫ K^{−ξ}, the mean u is O(K^{2ξ}), and q = ⌊dL_0/(16sK)⌋ Sylvester rows give the −d²L_0²/(32sK) term. Recomputed.
+4. Non-pseudo-effectivity (D·J^r) < 0 gives M + 2 < A_0ρ; sheet mass ν(Ω_K)/(ed_E); count bound 5/16 − 3/16 > 1/4, so c_0 = 1/(4d_0). The `approx:k` exponents close.
+5. Kummer translations: M = T_{−χπc}S_χ = S_χT_{−πc} with (MP)(0) = χ^{−D}P(πc); πU_L ⊇ L^{b_k}det(B)Z_L^h; sampling density D_1 = [F_Y:Q]e/(c_0ρ) = k^{C′ε+o(1)}/ρ with C′ = n + 1; martingale L² bound (M_0p_0)^{−1/2}; and D_1(1 + h_b + log k) ≤ k^{α+C′ε+o(1)}. All checked.
+6. §7 bridge lemma rederived: per match the archimedean increase is g log 2 − (θ/2)log 2, and at 2 the term g log cosh(θ log 2/g) sums to at most θ² log 2 · log D/(2g). Two-point width equals distance (√(2π)|x − y|E|N|/2), the distance formula Eξ² = 2∫(F_AC + F_CA), the archimedean error (θ/2)log 2 and the hub vertical shift o_h(1): checked.
+7. Balanced switch gap O(g + λ_p² log D_0/g + λ_p), the repetition argument (expected loss o(j)/(j − 1)) and the signal speed (2/R_*²)(log|X|/2)k² = log|X|/r_*: recomputed. `lem:cloud-support` (support and splitting) read through.
+8. Quotient readings and entropy: h_{x+s}(Q) = h_x(Q) − sL_Q follows from the shift formula and ℓ(r_Q(t)) = tL_Q.
+9. `prop:cloud-calculus`. Shear bound: with γ(0) = x⊗(y − s) fixed by the shear, d(z, γ(0))² = s²L_Y and h_z(Y) − h_{γ(0)}(Y) = e_f − sL_Y, so the ray inequality gives d(S_f(x⊗y), x⊗y)² ≤ 2(u − l)e_f exactly. Grading construction: d(p_s, p_t)² ≤ Φ_t(p_s) − m_t ≤ m_s − m_t by the projection inequality and monotone Φ, so p_s converges; the two-sided comparison of d(F_s x, p_0)² gives 0 ≤ q_s − q ≤ (m_0 − m_s)/(2s), hence ℓ(x_Q) = −h_x(Q). Defect inequalities for composites, induced maps, flag independence and modularity from the valuation identity: checked.
+10. Finite-time reading bound (eq. lengths-finite): the upper bound is CAT(0) convexity with t(T − t)L_S = (t/T)(1 − t/T)T²L_S, letting T → ∞; the lower bound is Lipschitz (h along the ray is −tL) plus AM–GM. Both verified.
+11. `lem:lengths-linear` and `lem:lengths-columns`: |E| = |D| + |O| and m_E(A⊕0) = |D| − (|P| − |O|) from the witness formula; item 2 gives |D| + |Z| − |P∨Z| (matched size |E| + |Z| − |P∨Z| less the kernel O); isogeny inverse images, the pullback formula and the endgame kernel ker[B] ⊕ ker T: checked.
+12. `prop:lengths-specialize`: the two opposite Busemann values at p are each at most those at infinity, their sum is ≥ 0 at p and 0 at infinity, so both agree and the state is on the parallel set; m_p(S) ≥ m_∞(S) follows from the sign in (lengths-restriction); d(y, Gy) ≤ 2d(x, y) for an isometry G fixing x. `cor:lengths-output`: m_E(0⊕B) = |O_0| from equal reading distances, then rank–nullity gives the input projection D. Checked.
+
+On trust: the cited [Adelic] §§D3–D7 calculus and [Estimates] §§5.1, 10.2a (both rebuilt by C in earlier rounds); Appendix A (radix) is still to be rebuilt in this pass.
+
+Still to rebuild in the second pass: §8 comparison (L5958–7886), §9 seeds (L7886–9535), §10 frames (L9535–10230), Appendix A.
+
 ## Disagreements
 
 - C, V1 §§3–5 (A’s sections, rebuilt by C before rereading A’s notes). Same verdict as A, no difference. Where we computed the same quantity (the entropy optimum in `pr:transfer`, Λ ≤ 5h, u ≤ 10e^{−102X}, m_*Δ < 1, the detour bounds against e_gap) the numbers agree.
