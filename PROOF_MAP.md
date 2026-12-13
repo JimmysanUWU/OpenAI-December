@@ -107,3 +107,4 @@ Lean interface (`lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Comparison/Crit
 | ID | Claim | Location | Tag | Owner | Status |
 |---|---|---|---|---|---|
 | MT | Mumford–Tate conjecture for abelian varieties, 1-motives and finitely generated fields | Mumford–Tate paper `thm:mt`, `thm:mixed`, `cor:finitegen` | NEW | C | **checked:C** first pass of the whole paper, no gap; conditional on M3 (and M4 for the period corollary) (nodes/MT.md); second reader pending |
+| ZV | π, ζ(3), ζ(5), … algebraically independent over Q̄; Hoffman basis over Q and Q̄ (Zagier dimensions) | Odd zeta paper `thm:headline`, `thm:hoffman` | ADAPT | C | **checked:C** first pass of the whole paper incl. Appendix A, no gap; conditional on M4 (hence M1, M3). Lean statements (`HoffmanBasis`, `RiemannZetaValues`, `ZagierMZV`) faithful (nodes/ZV.md); second reader pending |
