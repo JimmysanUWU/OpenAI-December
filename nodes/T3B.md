@@ -3,7 +3,7 @@
 - **Paper** — Adelic comparison for tensors and Hodge filtrations (AC), §B1–B5: Definition B.1, Lemma B.2, Definition B.3, Prop B.4 (presentation calculus), Lemmas B.5, B.6, Thm B.7 (cloud metric, CAT(0)), Lemma B.8, Prop B.9, Lemma B.10, Prop B.11, Thm B.12.
 - **Tag** — NEW
 - **Owner** — C (second line on an input that [T3](T3.md) lists as open; A owns T3).
-- **Status** — **checked:C** for §B1–B10, conditional on T2 (ATG Thm B.1 checked below).
+- **Status** — **checked:2** (A second read of §B outside B7, round 7, see the second Second reader section; A did not rerun the cold scored-power input, the template identifications or the external CAT(0) theorems). First pass: **checked:C** for §B1–B10, conditional on T2 (ATG Thm B.1 checked below).
 
 ## Why this node matters
 
