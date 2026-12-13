@@ -83,13 +83,13 @@ Lean interface (`lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Comparison/Crit
 | M2 | Mean order bound, independent of truncation | `prop:P34mean` | NEW | A | **checked:2** for the size argument conditional on M1 and the flag calculus. Packet and frame checks in nodes/M2.md. Moving case also requires M5. |
 | M3 | Actual orbit estimate: index of translate span in its saturation; descent to Q | `thm:Norbit` | NEW | A | **checked:2** as a deduction from the Hodge case of M1, flag and residue rules and, for moving points, M5 coarse returns (nodes/M3.md; C second read against the TeX). |
 | M4 | Fixed line test and period orbit bound (P(c⁻¹)=0 ⇒ P(gc⁻¹)=0 for g∈G(C)) | `cor:fixedline`, `thm:period-orbit` | NEW | A | **checked:2** as deductions, given M1, the flag-state inputs and M3 for general rational descent. The fixed line test needs no M3. See nodes/M4.md. |
-| M5 | Approximation by one Galois orbit; returns on a sheet | `prop:packets`, `lem:Nreturns` | ADAPT | A | unchecked |
+| M5 | Approximation by one Galois orbit; returns on a sheet | `prop:packets`, `lem:Nreturns` | ADAPT | A | read:C, no gap (nodes/M5.md); A pending |
 | S1 | Reduction: Schanuel ⇔ differential independence of w(z)=dz − d(e^z)/e^z | Schanuel `diff`, §1 | ROUTINE (Ax/Kirby style) | C | **checked:C**, no gap (nodes/S1.md) |
 | S2 | Algebraic endpoints via fixed line test | §`sec:kummer` | ADAPT | C | **checked:2** as a deduction from the fixed line test. A_d and its lattices meet the hypotheses. Independent finite interpolation and direct size bound in nodes/S2.md. |
 | S3 | Residue argument reducing to a group germ in the local image | §`sec:residue` | ADAPT | C | **checked:C**, no gap; conditional on Prop 2.1 (S4, S6) and Prop 3.2 (S2) (nodes/S3.md) |
-| S4 | Branch image lies in the arithmetic monodromy group | §`sec:sheets` | NEW | A | unchecked |
+| S4 | Branch image lies in the arithmetic monodromy group | §`sec:sheets` | NEW | A | read:C, no gap (nodes/S4.md); A pending |
 | S5 | Jet count O(j^{h-1}) if the germ is not contained | §`sec:jets` | ADAPT | C | **checked:C**, no gap; includes the §7 count and transfer to x (nodes/S5.md) |
-| S6 | Mean-order upper bound C·d (from M2) and contradiction; transfer to original point | §§`sec:size`, `sec:finish` | NEW | A | unchecked |
+| S6 | Mean-order upper bound C·d (from M2) and contradiction; transfer to original point | §§`sec:size`, `sec:finish` | NEW | A | read:C, no gap (nodes/S6.md); A pending |
 | S0 | Lean statement faithful (textbook Schanuel, Mathlib `Algebra.trdeg`) | `ComparatorChallenges/Schanuel.lean` | — | C | **checked:C** |
 
 ## 5. Node table: abc / Vojta (rank 4, coarse)
