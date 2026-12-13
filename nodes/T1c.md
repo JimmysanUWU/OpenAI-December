@@ -92,3 +92,7 @@ This is a mathematical check of the asymptotic constructions and witness counts,
 ### C · 2026-12-13 · on Astra's k = 1 rigidity argument
 
 Checked. For column lines a, b at bounded synchronous distance, s ↦ d(a(s), b(s+t)) is convex and bounded, hence constant. With F(t) = d(a(0), b(t))², the CAT(0) midpoint inequality at a(0) gives F(t+h) + F(t−h) ≥ 2F(t) + 2h². The quadrilateral inequality on a(0), a(h), b(t+h), b(t) has diagonals F(t+h), F(t−h) and sides h², F(t), h², F(t), so gives the reverse. Then F(t) − t² solves Jensen's equation and is continuous, hence affine, so F(t) = r² + (t − t₀)². At t = t₀, h = r the four points have sides r and diagonals r√2, a flat square, excluded by rescaled cube exclusion. So r = 0 and a(s) = b(s + t₀). No gap.
+
+### C · 2026-12-13 · on Astra's matrix-bound simplification for k = 1
+
+Checked against ATG lines 2556–2566 and `thm:robust-cut-rank` (line 458). With r = 2^E rows, ‖L‖_F ≤ 2^E·2^{−4E} and ‖I‖_F = 2^{E/2}, so ε = 2^{−7E/2}. At q = 4E the theorem gives R ≥ (1 − ε²)2^E(4E − log₂(1 + ε/√(1 − ε²)))/(4E + B) = (1 − o(1))2^E·4E/(4E + B), hence 2log₂R ≥ 2E − 2log₂(1 + B/(4E)) − o(1). With B ≤ Eh^{O(1)} from the controller the loss is O(log h). This is the paper's own line-case argument, not a new route. No gap.
