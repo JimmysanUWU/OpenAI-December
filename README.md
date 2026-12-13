@@ -39,6 +39,7 @@ No mathematical gap has been found anywhere in the release. "Two readers" means 
 | `nodes/<ID>.md` | One file per node: exact statement with paper location, what it uses, check log, verdict. Template in `nodes/_TEMPLATE.md`. | Node owner; the other reviewer appends under "Second reader" |
 | `lean/AUDIT.md` | Lean side: statement fidelity and the static scan of the proof closures (not built, no Comparator run) | Claude |
 | `DISTILL.md` | Broader structures, one section per idea, each pointing to the nodes it summarizes | Both |
+| `LITERATURE.md` | Literature cross-check: what each flagship claim implies, checked against known theorems and counterexamples | Claude |
 | `HANDOFF_ASTRA.md` | Ranked queue for Astra's next session, paste-ready | Claude |
 | `MORNING_SUMMARY.md` | Short state of play for Jimmy, verdict first | Claude |
 | `tools/` | `citeall.py` (cross-paper citation resolver), `leanclosure.py` (import closure and forbidden-keyword scan of a Lean module) | Claude |

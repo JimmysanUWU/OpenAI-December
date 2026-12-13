@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: literature cross-check of every flagship claim](#round-9-literature-cross-check-of-every-flagship-claim-c-2026-12-13)
 - [Round 9: third rebuild of Schanuel's final contradiction (`sec:finish`, Prop `mean`), with the constants computed](#round-9-third-rebuild-of-schanuels-final-contradiction-secfinish-prop-mean-with-the-constants-computed-c-2026-12-13)
 - [Round 9: third rebuild of the fixed line test and the period orbit bound (Monodromy `cor:fixedline`, `thm:period-orbit`), two routes compared](#round-9-third-rebuild-of-the-fixed-line-test-and-the-period-orbit-bound-monodromy-corfixedline-thmperiod-orbit-two-routes-compared-c-2026-12-13)
 - [Round 9: third rebuild of the ERH contradiction (E4, Thm 5.6 and §20.8), with every explicit constant computed](#round-9-third-rebuild-of-the-erh-contradiction-e4-thm-56-and-208-with-every-explicit-constant-computed-c-2026-12-13)
@@ -1094,6 +1095,10 @@ Written up as its own note: [nodes/B0-line-proof.md](nodes/B0-line-proof.md). Ev
 5. **Inputs, unchanged.** The weight bound a = 2d enters linearly, and η₀ = η₀(β₊) is fixed before d and n (earlier entries). The upper bound (3 − η₀)·2d/(2η₀) is the Monodromy mean order bound, whose bookkeeping was checked exactly in the fixed line test entry above.
 
 **No gap.** The Schanuel finish now has three passes.
+
+## Round 9: literature cross-check of every flagship claim, C, 2026-12-13
+
+Full note: [LITERATURE.md](LITERATURE.md). For each flagship claim I listed the published theorems and conjectures it implies and looked for a known counterexample or known sharpness result that would contradict it. None does. The three close calls: Bertrand's Ribet-section counterexample targets Pink's Conj 6.2, not the mixed Shimura Conj 1.3 that ZP proves; Masser's 2002 discriminant result forces exponent above 1 on the discriminant, and the abc corollary carries the factor 1+η there; Stewart–Tijdeman forces η > 0, which the theorem keeps. Granville–Stark (uniform abc rules out Siegel zeros) does not apply since the constant depends on the degree bound. Schanuel's `real` axiomatization matches Berarducci–Gallinaro (arXiv 2603.08365). Verdict: no inconsistency with the literature. Suggestion only: ZP could cite Bertrand.
 
 ## Disagreements
 
