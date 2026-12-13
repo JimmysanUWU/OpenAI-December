@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on Zilber–Pink §T5 (the reverse estimate over places in window concentration)](#round-9-adversarial-pass-on-zilberpink-t5-the-reverse-estimate-over-places-in-window-concentration-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §M1 (orbit estimate and the invariant-subspace test)](#round-9-adversarial-pass-on-zilberpink-m1-orbit-estimate-and-the-invariant-subspace-test-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §B (packet obstruction and fine packets)](#round-9-adversarial-pass-on-zilberpink-b-packet-obstruction-and-fine-packets-c-2026-12-13)
 - [Round 9: Lean soundness rescan of all comparator targets (import all fix, dependency patches, metaprogramming)](#round-9-lean-soundness-rescan-of-all-comparator-targets-import-all-fix-dependency-patches-metaprogramming-c-2026-12-13)
@@ -1314,6 +1315,19 @@ The deduction of `prop:orbit`.
 - Order of choices. A and w are fixed first (coldness of one fixed rank-one target, and the inclusion arrow), then ν, then B, all before the embeddings are selected. No circularity. Checked.
 
 Verdict. No gap.
+
+## Round 9: adversarial pass on Zilber–Pink §T5 (the reverse estimate over places in window concentration), C, 2026-12-13
+
+Target: the end of `prop:windowconcentration` (ZP TeX L10400–10587), where the product formula enters `thm:period`. This is the one place in §T where an archimedean measurement is controlled by arithmetic, so a sign slip or a lost factor here would break the comparison core, which still has one reader (C). Round 6 rebuilt the constants. This pass checks the direction of every inequality and the bookkeeping of weights.
+
+1. **Bridge inequality direction.** The bridge (T02 Prop A.12) bounds the weighted sum of E P_v − H_h over all places from below. The paper replaces P_v − H_h at finite places by λ log F_v, which is larger (the comparison gap at v is nonnegative), so the lower bound survives. Correct direction.
+2. **From the bridge to (eq:winbridge).** Writing out Σ_{v|∞} n_v Δ_v and inserting the bridge gives λ Σ_v n_v (p b_v + a′_v(i+j+pm₀)) + (λp/2)(log d_* − log d₀) + 2m_p + O(λ²p log d₀/g). With archimedean weights summing to one, the dimension leftover is (λp/2) log q, which vanishes per copy as λ → 0. The a′_v term is O(H)·λ(i+j)/p ≪ (R/S)H by (eq:winpenalty); λm₀H also vanishes with λ. The 2m_p term is O(E_h − E_{h+2g} + g), and λ²log d₀/g = O(ρ/√ρ) = O(√ρ). This is (eq:winbridge) with nothing missing.
+3. **Discarded places.** Places with a′_v ≥ S/2 have total weight at most 2Σ n_v a′_v/S = O(H/S), by Markov. They are charged only to the failure probability, after division by the packet mass δ.
+4. **Poisson step.** On a disk, the Poisson kernel at radius ratio e⁻¹ is at least (1 − e⁻¹)/(1 + e⁻¹) = (e − 1)/(e + 1). Since V_h ≤ L_{h,v} on 𝒯₀ by (eq:winupper) and V_h is subharmonic in each variable after the pole correction, iterating in s and w gives c²·E_{𝒯₀}(L − V) ≤ L − sup_{𝒯₁} V. The direction is right: the nonnegative function L − V is averaged on the outer torus and bounded at the inner one. Tested on 400 random two-variable polynomials (`tools/zp_poisson.py`): no failure.
+5. **Aliases.** p² equispaced angles against frequencies and pole allowance of size O(p) leave no alias shifted down by p² once p is large at fixed data; the rest have value per copy tending to −∞ by the geometric tail of (eq:winupper).
+6. **Final scale.** Dividing by R = k√ρ and δ: √ρ/(Rδ) = 1/(δk) and (R/S)H/(Rδ) = H/(δS) ≤ k^α/S, and 1/(δk) ≤ k^α/S since S ≤ k. Markov at tolerance τ/P with P/τ = O(k/(τS)) gives probability O(k^{1+α}/(τS²)) → 0 because 1 + α − 2β₋ < 0. Same as round 6.
+
+Verdict: no gap. Every inequality in the reverse estimate points the right way, and the weights are counted once.
 
 ## Disagreements
 
