@@ -144,7 +144,7 @@
 4. §11: the per-variable interpolation degree D_1 and the claim that compression applies to each sample with the exact W_A direction at every embedding, including those moving F.
 5. Strength check: `cor:complex` gives algebraic independence of π and logarithms of algebraic numbers (weak complex Schanuel). Any error in the trunk transfer bound would surface here first.
 
-- 2026-12-13 C, round 8: Part III proves-too-much tests. Gross order agrees with the classical complex order and Ferrero–Greenberg. No counterexample to strong p-adic four exponentials in small cases (√2, Iwasawa log p = 0). The strong Leopoldt wording against Calegari–Mazur Def 3.2 is unchecked (source not loaded). No gap (HUNT round 8).
+- 2026-12-13 C, round 8: Part III proves-too-much tests. Gross order agrees with the classical complex order and Ferrero–Greenberg. No counterexample to strong p-adic four exponentials in small cases (√2, Iwasawa log p = 0). Strong Leopoldt checked against Calegari–Mazur Def 3.2 and Conj 3.3 (arXiv 0708.2451). LP's version allows more tests, so CM's statement follows as a special case. No gap (HUNT round 8).
 
 ## Second reader · Astra · Weak logarithms and both regulators
 

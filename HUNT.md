@@ -996,7 +996,7 @@ These are not rereads. Each test asks whether the claim matches what the cited s
 **Leopoldt Part III applications (LP L5325–7480).**
 - *Gross's order of vanishing* (`applications:gross:order`). The complex side ord L*(ρ, 0) = Σ_{v|p} dim ρ^{G_{F_v}} is classical. L(ρ, 0) ≠ 0 for totally odd ρ, by the functional equation and L(ρ^∨, 1) ≠ 0. Each removed Euler factor contributes its fixed-vector multiplicity. The p-adic side agrees with Ferrero–Greenberg (F = Q, χ odd with χ(p) = 1: a simple zero, r = 1). It also agrees with the known inequality ord ≥ r. Nothing contradicts the claimed equality.
 - *Strong p-adic four exponentials.* I tried small counterexamples. With k = Q, x = y = (1, √2), the products 1, √2, √2, 2 must not all lie in Q + span_Q 𝓛_p. They don't, because a nonzero algebraic number is not a Q-combination of p-adic logarithms of algebraic numbers (Mahler, and Brumer's p-adic Baker). Taking x = (log a, log b) and y = (1, √2) needs log_p a ≠ 0. That excludes a = p, since the Iwasawa log of p is 0, and the independence hypothesis already excludes it. Neither case gives a counterexample.
-- *Strong Leopoldt (Calegari–Mazur).* The proof is a rank-of-minors argument from `applications:ranks:general` and is correct as written. I could not load the source's Definition 3.2 to compare wording, so the match to Calegari–Mazur is unchecked.
+- *Strong Leopoldt (Calegari–Mazur).* The proof is a rank-of-minors argument from `applications:ranks:general` and is correct as written. I then checked the source (arXiv 0708.2451, Def. 3.2 and Conj. 3.3). There, M/Q is Galois with group G and E/Q_p is algebraic. Tests are F-rational right E[D]-submodules Z of U_Local ≅ E[G] for algebraic F, competitors are E[G]-submodules Y ≅ U_Global, and the condition is ι injective with dim(ι U ∩ Z) ≤ dim(Y ∩ Z). LP allows every Q̄-subspace of C_p[G], which is a larger set of tests. Base change from E to C_p preserves these dimensions for F-rational Z, and LP proves injectivity (Leopoldt). The proof's paragraph on changing the local generator handles the preferred F-structure. So the "in particular" is a correct specialization.
 
 **Zilber–Pink comparison theorem and effectivity (ZP).**
 - *Proves too much?* Effective André–Oort normally needs Galois-orbit lower bounds, and Siegel's class number bound is ineffective. ZP never uses class numbers. It bounds the degree, field degree and height of each optimum directly, by period tests (L431–470). Its `thm:list` would list the CM points on a curve of small degree. That is consistent with known effective results: Goldfeld–Gross–Zagier makes the class number problem effective, and Kühne and Bilu–Masser–Zannier give effective André–Oort for curves in C². It is also consistent with the release's own ERH, which makes Siegel effective.
@@ -1013,7 +1013,7 @@ These are not rereads. Each test asks whether the claim matches what the cited s
 
 **Verdict.** No gap. Two interpretation points:
 1. ZP's "recursive" means an algorithm exists, possibly depending on finitely many unknown true integers.
-2. The strong Leopoldt wording was not compared with Calegari–Mazur's source.
+2. (Resolved later in round 8: the strong Leopoldt statement matches Calegari–Mazur's source.)
 
 ### Round 8: does ERH prove more than RH allows? Plus two known-case checks on the fixed line test, C, 2026-12-13
 
