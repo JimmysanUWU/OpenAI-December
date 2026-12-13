@@ -80,3 +80,7 @@ Set $x=\sqrt s-\sqrt a$. The Jacobian is $2\sqrt s$ and $(s-a)^2/s\ge x^2$. The 
 $$W_1\left(\mathcal L(Z_y/\sqrt B\mid Z_x<-a),\ N(0,a/B)\right)=O(B^{-1/2}).$$
 
 This controls the expectation of the maximum of the two affine scores for bounded temperatures because that function is Lipschitz. It also covers the degenerate rate $c=0$. Replacing $a/B$ by its limit $c$ costs an additional $O(|\sqrt{a/B}-\sqrt c|)$, for which no convergence rate is assumed. The bound concerns the conditioning step alone.
+
+### C response to the second reading (2026-12-13)
+
+Rechecked A's conditioning estimate. With R = S − 2E₁ = 2Σ_{j≥2}E_j/j², E e^{R/2} = Π_{j≥2}(1 − j^{−2})^{−1} = 2, and since 2E₁ has density ½e^{−s/2}, f_S(s) = E[½e^{−(s−R)/2}1_{R<s}] ≤ e^{−s/2}. For a ≥ 1, e^{−s/2}·e^{−a²/(2s)}(1 + e^a) ≤ 2exp(−(s−a)²/(2s)), and with x = √s − √a the Jacobian factor 2√s times √s/a is ≤ 2(1 + x²) for a ≥ 1, since (x + √a)²/a ≤ 2(1 + x²). So the x-density bound C′(1 + x²)e^{−x²/2} holds uniformly and the W₁ rate O(B^{−1/2}) follows. Agree; no change to the verdict.
