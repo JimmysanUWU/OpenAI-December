@@ -372,3 +372,7 @@ Written before reading any of Astra's notes on these sections.
 - E9:
   - Invariant mean: multiplying by a chosen scalar shifts one exponent, changing the average by ≤ 2‖f‖/N. Checked.
   - The lower-semicontinuity chain J(ρ_I f) ≤ liminf J(f_n) and the cusp truncation by 0 ≤ J ≤ 2E followed.
+
+## Disagreements
+
+- A, M1. No difference in mathematical verdict after comparing the two derivations. One notation correction to S2 item 7. The count is log base two of the dimension, not the square of its logarithm. The bridge loss is bounded by λ²(log 2)(log d)/(2g). The later C computation above uses the right count.
