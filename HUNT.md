@@ -1448,7 +1448,7 @@ Target: ZP TeX L12733–12990, the algorithm behind `thm:list`.
 5. **Optimality test.** A non-optimal candidate has an enlargement of maximal dimension among those of defect ≤ δ(A), which is optimal and so on the list; an optimal candidate has no such enlargement. So discarding exactly reproduces Opt(X), against all complex enlargements.
 6. **Special closure.** A closed irreducible Y ⊇ A with dim Y = a(Y) = a(A) is special (Y = S_Y), contains S_A, and has the same dimension, so Y = S_A.
 
-Verdict: no gap. Round 9 adversarial passes on ZP now cover §§geometry, family, numerical, presentations, individual, the scales of the rank argument, T5, B, M1 to M5, J1, J3 and listing. Not yet given one: §P apart from §P2 (entry above), §logic (finite-precision setting) and the core §§G, F, L, T1–T4, T6, J2, J4–J6, all rebuilt line by line in round 6.
+Verdict: no gap. Round 9 adversarial passes on ZP now cover §§geometry, family, numerical, presentations, individual, the scales of the rank argument, T5, B, M1 to M5, J1, J3 and listing. Not yet given one: §P apart from §P2 (next entry), §logic (finite-precision setting) and the core §§G, F, L, T1–T4, T6, J2, J4–J6, all rebuilt line by line in round 6.
 
 ## Round 9: adversarial pass on Zilber–Pink §P2 (bounded tensor detection, orbit dimensions), C, 2026-12-13
 
