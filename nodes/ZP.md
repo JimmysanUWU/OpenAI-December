@@ -147,3 +147,4 @@ At `lem:point-tests` a nonzero value of size below every standard threshold give
 - Round 9 (C): adversarial pass on §logic (proof search reread, anchors in setting R, low calculus counts, gap lemma, reduction to rank): no gap. See HUNT.
 - Round 9 (C): adversarial pass on §§J2, J4–J6 (budget, integer cuts, Kummer multiplication, Clifford identity checked, trimming): no gap. All of §J now has a round 9 pass. See HUNT.
 - Round 9 (C): adversarial pass on §§T1–T4, T6 (units, ray comparison redone, Cauchy gate and loop operator, gate heights, the square and the recovery algebra, simultaneous selection): no gap. All of §T now has a round 9 pass. See HUNT.
+- Round 9 (C): adversarial pass on §F (wire calculus, flag size formula checked against the marker and shift rules, availability parameters): no gap. See HUNT.
