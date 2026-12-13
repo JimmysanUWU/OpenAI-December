@@ -81,7 +81,7 @@ Lean interface (`lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Comparison/Crit
 |---|---|---|---|---|---|
 | M1 | Comparison of transverse filtrations at two embeddings | Monodromy `thm:availability` (proved §§M-K6 from AC H.1) | NEW | A | **reading:A**. §§5 and 9.1–9.2 checked relative to AC, including uniform positivity. Generation, cusp and disk results, and specialization through §14 remain open (nodes/M1.md). |
 | M2 | Mean order bound, independent of truncation | `prop:P34mean` | NEW | A | **checked:2** for the size argument conditional on M1 and the flag calculus. Packet and frame checks in nodes/M2.md. Moving case also requires M5. |
-| M3 | Actual orbit estimate: index of translate span in its saturation; descent to Q | `thm:Norbit` | NEW | A | **checked:A** as a deduction from the Hodge case of M1, flag and residue rules and, for moving points, M5 coarse returns (nodes/M3.md). |
+| M3 | Actual orbit estimate: index of translate span in its saturation; descent to Q | `thm:Norbit` | NEW | A | **checked:2** as a deduction from the Hodge case of M1, flag and residue rules and, for moving points, M5 coarse returns (nodes/M3.md; C second read against the TeX). |
 | M4 | Fixed line test and period orbit bound (P(c⁻¹)=0 ⇒ P(gc⁻¹)=0 for g∈G(C)) | `cor:fixedline`, `thm:period-orbit` | NEW | A | **checked:2** as deductions, given M1, the flag-state inputs and M3 for general rational descent. The fixed line test needs no M3. See nodes/M4.md. |
 | M5 | Approximation by one Galois orbit; returns on a sheet | `prop:packets`, `lem:Nreturns` | ADAPT | A | unchecked |
 | S1 | Reduction: Schanuel ⇔ differential independence of w(z)=dz − d(e^z)/e^z | Schanuel `diff`, §1 | ROUTINE (Ax/Kirby style) | C | **checked:C**, no gap (nodes/S1.md) |
