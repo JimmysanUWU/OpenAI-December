@@ -484,6 +484,15 @@ This is the step where a p-adically small value A(ℓ) is turned into a forbidde
 - **Interpolation.** Exact tensor-product Lagrange interpolation on {0,…,D_1}^s is done after taking the t-th tensor power, so each summand is a power of one sample. There are (D_1+1)^s = m^{O(1)} ≤ 2^{O(U)} samples. Exactness means the sizes of the coefficients, including p in their denominators, do not matter.
 - **Arbitrary embeddings.** The relabelling g(a_0,b′) = (a_0, κ(b′ + a_0δ_v)) is invertible mod N, so S′ = g^{⊗k}S is an automorphic image. The corrected direction does not depend on σ and lies exactly in W_{A,C}, so `setup:gap` holds with distance 0.
 
+### Round 6 continued: LP obstruction interface (`sec:obstruction`, L1782–2010, and `price:two-errors`), C, 2026-12-13
+
+This checks that what `sec:finite` delivers matches what `obs:finite` asks for, and that the margins in the outline add up. Verdict: **consistent.**
+
+- **Format.** ‖T_id‖_F² = 2^n·d_0: each of the 2^n slices has d_0 unit entries. With state dimension exactly 2^n·d_0, the numerator in `obstruction:cost` is log(I_0/(d_0H_0)), as stated. The functional gap between the target n + log d_0 + γn and the compressed upper bound log(A_0I_0H_0) + γ(log A_0 + 2log H_0) is ≥ γ(n − log A_0 − 2log H_0) − U^{−ω(1)}. That is ≫ log U by `obstruction:cost`.
+- **Margins.** A per-model gap of order U^{−40} times t = U^{100} copies gives U^{60}. Summing 2^{O(U)} terms costs O(U). The precision after weighting is D^{−a}P = mD^a, and the height of the power is t·mR^{O(1)} = mR^{O(1)} since U = R^{o(1)}. D = R^{ω(1)} leaves room.
+- **Interface with `sec:finite`.** The weight [F_{v_0}:Q_p]/[F:Q] is ≥ D^{−a}. There are (D_1+1)^s ≤ 2^{O(U)} terms with arbitrary coefficients, so p in the interpolation denominators is allowed. Sample heights are PR^{O(1)}. Compression error 2^{−PR^{C_*}} holds for every fixed C_*, chosen after the samples and after the trace multiplier, in the order the proposition requires. Entrywise 2^{−P} matches the max-norm estimate `finite:local`. All items match.
+- **Dependency.** The contradiction itself is the two-error bound `price:two-errors`, cited as ATG Thm 1.1 (eq. 1.1), which uses ATG Thm 5.8 with planar supports, i.e. d = 2. So LP sits on trunk nodes T1 and T1c at d = 2, both two-reader, and not on Monodromy. That confirms the dependency recorded for LP in PROOF_MAP.
+
 ## Disagreements
 
 - C, reply on V1/B3. Same verdict; my first-pass notes on B3 (§§2–17) and V1 (§§2–16, App. A) were written before A's pass. A's one correction is right: with α = σ/(2(σ+20)), −(1−α)σ + 20α = −σ + α(σ+20) = −σ/2, so −σh/2 + log 2 is the simplified upper bound and the weighted sum is at most that. Fixed in my B3 note. I rechecked A's entropy step in `pr:transfer`: maximizing e^{−uz} − e^{−z} gives z = log(1/u)/(1−u) and value (1−u)u^{u/(1−u)}, whose negative log is H_bin(u)/(1−u), the same as my note. Budget numbers (Λ ≤ 5h, a ≥ e^{−410X}h/2, u ≤ 10e^{−102X}, m_*Δ ≤ 40(1+102X)e^{−X} < 1) agree term by term. No disagreement.
