@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on Zilber–Pink §geometry (special closures in a product: central quotient, smallest subdatum, closedness, the gain lemma)](#round-9-adversarial-pass-on-zilberpink-geometry-special-closures-in-a-product-central-quotient-smallest-subdatum-closedness-the-gain-lemma-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §numerical and §presentations (counting Chow forms, change of embedding)](#round-9-adversarial-pass-on-zilberpink-numerical-and-presentations-counting-chow-forms-change-of-embedding-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §family (one section for all optima, `lem:common`, `thm:reduction`)](#round-9-adversarial-pass-on-zilberpink-family-one-section-for-all-optima-lemcommon-thmreduction-c-2026-12-13)
 - [Round 9: adversarial pass on ERH Appendix A (primes in short intervals, `cor:short`)](#round-9-adversarial-pass-on-erh-appendix-a-primes-in-short-intervals-corshort-c-2026-12-13)
@@ -1369,7 +1370,19 @@ Target: ZP TeX L1170–1367, the rest of the Shimura presentation outside §fami
 4. **Change of embedding.** The graph closure over Z is a component of G ∩ (closure of ιZ × ℙ^{n′}), whose second factor has Segre degree C(n′ + dim Z, n′)·deg_ι Z ≤ C(n′ + s, n′)·deg_ι Z. Bézout bounds the component by g times that, and projecting to ℙ^{n′} does not raise degree. So F_{ι′}(d) = c·F_ι(c′d). Optima do not depend on the embedding.
 5. **Small dimensions.** In dimension one a positive-dimensional Y has defect zero and every point is enlarged by Y without raising the defect, so Opt(Y) = {Y} and F_S(d) = d.
 
-Verdict: no gap. With §family (entry above), the whole Shimura presentation has now had an adversarial pass.
+Verdict: no gap.
+
+## Round 9: adversarial pass on Zilber–Pink §geometry (special closures in a product: central quotient, smallest subdatum, closedness, the gain lemma), C, 2026-12-13
+
+Target: ZP TeX L518–945, the first part of the Shimura presentation. Mostly Pink's theory, reproved for the full class of mixed data. I checked that each adaptation keeps the hypothesis it needs.
+
+1. **Domain dimension (eq:domain).** With Pink's sign convention the negative first index types are (−1,1) on Lie R, (−1,0) on Lie(W/U), (−1,−1) on Lie U. The pure part gives dim 𝒟_{H/W_H}, the real fibers W/U give half their real dimension as complex dimension, and U(ℂ) gives dim U_H. Total: dim Lie H_ℂ / F⁰. Correct.
+2. **No compact ℚ-factor in M_ξ (`lem:subdatum`).** A ℚ-simple adjoint factor of L with compact real points has trivial Cartan involution, so its Lie algebra is of type (0,0) and the image of ξ in that factor is trivial. Then ξ factors through the kernel, a smaller rational subgroup, against minimality. This excludes only factors whose whole real group is compact, so Mumford-type examples with some compact real factors are not excluded, which is right.
+3. **Closedness (`lem:closed`).** The image of Γ in P₀^ab(ℚ) is finite: units of a split torus form a finite group, and rational points of an anisotropic-at-∞ torus that are bounded at ∞ with bounded denominators are finite. Chevalley's line has stabilizer exactly H because H has no characters. Γv lies in a lattice, so a convergent γ_j h_j v is eventually constant; then the tail lies in one coset γ(H(ℂ) ∩ G_∞), inside which ΓH_∞ is a union of components and hence closed. This is Pink 3.8(a) with the derived group in place of the full group, and the adaptation only needs the two facts just checked.
+4. **`lem:gain`.** k_ξ(H) is the difference of the dimension counts for H and πH, constant along the H-domain by conjugacy of the bigradings, and the kernel for M_ξ ⊂ H is a subspace of the kernel for H in each negative first index type. So a(A) − a(πA) ≤ a(B) − a(πB). The very general choices (y in B with πy very general, x in A with πx very general, lifted into the domain chosen for B) come before the comparison.
+5. **Special closure of a point.** A very general point of an irreducible constructible Z avoids the countably many special subvarieties not containing Z, so a(x) = a(Z), simultaneously for finitely many projections.
+
+Verdict: no gap. Together with the two entries above, every section of the Shimura presentation (§§geometry, family, numerical, presentations) has had an adversarial pass.
 
 ## Disagreements
 

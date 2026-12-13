@@ -136,3 +136,4 @@ At `lem:point-tests` a nonzero value of size below every standard threshold give
 - Round 9 (C): adversarial pass on the §T5 reverse estimate over places (bridge direction, weights, Poisson step, aliases). No gap. See HUNT.md.
 - Round 9 (C): adversarial pass on §family (`lem:common`, `thm:reduction`): inequality directions and order of very-general choices. No gap. See HUNT.md.
 - Round 9 (C): adversarial pass on §numerical (`lem:count`) and §presentations, with `tools/zp_count_check.py`. No gap.
+- Round 9 (C): adversarial pass on §geometry (special closures, `lem:closed`, `lem:gain`). No gap. Every section of the Shimura presentation has now had one.
