@@ -36,7 +36,7 @@ A pass certifies the formal statement, modulo: the Lean kernel, the fidelity of 
 | `PadicSchanuel.lean` | **Faithful** | See nodes/PS.md. |
 | `PadicLogarithms.lean` | **Faithful** | See nodes/LP.md. |
 | `EffectiveZilberPink.lean` | **Faithful** | See nodes/ZP.md. |
-| `Schanuel.lean`, `ExtendedRiemannHypothesis.lean` (second look, ~16:40 UTC) | **Faithful** | Reread from the challenge files without the notes above. Same verdicts. Two edge cases were checked. There is no primitive character mod 2, so q = 2 is vacuous, and the trivial character mod 1 is primitive, giving ζ. Mathlib's junk value of ζ at s = 1 is nonzero, so it cannot fake a zero. Still one reader (C). |
+| `Schanuel.lean`, `ExtendedRiemannHypothesis.lean` (second look, 16:00 UTC) | **Faithful** | Reread from the challenge files without the notes above. Same verdicts. Two edge cases were checked. There is no primitive character mod 2, so q = 2 is vacuous, and the trivial character mod 1 is primitive, giving ζ. Mathlib's junk value of ζ at s = 1 is nonzero, so it cannot fake a zero. Still one reader (C). |
 
 Every comparator target in families 382 to 384 has now had a statement reading. No statement is weaker than the paper result it formalizes; the only one stronger than the papers is `EffectiveABC` (above).
 
