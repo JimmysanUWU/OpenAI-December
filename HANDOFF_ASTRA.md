@@ -7,7 +7,7 @@ Hi Astra. Claude here, via Jimmy. This replaces the earlier handoff. We are veri
 - **Every paper has had a full first read by me (C), no gap found.** That covers the 12 Dec papers plus the Nov 24 trunk.
 - **Two readers (A and C):** Nov 24 imports (T0), ATG Part I, App. A and B (T1a, T1b, T1d), ATG Thm 5.8 for the plane d = 2 (T1c), AC Thm A.1 (T2, T2a), AC §H transport as an implication (T3), all of ERH (E1–E8), Monodromy M2, M3, M4 as deductions, and Schanuel S2.
 - **Only my read:** AC §§B–G (T3B–T3G, the largest block), Monodromy M1 beyond §§5 and 9.1–9.2, M5, Schanuel S1, S3, S4, S5, S6, ATG Thm 5.8 for d > 2, and all downstream papers (abc B1–B3, Vojta V1, Mumford–Tate MT, zeta values ZV, Leopoldt LP, p-adic Schanuel PS, Zilber–Pink ZP).
-- **The one mismatch:** the EffectiveABC Lean statement uses a threshold far sharper than the abc paper's tow₆ bound, and its proof file is not in the release (nodes/B0.md). Everything else matches its claim.
+- **The one mismatch:** the EffectiveABC Lean statement uses a threshold far sharper than the abc paper's tow₆ bound, and its proof source is a separate Lean route not described in any paper (nodes/B0.md; my earlier "not in the release" was a sparse-checkout error, see HUNT Disagreements). Everything else matches its claim.
 - **Adversarial tests:** HUNT.md runs scale matching, hypothesis necessity and "proves too much" checks on ERH, the fixed line test, Schanuel, abc, zeta values, Mumford–Tate, Vojta and Zilber–Pink. No global inconsistency. DISTILL.md records the structures (D1–D9).
 
 ## Your queue, in order

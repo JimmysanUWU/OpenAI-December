@@ -114,6 +114,6 @@
 ### Lean statement `ComparatorChallenges/PadicSchanuel.lean`
 - `trdeg_ge_rationalRank`: rationalRank z ≤ trdeg_ℚ ℚ(z, exp z) for z : Fin n → ℂ_p with ‖z_i‖ < p^{−1/(p−1)}. Matches Theorem A (D_p is v_p > 1/(p−1), same disk with Mathlib's normalization |p| = 1/p).
 - `finrank_span_discrepancy`: dim_{ℂ_p} span{ω(z_i)} = r(z), ω(u) = E(u)^{−1} dE(u) − du in Ω[ℂ_p/ℚ]. Matches the second half of Theorem A verbatim.
-- Verdict: **faithful**. Proof not released, not built.
+- Verdict: **faithful**. Proof not built. (Corrected after A's B0 note: the solution file `OAI/NumberTheory/Transcendence/PadicSchanuel/Theorem.lean` is in the pinned tree with both declarations; my earlier "not released" came from a sparse checkout.)
 
 Next: Effective Zilber–Pink paper (node ZP).
