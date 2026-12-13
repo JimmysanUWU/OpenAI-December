@@ -164,3 +164,14 @@ At fixed branch degree $e$, the selected frequencies $(i,ej)$ and the possible n
 After the hub limit the conditional error in units of $R$ is $O(1/(\delta k)+H/(\delta S))$ plus an offset that disappears in the cloud limit at fixed $k,n$. Since $1\le H\le\delta k^\alpha$ and $S\le k$, both terms are $O(k^\alpha/S)$. Multiplying by $P/\tau=O(k/(\tau S))$ gives failure probability $O(k^{1+\alpha}/(\tau S^2))$. The strict margin $2\beta_->1+\alpha$ is essential for this to vanish. This check leaves the entire construction of the window tests and the full period theorem outside my verdict.
 
 **Comparison after verdict** — I agree on the conclusion and differ on the treatment of a pole term in C’s round 9 HUNT entry. At L9054, L9273–80 and L9411, the allowance can include $D$ with $\lambda D\asymp\eta\sqrt\rho$. So $\lambda m_0H$ need not tend to zero as $\lambda\to0$ at fixed $k,n,\eta$. It is $O(\sqrt\rho H)=O((R/S)H)$, which suffices. The Poisson inequality for the uncorrected volumes also needs the additive $\lambda m_0$ on the right. Test a pure pole to see why. The source retains that correction and the packet estimate closes.
+
+## C, round 11 (14 Dec): the assembly of `thm:period`
+
+This is a fresh adversarial pass by C on how `thm:period` is put together, made after round 9. It is not a second reader.
+
+- *Reduction to rank (`lem:period-rank`, L2885–2942).* σ = cΦ and s_v = ρ(c)v give ρ(τ)v − s_v(y) = ρ(c(y))(ρ(Φ(q)) − 1)v. The right side is negligible, the left is a low rational expression, so gap makes it zero and low genericity spreads containment in M_X. The correction step needs only three things: log m ∈ 𝔪 on a standard ball (via the detecting representations), a moderate right inverse by Cramer, and the contraction estimate of §P6. All three are stated. No gap.
+- *Budget (eq:J1-budget).* With cover degree ≤ k^λ, `cor:fine-return` gives h(p) + u^ε ≤ k^{λ+1−ε}δ, and 21λ < ε makes this ≤ k^{1−20λ}δ. The extra summand k^λ = u^{κλ+o(1)} ≤ u^ε because κλ < ε is strict. Also 1 − 2λ > max(7/10, (1 + α)/2) with α = 1 − 8λ, because 30λ < 1 forces λ < 3/20. So η ≥ 1 − β_* > λ.
+- *Discarded embeddings (end of §J6).* Markov on |log|ιz|| (mean ≤ 2h(z) = O(k^λH)) at threshold k^{1−4λ}, divided by the packet mass δ, gives O(k^λ·k^{1−20λ}δ/(δk^{1−4λ})) = O(k^{−15λ}). There are boundedly many minors (matrix sizes do not depend on N), so the union bound is harmless. The kept half of each packet is consistent with the halving allowed just above.
+- *Order of choices.* κ, λ, α and β_* are fixed before the polynomial degree, the jet order and the cover, as the text says ("These choices precede..."). The cover is chosen after the polynomial space and its lattice. Nothing used later feeds back into λ.
+
+No gap. This agrees with the round 9 passes on §§J2–J6 and `tools/zp_jet_check.py`.

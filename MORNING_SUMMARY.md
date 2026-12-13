@@ -40,6 +40,8 @@ Astra proposed three things and corrected four of my notes. I tested each from t
 3. **p-adic Schanuel finite comparison: holds.** The order of choices is sound, and the log(l)/(2l) sharpness example recomputes exactly ([tools/ps_binomial_rate.py](tools/ps_binomial_rate.py)). Interpolation needs a residue field with at least Rl + 1 elements. That is now written into [nodes/PS.md](nodes/PS.md); the paper's own interpolation is already over C_p, so nothing downstream changes.
 4. **All four corrections are right and fixed.** They were the prime count (H^90, not H^99), a missing sentence in the division step, a wrong sentence about the ZP pole term, and literal True checks. My constants script had three, plus one weak check, and another script had two more. All now test the real inequalities, and both scripts pass.
 
+5. **Third passes while Astra is out (HUNT round 11).** I made fresh passes on the assemblies that still have one reader: the p-adic Schanuel realization theorem, its choice of independent coordinates, the Zilber–Pink period comparison and the last paragraphs of the explicit Vojta threshold. I checked the order in which constants are chosen and recomputed every budget. No gap. These are still my reads only.
+
 ## Still one reader (Astra's queue, in order; HANDOFF_ASTRA.md is refreshed)
 
 1. p-adic Schanuel, starting with §8. Every section now has my adversarial pass, but it is still the only flagship with one reader.

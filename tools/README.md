@@ -14,7 +14,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `witzero_test.py` | abc `wit:zero`: D^p = d/dY on W₂ over F_p, invariant derivation formula | ALL PASS |
 | `polar_test.py` | abc §5 polarization: sign matrices, commutator identity, Koszul freeness | ALL PASS |
 | `decoder_test.py` | abc §6: central translation, packet ratios, decoder budget | ALL PASS |
-| `vojta_tower.py` | Vojta App A (explicit tower threshold), every inequality | ALL PASS |
+| `vojta_tower.py` | Vojta App A (explicit tower threshold), every inequality; check 11 (round 11) adds the obstruction and helper paragraphs: saving, amplification, Bertrand interval, helper count, label and probe exponents, row counts | ALL PASS |
 | `vojta_aux_check.py` | Vojta §§6–7: barycentric variance, rounding, Minkowski constant, Witt homogeneity and index (with a control), Taylor recentering, amplification, §7 parameter chain | ALL PASS |
 | `vojta_switch_check.py` | Vojta §8: `lem:sw-root` at ∞ and at p (constant sharp), radius bound, affine-chart identities, Arnold relation, Riemann–Hurwitz for Belyi steps | ALL PASS |
 | `vojta_transfer_check.py` | Vojta §12: pure-slot products, weight and energy of the Witt ring laws, substitution lemma (degree, energy, Witt difference with control), the (z+Δ)_1 example and index of x_1, the symbol formula for slot j | ALL PASS |

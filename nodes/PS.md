@@ -211,3 +211,20 @@ Here N_l = (Rl + 1)^b, and κ is the sum-rule constant at fixed h (L6513–6520)
 4. The paper's own uses of interpolation (`lem:recovery-max` with (l² + 1)^b nodes) are over C_p and need no change.
 
 **Sharpness.** Astra's binomial example forces a log l/(2l) gap; it is recomputed in `tools/ps_binomial_rate.py`.
+
+## C, round 11 (14 Dec): the two parts Astra did not rebuild
+
+Astra's verdict above leaves out the full proof of `thm:realization` (§11, L11114–12202) and the selection of independent coordinates (L3023–3189). These are fresh adversarial passes by C, made after round 9. They are not a second reader.
+
+**Selection of independent coordinates (L3023–3189).** Rebuilt line by line. No gap.
+- *Designated coordinate.* Take ε = 1/8. The p-adic leading coefficient bound |l|_p ≥ exp(−K^ε) and the Gauss-norm identity |l|_p·Π max(1, |α|_p) = ‖P‖_p ≤ 1 give a root within exp(1 − K^{1−2ε}) ≤ exp(−½K^{1−2ε}); roots outside the unit disk only help. Liouville in the compositum gives −log|α_K − α_{2K}| = O(K^{3ε}), and 3/8 < 3/4, so violations at all large dyadic K would make u algebraic.
+- *Greedy append.* The property "on every infinite subsequence, for every subpower sequence, some δ" is inherited by subsequences. So passing to thinner subsequences for later coordinates keeps earlier acceptances. Its negation gives one sequence for all δ, and the diagonal choice of violations gives exp(−K^{1−o(1)}). Algebraic independence: the norm of a Q̄-relation is a constant integer sequence that would violate (approx:avoid).
+- *Irreducible factor.* All coordinates lie in the closed unit disk, so each integer factor has |F_i(a, x)|_p ≤ 1. With |c|_p ≥ exp(−K^{o(1)}) and at most deg P factors, one factor keeps exp(−K^{1−o(1)}). Its x_j-degree is positive by (approx:avoid).
+- *Root near x_j.* The leading coefficient at a is only ≥ exp(−K^{1−δ}). That is absorbed because the small value is exp(−K^{1−o(1)}) with o(1) → 0 < δ. The derivative bound follows from Res(P, P′) = l^{m−1}·ΠP′(β), and log|P′(β_j)|^{−1} ≤ (m² + 1)K^{1−δ}.
+- *Newton map.* On ‖T‖ ≤ R_0^{1/2}: the constant term is ≤ M²R_0 ≤ R_0^{1/2}; the Lipschitz constant is ≤ M²R_0^{1/2} = exp(2K^{1−δ} − ½K^{1−δ/2}) < 1; the fixed point vanishes at A = 0 by uniqueness. On Ω_K the variation is ≤ e^{−K}R_0^{−1/2}.
+- *Small value to identity.* After clearing denominators the characteristic polynomial specializes at a to c(a)·χ_a with c(a) ≠ 0 (a ∈ U). So Q(a, ·) ≠ 0, and the constant coefficient after removing the Y-power is a nonzero integer polynomial with |c_0(a)|_p ≤ |f_K(b*)|_p. Z depends on K, and b* is generic on each Z_K because a is algebraically independent and the fiber is finite. This is all part (ii) needs.
+
+**Assembly of `thm:realization` and the final contradiction (L12018–12202, L2864–2894).** Quantifier order checked. No gap.
+- γ is fixed by the unpowered point, then a_+ = γ/1600, s_+ = 1 − a_+, η_* = η_*(s_+) from `seeds:flags`, and B_0 = 200. None of these depend on d or R. `seeds:flags` states that its lower bound is independent of grid range, ranks and local functionals.
+- C_0: `contact:uniform` gives D_0·binom(R + h − 2, h − 1). Since (R − 1 + i)/i ≤ R, this is ≤ D_0R^{h−1}, so C_0 = D_0 works. The difference of binomials is a sum of e ≤ D_0 terms, each ≤ binom(R + h − 2, h − 1). The last assertion makes C_0 survive the powering that is chosen after d and R.
+- The contradiction recomputed: dividing by q = #𝒜 = binom(d + h, h), the d-coefficient is 2[(1 − η) − (1 − η − B_0)h/(h + 1)] = 2(B_0h + 1 − η)/(h + 1). With d = ⌊R^{n/(n+1)}⌋, R^h/binom(d + h, h) ≤ h!(R/d)^h ≤ n!(R/d)^n = O(R^{n/(n+1)}). Because h is chosen after d and R, the uniform bound over 1 ≤ h ≤ n is what is used, and the paper uses exactly that.
