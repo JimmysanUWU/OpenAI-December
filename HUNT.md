@@ -179,3 +179,30 @@ Verdicts below are written before reading any of Astra's notes on these sections
 - A8 shared bits: for one parity check with e = |S_a| − b_a external ports, random signs kill cross terms, and each internal assignment pairs with 2^{e−1} even external assignments, so ‖·‖² scales by 2^{|S_a|−1−b_a}. Interior checks contribute −1 each, about M per label, so the archimedean log norm drops by ½Mkλ log 2. With Σ_{v|∞} n_v = 1 this gives the ½kλ log 2 gain. Equality on a binary label is forced, since the upper bounds sum to (λ/2)log 2 (Euclidean norm √2 at ∞, max norm 1 at finite places). The direct sum rule soft_{W+λ/2} at ∞ follows from the label value (W + λ/2) log q.
 - A9: continuity follows from e^{P(T)/w} ≤ e^{P(T')/w} + e^{P(T−T')/w}. Refined sum bound: the point maps [√p₁ I, √p₂ I, …] have norm 1, giving soft_{w'}(a_i − c log p_i). With p_i ∝ e^{a_i/(w'+c)} this equals (w'+c) log Z = soft_{w'+c}(a_i), checked. Plurisubharmonicity: averaging T(ζ)^n over (dn+1)-th roots of unity returns T(0)^n, with sum loss O(log n).
 - Not redone here: A2 (Lemmas Aplane, Acomparison, the spectral input), and the Forney–Trott cut count in A8, which I followed but did not recompute.
+
+**AC §B (the presented-lattice metric, volume formula, templates), rebuilt.** No gap.
+- B1: matrix volume H₀ log Σ exp(λ log σ_i/H₀) gives λ/d Σ log σ_i. Direct sum: with width h + w (half-perimeter) the i-th exponential is d_i(1 + (v_i − w log d_i)/H₀), giving Σ p_i v_i + w𝓗(p), checked to constant order. Determinant rule: v(gT) − (λ/d)log|det g| is psh and bounded above on GL_d, so constant by Liouville on complex lines. Negligible-increase bound O(B^{−1/2} log m) + λ log L.
+- B2 valuation: V(A) + V(C) = V(A∨C) + V(A∧C) by the determinant-one change (x, y) ↦ (x − y, y), with the sign flip implemented by tag phases. Monotonicity is subharmonicity in z at z = 0.
+- B3:
+  - Reflection: F_AC(s) − F_CA(−s) = v(C) − v(A) − s, rederived from v(A ∨ C[−s]) = v(C ∨ A[s]) − s, and ½d² = ∫₀^∞(F_AC + F_CA).
+  - Two-chain sup min = uξ.
+  - CAT(0) proof: l(D[s]) = F_DZ(s) − F_DA(s); ∫_{−L}^{L} E(X − s)₊ ds = E(X + L)²/2, which gives L(v(Z) − v(A)) + ½(d(D,Z)² − d(D,A)²). Substituting gives exactly the CN inequality with −u(1−u)d². Mixture quantile in the overlap is s + uξ.
+  - Submodularity of l: v(·∨Z) via valuation, v(·∨A) modular in the subgraph model.
+  - Joint contraction via (A∧B')∨(X∧Y) ≤ (A∨X)∧(B'∨Y).
+  - Row-action Gram I + e^{−2s/λ}gg* gives (x)₊ ≤ (λ/2)log(1 + e^{2x/λ}) ≤ x₊ + (λ/2)log 2.
+- B4 complementary rows: the two sector values (2h + λ/2)log r and (2h + λ)log c − (λ/2)log D + f/c, soft-summed at width 2h + λ/2, give the correction −(λ/2)(c/D)log(D/c) ≥ −λ/(2e) = o(1). Gram–Schmidt sign: G₁ on S, G₂^{−T} on the complement, total λ log|det G|.
+- B5 interchange: the four-term conditional volume collapses to e(f_Q(I∪i) − f_Q(I)) + b(f'(J∪j) − f'(J)) = dim A'·V(A) + dim A·V(A'), checked term by term.
+- B6/B8:
+  - GHZ register volume (t − b)log d/(2√B), half the shared-label length.
+  - Mask volume: average log rank n + j/2 against n/2 collapsed, ∫j = Σ(M − t_i) + Σ(M + b_i), giving (log d/√B)(2Mn + (Σb − Σt)/2).
+  - Per-coordinate construction: 2M + b − t of labels plus (t − b)/2 of GHZ, or 2M plus (b − t)/2, both equal to 2M + (b − t)/2.
+  - Quadratic form: mixed dt·db coefficient 0 forced by the pairing switch across a chamber wall, then diagonal speed c gives c/2 each.
+- B7 cold wire law:
+  - E max(Z, −a) = log(1 + e^{−a}) for logistic Z.
+  - Sector soft sum with p_k = C(d,k)p^k(1−p)^{d−k} and the w·𝓗 correction, rederived.
+  - Binomial entropy ≤ geometric g(μ); Σ_{k≥2}k(k−1)p_k ≤ μ², so the error is O(√B·μ) with μ = B^{−4}.
+  - Logistic as a Gaussian scale mixture: Π(1 + u²/j²)^{−1} = πu/sinh(πu). The conditional density of S is exp(−(s − a)²/(2s)), concentrating at a = log d + 4 log B ~ cB, so Z_y/√B → N(0,c).
+- B9/B10:
+  - Balanced switch error: the bridge margin 2m = O(g) plus g log₂D·logcosh(λ log 2/g) ≤ λ² log D·log 2/(2g); g = λ√(log D) gives C√(log D/B).
+  - Long-path argument: the segment's cold length is nγ√(c/2), F_cold(ns)/n is the first-step tail, the deficit is C'/√n, and per-subsegment deficits are additive by the triangle inequality.
+  - Wall crossing via the equality lemma, followed.
