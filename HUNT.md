@@ -8,6 +8,8 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on Vojta §11 (cotangent determinants, `thm:det`, `thm:proper-det` and the proof of Theorem A, L5816–6289)](#round-9-adversarial-pass-on-vojta-11-cotangent-determinants-thmdet-thmproper-det-and-the-proof-of-theorem-a-l58166289-c-2026-12-13)
+- [Round 9: adversarial pass on Vojta §10 (short logarithmic tangent vectors, `thm:T`, L5198–5816)](#round-9-adversarial-pass-on-vojta-10-short-logarithmic-tangent-vectors-thmt-l51985816-c-2026-12-13)
 - [Round 9: adversarial pass on Vojta §9 (cotangent slopes, `thm:slope`, L4921–5198), with the two cited slope theorems checked at the source](#round-9-adversarial-pass-on-vojta-9-cotangent-slopes-thmslope-l49215198-with-the-two-cited-slope-theorems-checked-at-the-source-c-2026-12-13)
 - [Round 9: adversarial pass on Vojta §8 (rational points and logarithmic Jacobians, L4275–4921)](#round-9-adversarial-pass-on-vojta-8-rational-points-and-logarithmic-jacobians-l42754921-c-2026-12-13)
 - [Round 9: adversarial pass on Vojta §§6–7 (auxiliary polynomial, elimination, gluing, probes, certificate; L2958–4275)](#round-9-adversarial-pass-on-vojta-67-auxiliary-polynomial-elimination-gluing-probes-certificate-l29584275-c-2026-12-13)
@@ -1806,6 +1808,25 @@ Round 6 took Greb–Kebekus–Peternell and Campana–Păun as black boxes. The 
 5. **Toroidal comparison.** After weak toroidalization the map g*Ω¹_Y(log E) → Ω¹_{Z′}(log B′) has the integer exponent matrix in toroidal charts; a nonzero integer maximal minor is a unit in characteristic 0, so it is a subbundle and det H lands in g*(K_Y + E) everywhere. At a point of g^{-1}E off ψ^{-1}B_J the pulled-back forms have zero residues (they lie in the image A of ordinary differentials), while the subbundle contains g*d log e with a positive residue, so its determinant line meets ∧^h A only in 0 and u vanishes there. Then N^{(1)}(E, y) ≤ Σ_{j∈J}N^{(1)}(B_j, b) + h_V(b′) + O(1) and h_V(b′) cancels. Passes.
 
 Verdict: no gap in Vojta §9, and the two black boxes apply to the class actually used.
+
+## Round 9: adversarial pass on Vojta §10 (short logarithmic tangent vectors, `thm:T`, L5198–5816), C, 2026-12-13
+
+1. **Euler vector.** ∂ = (π/e)d/dπ preserves (π^e) since ∂(π^e) = π^e, kills unramified constants, and ∂ log(π^a u) = a/e + ∂u/ū. Under π = ζρ^{e′/e} one gets ∂′π = (ρ/e′)·(e′/e)ζρ^{e′/e−1} = π/e, so the operation commutes with tame extension and is independent of the root. Modulo the maximal ideal ∂ kills integral functions and d t/t ↦ ord/e, giving (1/e)Σ n_a res_a and zero on ordinary tangents; e is invertible because p > b[K:Q]. Passes.
+2. **Dual lattice.** Λ_p = T^0 + Z_p p^{−1}θ̃ has dual {q ∈ B^0 : q(θ) ≡ 0}; on a line U this is pU^0 or U^0 according as U detects p. With the height formula this gives −log λ_1(Λ^∨) = h_{M_1}(y, U) − N(y, U) + O(1), signs rechecked. Passes.
+3. **Proposition `prop:tan-line`.** A single-component contact of order m on Δ_j has downstairs orders n_a = m·d_{j,a}; the residue of the pulled-back line along Δ_j is Σ_a d_{j,a}res_a, so for j ∈ J and Σn_a ≤ N the test for **n** misses Δ_j (its support is a union of components), hence U detects p. The two error sets: places of total contact order > N cost ≤ s·h_E(y)/N; for crossings, each blowup of a crossing with orders m_1, m_2 drops the total order of the reduced boundary along the trait by min(m_1, m_2) ≥ 1, and after a round the old strict transforms are disjoint, so any final crossing involves a divisor created in that round. A trait at a final crossing therefore met a centre in each of the M rounds and had initial order ≥ M + 2, giving the s·h_{Δ_0}/M bound. The order of limits (M first, then N, with Z_0 fixed for fixed N) is right. Passes.
+4. **Lifting through conjugates.** N = r! makes every ramification index (≤ r) divide N, so Abhyankar removes ramification at the generic points of the boundary of the root chart; purity on the regular root chart gives étaleness over crossings. The log isomorphism uses d log t_i = N d log t_i^{1/N}. Euler vectors are carried to Euler vectors by functoriality (lem:tan-euler), so the multiplier c_{i,p} of the rational vector serves every w | p at once. Clearing the finitely many excluded primes by one integer keeps the congruence (multiplier zero there). Passes.
+5. **Part (2).** A non-terminating search gives an internal generic point; bounded height would put it in a fixed finite set, so H is unlimited and part (1) beats every standard C_δ. Passes.
+
+Verdict: no gap in Vojta §10.
+
+## Round 9: adversarial pass on Vojta §11 (cotangent determinants, `thm:det`, `thm:proper-det` and the proof of Theorem A, L5816–6289), C, 2026-12-13
+
+1. **Euler length.** With ϖ^{j′} the content of the restricted functional t and j = min(e_u, j′), the class of p^{−1}t has annihilator ϖ^{e_u−j}, so length(Λ′/Λ) = e_u − j = ℓ_u(W), and |q(v_1, …, v_l)|_u ≤ ‖q‖_u p^{ℓ_u/e_u}. Independence of F′ by flat base change of a direct summand. (eq:det-residue): if the combined residue vanishes on W̄ the image lies in m/p, so ℓ ≤ e − 1. Passes.
+2. **Lemma `lem:det-internal`.** Product formula for a = q(v_1, …, v_l) plus the height formula; the weights n_u(log p)/e_u = log N u/[F′:Q], uniform for unlimited [F′:F]. Passes.
+3. **Lemma `lem:det-charge`.** For an Eisenstein f, f′(π) = eπ^{e−1} + (terms of order ≥ e), so in the tame case a_w = e_w − 1 and q_w ≤ a_w + 1_{contact} (at a contact q_w = e_w ≤ a_w + 1). Relative differents multiply through the tower, so A_u ⊗ Ω¹_{A_w} → Ω¹_{A_u} is injective and Q is invariant under extension. Off contact the map d π ↦ π/e realizes the Euler derivation injectively on R′/(π^{e−1})dπ, so ℓ_w(B_x) = q_w. Example `ex:det-saving` recomputed: for x = 2 + p√p, d x = π² dπ = 0 in R/(2π)dπ, so the ramified place contributes q = 0 instead of a_w = 1 (saving ½ log p); for x = p^p, ∂ log x = p ≡ 0 while q_p = 1. Passes.
+4. **Proper pair.** On the graph G_l, det φ gives M_{l,Y} ≅ M_{l,X}(V_l), so h_{M_{l,X}}(x, W) = h_{M_{l,Y}}(y, W′) − h_{V_l}(g) + O(1). Since θ_X = φ^∨θ_Y, the pairing on W^0 factors through φ(W^0) ⊂ W′^0, whose cokernel has length ord_u V_l(g); hence 0 ≤ ℓ_u(W′) − ℓ_u(W) ≤ ord_u V_l(g), and the two increases cancel. Kodaira's lemma gives h_A(x) ≥ cH − O(1) for the big class f*A. Passes.
+
+Verdict: no gap in Vojta §11. This closes the general Theorem A chain §§8–11 for a second (adversarial) look; §§12–16 and Appendices B–C next.
 
 ## Disagreements
 
