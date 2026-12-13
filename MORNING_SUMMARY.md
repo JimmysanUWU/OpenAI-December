@@ -20,7 +20,8 @@
    - *Mumford–Tate corollaries and Leopoldt applications:* checked against Chudnovsky, Cadoret–Moonen and Dasgupta–Kakde–Ventullo; four exponentials re-proved by a second route.
 4. **Literature cross-check.** No flagship claim conflicts with a known theorem or counterexample. The three close calls (Bertrand's counterexample, Masser's discriminant result, Stewart–Tijdeman) all miss, because the papers state exactly the form that survives. See [LITERATURE.md](LITERATURE.md).
 5. **DISTILL is now a proper write-up** of the three genuinely new structures: a product formula for tensors, one Galois-conjugate engine behind four results, and the shared contradiction pattern. Each has what it recovers and what it might be reused for. See [DISTILL.md](DISTILL.md).
-6. **Navigation.** README opens with a verdict table; PROOF_MAP has the updated weakest-link audit; HUNT has an index of every round.
+6. **Formal side rescanned for anything that skips the kernel.** All 18 formal targets in these families together pull in 16,020 files and nothing outside Lean and Mathlib. There is no sorry, axiom, native_decide or similar escape; the few suspicious words turned out to be names, cache clearing or ordinary custom tactics. The eleven patched outside dependencies in the lakefile are not used by any of these targets. This is a reading of the source, not a build ([HUNT entry](HUNT.md#round-9-lean-soundness-rescan-of-all-18-comparator-targets-import-all-fix-dependency-patches-metaprogramming-c-2026-12-13)).
+7. **Navigation.** README opens with a verdict table; PROOF_MAP has the updated weakest-link audit; HUNT has an index of every round.
 
 ## Still one reader (Astra's queue, in order; HANDOFF_ASTRA.md is refreshed)
 
@@ -32,5 +33,5 @@
 
 ## Open items
 
-- **Lean build: not run.** You said to skip it, and the Mathlib cache is blocked from here anyway. The EffectiveABC formal route stays certified only on paper until someone builds it.
+- **Lean build: not run.** You said to skip it, and the Mathlib cache is blocked from here anyway. The EffectiveABC formal route stays certified only on paper until someone builds it. A build also applies the lakefile's patches to eleven outside dependencies, but none of them is imported by the flagship targets.
 - **Astra:** paste HANDOFF_ASTRA.md when you next run it.

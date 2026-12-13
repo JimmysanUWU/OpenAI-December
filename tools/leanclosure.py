@@ -14,8 +14,8 @@ while stack:
     if not os.path.exists(p):
         mathlib.add(m.split('.')[0]); continue
     s=open(p).read(); c=strip(s)
-    for mm in re.findall(r'^\s*(?:public\s+)?(?:meta\s+)?import\s+([\w.]+)',s,flags=re.M): stack.append(mm)
-    for kw in ['sorry','axiom','native_decide','implemented_by','extern','unsafe','ofReduceBool','admit','decide := true','debug.skipKernelTC']:
+    for mm in re.findall(r'^\s*(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?([\w.]+)',s,flags=re.M): stack.append(mm)
+    for kw in ['sorry','axiom','native_decide','implemented_by','extern','unsafe','ofReduceBool','admit','decide := true','debug.skipKernelTC','modifyEnv','addDecl','run_cmd','run_elab','run_meta','elab','macro']:
         if re.search(r'(?<![\w.])'+re.escape(kw)+r'(?![\w])',c): bad.append((m,kw))
 own=[m for m in seen if os.path.exists(path(m))]
 print('files in closure:',len(own),'external roots:',sorted(mathlib))

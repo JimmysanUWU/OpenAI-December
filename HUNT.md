@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: Lean soundness rescan of all 18 comparator targets (import all fix, dependency patches, metaprogramming)](#round-9-lean-soundness-rescan-of-all-18-comparator-targets-import-all-fix-dependency-patches-metaprogramming-c-2026-12-13)
 - [Round 9: B0 assembly trap check, equal-height predecessors in the price jump](#round-9-b0-assembly-trap-check-equal-height-predecessors-in-the-price-jump-c-2026-12-13)
 - [Round 9: the Lean saturation and recovery files of `Line/` read line by line against the paper proof](#round-9-the-lean-saturation-and-recovery-files-of-line-read-line-by-line-against-the-paper-proof-c-2026-12-13)
 - [Round 9: adversarial pass on the Zilber–Pink rank argument's scales (`sec:parameters`, `sec:J1`, fine returns, window concentration)](#round-9-adversarial-pass-on-the-zilberpink-rank-arguments-scales-secparameters-secj1-fine-returns-window-concentration-c-2026-12-13)
@@ -1248,6 +1249,24 @@ Verdict: no mismatch. Every file of `Line/` has now been compared with the paper
 ## Round 9: B0 assembly trap check, equal-height predecessors in the price jump, C, 2026-12-13
 
 Adversarial follow-up to the one-target assembly note. The paper's assembly has geometrically growing heights; the Lean route puts up to N − 1 replacements of equal height T·X^995 before the target, with N = exp(1000nB) ≫ Λ = 1 + 64 s m_*. If the price jump needed the total height of all predecessors, per-predecessor separation would fail by a factor of about N/Λ. Checked in the released `Cost/Stack.lean` and `Cost/MarkedResult.lean`: the stack is a direct sum indexed by label, so entry bounds take a maximum over labels, and `old_abv` uses only Λ·h_j ≤ h_i for each j. The only "sum" is over the m − 1 tensor copies of U in X_m (abc outline L640–643), which costs ζh_i/4 in total. **No gap**; recorded in [nodes/B0-assembly.md](nodes/B0-assembly.md) §4.
+
+## Round 9: Lean soundness rescan of all 18 comparator targets (import all fix, dependency patches, metaprogramming), C, 2026-12-13
+
+What I did. I rescanned the formal side for anything that could let a Lean proof pass without the kernel checking it. This is a source scan, not a build; the build is still an open item.
+
+1. Fixed a bug in `tools/leanclosure.py`. Its import pattern missed lines of the form `import all X`, so those modules were dropped from the closures (they showed up as a fake external root called `all`). The corrected closures are slightly larger: ERH 1075 to 1080, Vojta 1257 to 1266, Schanuel 5983 to 5984, p-adic Schanuel 6304 to 6305, EffectiveVojta 1271 to 1328. Nothing new was found in the added files.
+2. Took the union of the closures of every target in `formalization.yaml` that belongs to the 382 to 384 families (18 roots: both abc mains, ERH main and its FormalConjectures file, Schanuel and its Discrepancy file, p-adic Schanuel, Vojta, EffectiveVojta, the three MixedTate targets, FourExponentials, EulerPi, p-adic logarithms, EffectiveZilberPink, and the two unbounded Vojta targets). Script: `tools/union_scan.py`. The union is 16,020 files, and the only outside imports are Lean core and Mathlib.
+3. The lakefile applies compatibility patches to eleven dependencies from another organization (iut, tate-curves-theta, genl, heights, pi1, orbicurve-cores, oka, tempered-fundamental-groups, elliptic-curves, formal-schemes, belyi). None of them is imported anywhere in the union, so they cannot affect these theorems. Mathlib is the upstream repository at a pinned commit, with the pinned Lean toolchain v4.34.1.
+4. Hits, after removing comments:
+   - No `sorry`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `ofReduceBool`, `debug.skipKernelTC`, `addDecl`, `addAndCompile`, `setEnv`, `run_elab` or `run_meta`.
+   - `admit` occurs in four files, and in each it is a name (a lemma called `admit` and a structure field called `admit`), never the tactic. A search for the tactic form found nothing.
+   - One `run_cmd` in EffectiveVojta.SolverTheorems. It clears the auxiliary lemma cache and adds nothing to the environment.
+   - Nine `opaque` definitions. Each has an explicit witness, and the ones that carry a specification put it in a subtype together with its proof, so nothing is assumed.
+   - 42 files with `partial def`. All are tactic or search code running in the meta level; a partial definition cannot be unfolded by the kernel, so it cannot prove anything false.
+   - About 200 files define macros, syntax or elaborators (custom tactics). These build terms that the kernel still checks.
+   - The `set_option` lines are all elaboration settings (heartbeats, transparency and similar); none skips kernel checking.
+
+Verdict. The source scan finds no way for the 18 formal targets to be accepted without a kernel check, and they depend on nothing outside Lean and Mathlib. What this does not show: that the files compile, and that the statements in the comparator files match the theorems (that second point was checked earlier for Schanuel, RH, GRH, ERH and abc).
 
 ## Disagreements
 
