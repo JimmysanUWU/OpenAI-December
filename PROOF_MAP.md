@@ -101,3 +101,9 @@ Lean interface (`lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Comparison/Crit
 | B1 | Specialization to P¹ minus {0,1,∞} ⇒ explicit K_ε | abc paper | C | **checked:C**, conditional on V1 (nodes/B1.md) |
 | B2 | Numeric sanity: explicit K_ε vs the highest-quality known triples | abc paper tables | C | **checked:C** (nodes/B2.md) |
 | B0 | Lean statements faithful | `ClassicalABC.lean`, `EffectiveABC.lean` | C | **checked:C**. ClassicalABC faithful. EffectiveABC faithful in form, but its threshold constants are far sharper than the papers' tow_6 bound and its solution file is not in the release (nodes/B0.md) |
+
+## 6. Node table: deferred downstream papers
+
+| ID | Claim | Location | Tag | Owner | Status |
+|---|---|---|---|---|---|
+| MT | Mumford–Tate conjecture for abelian varieties, 1-motives and finitely generated fields | Mumford–Tate paper `thm:mt`, `thm:mixed`, `cor:finitegen` | NEW | C | **checked:C** first pass of the whole paper, no gap; conditional on M3 (and M4 for the period corollary) (nodes/MT.md); second reader pending |
