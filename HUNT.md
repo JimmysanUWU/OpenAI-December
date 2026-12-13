@@ -461,6 +461,18 @@ Source: p-adic Schanuel paper main.tex L201–330 and the examples section at 0a
 
 As with LP, everything rests on the proof body (one reader, C). The PS proof uses the same comparison machinery as the complex case (sections `sec:cloud`, `sec:comparison`), which reduces again to the trunk.
 
+### Round 6 continued: LP Part II reduction (`sec:setup`, L1273–1688), C, 2026-12-13
+
+This rebuilds the skeleton that turns the two interpolation estimates (`prop:basis`, `prop:finite-transfer`) into the weak p-adic Schanuel theorem. It is still one reader. Verdict: **no gap in the reduction.**
+
+- **Grid and Galois action.** Labels (a_0, b′) ∈ V/N give x = a_0/N and y = β^{a_0}ζ_N^{b′}, and σ acts by (a_0, ua_0 + κb′) with u_* = 0. [K:Q] ≤ [F:Q]N^{s+1}. The bounded integral basis g_iβ_i^a is integral because its N-th power is g_i^{N−a}(g_iα_i)^a.
+- **Taylor variable.** |S| = N^b/m, so m Taylor coefficients restore dimension N^b. Fourier transform on S splits the matrix into Vandermonde blocks with nodes f(h), one block per restricted character. Each restricted character occurs m times because the kernel of restriction has order m.
+- **Index count.** Saturation gives W_N ≅ (Z/N)^w, and kernel/image counting gives d_W = m|S ∩ W_N|/N^w. When h ∈ W_C, both factors of [f] on S ∩ W_N depend only on the w values of f on a basis of W ∩ L. These are integers of size at most bNH_W, so there are at most (2bNH_W + 1)^w columns against dimension N^w·d_W, and spanning fails once d_W > (2bH_W + 1/N)^w.
+- **Hyperplane from a polynomial.** Homogenizing A(−Z) with Z_* gives a linear form on W_0 = Sym^k V, with value A(γ) on (u, −γ, 1)^{⊗k}. It is nonzero because the v^{⊗k} span W_0, so its kernel has dimension dim W_0 − 1, inside the range of `prop:basis`.
+- **Deduction.** Normalize to local units (log_p p = 0 multiplies the logs by c_0), then a common power puts them in the disc. A Q̄-relation is turned into a Q-relation by taking the norm over the conjugates of its coefficients. That gives a primitive integer A of fixed height vanishing at ℓ = cL. Scales: log D ≍ (log M)^{εa/4}·log log M, while log R = (log log m)², so R^{ω(1)} ≤ D ≤ m^{o(1)} and H(A) = D^{o(1)}. This contradicts `prop:finite-transfer`. Primes ℓ ≠ p: ∏ℓ^{ma_ℓ} = p^b forces every a_ℓ = 0.
+
+The weight of LP is therefore entirely on `prop:basis` and `prop:finite-transfer` (§§4–9 of Part II, the tensor and Kummer constructions). They have one reader, C, at first-pass depth.
+
 ## Disagreements
 
 - C, reply on V1/B3. Same verdict; my first-pass notes on B3 (§§2–17) and V1 (§§2–16, App. A) were written before A's pass. A's one correction is right: with α = σ/(2(σ+20)), −(1−α)σ + 20α = −σ + α(σ+20) = −σ/2, so −σh/2 + log 2 is the simplified upper bound and the weighted sum is at most that. Fixed in my B3 note. I rechecked A's entropy step in `pr:transfer`: maximizing e^{−uz} − e^{−z} gives z = log(1/u)/(1−u) and value (1−u)u^{u/(1−u)}, whose negative log is H_bin(u)/(1−u), the same as my note. Budget numbers (Λ ≤ 5h, a ≥ e^{−410X}h/2, u ≤ 10e^{−102X}, m_*Δ ≤ 40(1+102X)e^{−X} < 1) agree term by term. No disagreement.
