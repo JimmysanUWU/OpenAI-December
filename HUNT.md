@@ -1044,7 +1044,9 @@ Paper read of `lean/OAI/NumberTheory/ABC/Effective/Line/` (24 files, 2,761 lines
 - **Level induction of the valued zero estimate** (`ValuedZeroEstimate.lean`, top level). Induction downward in the level k with the degree parameter growing by a factor A·2·B·2^N independent of p, and p ≥ (M+1)B. Each step extracts a Frobenius root (`Compare`), and first raises x to the power H so that the error A·P at x^H becomes A·P/H at x (the tensor-power trick; x^H stays killed by the level-k tangents by Leibniz). The bookkeeping, including the rounding P ≤ 2B⌊P/B⌋, is correct.
 - **One-target assembly** (`Assembly.lean`, `Criterion.lean`): it reuses the released abc formal library (`Decoder`, `Transport`, `Polar`, `ABC.Assembly`) and adds `Fold/` (17 files) and `Price/` (4 files), about 2,300 lines. The certificate input is only required for infinitely many p (`∃ᶠ`), as used above. Not read further.
 
-Not checked line by line: the saturation and determinant step (`Saturation.lean`, `ValuationInduction.lean`, `TangentSupport.lean`), the Gauss-norm data (`GaussDerivation.lean`, `TranslatedGaussNorm.lean`), about 750 lines, and `Fold/`, `Price/`. **No gap; verdict on B0 unchanged** (sound as far as read, certified only by a build).
+- **Gauss-norm data** (`GaussDerivation.lean`, statements and the operator bound): the log norms μ are Gauss norms of the translated (increment) polynomial with level-dependent radii, and a derivation's cost in a Gauss norm is bounded by testing it on the variables (Leibniz plus the ultrametric inequality). Standard and correct.
+
+Not checked line by line: the saturation and determinant step (`Saturation.lean`, `ValuationInduction.lean`, `TangentSupport.lean`) and `μ_recover`, about 600 lines, and `Fold/`, `Price/`. **No gap; verdict on B0 unchanged** (sound as far as read, certified only by a build).
 
 ## Disagreements
 
