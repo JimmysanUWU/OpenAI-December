@@ -72,9 +72,9 @@ Lean interface (`lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Comparison/Crit
 | ID | Claim | Location | Tag | Owner | Status |
 |---|---|---|---|---|---|
 | M1 | Comparison of transverse filtrations at two embeddings | Monodromy `thm:availability` (proved §§M-K6 from AC H.1) | NEW | A | unchecked |
-| M2 | Mean order bound, independent of truncation | `prop:P34mean` | NEW | A | unchecked |
+| M2 | Mean order bound, independent of truncation | `prop:P34mean` | NEW | A | **checked:C** for the size chain (5.1)→(7.1)→(5.2) and the final algebra, conditional on M1 (Thm 5.5) and the uniform η₀ of Thm 5.2 (notes in nodes/S2.md) |
 | M3 | Actual orbit estimate: index of translate span in its saturation; descent to Q | `thm:Norbit` | NEW | A | unchecked |
-| M4 | Fixed line test and period orbit bound (P(c⁻¹)=0 ⇒ P(gc⁻¹)=0 for g∈G(C)) | `cor:fixedline`, `thm:period-orbit` | NEW | A | unchecked |
+| M4 | Fixed line test and period orbit bound (P(c⁻¹)=0 ⇒ P(gc⁻¹)=0 for g∈G(C)) | `cor:fixedline`, `thm:period-orbit` | NEW | A | **checked:C** as deductions: Cor 7.2 from Prop 7.1 at a point; Thm 7.3 upper bound (2R+3a)q and auxiliary-state lower bound 2Rq−3aq+2η₀n recomputed. Conditional on M1, Thm 5.2 (η₀) and, for the descent of G, M3. Priority watch P-M4 (notes in nodes/S2.md) |
 | M5 | Approximation by one Galois orbit; returns on a sheet | `prop:packets`, `lem:Nreturns` | ADAPT | A | unchecked |
 | S1 | Reduction: Schanuel ⇔ differential independence of w(z)=dz − d(e^z)/e^z | Schanuel `diff`, §1 | ROUTINE (Ax/Kirby style) | C | **checked:C**, no gap (nodes/S1.md) |
 | S2 | Algebraic endpoints via fixed line test | §`sec:kummer` | ADAPT | C | **checked:C**, no gap; rests entirely on [19] Cor 7.2 (M4) and [19] §8.1 (nodes/S2.md) |
