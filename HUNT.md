@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on Zilber–Pink §J3 (mean jet order, the change of lattice and the final contradiction)](#round-9-adversarial-pass-on-zilberpink-j3-mean-jet-order-the-change-of-lattice-and-the-final-contradiction-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §geometry (special closures in a product: central quotient, smallest subdatum, closedness, the gain lemma)](#round-9-adversarial-pass-on-zilberpink-geometry-special-closures-in-a-product-central-quotient-smallest-subdatum-closedness-the-gain-lemma-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §numerical and §presentations (counting Chow forms, change of embedding)](#round-9-adversarial-pass-on-zilberpink-numerical-and-presentations-counting-chow-forms-change-of-embedding-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §family (one section for all optima, `lem:common`, `thm:reduction`)](#round-9-adversarial-pass-on-zilberpink-family-one-section-for-all-optima-lemcommon-thmreduction-c-2026-12-13)
@@ -1383,6 +1384,18 @@ Target: ZP TeX L518–945, the first part of the Shimura presentation. Mostly Pi
 5. **Special closure of a point.** A very general point of an irreducible constructible Z avoids the countably many special subvarieties not containing Z, so a(x) = a(Z), simultaneously for finitely many projections.
 
 Verdict: no gap. Together with the two entries above, every section of the Shimura presentation (§§geometry, family, numerical, presentations) has had an adversarial pass.
+
+## Round 9: adversarial pass on Zilber–Pink §J3 (mean jet order, the change of lattice and the final contradiction), C, 2026-12-13
+
+Target: ZP TeX L12057–12250, where the rank argument closes. Round 6 recomputed the formulas. This pass checks the order of the choices d₀, n, τ, the sign of the index term, and the final inequality with exact arithmetic.
+
+1. **Jet codimension.** codim F_Q^j is at most the number of monomials of degree < j in r₀ variables, C(j − 1 + r₀, r₀). Summing over j ≤ n gives C(n + r₀, r₀ + 1) (hockey stick), which increases with r₀ for n ≥ 1, so the rank deficiency r₀ ≤ h − 1 gives C(n + h − 1, h). Checked for n < 40, r₀ < 12.
+2. **The index term has the helpful sign.** In (eq:J-lower) the t log 2 terms cancel exactly and leave +2 log I/log k, which is nonnegative. So the enlargement of Λ to Λ′ only lowers the upper bound for h(F_Q), whatever the estimate for I. The enlargement is needed because the rows e_i = e∘g_i form a basis of U = (Λ′)^∨, so they separate every grade of Λ′, which is what the first inequality in the transport chain uses.
+3. **Combination.** Size(Z₀) ≤ Σ_{i≤q} size(e_! Z_i) ≤ q(2B + 4Cd₀), against the lower bound 2Bq − 4Cd₀q + 2λh(F_Q) + 2 log I/log k, gives λh(F_Q) + log I/log k ≤ 4Cd₀q. The 2Bq terms cancel. The mean order bound 4Cd₀/λ does not depend on n.
+4. **Order of choices.** A > 4C/λ is fixed first, then d₀, then n = Ad₀, then τ with τq² < λ (q depends on d₀), then m = ⌊τ log₂ k⌋, so the orbit degree 2^{mq²} ≤ k^{τq²} < k^λ. Templates and packets come after d₀ and n, as the paper says, so no bound uniform in d₀ is needed.
+5. **Final contradiction, exactly.** C(Ad₀ + h − 1, h)/C(d₀ + h, h) ≤ A^h termwise (h − 1 − i ≤ A(h − i)); checked for A < 30, h < 8, d₀ < 60. Then n − C(n + h − 1, h)/C(d₀ + h, h) > 4Cd₀/λ as soon as (A − 4C/λ)d₀ > A^h. Verified in exact rational arithmetic at the first such d₀ for three parameter sets, up to h = 6 with d₀ about 6·10²⁰ (`tools/zp_jet_check.py`). A first version of my script used floating point and reported a false failure at the largest case; exact arithmetic confirms the paper.
+
+Verdict: no gap.
 
 ## Disagreements
 
