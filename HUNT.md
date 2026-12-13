@@ -49,3 +49,47 @@ Source: abc paper at `0a7d702`, lines 120–160.
 1. **No conflict with the known lower bounds for abc.** Stewart and Tijdeman (and van Frankenhuysen, with a larger constant) give infinitely many coprime triples with c > rad(abc)·exp(4√(log c)/log log c). For such triples log rad = (1 − o(1))log c, so rad^ε ≥ exp(4√(log c)/log log c) once c is large. The bound c ≤ max{tow₆(10¹⁵N), rad^{1+ε}} is therefore consistent with them. **Passes.**
 2. **No conflict with the record triples.** The highest quality known (Reyssat, 2 + 3¹⁰·109 = 23⁵, quality ≈ 1.6299) is far below tow₆(10¹⁵N) for every ε (B2). **Passes.**
 3. **What the claim implies.** "For rational ε the least K_ε is computable" means the finitely many exceptional triples can in principle be listed. Through Belyi and Elkies this gives an effective Mordell theorem over Q. That is not known to be false, but it shows how strong the claim is. The only discrepancy found is still the Lean threshold: EffectiveABC.lean states a far sharper constant than the paper's tow₆ (B0).
+
+## Odd zeta values and the Hoffman basis (`thm:headline`, `thm:hoffman`), C, 2026-12-13
+
+Source: zeta values paper at `0a7d702`, lines 116–312 (statements, outline), 877–1117 (§4 density), 1118–1238 (§5).
+
+1. **The new content is exactly one step.** Brown already has both statements for motivic values: the Hoffman basis of 𝓗 and algebraic independence of ζᵐ(2), ζᵐ(3), ζᵐ(5), … What is claimed is that per: Q̄ ⊗ 𝓗 → C is injective. That is the Grothendieck period conjecture for MT(Z), as the paper says (Deligne–Goncharov §5.20). So the claim is neither weaker nor stronger than it advertises. The upper bound d_w is Terasoma and Deligne–Goncharov, so only injectivity is new. **Matches.**
+2. **Numbers.** d_w from 1/(1 − t² − t³): 1, 0, 1, 1, 1, 2, 2, 3, 4, 5, 7, 9, 12, so d₁₂ = 12. Admissible indices of weight 12 = compositions of 11 = 2¹⁰. Basis in weight 12: (2⁶), (3⁴) and the 5!/(3!2!) = 10 permutations of (2,2,2,3,3), total 12. The shuffle step (a monomial with bᵢ copies of fᵢ expands to every word with those multiplicities, each with coefficient ∏bᵢ!, disjoint supports) is right. **Passes.**
+3. **Density is the known theorem, reproved at ℓ = 2, and the proof is sound.** Hain recalls density of the Galois image in the motivic group of MT(Z). The paper's argument: D maps onto G_m; the image W of D ∩ U in U^ab is a torus-stable subspace (unipotent closed subgroups in characteristic 0 are vector subspaces); a proper W gives an equivariant λ killing it, hence an extension of Q(0) by Q(n), n ≥ 3 odd, on which D acts through the torus D/(D ∩ U), so it splits on Galois. That contradicts `lem:higher-kummer`, which is the nonvanishing of the 2-adic regulator on K_{2n−1}, proved via Beilinson–Lichtenbaum and finite generation. I rechecked the spectral sequence degrees: B_n¹ sits at (1−n, −n); d_r out of it lands in motivic degree 2r ≥ 4 and d_r into it comes from degree 2 − 2r < 0, and both vanish (Borel rationally; cd₂ Q(i) = 2 for torsion). K_{2n−1}(Q(i)) is a quotient of K_{2n−1}(Z[i]) since K_{even>0} of finite fields is 0. Then a subalgebra of a nilpotent Lie algebra that surjects onto the abelianization is everything. **Passes.**
+4. **Where the strength sits.** With density in hand, `prop:evaluation` is the Monodromy orbit bound (Thm 7.3) applied with G = H_N, then inversion, determinant clearing, and T_N(C) = P_N·H_N(C). Each of those steps checks. So all of the depth is in the orbit bound, which also carries the period half of MT and the fixed line test above. **Proves too much?** The same argument with Hain–Matsumoto density for MT(Z[1/ℓ]) would give the period conjecture there too (log 2, polylog values). That is conjectural, not known false, so no contradiction. Nothing here touches e or other non-periods.
+
+**Verdict.** No inconsistency. ZV adds a clean density proof and the path presentation needed to meet the orbit bound's hypotheses (§3, C single read). Its truth is the truth of the Monodromy orbit bound.
+
+## Mumford–Tate for abelian varieties (`thm:mt`, `thm:mixed`), C, 2026-12-13
+
+Source: MT paper at `0a7d702`, lines 60–240.
+
+1. **Consistent with Mumford's fourfolds and with Pink's classification.** The claim is G_ℓ = MT(A)_{Q_ℓ}, not G_ℓ = GSp. For Mumford-type fourfolds (End = Z, MT a Q-form of SL₂³ on the 8-dimensional tensor product) it predicts the small group, which is what everyone expects. The paper's warning example, Sym³: SL₂ ⊂ Sp₄ with scalar commutant, is a real abstract obstruction. Pink's theorem that the ℓ-adic representation is a product of minuscule weights already excludes Sym³, so nothing here contradicts known group theory. **Passes.**
+2. **"Every ℓ" is not an extra claim.** Larsen–Pink: the conjecture at one ℓ implies it at all ℓ. The paper proves ℓ = 2 and cites exactly that. **Passes.**
+3. **The final step checks.** Given D^der normal in M^der (from the normalizer criterion on each Q-simple factor of R^der), a complementary ideal I commutes with D. By Faltings it lies in End(A) ⊗ Q_ℓ, so it commutes with M and sits in the center of the semisimple Lie M^der, so I = 0. Equal connected centers then give D = M. **Passes.**
+4. **Known cases.** CM type (Pohlmann, Yu) and non-CM elliptic curves (Serre) are recovered, and the period corollary gives trdeg 2 for CM elliptic curves (Chudnovsky). For non-CM elliptic curves it predicts trdeg(ω₁, ω₂, η₁, η₂) = 4 with 2πi recovered by Legendre, which is open, not false.
+5. **Where the strength sits.** Two Monodromy inputs: the orbit span descent (Thm 6.1, which gives a Q-structure on D) and the period orbit bound. A Q-structure on G_ℓ is itself a known open question (Serre), so this is where the novelty is. The normalizer criterion (Hecke points, jets, interpolation determinant) is C single read.
+
+**Verdict.** No inconsistency with known examples or theorems.
+
+## Vojta, products of marked lines (`thm:product`, `thm:vojta`), C, 2026-12-13
+
+Source: Vojta paper at `0a7d702`, lines 253–330, 1188–1240.
+
+1. **The independence hypothesis is necessary, with a concrete failure.** On P¹ × P¹ with marks {0, 1, ∞} on each factor, take (x, y) = (2^a, 2^{2a}), which lies on y = x². The left side is h(x) + h(y) = 3a log 2. The joint prime count is log rad(2(2^a − 1)(2^{2a} − 1)) ≤ (2a + 1) log 2. So the inequality fails by about a log 2. The curve is tangent to y = 0 at the origin, so truncation drops a contact; it belongs in Vojta's exceptional set. The theorem excludes it, since x and y are algebraically dependent over k. The diagonal (x, x) fails the same way and is excluded the same way. **Passes.**
+2. **The near-misses are o(H).** (2^a, 2^b) with nonstandard a, b is algebraically independent over k. Shared primes come from 2^g − 1 with g = gcd(a, b), so the gap is about g log 2. If a/g and b/g are standard the point lies on a fixed curve y^{a/g} = x^{b/g} and is excluded. Otherwise g/(a + b) is infinitesimal and the gap is o(H). So the obvious multiplicative attack stays inside the error term. **Passes.**
+3. **Scale.** Counting a prime once even when several coordinates touch the boundary is Vojta's truncated counting function for the normal crossings boundary of (P¹)^r, with K + D of multidegree (d₁ − 2, …, d_r − 2). Coefficient one on the log root discriminant is Vojta's own normalization for algebraic points. **Matches.**
+4. **Proves too much?** It implies effective abc (B1, B2) and, through Elkies, effective Mordell. The geometric part is Lang's exceptional set conjecture in full. Both are open, not known false. "The union is closed" (rather than "contained in a proper closed set") follows from the latter by Noetherian induction on the components of the exceptional set.
+
+**Verdict.** No inconsistency. The hypothesis that removes the y = x² family is exactly what the theorem assumes.
+
+## Effective Zilber–Pink (`thm:main`, `thm:list`), C, 2026-12-13
+
+Source: ZP paper at `0a7d702`, lines 225–330.
+
+1. **The known trap in mixed Shimura varieties is avoided.** Bertrand and Edixhoven showed that in the Poincaré torsor, viewed as a mixed Shimura variety, some special subvarieties are not described by subgroup schemes. That gives a counterexample to relative Manin–Mumford but is evidence for Pink's conjecture. The paper uses defect relative to the special closure in the mixed Shimura variety, which is the formulation that survives. It does not claim relative Manin–Mumford. **Passes.**
+2. **Uniformity in deg Y only, over C, is consistent with known uniform results.** Take S the universal E² over Y(1) and Y a curve of degree d inside one fiber E_t² with t not CM. A torsion point on Y has special closure a torsion section (defect 1), and Y has defect 2, so torsion points not on smaller special pieces are optima. The theorem then bounds them by F_S(d) independently of t. That is uniform Manin–Mumford in degree, which Kühne proved (ineffectively in shape, but the bound depends only on g and degree). For special points it is uniform André–Oort in families, which follows from Pila–Shankar–Tsimerman by a family argument. **Consistent.**
+3. **The paper's own example checks.** In Y(1)³, three mutually isogenous non-CM curves give a point with special closure a special curve (defect 1), while a Hodge generic curve has defect 2, so the point is optimal but not special. **Passes.**
+
+**Verdict.** No inconsistency. The bound's dependence (on S and deg Y only) matches what is known to be achievable for the pieces that are already theorems.
