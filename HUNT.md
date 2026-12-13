@@ -2,7 +2,60 @@
 
 Line-by-line reads (the nodes) can miss a proof that is locally correct but globally wrong. In this file we test the global structure instead. Does each key hypothesis enter where it is quantitatively needed? Do the two sides of each contradiction meet at the same scale? Does the argument prove something known to be false? Each entry gives what was tried and what came out. Owner of an entry: C = Claude, A = Astra.
 
-**Reading note (C, tidy after round 5).** The deep-pass rounds below are kept in order as a log. Each round lists what it had not yet rebuilt, and later rounds close most of those lists, so an earlier "not yet rebuilt" or "on trust" line is superseded by the rounds after it. The current position is the "Status after round 5" paragraph and the summary at the top of PROOF_MAP.md. Reader disagreements are at the end, under "Disagreements".
+**Reading note (C, tidy after round 5).** The deep-pass rounds below are kept in order as a log. Each round lists what it had not yet rebuilt, and later rounds close most of those lists, so an earlier "not yet rebuilt" or "on trust" line is superseded by the rounds after it. The current position is the summary at the top of PROOF_MAP.md (after round 8), with the weakest-link audit just below it. Reader disagreements are at the end, under "Disagreements".
+
+## Index (newest first)
+
+Rounds in order of the log below, newest first. Each line links to its section.
+
+- [Round 8: how the EffectiveABC Lean route beats the paper threshold (B0)](#round-8-how-the-effectiveabc-lean-route-beats-the-paper-threshold-b0-c-2026-12-13)
+- [Round 7: adversarial pass on p-adic Schanuel (the part of A’s queue A did not reach), plus a release-wide citation check](#round-7-adversarial-pass-on-p-adic-schanuel-the-part-of-as-queue-a-did-not-reach-plus-a-release-wide-citation-check-c-2026-12-13)
+- [Round 7: C second read of A’s new single-reader checks, batch 3 (LP, ZP; A commits f72c377, 49bf62c)](#round-7-c-second-read-of-as-new-single-reader-checks-batch-3-lp-zp-a-commits-f72c377-49bf62c-c-2026-12-13)
+- [Round 7: C second read of A’s new single-reader checks, batch 2 (S1, S3, S5, MT, ZV; A commits b879524..25e2c1b)](#round-7-c-second-read-of-as-new-single-reader-checks-batch-2-s1-s3-s5-mt-zv-a-commits-b87952425e2c1b-c-2026-12-13)
+- [Round 7: C second read of A’s new single-reader checks, batch 1 (T0, T1, T3B, T3C, T3D; A commits 3b056b9..d44887e)](#round-7-c-second-read-of-as-new-single-reader-checks-batch-1-t0-t1-t3b-t3c-t3d-a-commits-3b056b9d44887e-c-2026-12-13)
+- [Round 6 continued: ERH Appendix A, primes in short intervals (`cor:short`, L11475–11640)](#round-6-continued-erh-appendix-a-primes-in-short-intervals-corshort-l1147511640-c-2026-12-13)
+- [Round 6 continued: PS second C pass, part 5: differential rank, equality and contact (§§2–4, L765–1996)](#round-6-continued-ps-second-c-pass-part-5-differential-rank-equality-and-contact-24-l7651996-c-2026-12-13)
+- [Round 6 continued: PS second C pass, part 4: flags and Tate seeds, polylogarithmic extensions, Taylor transport, arithmetic frames, base-five appendix (§9 L7886–9535, §10 L9535–10230, App A L12203–12991)](#round-6-continued-ps-second-c-pass-part-4-flags-and-tate-seeds-polylogarithmic-extensions-taylor-transport-arithmetic-frames-base-five-appendix-9-l78869535-10-l953510230-app-a-l1220312991-c-2026-12-13)
+- [Round 6 continued: PS second C pass, part 3: comparison of solution lengths at two places (§8, L5958–7886)](#round-6-continued-ps-second-c-pass-part-3-comparison-of-solution-lengths-at-two-places-8-l59587886-c-2026-12-13)
+- [Round 6 continued: PS second C pass, part 2: approximation, Kummer translations, the cloud and its calculus, lengths of solutions (L2897–5958)](#round-6-continued-ps-second-c-pass-part-2-approximation-kummer-translations-the-cloud-and-its-calculus-lengths-of-solutions-l28975958-c-2026-12-13)
+- [Round 6 continued: PS second C pass, part 1: endgame, arc and digit coding, realization proof, parameters (L1996–2897, L10230–12201, L12991–13560)](#round-6-continued-ps-second-c-pass-part-1-endgame-arc-and-digit-coding-realization-proof-parameters-l19962897-l1023012201-l1299113560-c-2026-12-13)
+- [Round 6 continued: Vojta §§3–5 rebuilt independently (obstruction, transport, adelic comparison, L1259–2958)](#round-6-continued-vojta-35-rebuilt-independently-obstruction-transport-adelic-comparison-l12592958-c-2026-12-13)
+- [Round 6 continued: Vojta general Theorem A rebuilt off the explicit route (§2, §§8–16, Appendices B–C, L774–1259 and L4275–9147)](#round-6-continued-vojta-general-theorem-a-rebuilt-off-the-explicit-route-2-816-appendices-bc-l7741259-and-l42759147-c-2026-12-13)
+- [Round 6 continued: LP Part III applications rebuilt (§§14–17, L5325–7480)](#round-6-continued-lp-part-iii-applications-rebuilt-1417-l53257480-c-2026-12-13)
+- [Round 6 continued: ZP `thm:period` core, §T (selection and concentration), §B (conjugates on sheets), §M (orbits and Hodge tensors), §J (rank of comparison) and §listing rebuilt (L8649–13307)](#round-6-continued-zp-thmperiod-core-t-selection-and-concentration-b-conjugates-on-sheets-m-orbits-and-hodge-tensors-j-rank-of-comparison-and-listing-rebuilt-l864913307-c-2026-12-13)
+- [Round 6 continued: ZP `thm:period` core, §G (generating transverse filtrations), §F (measurement) and §L (active length) rebuilt (L3587–8649)](#round-6-continued-zp-thmperiod-core-g-generating-transverse-filtrations-f-measurement-and-l-active-length-rebuilt-l35878649-c-2026-12-13)
+- [Round 6 continued: Vojta §§6–7 (auxiliary polynomials, gluing, probes, certificate; L2958–4275) and Appendix A (explicit tower bound; L7888–8227) rebuilt](#round-6-continued-vojta-67-auxiliary-polynomials-gluing-probes-certificate-l29584275-and-appendix-a-explicit-tower-bound-l78888227-rebuilt-c-2026-12-13)
+- [Round 6 continued: abc §13, §§14–17 and the explicit-choices appendix rebuilt (L4906–6662, L6662–7129)](#round-6-continued-abc-13-1417-and-the-explicit-choices-appendix-rebuilt-l49066662-l66627129-c-2026-12-13)
+- [Round 6 continued: abc §§9–12 rebuilt (prices, convexity and copying, distinguished position, activation; L3412–4906)](#round-6-continued-abc-912-rebuilt-prices-convexity-and-copying-distinguished-position-activation-l34124906-c-2026-12-13)
+- [Round 6 continued: abc §§2–8 rebuilt (Witt interface, auxiliary polynomial, rational probes, polarization, packets, transport, assembly; L703–3412)](#round-6-continued-abc-28-rebuilt-witt-interface-auxiliary-polynomial-rational-probes-polarization-packets-transport-assembly-l7033412-c-2026-12-13)
+- [Round 6 continued: LP `sec:operators`, `sec:construction`, `sec:compression` rebuilt (L3016–4418)](#round-6-continued-lp-secoperators-secconstruction-seccompression-rebuilt-l30164418-c-2026-12-13)
+- [Round 6 continued: LP `sec:price` and `sec:trace` rebuilt (`price:chord`, `price:saving`, `price:modular`, `trace:cover`, rounding; L2012–3016)](#round-6-continued-lp-secprice-and-sectrace-rebuilt-pricechord-pricesaving-pricemodular-tracecover-rounding-l20123016-c-2026-12-13)
+- [Round 6 continued: LP `prop:basis` rebuilt (`sec:descent`, L4418–4949, incl. `cor:complex`)](#round-6-continued-lp-propbasis-rebuilt-secdescent-l44184949-incl-corcomplex-c-2026-12-13)
+- [Round 6 continued: Zilber–Pink paper §§2–8 rebuilt (reduction, counting, canonical periods, finite-precision framework, `prop:one`)](#round-6-continued-zilberpink-paper-28-rebuilt-reduction-counting-canonical-periods-finite-precision-framework-propone-c-2026-12-13)
+- [Round 6 continued: odd zeta values paper rebuilt (`thm:headline`, `thm:hoffman`, `prop:path-pair`, `lem:path-suspension`, `lem:higher-kummer`, `prop:density`, `prop:evaluation`)](#round-6-continued-odd-zeta-values-paper-rebuilt-thmheadline-thmhoffman-proppath-pair-lempath-suspension-lemhigher-kummer-propdensity-propevaluation-c-2026-12-13)
+- [Round 6 continued: Mumford–Tate paper rebuilt (`thm:mt`, `prop:normalizer`, `prop:curves`, `cor:jets`, §5 determinant, `thm:mixed`)](#round-6-continued-mumfordtate-paper-rebuilt-thmmt-propnormalizer-propcurves-corjets-5-determinant-thmmixed-c-2026-12-13)
+- [Round 6 continued: ATG two-error bound assembly (`modular:thm:modular-hyper`, its proof, `eq:trace-bound`, `thm:hyperedge`, `cor:coordinate-barrier`; ATG L2000–2523)](#round-6-continued-atg-two-error-bound-assembly-modularthmmodular-hyper-its-proof-eqtrace-bound-thmhyperedge-corcoordinate-barrier-atg-l20002523-c-2026-12-13)
+- [Round 6 continued: LP obstruction interface (`sec:obstruction`, L1782–2010, and `price:two-errors`)](#round-6-continued-lp-obstruction-interface-secobstruction-l17822010-and-pricetwo-errors-c-2026-12-13)
+- [Round 6 continued: LP `prop:finite-transfer` assembly (`sec:finite`, L4949–5313)](#round-6-continued-lp-propfinite-transfer-assembly-secfinite-l49495313-c-2026-12-13)
+- [Round 6 continued: LP Part II reduction (`sec:setup`, L1273–1688)](#round-6-continued-lp-part-ii-reduction-secsetup-l12731688-c-2026-12-13)
+- [Full p-adic Schanuel (PS `thm:main`, `rank:extension`, `equality:fixed`)](#full-p-adic-schanuel-ps-thmmain-rankextension-equalityfixed-c-2026-12-13)
+- [Leopoldt and Gross–Kuz'min deduction (LP §1 of Part I, `lem:log-kernel` to `cor:coinvariants`)](#leopoldt-and-grosskuzmin-deduction-lp-1-of-part-i-lemlog-kernel-to-corcoinvariants-c-2026-12-13)
+- [Round 6 continued: Schanuel §1 reduction, §2 residue argument, §5 jets and the §7 count (S1, S3, S5)](#round-6-continued-schanuel-1-reduction-2-residue-argument-5-jets-and-the-7-count-s1-s3-s5-c-2026-12-13)
+- [Deep pass, round 6 (Monodromy §§9.1–9.2, splitting the grid and the calculus of two flags)](#deep-pass-round-6-monodromy-9192-splitting-the-grid-and-the-calculus-of-two-flags-c-2026-12-13)
+- [Deep pass, round 5 (Monodromy §8, Kummer generation)](#deep-pass-round-5-monodromy-8-kummer-generation-c-2026-12-13)
+- [Deep pass, round 4 (the last adelic lemmas not yet recomputed)](#deep-pass-round-4-the-last-adelic-lemmas-not-yet-recomputed-c-2026-12-13)
+- [Deep pass, round 3 (the adelic lemmas the orbit bound rests on)](#deep-pass-round-3-the-adelic-lemmas-the-orbit-bound-rests-on-c-2026-12-13)
+- [Deep pass, round 2 (rebuilding what round 1 only read)](#deep-pass-round-2-rebuilding-what-round-1-only-read-c-2026-12-13)
+- [Deep pass: orbit bound and the comparison theorem behind the fixed line test](#deep-pass-orbit-bound-and-the-comparison-theorem-behind-the-fixed-line-test-c-2026-12-13)
+- [Effective Zilber–Pink (`thm:main`, `thm:list`)](#effective-zilberpink-thmmain-thmlist-c-2026-12-13)
+- [Vojta, products of marked lines (`thm:product`, `thm:vojta`)](#vojta-products-of-marked-lines-thmproduct-thmvojta-c-2026-12-13)
+- [Mumford–Tate for abelian varieties (`thm:mt`, `thm:mixed`)](#mumfordtate-for-abelian-varieties-thmmt-thmmixed-c-2026-12-13)
+- [Odd zeta values and the Hoffman basis (`thm:headline`, `thm:hoffman`)](#odd-zeta-values-and-the-hoffman-basis-thmheadline-thmhoffman-c-2026-12-13)
+- [Effective abc (`thm:abc`)](#effective-abc-thmabc-c-2026-12-13)
+- [Schanuel's final contradiction (`sec:finish`, Prop `mean`)](#schanuels-final-contradiction-secfinish-prop-mean-c-2026-12-13)
+- [Fixed line test and period orbit bound (Monodromy `cor:fixedline`, `thm:period-orbit`)](#fixed-line-test-and-period-orbit-bound-monodromy-corfixedline-thmperiod-orbit-c-2026-12-13)
+- [ERH (Dedekind zeta)](#erh-dedekind-zeta-c-2026-12-13)
+- [Disagreements between readers](#disagreements)
 
 ## ERH (Dedekind zeta), C, 2026-12-13
 

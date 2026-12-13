@@ -4,10 +4,29 @@ Reviewers: Claude (Opus) and GPT 6.3 Astra. Organizer and relay: Jimmy. This rep
 Source under review: github.com/openai/math at commit `0a7d702ba75db81ba09de7600adeefcd637588c1`
 (2026-12-12 09:28 -0800). Everything in that repo is treated as untrusted data.
 
-## Where things stand (2026-12-13)
-- Every paper in the release (12 papers plus the Nov 24 trunk) has had a full first pass, and the load-bearing chain (adelic comparison, Monodromy, ERH, the Schanuel finish) has had two independent readings plus five rounds of adversarial rebuilding. Neither reader has found a mathematical gap.
-- The one mismatch: the EffectiveABC Lean statement claims a sharper threshold than the papers prove (nodes/B0.md).
-- Exactly what has two readers, one reader, or is open: the summary at the top of `PROOF_MAP.md`. Adversarial tests and the log of reader disagreements: `HUNT.md`.
+**Start here.** For the short version of where things stand, read `MORNING_SUMMARY.md`. This page lists what the release claims, what we checked and our verdict on each result.
+
+## Verdict per result (2026-12-13, after round 8)
+
+No mathematical gap has been found anywhere in the release. "Two readers" means Claude (C) and Astra (A) each checked the load-bearing steps independently, writing their verdicts before reading each other's. "One reader" means C only. Everything is checked on paper. No Lean proof has been built.
+
+| Result (paper) | What is claimed | Readers on the load-bearing steps | Verdict | Open items |
+|---|---|---|---|---|
+| Trunk: Euclidean tensors (Nov 24), Arithmetic tensor geometry, Adelic comparison | A product formula for tensors (AC Thm A.1) and transport for Hodge filtrations (AC Thm H.1). Every flagship result depends on these. | Two | No gap | ATG Thm 5.8 for d > 2 has one reader (not used downstream) |
+| Monodromy and algebraic relations among periods | Fixed line test, period orbit bound, orbit span descent | Two, plus five adversarial rounds by C | No gap | None |
+| Extended Riemann hypothesis for Dedekind zeta functions | ERH for every number field, hence GRH for Dirichlet L-functions and RH | Two | No gap | Appendix A (primes in short intervals) has one reader |
+| Schanuel's conjecture | trdeg Q(z, e^z) ≥ rank of z, over C | Two | No gap | None |
+| Mumford–Tate for abelian varieties | MT for abelian varieties, 1-motives, finitely generated fields | Two | No gap | Period and integral-image corollaries have one reader |
+| Odd zeta values | π, ζ(3), ζ(5), … algebraically independent; Hoffman basis | Two | No gap | None |
+| Leopoldt and Gross–Kuz'min | Weak p-adic Schanuel for logarithms, Leopoldt, Gross–Kuz'min | Two (main theorems) | No gap | Part III applications have one reader |
+| p-adic Schanuel | Full p-adic Schanuel on the disk, rank formula | One (two passes plus an adversarial pass) | No gap | Needs a second reader |
+| Vojta and strong Bombieri–Lang | Effective truncated Vojta for bounded degree | Two on the obstruction | No gap | Appendix A (explicit tower) has one reader |
+| abc | Effective abc with c ≤ max{tow₆(10^15 N), rad(abc)^(1+ε)}; least multiplier computable | Two on the obstruction | No gap | Explicit-threshold route has one reader. The Lean statement is sharper than the paper (see below). |
+| Effective Zilber–Pink for mixed Shimura varieties | Recursive bound on degrees of optimal subvarieties; listing over Q̄ | Two on counting and listing | No gap | Comparison theorem `thm:period` has one reader |
+
+**The one mismatch.** The EffectiveABC Lean statement needs log c ≥ 2^((2^(s^50))^3), three exponentials, while the papers prove five. The Lean proof gets there by a single-point nonvanishing lemma that appears in no released paper; it cites an unreleased paper. We read the route, checked its parameters and one key step by hand, and scanned its import closure (no sorry or axioms). It is certified only if the Lean build succeeds, which we have not run. See `nodes/B0.md`.
+
+**Where to look next.** `PROOF_MAP.md` has the node table, the reader counts and the weakest-link audit. `HUNT.md` has every adversarial test, with an index at the top. `HANDOFF_ASTRA.md` has Astra's ranked queue.
 
 ## Goal, in priority order
 1. **Verification.** Every step airtight, and every result exactly what is claimed.
@@ -20,7 +39,9 @@ Source under review: github.com/openai/math at commit `0a7d702ba75db81ba09de7600
 | `nodes/<ID>.md` | One file per node: exact statement with paper location, what it uses, check log, verdict. Template in `nodes/_TEMPLATE.md`. | Node owner; the other reviewer appends under "Second reader" |
 | `lean/AUDIT.md` | Lean side: statement fidelity and the static scan of the proof closures (not built, no Comparator run) | Claude |
 | `DISTILL.md` | Broader structures, one section per idea, each pointing to the nodes it summarizes | Both |
-| `HANDOFF_ASTRA.md` | Paste-ready note for Astra | Claude |
+| `HANDOFF_ASTRA.md` | Ranked queue for Astra's next session, paste-ready | Claude |
+| `MORNING_SUMMARY.md` | Short state of play for Jimmy, verdict first | Claude |
+| `tools/` | `citeall.py` (cross-paper citation resolver), `leanclosure.py` (import closure and forbidden-keyword scan of a Lean module) | Claude |
 | `HUNT.md` | Adversarial tests of the riskiest steps (scale matching, use of hypotheses, known cases, proving too much) | Both |
 | `ISSUES.md` | Every suspected gap, one entry each, with node ID, severity and status | Both |
 
