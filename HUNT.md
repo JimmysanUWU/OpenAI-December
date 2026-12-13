@@ -206,3 +206,45 @@ Verdicts below are written before reading any of Astra's notes on these sections
   - Balanced switch error: the bridge margin 2m = O(g) plus g log₂D·logcosh(λ log 2/g) ≤ λ² log D·log 2/(2g); g = λ√(log D) gives C√(log D/B).
   - Long-path argument: the segment's cold length is nγ√(c/2), F_cold(ns)/n is the first-step tail, the deficit is C'/√n, and per-subsegment deficits are additive by the triangle inequality.
   - Wall crossing via the equality lemma, followed.
+
+**AC §C (transport energy J: holes, closed surfaces, reflection, primitive, heat flow, orbit density, meromorphic transport), rebuilt.** No gap.
+- C1–C4 (Laurent graphs, jets, W disks, hole maps):
+  - Annulus energy J = πd²/a, from the O(−1) graph entries e^{−a(n−1)}, e^{−an}.
+  - E|X| ≤ d and d² ≤ 2R·E|X|; jet Cauchy bounds; Kiselman quantile step ‖q₀‖² ≤ ⟨q₀, q̄⟩; flat Busemann argument.
+- C5 (first variation, rates, localization):
+  - dJ/dt = −Σ∫⟨N_i, Ȧ_i⟩dθ and ∂J/∂log R_i = ½∫|N_i|²dθ, checked on the annulus.
+  - Binomial smoothing kernel decay cηΔε², with aliasing absorbed for s < a/2.
+  - Moment integral ∫F(sx)dx = d²/(2s) + M(v(U) − v(P)) + sM²/2; circle-moving expectation K·Eξ + (e_i/2)Eξ².
+- C6 hole insertion (lem:holeinsertion): the harmonic majorant D·log(|z|/ρ)/log(R/ρ) gives normal speed ≤ D/log(R/ρ). The radius derivative is ≤ πD²/log²(R/ρ), and ∫_{−∞}^{log r} πD²/(log R − t)² dt = πD²/log(R/r), exactly the stated bound. Continuity at radius zero via harmonic measure of the shrinking circle, followed. Symmetric comparison (prop:holesymmetric) and the three passages (convex subspaces, directed unions, ultralimits) followed.
+- C7 sampling (lem:Csampling):
+  - Escape bound: (1 − b/(1 + |log c|))^{R/(C₀h)} with |log c| = h^{−1/2} is exp(−b_R h^{−1/2}).
+  - Coarse insertion: a path from radius 2r_i can only hit the coarse hole before radius 8r_i (fine holes deleted there, other coarse holes 16-separated), otherwise fine holes with values within ω_i, or escape with vanishing probability. Insertion bound with R/r = 2 gives the factor π/log 2.
+  - ω_i ≤ C L H c₁^α through the quasiconformal power bound; Hölder sum H^{2γ−2}c₁^{2αγ} → 0 for c₁ = exp(−H^{−1/2}); Lipschitz error O(L²c₁^{2α}) at fixed relative size, which gives both iterated limits equal to J(f).
+  - Deletion lowers energy because the insertion derivative is ≥ 0 and the zero-radius limit is the old energy. Covering degree e: both inequalities J(f∘π) ≥ eJ(f) and ≤ followed.
+  - Quasiconformal charts: L(r)² ≤ 2πK sin(r)A'(r), the omitted-point argument, A(r) ≤ C r^{2α}, weak Jacobian identity det DΦ = ∂₁(u∂₂v) − ∂₂(u∂₁v). Metric differentiation and parallelogram identity followed.
+- C8 gluing and reflection:
+  - Gluing estimate (lem:Czip): O((1 + j)^4) auxiliary holes in layer j (packing at scale r_j = ε'h/(1 + j)²), deviation C_c Lh p^{j−1}, total C_c L²h²Σ(1 + j)^4 p^{2(j−1)} < ∞. Paths from layer j to nonconstant data must cross layers j − 1, …, 1 outward, checked.
+  - Counts: re-pairing m² subtriangles costs O(m) switches × L²/m² = O(L²/m). Tile doubles: O(1/(Ah²)) switches × C L²h² = C L²/A.
+  - Flat comparison (lem:Cflat): weighted-mean argument with two Busemann functions, then frozen-point first variation with errors C's + o(1)/s and O(δ/s); order of limits (ultralimit, partition, s → 0) is consistent.
+  - Reflection upper bound: cutoff on a ball of radius c^{α'}/A costs L²c^{2α'}/A² per hole, A² holes per unit tile, total L²c^{2α'}. Lower bound by weak lower semicontinuity after the change of variables. Limits taken in the order h → 0, A → ∞, c → 0, consistent with the C_c L²/A gluing error.
+  - Area bound for β_cl: with metric q_f + εg₀ the density is ½(μ₁/(μ₁+ε) + μ₂/(μ₂+ε))√((μ₁+ε)(μ₂+ε)), bounded for ε ≤ 1 and tending to √(μ₁μ₂) also at rank ≤ 1, checked.
+- C8c primitive (prop:Cprimitive): the feasibility argument (cancel opposite triangles by re-pairing, each isolated double has β_cl = 0, so |RHS| ≤ Σ|n_T|area(T), which is the support function of the box) is a correct Hahn–Banach/compactness argument. Strip triangles have zero area, so boundary caps cancel.
+- C9 stability:
+  - AKP extension step: Σp_i d(b,y_i)² ≤ ½ΣΣp_ip_j d(y_i,y_j)² (variance inequality averaged over y_j) ≤ ½ΣΣp_ip_j|a_i − a_j|² = Σp_i|a_i − ā|² ≤ Σp_i|a − a_i|², so Σp_i u_i(b) ≤ 0; separation from the open box then gives inf max u_i ≤ 0. Checked.
+  - prop:Cstability: the double with strips gives 2E(f) ≤ lim((E + β_j)(u_j) + E(f_j) − β_j(f_j)) + O(ε), rearranging to (E + β)(f) ≤ lim(E + β_j)(u_j). β_cl of the limiting double is 0 for any primitive on the limit space, which exists by C6 passage (3). Independence by exchanging two strong approximations.
+  - (C2) from the hole version with J = E for scalars. (C3): |∇(d cos2θ)|² ≤ (|cos2θ||∇d| + |sin2θ|·2d|∇θ|)² ≤ |∇d|² + 4d²|∇θ|² by Cauchy–Schwarz, then ¼ of the difference is ≤ ∫d²|∇θ|².
+  - Local minimality (prop:Cmin): with φ(s) = J(f_s) − s²E(d), (C2) at fraction ½ gives 2φ(m) − φ(a) − φ(b) ≤ −½(a−b)²E + ½(a−b)²E = 0. The chord inequality then gives J(g) − J(f) ≥ (1 − s)E(d). Checked.
+  - Gauge difference rule followed (freezing the isometry at hole centers, exponentially small normal discrepancy over O(h^{−2}) holes).
+- C10 heat flow:
+  - Lower semicontinuity (lem:C-local-lsc): with t = (1 − δ/d)₊, (1 − 2t)d = d − 2(d − δ)₊, whose gradient is ≤ |∇d|, so the right side of (C2) is ≤ 0. The first output is within δ_j of f, the second equals f off a set of vanishing area. Lower semicontinuity of the first uses one fine mesh per map, which the sampling lemma allows.
+  - Euler step: strong convexity gives D(x,y)² + D(x,x₀)² + 2τJ(x) ≤ D(x₀,y)² + 2τJ(y). Two-step-size comparison: D(i,j)² ≤ [σD(i−1,j)² + τD(i,j−1)²]/(τ + σ), the time-difference martingale has increments −τ (prob σ/(τ+σ)) and +σ (prob τ/(τ+σ)), mean 0, and the quadratic variation is ≤ max(τ,σ)(iτ + jσ). Bound 2J(F₀)(|iτ − jσ| + √(max(τ,σ)(iτ + jσ))) checked. (C4) by summation, monotone energy by testing at F_s.
+  - Heat inequality (lem:C-subcaloric): ¼∫(|∇((1 − 2r)d)|² − |∇d|²) = ∫[−r(1 − r)|∇d|² + ½(1 − 2r)(Δr)d²] verified by expanding and integrating by parts. Distance terms: strong convexity plus the CAT(0) quadrilateral inequality d(x,y₀)² + d(y,x₀)² ≤ d(x,x₀)² + d(y,y₀)² + 2d·d₀ give ≤ 2r d d₀ − 2r(1−r)d² ≤ r(d₀² − d²) + 2r²d². Dividing by ε gives ∫φ(d² − d₀²)/τ ≤ ∫Δφ d². Checked.
+  - Uniform regularity: Δcosh(ar) ≤ Ca²cosh(ar) on both planes, tail 2exp(Ca²t − aR), transvection displacement ≤ e^r·d(q,q'). Followed.
+  - Disk walk (thm:C-walk): mean exit time ρ²/4 for generator Δ (Δr² = 2 + 2r coth r = 4 + O(r²) in the hyperbolic plane), second moment O(ρ⁴), Doob gives O(√n ρ²) ≤ C√T ρ, bias O(nρ⁴). In the case σ_i ≤ t < σ_{i+1}, jρ² ≤ 4(a_t + Z) + ρ² rederived. Cauchy–Schwarz with the fourth moment of sup P(X_s)/P(q) gives P(q)²(ρ + a_t).
+  - Homogeneous fields: (C4) with G = F₀ gives constant displacement ≤ √(2tE). Disk estimate: d(F_t(q), w(q))² ≤ 2tE + pD², so D ≤ 2√(2tE) + √p·D, closing for any p < 1.
+- C11 orbit density (prop:C-orbit): parallelogram additivity of the flat primitive followed; positivity from nonnegative local energy.
+- C12 meromorphic transport:
+  - Leak composition (lem:C-leak): the needed step V(F + U(D + TA)) − V(F + UD) ≤ V(D + TA) − V(D) is the B2 contraction of the directed gap under a linear subquotient and a join. It is norm-free (an index-type quantity can only shrink under a linear image), and the norm of U is carried by L(U; D, F) itself. So no hidden λ·log‖U‖ term, which I first suspected and then ruled out.
+  - Copies: T^{⊕e} = QGP + R with rank R = O(d) = o(d/λ); P, Q have bounded norms, so scaled log norm → 0 and zero leak. Leak is additive on direct sums, so e·L(T) ≤ L(G) + o(s) ≤ e·Jd/(2πλ) + o(s). Checked.
+  - Moved centers: (w − δ)^{−l} = Σ_{j≥l} C(j−1, l−1)δ^{j−l}w^{−j} and [u^m](u + η)^j = C(j,m)η^{j−m}, both rederived. With cutoffs 2L, 2M the discarded terms have j − l ≥ j/2, so they are ≤ (2√|δ|)^j, scaled log norm → −∞ since λL is bounded below. Retained column sums (1 − |δ|)^{−L} and (1 + |η|)^{2M} have λ·log → 0.
+- Not redone in §C: the full Kirchheim metric differentiation and the Lang–Schroeder extension theorem (cited, standard), and Mayer's resolvent theory (the direct argument given replaces it for what is used).
