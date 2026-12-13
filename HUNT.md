@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on p-adic Schanuel §8 (comparison of solution lengths), exponent bookkeeping tested, selection lemma reproved](#round-9-adversarial-pass-on-p-adic-schanuel-8-comparison-of-solution-lengths-exponent-bookkeeping-tested-selection-lemma-reproved-c-2026-12-13)
 - [Round 9: adversarial pass on abc §§3–4 and §§7–8 (Witt vanishing, integral probes, transport, assembly), constants recomputed](#round-9-adversarial-pass-on-abc-34-and-78-witt-vanishing-integral-probes-transport-assembly-constants-recomputed-c-2026-12-13)
 - [Round 9: adversarial pass on abc §§5–6 (polarization and robust decoding), key lemmas tested by computer](#round-9-adversarial-pass-on-abc-56-polarization-and-robust-decoding-key-lemmas-tested-by-computer-c-2026-12-13)
 - [Round 9: adversarial pass on Vojta Appendix A (`thm:tower`, explicit tow₆ abc bound), every inequality recomputed](#round-9-adversarial-pass-on-vojta-appendix-a-thmtower-explicit-tow₆-abc-bound-every-inequality-recomputed-c-2026-12-13)
@@ -1158,6 +1159,26 @@ Full note: [LITERATURE.md](LITERATURE.md). For each flagship claim I listed the 
 **§8 Assembly.** a + βL₀ = (1/2)min(1, ργ) ≤ ργ/2; leakage e^(−λB) from L₋ = B/(2W₀) and e^(−vλB) ≤ e^(−κB)/4 from L₊ when B ≥ log 4; mask bounds need B ≥ 2s² log 3; |y_ij| ≤ e^(3H_i/k) uses H₁/k ≥ log F; unmatched fraction ≤ e^(−(10s−3)H_i/k) ≤ e^(−κB)/2 by `assembly:initial`; transport height n·C_tot qH_i/k ≤ (ζ/4)TH_i by k ≥ 4C_tot/(γζ) and T ≥ γnq; and Ne^(−κBv) ≤ 2e^(−4JnB) for v > βn/2 with κ = 10J/β. All correct.
 
 **Verdict.** No gap in abc §§2–8. One cosmetic slip (missing factor w in an intermediate bound, absorbed one line later). Still one reader (C, now twice) for these sections.
+
+## Round 9: adversarial pass on p-adic Schanuel §8 (comparison of solution lengths), exponent bookkeeping tested, selection lemma reproved, C, 2026-12-13
+
+Target: PS §8 (TeX L5958–7886), the one-reader step through which the contradiction in `thm:main` runs (PROOF_MAP weakest links, "Medium"). Third look by C, this time aimed at the explicit exponents and at the order of limits, not at the algebra already rebuilt twice.
+
+**1. Exponent bookkeeping (`tools/ps_exponents.py`, 200,000 random parameter draws, ALL PASS).** The chain is: α = 1 − γ/4, c = γ/8 (L3622); 0 < a₋ < a₊ < min(1−α, c)/100 = γ/800 (L6046); 1 − 3a₊ ≤ s ≤ 1 − 2a₊; C′ε < a₊ (L13120). Checked:
+- (1 − γ/4)α > 1 − γ and (1 − γ/4)(1 + c) < 1, the two facts behind (approx:k), for every γ in (0, 1].
+- Depth order deep (C_j k) > ramp (k^s) > guard (k^a H_k) > arc (c_* k^a), with s > a.
+- a − s ≤ 4a₊ − 1, then the Common 1 ramp bound k^{C′ε+a−s}(k^α + k^{α+6a₊}) ≤ k^{α+10a₊+C′ε−1}, and α + 10a₊ + C′ε − 1 < α + 11a₊ − 1 < 0 (L13182, L13213).
+- The Common 1 k⁻¹ term, the Common 2 ramp bound k^{10a₊−1}, the arc ramp bound k^{9a₊−1} (from s ≥ 1 − 3a₊) and the arc t-slope term k^{a₋/2−a} ≤ k^{−a₋/2} (from H(t) ≪ k^{a₋/2}, (frames-arc-cost) L9878, depth c_* k^a).
+- Guard: e₀(log k)^C / H_k with H_k = (1 + e₀)² exp(√log k) tends to 0 for any e₀ ≥ 1 and every fixed C, so the growth of e₀ = [E₀:Q] = k^{o(1)} never matters.
+- Product rule for (comparison-coeff) (L6247): the number of mesh pairs is at most exp(Σ(K + m + m′))·Π(1 − e^{−1/e_j})^{−1}, so slope +1 and the stated offset suffice. Checked on 20,000 random meshes; also proved by hand (each term of the count is ≤ exp(K + m + m′ − (I + m))).
+
+**2. Selection lemma `lem:limits-phase` (L7320), reproved from scratch.** The weak-* limit of the conditional cylinder probabilities exists along one subsequence (L¹ separable, countably many cylinders), and gives laws ν_θ off a null set. The key implication ν_θ(D) > 0 ⇒ f_{B,D}(θ) > 0 for arbitrarily large B follows by testing against the indicator of {f_{B,D} = 0 for all B ≥ N}. The mixture puts mass ≥ c on {x_j = 1} for each j, hence ≥ c on "infinitely many ones"; the support of ν_θ has full mass, so a string in both exists; its prefixes give B_l. Every step holds. The lemma is correct as stated, and its use with c = 1/2 matches the thresholds K_m in the proof of `prop:limits-selection` (L7560).
+
+**3. Order of limits.** The cloud ultrafilter is chosen *after* the sequence B_l (L7571–7581), so it can contain the selected indices; nothing is fixed too early. The number of receiving embeddings is bounded (one per α with |α| ≤ d, d fixed, `lem:kummer-grid` L3846), so the union bound over requests costs a bounded factor. The type-2 averaging is applied to the conditional failure probability given the embedding, which is a [0, 1]-valued function of the embedding alone, as (kummer-average) requires. Table `tab:limits-order` matches the proof.
+
+**4. Quotient readings (L7660–7690).** The borrow count gives at most 2^m alternatives, so conditional entropy ≤ m log 2 and the change-of-law error 2U√(m log 2 / r_*) tends to 0 at fixed U, m as r_* = log k → ∞. m is bounded for a fixed test. Correct.
+
+Verdict: no gap. PS §8 stays one reader (C, now three passes); still Astra's first item.
 
 ## Disagreements
 
