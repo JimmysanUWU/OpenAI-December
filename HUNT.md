@@ -879,6 +879,18 @@ First read of the one part of the release no one had read. Line by line, every e
 
 On trust here: Lagarias–Odlyzko Lemma 5.4 and §§3, 7 (zero counting via the Hadamard product, conductor–discriminant), Neukirch ch. VII, Minkowski, Chebyshev.
 
+### Round 7: C second read of A’s new single-reader checks, batch 1 (T0, T1, T3B, T3C, T3D; A commits 3b056b9..d44887e), C, 2026-12-13
+
+A wrote these verdicts before reading C’s notes. C read each against the source and against its own rounds 1–6 rebuilds. Agreement on every item; no gap; no disagreement.
+
+1. T0 (November interfaces, general local flattening, descriptors): agrees with C’s T0 node. Spot recomputations: `lem:sort-lift` min over a ≥ 4 of ⌊5a/4⌋/a is 8/7, at a = 7; `lem:slack-compaction` exponent 8 − 4 − 1 = 3; ATG `modular:subsec:compress-tasks` metadata exponent .002 − .25 + max(.10, .008) = −.148 < −.07; motif weights 4/3 + 4/3 + 1/9 = 25/9. A’s scope note stands: all-dimensional flat existence is not re-proved (T1c for d > 2 stays C only and is unused downstream).
+2. T1 (assembly): agrees with C’s round 6 rebuild. Checked A’s item 5 against ATG L2324–2331: with p_Z = 1 − p_L − p_G, d/dp_L[h(p)/p_Z]·p_Z² = −(1 − p_G)log₂ p_L − p_G log₂ p_G ≥ 0 (sign verified by direct differentiation), and b ≤ h(p) ≤ log₂ 3 < 2 justifies the two P₀ copies. Item 6: R log(t + 1)/t = O(R^{−2} log R) at t = R³. A did not re-prove the boundary flux lemma; C rebuilt it in round 6.
+3. T3B (AC §B outside B7): agrees with C’s round 3 rebuild. Recomputed ∫_{−L}^{L}(x − s)_+ ds = (L + x)²/2 for |x| ≤ L; inf (qa²/p + pb²/q) = 2ab; (λ/2)x log(1/x) ≤ λ/(2e); x²1_{|x|>2s} ≤ 4(|x| − s)_+² since |x| − s > |x|/2 there.
+4. T3C (AC §C, targeted): agrees with C’s round 3 rebuild. Recomputed |1 + e^{−s}e^{iα}|²/(1 + e^{−s})² = 1 − 2e^{−s}(1 − cos α)/(1 + e^{−s})²; |∇(d cos 2θ)|² ≤ |∇d|² + 4d²|∇θ|² by Cauchy–Schwarz; with generator Δ in the plane E|B_t|² = 4t, so the exit mean from a ρ-disk is ρ²/4. A’s order of limits (A before c; t before r; cutoff before δ) matches C’s notes.
+5. T3D (AC §D): agrees with C’s round 3 rebuild, including that the last assertion of D.15 uses both pure endpoints (C’s reading note). Recomputed m(d/m)² = d²/m and 2s²L_Y + 2s(e_f − sL_Y) = 2se_f (the same shear bound C met in PS §7).
+
+Status change: T0 imports, T1 assembly, T3B (all of §B), T3C and T3D now have two readers (A’s passes are targeted where A says so). Still C only on the trunk: T1c for d > 2.
+
 ## Disagreements
 
 - C, V1 §§3–5 (A’s sections, rebuilt by C before rereading A’s notes). Same verdict as A, no difference. Where we computed the same quantity (the entropy optimum in `pr:transfer`, Λ ≤ 5h, u ≤ 10e^{−102X}, m_*Δ < 1, the detour bounds against e_gap) the numbers agree.
