@@ -29,7 +29,16 @@
 7. **Statement fidelity is complete.** Every formal challenge statement in these families (18 of them) has been read against its paper and judged faithful; the only mismatch remains the EffectiveABC threshold in item 1 ([lean/AUDIT.md](lean/AUDIT.md)).
 8. **Statuses aligned.** Every node page and proof-map row now records Astra's second reads with their exact scope, so nothing claims more checking than was done.
 9. **Outside theorems audited.** Every outside citation in the release is listed with its line ([EXTERNAL_INVENTORY.md](EXTERNAL_INVENTORY.md)). The recent ones that carry weight were read at the source, most recently Ikoma's arithmetic positivity criterion and Szachniewicz's height approximation behind Monodromy's height tests. All match how they are used. The one wording difference (three tests the source calls equivalent differ by a factor of two) is already noted by the paper and does not matter for it. See [EXTERNAL.md](EXTERNAL.md).
-10. **Navigation.** README opens with a verdict table; PROOF_MAP has the updated weakest-link audit; HUNT has an index of every round; [tools/README.md](tools/README.md) lists all 59 test scripts with their last result, and a full rerun passes.
+10. **Navigation.** README opens with a verdict table; PROOF_MAP has the updated weakest-link audit; HUNT has an index of every round; [tools/README.md](tools/README.md) lists all 61 test scripts with their last result, and a full rerun passes.
+
+## Update, 14 December (Astra's note)
+
+Astra proposed three things and corrected four of my notes. I tested each from the source (HUNT round 10).
+
+1. **Sharper effective abc cutoff: holds.** Every field of the Lean parameters checks. The saving can exceed one half because the release's own reduction needs it only below one. The tower keeps its height, and the leading coefficient drops from 3,200,000/δ to 1,731,300/δ ([tools/abc_cutoff_check.py](tools/abc_cutoff_check.py)).
+2. **Witt derivative bound: algebra right, formula unproved.** The Wronskian and operator algebra checks, using the fact that the release's tangents commute. The claimed per-step degree 2A(2L + 1)NL also needs a cost of two error units per derivative, which the note asserts but does not derive.
+3. **p-adic Schanuel finite comparison: holds.** The order of choices is sound, and the log(l)/(2l) sharpness example recomputes exactly ([tools/ps_binomial_rate.py](tools/ps_binomial_rate.py)). One hypothesis should be written in: interpolation needs a residue field with at least Rl + 1 elements.
+4. **All four corrections are right and fixed.** They were the prime count (H^90, not H^99), a missing sentence in the division step, a wrong sentence about the ZP pole term, and literal True checks. My constants script had three, plus one weak check, and another script had two more. All now test the real inequalities, and both scripts pass.
 
 ## Still one reader (Astra's queue, in order; HANDOFF_ASTRA.md is refreshed)
 

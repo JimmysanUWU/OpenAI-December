@@ -138,7 +138,9 @@ for m, M in ((10, 30), (100, 1e3)):
     check(f"M^7 (mM)^-30 <= (mM)^-20 at m={m},M={M:g}", M**7*(m*M)**-30 <= (m*M)**-20)
     u = m*M
     check(f"2u^-20+20 pi M^9 u^-35 << v0 at m={m}", 2*u**-20+20*math.pi*M**9*u**-35 < 1/(100*131*m*math.log(m)**3))
-check("Z=(mM)^60 >= M^10 and Z > 2V=(mM)^40", True)
+for m, M in ((10, 30), (100, 1e3)):
+    u = m*M
+    check(f"Z=(mM)^60 >= M^10 and Z > 2V=(mM)^40 at m={m},M={M:g}", u**60 >= M**10 and u**60 > 2*u**40)
 
 # 8. Lemma 19.3 bit identity: exact check with idempotent matrices and arbitrary W_i
 def matmul(A, B):
@@ -188,7 +190,11 @@ for k in (2, 3, 4, 5):
         allok &= (rhs == M)
     check(f"k={k}: d_(2k-1)=0", (1+(-1)**(2*k-1)) == 0)
 check("bit identity M = sum a_n S_n + sum W_i(c_i+d_i M) holds exactly (k=2..5, random W_i, idempotent M)", allok)
-check("k=2 example: P = 3X^2 - 2X^3", True)
+a2 = [0]*4
+for u in range(2, 4):
+    for v in range(4-u):
+        a2[u+v] += comb(3, u)*comb(3-u, v)*(-1)**v
+check("k=2 example: P = 3X^2 - 2X^3", a2 == [0, 0, 3, -2])
 
 # 9. Sec 13/14 balances
 for R in (1e4, 1e8):

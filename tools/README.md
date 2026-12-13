@@ -28,14 +28,15 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `derivbound.py`, `db_more.py` | Lean `Line.DerivativeBound`, exact, 16 cases up to p = 23, s = 4 | long; earlier: 0 failures, bound attained; controls with T > p fail |
 | `invderiv_random.py` | the same bound, random, s = 2 | 0 failures in 40 |
 | `invderiv_test.py` | shape test of the same bound | control (T > p) fails as it should |
-| `b0_assembly_constants.py` | fifteen scale inequalities of the one-target assembly | ALL PASS |
+| `b0_assembly_constants.py` | scale inequalities of the one-target assembly; since 14 Dec every check is a real inequality (three literal `True` checks and one weak check replaced, prime count from the source H^90, width ≤ s^21) | ALL PASS |
+| `abc_cutoff_check.py` | Astra's proposed cutoff (14 Dec): every Params and Case field, the chain to c < 3^H*, leading coefficients 1,731,300 vs 3,200,000, and the tightness of 5771 | ALL PASS |
 | `b0_fold_check.py` | B0 folding repair in exact integers: ℓ-divisible simple letters give ℓ^{step}-divisible entries (so the congruence must be mod ℓ^s), commutator words for each root, Hermite node-change matrix (congruence, block vanishing, unit determinant mod ℓ ≥ m with no factorials), the block-lifted inverse | ALL PASS |
 
 ## Trunk, ERH, Schanuel
 
 | script | checks | result |
 |---|---|---|
-| `erh_constants.py` | ERH E4 parameter table and bit identity (106 checks) | ALL PASS |
+| `erh_constants.py` | ERH E4 parameter table and bit identity (two literal `True` checks replaced by real ones on 14 Dec) | ALL PASS |
 | `monodromy_constants.py` | fixed line test, mean order bound, period orbit bound | ALL PASS |
 | `schanuel_finish.py` | Schanuel `sec:finish` and Prop mean | ALL PASS |
 | `ac_e_check.py` | Adelic comparison §§E7–E9: integer entropy bound with C = log(π coth π − 1), rounding error per coordinate under rotation, fine-label probability, barycenter = projection, Smith squeeze exponents, shear split, invariant-mean shift | ALL PASS |
@@ -53,6 +54,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | script | section | result |
 |---|---|---|
 | `ps_exponents.py` | §8 and the scale tables, 200,000 random draws | ALL PASS |
+| `ps_binomial_rate.py` | Astra's sharpness example for the finite comparison (14 Dec): the binomial identity, the log(l)/(2l) rate, exact modes at τ = 1/3 through l = 1024 | ALL PASS |
 | `ps_jet_count.py` | §4 `prop:contact-uniform` jet count, 7,584 cases | True |
 | `ps_endgame_check.py` | §5 endgame algebra | True |
 | `ps_approx_check.py` | §6 algebraic approximation, Kummer translations | True |

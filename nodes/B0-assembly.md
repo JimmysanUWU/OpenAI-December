@@ -30,7 +30,7 @@ From `Params.lean` and `ABC/Scale.lean` (Scale σ with S = s, n = k^6):
 | q | H^3 ≤ q ≤ H^4 | multiplicity |
 | T | k^6 q / s^3 | so γ·n·q = T with γ = s^−3 |
 | Q | k^3 | axis bound |
-| primes | ℓ prime in [H^50, H^100] | at least H^99 of them |
+| primes | ℓ prime in [H^50, H^100] | at least H^90 of them (`primes_card`; corrected from H^99 after Astra's note, 14 Dec) |
 | B, m_*, N | s^200, ⌈exp(100nB)⌉, ⌈exp(1000nB)⌉ | as in the paper |
 | ζ, λ, κ, c_mask | 1/s, s^−5, s^11, s^20 | |
 | height(none), height(some ℓ) | T·H, T·X^995 | |
@@ -41,7 +41,7 @@ An `Example` is the paper's loose probe data (released `ABC.LooseProbeData`) wit
 
 1. z_none ≤ exp(2H/k) and z_{some ℓ} ≤ exp(X^5) entrywise;
 2. ℓ^s divides z_none − z_{some ℓ} entrywise;
-3. heights, log rows and log columns at most X^5; the target saves (its height inequality has the saving ζh); the probes at none and some ℓ are congruent mod ℓ;
+3. heights T·H (target) and T·X^995 (replacements), and log rows and log columns at most X^5 (corrected after Astra's note: the X^5 cap is only for the log row and column counts); the target saves (its height inequality has the saving ζh); the probes at none and some ℓ are congruent mod ℓ;
 4. polynomial certificates hold for infinitely many p.
 
 `Criterion` says no `Example` exists. `log_radical_bound_of_nonvanishing` builds an `Example` from an exceptional abc triple, using `Line.Nonvanishing` for the saving (that step is B0-line-proof.md). So the work is to refute an `Example`.
@@ -70,7 +70,7 @@ An `Example` is the paper's loose probe data (released `ABC.LooseProbeData`) wit
 
 *Amplification.* Suppose real(V_ℓ) < real(U) − c for every ℓ. Take n = ⌊fee/c⌋ + 1, so fee < nc. Tensor powers keep everything: val(L^n, U^{⊗n}) = n·val(L, U) (released `val_tpow`), ℓ | U^{⊗n} − V_ℓ^{⊗n} (a difference of products congruent factor by factor), the place bounds scale to 4nA, and the size condition holds with nA (16 + 8n log|X| ≤ n(16 + 8 log|X|) ≤ nA). The prime count is exactly what the hypothesis supplies for 10nA. So `coarse` gives n·real(U) ≤ n(real(U) − c) + fee, that is nc ≤ fee, a contradiction. ∎
 
-The fee does not grow with n: the power is taken in the layout `L.pow n`, whose support lies inside that of L (`Layout.supp_pow`), so the width of the sites is unchanged (HUNT, round 9, price transfer trap). The Lean comment calls this a specialization of an unreleased `lem:price-transfer`. The proof above is complete without it. The count hypothesis in use is (1 + 600(w+1)m_*)·10·T·H ≤ #primes, which holds with enormous room: its logarithm is about 100k^6s^200, against log #primes ≥ 99 log H = 99000 log X (check 14).
+The fee does not grow with n: the power is taken in the layout `L.pow n`, whose support lies inside that of L (`Layout.supp_pow`), so the width of the sites is unchanged (HUNT, round 9, price transfer trap). The Lean comment calls this a specialization of an unreleased `lem:price-transfer`. The proof above is complete without it. The count hypothesis in use is (1 + 600(w+1)m_*)·10·T·H ≤ #primes, which holds with enormous room: with w + 1 ≤ s^21 and m_* ≤ X the left side is at most X^5030, dominated by T·H ≤ k^6X^5000, against #primes ≥ H^90 = X^90000 (check 14, now with the source inequalities; corrected after Astra's note, 14 Dec).
 
 ## 5. Simultaneous transport by folding (Fold/)
 

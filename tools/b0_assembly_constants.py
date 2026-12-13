@@ -48,22 +48,30 @@ for s in (10**10, 10**12):
     check("size_plus: s(s+1)/2 * (2 s^214 + 1) <= s^220",
           s*(s+1)//2 * (2*s**214 + 1) <= s**220)
     # 9. log card D <= X^1200 + X^200 <= H^3 = X^3000
-    check("network size: X^1200 + X^200 <= X^3000", True)
+    # LX = log X >= exp(LLX) >= LLX; X^1200 + X^200 <= 2 X^1200 <= X^3000 <=> log 2 <= 1800 log X
+    check("network size: X^1200 + X^200 <= X^3000 (log 2 <= 1800 log X)", 1 <= 1800*LLX)
     # 10. assembly input bounds: k^3 exp(2H/k) <= exp(3H/k) <=> 3 log k <= H/k,
     #     i.e. log 3 + log log k <= log H - log k with log H = 1000 log X
     check("y target bound: log(3 log k) + log k <= log(1000) + log X",
           2 + math.ceil(math.log(Lk)) + Lk < LLX)  # log X >= e^LLX >> anything here
     # 11. replacement reduction is tiny: log(l^s) <= 100 s log H = 10^5 s log X <= X^10
-    check("reduce tiny: log(10^5 s) + log log X <= 10 log X", True)
+    # log X = exp(LLX') with LLX' >= LLX; exp(y) >= 1 + y + y^2/2
+    check("reduce tiny: log(10^5 s) + log log X <= 10 log X",
+          12 + Ls + LLX <= 10*(1 + LLX + LLX**2//2))
     # 12. Hermite node count below every auxiliary prime: m <= 12 s^2 X^160 < H^50 = X^50000
-    check("m <= l: log(12 s^2) + 160 log X < 50000 log X", True)
+    check("m <= l: log(12 s^2) + 160 log X < 50000 log X (log 12 + 2 log s < 49840 log X)",
+          3 + 2*Ls < 49840*LLX)
     # 13. price exhaustion: (N - 1)/(2 mstar) > 3 n S^120  <=  900 n B > log(6 n s^120) + 1
+    # k^6 = exp(6 log k) >= 1 + 6 log k, and log k >= s^300 has no upper bound,
+    # so check the form that is monotone in log k: 900 (1 + 6 Lk) s^200 > 2 + 6 Lk + 120 log s
     check("exhaust: 900 k^6 s^200 > log 6 + 6 log k + 120 log s + 1",
-          True if 900*s**200 > 6 else False)
-    # 14. transfer count: (1 + (w+1)*600*mstar)*10*T*H <= #primes in [H^50, H^100].
-    #     log LHS <= log(w+1) + 100 k^6 s^200 + log(10*601) + log T + log H,
-    #     log T <= 6 log k + 4 log H; #primes >= H^99 for large H.  Need
-    #     log(w+1) + 100 k^6 s^200 + 6 log k + 9 <= 94 log H = 94000 log X.
-    check("transfer count (given log(w+1) <= log X): 100 k^6 s^200 << log X",
-          6*Lk + 200*Ls + 6 < LLX)
+          900*(1 + 6*Lk)*s**200 > 2 + 6*Lk + 120*Ls)
+    # 14. transfer count (Price/Budget.lean): (1 + (w+1)*600*mstar)*10*T*H <= #primes.
+    #     Sources: #primes >= H^90 (Primes.lean, primes_card), w + 1 <= s^21 (Cost/FinalNumbers),
+    #     mstar <= X (Budget.lean). T <= k^6 H^4, H = X^1000, so the left side is at most
+    #     601 s^21 X * 10 k^6 X^5000 <= X^5030 (Astra's count); need 5030 log X <= 90000 log X
+    #     after absorbing log(6010) + 21 log s + 6 log k <= 29 log X.
+    check("transfer count: log 6010 + 21 log s + 6 log k <= 29 log X",
+          9 + 21*Ls + 6*Lk < 29*LLX)
+    check("transfer count: 5030 <= 90000 (X^5030 <= H^90)", 5030 <= 90000)
 print("ALL PASS" if not fails else "FAILURES: " + ", ".join(fails))
