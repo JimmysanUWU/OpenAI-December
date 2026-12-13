@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on abc §§3–4 and §§7–8 (Witt vanishing, integral probes, transport, assembly), constants recomputed](#round-9-adversarial-pass-on-abc-34-and-78-witt-vanishing-integral-probes-transport-assembly-constants-recomputed-c-2026-12-13)
 - [Round 9: adversarial pass on abc §§5–6 (polarization and robust decoding), key lemmas tested by computer](#round-9-adversarial-pass-on-abc-56-polarization-and-robust-decoding-key-lemmas-tested-by-computer-c-2026-12-13)
 - [Round 9: adversarial pass on Vojta Appendix A (`thm:tower`, explicit tow₆ abc bound), every inequality recomputed](#round-9-adversarial-pass-on-vojta-appendix-a-thmtower-explicit-tow₆-abc-bound-every-inequality-recomputed-c-2026-12-13)
 - [Round 9: literature cross-check of every flagship claim](#round-9-literature-cross-check-of-every-flagship-claim-c-2026-12-13)
@@ -1139,6 +1140,24 @@ Full note: [LITERATURE.md](LITERATURE.md). For each flagship claim I listed the 
 **Decoding (`decoder:normal`, `decoder:packets`, `decoder:robust`).** Checked: the s = 2 commutator (1+xE₁₂)(1+yE₂₃)(1−xE₁₂)(1−yE₂₃) = 1 + xyE₁₃ on 500 integer pairs; W₀ = Σ_w w(s+1−w) = C(s+2,3) for s < 30; Carnot room (s² + sa) ≤ L₀ = 4s²; the cube-counting bounds for weighted monomials by brute force (200 random weight vectors), which give the two ratios in `decoder:counts`; and the decoder's weight budget ((n−|J|)a + |J|L₀)q < ρT together with C_*T ≤ cnq for 2000 random parameter sets obeying `decoder:params`. The unitriangularity argument for packet dimension and the "one perturbed factor kills the projected product" remark are correct.
 
 **Verdict.** No gap. One reader still (C, now twice for §§5–6).
+
+## Round 9: adversarial pass on abc §§3–4 and §§7–8 (Witt vanishing, integral probes, transport, assembly), constants recomputed, C, 2026-12-13
+
+**Scope.** Completes the second C pass over abc §§2–8 (with the §§5–6 entry above). Re-derived `wit:count`, `wit:stability`, `wit:zero`, `wit:target`, `rational:finite` and its ledger, `transport:line`, `transport:hermite`, `transport:expansion` and `assembly:assemble` (abc L960–1863, L2638–3412), with numeric tests: `tools/witcount_test.py`, `tools/witzero_test.py`, `tools/abc_rational_test.py`, all ALL PASS.
+
+**§3 Witt vanishing.**
+- *Counting (`wit:count`).* The simplex fourth-moment formula E(Σb_iu_i)⁴ = (3p₂² + 6p₄)/(d′(d′+1)(d′+2)(d′+3)) for Σb_i = 0 was checked exactly against the Dirichlet moment sum for 60 random rational b with d′ ≤ 6. The bound ‖Z_X − ν‖₄ ≤ 2/h_m was checked for m < 200 and m = 10³, 10⁴ (the constant is about 1.22/h_m). Volume ratio (L′/L)^(2m) ≤ 2, the 3/s³ bound and the grid bound 2^(1/4)(2/h_m + m(m+2)/T₀) ≤ 4/h_m hold for s from 10 to 10⁴ with T₀ = s⁶. The counting of excluded base exponents for (a) and (b), including e ≤ 2x/ε and j/D₀ ≤ 0.35ε + y independent of e, is right; the Hölder step was tested on random samples. With s ≥ 2^⌈10⁶/ε⌉, u = Δ_m/ε ≤ 10⁻⁵ and the fraction (u + 4u² + 2u³)/0.003 ≈ 0.0033 < 1/100.
+- *Translation (`wit:stability`).* [a]^(e+s−1) = (G − N)^(e+s−1) = G^eU since N^s = 0, then G^e + [a]^(e+s−1)Δ = (GR)^e with R^e = 1 + UΔ; the scaling of slot j by a^((e+s−1)p^j) gives the loss (e+s−1)r. Correct.
+- *Zero estimate (`wit:zero`).* The key identity 𝒟^p = ∂_Y on the additive group of W₂, with 𝒟 = ∂_x − x^(p−1)∂_Y read off the Witt addition law, was verified by computer for p = 3, 5, 7, 11, 13 on random polynomials (it is Wilson's theorem in disguise). Degree recursion a_(i+1) = (1+⌊a_i⌋)a_i, index loss Σa_iP/p ≤ δP/2, Frobenius extraction weight b(P−1) leaving index ≥ P: all right; for b = 1 they give exactly `wit:recursion`.
+- *Target (`wit:target`).* (e+s−1)(τ+ρ) ≤ eε/200 gives (ii) for p ∤ e; for p | e, e(ε − ρ) ≥ 2s − 1/200 ≥ s − 1 when p > 2s/ε. Correct.
+
+**§4 Integral probes.** Factorization A_ℓ = ∏G_(ℓe)^e with log excess ≤ Σlog A_ℓ/E ≤ εH: tested on 3000 random coprime pairs (product identity and excess) for both the paper's E = ⌈3/ε⌉ and small E. Digit counts n ∈ [1, k+1] and k_ℓ ≤ k log A_ℓ/H + U₀: tested. Norm at infinity, the sharper first-block bound (H + log A)/2 + 3εH from μ₁ = (1/2+ε)k_* + (1/2−ε)k₁, v_e/T ≥ (e−1)/2 − 3εe from 3ρ + 1/T ≤ ε, and the final ledger (R − H)/2 + 13εH + (log 2)/2 ≤ −(η/4)H were rederived and tested on 20000 random (η, H, R) with H ≥ H_min. The log A terms cancel exactly.
+
+**§7 Transport.** The Hermite degree trick (A(T) = (T−t)^(P−1)v(T), extract exponents ≡ P−1 mod P) and the node count m ≤ 3L₀/σ² are right. Word length l_w = 2l_(w−1) + 2 gives ≤ 3s³2^s moves. Leakage sum and the e^(−L_*/(64s)) threshold polynomial in s and log(1/a), and the height sum 90L₀U_s q Σ L/σ_L ≤ C_s e^(L_*/32)qL⁺ via Σ√(L/L⁺) ≤ (√r₀ − 1)⁻¹: right. *One wording slip:* the displayed bound for the step-w entries of C_j = I + jFE_(i,i+1)F⁻¹ omits a factor up to w (the entry is a sum over the intermediate index, up to w terms). The next line's ξ_L = 3L₀(2U_s)^s e^(−13L/16) uses (2U_s)^s in place of (2U_s)^(w−1), which absorbs it since 2U_s ≥ 2s. No effect on any result.
+
+**§8 Assembly.** a + βL₀ = (1/2)min(1, ργ) ≤ ργ/2; leakage e^(−λB) from L₋ = B/(2W₀) and e^(−vλB) ≤ e^(−κB)/4 from L₊ when B ≥ log 4; mask bounds need B ≥ 2s² log 3; |y_ij| ≤ e^(3H_i/k) uses H₁/k ≥ log F; unmatched fraction ≤ e^(−(10s−3)H_i/k) ≤ e^(−κB)/2 by `assembly:initial`; transport height n·C_tot qH_i/k ≤ (ζ/4)TH_i by k ≥ 4C_tot/(γζ) and T ≥ γnq; and Ne^(−κBv) ≤ 2e^(−4JnB) for v > βn/2 with κ = 10J/β. All correct.
+
+**Verdict.** No gap in abc §§2–8. One cosmetic slip (missing factor w in an intermediate bound, absorbed one line later). Still one reader (C, now twice) for these sections.
 
 ## Disagreements
 
