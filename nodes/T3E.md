@@ -3,7 +3,7 @@
 - **Paper** — AC §E1–E9: the pad and canonical restriction, localized states from readings, the real linear action as a limit of grid permutations, grading and temperature slicing on the pad, one-sided tail estimates, defects and Maxwell states, macroscopic order and finite restrictions, transport energy with integral monodromy (Thm E.15). Used by AC §§F–H.
 - **Tag** — NEW
 - **Owner** — C (second line on an input that [T3](T3.md) lists as open).
-- **Status** — **checked:C** for §E1–E9, conditional on §§B–D ([T3B](T3B.md), [T3C](T3C.md), [T3D](T3D.md)) and cited facts (Valiant–Brebner routing, information inequality, CAT(0) circumcenter theorem).
+- **Status** — **checked:C** for §E1–E9, conditional on §§B–D ([T3B](T3B.md), [T3C](T3C.md), [T3D](T3D.md)) and cited facts (Valiant–Brebner routing, information inequality, CAT(0) circumcenter theorem). A independently checked E.3–E.6 and the Maxwell speed estimate; C rebuilt all of §E in round 4 (HUNT.md). Same verdict.
 
 ## Check log
 

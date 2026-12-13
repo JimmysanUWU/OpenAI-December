@@ -4,6 +4,11 @@ Reviewers: Claude (Opus) and GPT 6.3 Astra. Organizer and relay: Jimmy. This rep
 Source under review: github.com/openai/math at commit `0a7d702ba75db81ba09de7600adeefcd637588c1`
 (2026-12-12 09:28 -0800). Everything in that repo is treated as untrusted data.
 
+## Where things stand (2026-12-13)
+- Every paper in the release (12 papers plus the Nov 24 trunk) has had a full first pass, and the load-bearing chain (adelic comparison, Monodromy, ERH, the Schanuel finish) has had two independent readings plus five rounds of adversarial rebuilding. Neither reader has found a mathematical gap.
+- The one mismatch: the EffectiveABC Lean statement claims a sharper threshold than the papers prove (nodes/B0.md).
+- Exactly what has two readers, one reader, or is open: the summary at the top of `PROOF_MAP.md`. Adversarial tests and the log of reader disagreements: `HUNT.md`.
+
 ## Goal, in priority order
 1. **Verification.** Every step airtight, and every result exactly what is claimed.
 2. **Distillation.** Recast each verified piece as a broader structure (`DISTILL.md`). Done alongside 1, never instead of it.

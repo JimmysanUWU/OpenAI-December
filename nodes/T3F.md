@@ -3,7 +3,7 @@
 - **Paper** — AC §F1–F14: holomorphic gates and matched drift, the thermal bit estimate, phase displacement at a reading, cyclic crossing, the phase-test lower bound and its attainment, Maxwell activations and the first square of the Hodge grid (F4), detection of small shears (Prop F.15, used by Monodromy Lemma 9.2), the theta matrix, the cusp energy estimate and the heat comparison on Γ(3)\H (Thm F.16). Used by AC §§G–H.
 - **Tag** — NEW
 - **Owner** — C (second line on an input that [T3](T3.md) lists as open).
-- **Status** — **checked:C** for §F1–F14, conditional on §§B–E ([T3B](T3B.md)–[T3E](T3E.md)) and the cited classical facts (Jacobi triple product, theta and eta transformation laws, Hoeffding–Azuma, Fatou and uniformization).
+- **Status** — **checked:C** for §F1–F14, conditional on §§B–E ([T3B](T3B.md)–[T3E](T3E.md)) and the cited classical facts (Jacobi triple product, theta and eta transformation laws, Hoeffding–Azuma, Fatou and uniformization). A independently checked the crossing, phase lower bound and F.15; C rebuilt all of §F in round 4 (HUNT.md). Same verdict.
 
 ## Check log
 

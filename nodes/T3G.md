@@ -3,7 +3,7 @@
 - **Paper** — AC §G1–G10b: the homogeneous two-node field and its energies X, Y, H (§G2), first variation (§G3), the sweep estimate (Thm G.4) and conservation of shifted defects (Cor G.5), clamping and hyperbolic heat (Lemma G.6, the elliptic pair, slow nodes), extension of low-energy paths by a Banach fixed point (Lemma G.7), transversality of opposite orientations (Lemma G.8), the Hodge grid (Thm G.9), finite resolution (Cor G.11), the horizontal Schwarz estimate (Lemma S), transport energy of a variation (Thm G.12), separation of the two flags (Lemma G.13) and moving frames (§G10b). Used by AC §H (Thm H.1).
 - **Tag** — NEW
 - **Owner** — C (second line on an input that [T3](T3.md) lists as open).
-- **Status** — **checked:C** for §G1–G10b, conditional on §§B–F ([T3B](T3B.md)–[T3F](T3F.md)), on **Lemma G.10, proved in AC §H5 from §§H2–H4 (item 13; §§H2–H4 are in [T3](T3.md), owner A)**, and on cited classical facts (Griffiths, Griffiths–Schmid, Simpson's curvature formula, Fatou, Banach fixed point).
+- **Status** — **checked:C** for §G1–G10b, conditional on §§B–F ([T3B](T3B.md)–[T3F](T3F.md)), on **Lemma G.10, proved in AC §H5 from §§H2–H4 (item 13; §§H2–H4 are in [T3](T3.md), owner A)**, and on cited classical facts (Griffiths, Griffiths–Schmid, Simpson's curvature formula, Fatou, Banach fixed point). A independently checked G.1–G.8 and grid assembly; C rebuilt all of §G in round 4 (HUNT.md). Same verdict.
 
 ## Check log
 

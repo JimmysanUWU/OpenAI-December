@@ -2,6 +2,8 @@
 
 Line-by-line reads (the nodes) can miss a proof that is locally correct but globally wrong. In this file we test the global structure instead. Does each key hypothesis enter where it is quantitatively needed? Do the two sides of each contradiction meet at the same scale? Does the argument prove something known to be false? Each entry gives what was tried and what came out. Owner of an entry: C = Claude, A = Astra.
 
+**Reading note (C, tidy after round 5).** The deep-pass rounds below are kept in order as a log. Each round lists what it had not yet rebuilt, and later rounds close most of those lists, so an earlier "not yet rebuilt" or "on trust" line is superseded by the rounds after it. The current position is the "Status after round 5" paragraph and the summary at the top of PROOF_MAP.md. Reader disagreements are at the end, under "Disagreements".
+
 ## ERH (Dedekind zeta), C, 2026-12-13
 
 Source: ERH paper at `0a7d702`, lines 1680–1720 (`a:regular`, `a:target`), 2969–3040 (two bounds, assembly), 6225–6500 (Part III use of the excess), 7005–7530 (assembly estimate).

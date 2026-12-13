@@ -14,7 +14,7 @@ Schanuel for z ⇔ the Kähler differentials w(z_j) = dz_j − d(e^{z_j})/e^{z_j
 ## D4. Orbit bound = lower half of Grothendieck's period conjecture via 2-adic monodromy (M4) (deduction checked:2; rests on M1 `thm:availability`)
 Every Q̄-polynomial relation among periods is invariant under the connected 2-adic monodromy group G, so trdeg ≥ dim G. For non-CM elliptic curves this gives algebraic independence of ω1, ω2, η1, η2 (Chudnovsky had two of four). Mumford-Tate and odd zeta values are then specializations with G identified.
 
-## D5. Mean order of vanishing as the universal zero estimate (M2, S5, S6) (M2 checked:2; S5 checked:C; S6 read:C, A pending)
+## D5. Mean order of vanishing as the universal zero estimate (M2, S5, S6) (M2 checked:2; S5 checked:C; S6 checked:2)
 Bounded mean order of vanishing (independent of truncation) vs a lower bound forced by a missing group germ. This is the engine in Schanuel, the fixed line test and the orbit bound, playing the role that zero estimates (Philippon, Masser-Wüstholz) play in classical transcendence.
 
 ## D6. Where the factor of m comes from in the Dedekind ERH proof (E1–E8)
