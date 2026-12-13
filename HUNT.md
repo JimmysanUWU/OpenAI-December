@@ -41,3 +41,11 @@ Source: Schanuel paper at `0a7d702`, lines 1248–1345 (`contact`), 1400–1500 
 4. **Does it prove too much?** The arithmetic input applies only to compatibly presented systems, here Kummer 1-motives built from z and e^z with their Galois action. The jet count is purely geometric and also holds for arbitrary entire functions. The arithmetic upper bound is what fails for numbers with no Galois structure, such as Liouville-type values. So there is no route to a known-false statement. The function-field analogue is Ax's theorem, which is true. **Nothing found.**
 
 **Verdict.** No global inconsistency. The final contradiction is sound bookkeeping on top of the Monodromy mean order bound. That bound rests on `thm:availability`, as in the fixed line test entry above.
+
+## Effective abc (`thm:abc`), C, 2026-12-13
+
+Source: abc paper at `0a7d702`, lines 120–160.
+
+1. **No conflict with the known lower bounds for abc.** Stewart and Tijdeman (and van Frankenhuysen, with a larger constant) give infinitely many coprime triples with c > rad(abc)·exp(4√(log c)/log log c). For such triples log rad = (1 − o(1))log c, so rad^ε ≥ exp(4√(log c)/log log c) once c is large. The bound c ≤ max{tow₆(10¹⁵N), rad^{1+ε}} is therefore consistent with them. **Passes.**
+2. **No conflict with the record triples.** The highest quality known (Reyssat, 2 + 3¹⁰·109 = 23⁵, quality ≈ 1.6299) is far below tow₆(10¹⁵N) for every ε (B2). **Passes.**
+3. **What the claim implies.** "For rational ε the least K_ε is computable" means the finitely many exceptional triples can in principle be listed. Through Belyi and Elkies this gives an effective Mordell theorem over Q. That is not known to be false, but it shows how strong the claim is. The only discrepancy found is still the Lean threshold: EffectiveABC.lean states a far sharper constant than the paper's tow₆ (B0).
