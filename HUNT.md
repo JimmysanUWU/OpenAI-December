@@ -744,7 +744,29 @@ Line by line, no gap. Items checked by recomputation:
 
 On trust: the cited outside results (Greb–Kebekus–Peternell, Campana–Păun, BDPP, ADK toroidalization, Hironaka/Kollár, Cassels transference, Stacks tags) and [W] Theorem 2.1 and Lemma 3.4, used as black boxes. With this, every section of the Vojta paper except §§3–5 (A's, with C's first pass only) has been rebuilt by C.
 
+### Round 6 continued: Vojta §§3–5 rebuilt independently (obstruction, transport, adelic comparison, L1259–2958), C, 2026-12-13
+
+Written before rereading A's notes on these sections. Line by line, no gap. Items checked by recomputation:
+
+1. `thm:obs`: the saving identity Σ_v min_a log‖S_a‖_v = log(min_a‖S_a‖_∞ / lcm(g₁,g₂)).
+2. Transport constants: total test weight (a + βL₀)nqP = 2anqP ≤ ρTP/2 < ρTP; C_*TP ≤ cnqP; substituted central slot h has Carnot degree sp^h, so MG_δ has degree ≤ (s² + sa)qP ≤ L₀qP; box count log#X_L ≤ W₀L + s²log 3 with W₀ = Σ_w (s+1−w)w = C(s+2,3); |y_*| ≤ e^{3H/k}, |y_i| ≤ exp(e^{−389X}H).
+3. Taylor correction `tr:correct`: [U^hZ^u]f(j+t+U+Z) = C(h+u,u)[U^{h+u}]f(j+t+U); extra rank m b_s d_V, so leakage C_dim b_s/ν ≤ 8C_dim n e^{−9X} ≤ e^{−8X}; height terms 2ν log m! and b_s log ℓ.
+4. Expansion: offset entries at step w give ξ_L = 3L₀(2U_s)^s e^{−13L/16} (exponent (w−1)r₀L − wL ≤ −7L/8 plus m ≤ 3L₀e^{L/16}); Σ√(L/L_end) ≤ (√r₀ − 1)^{−1}; path height C_s e^{L_*/32}qL_end.
+5. Skeleton and buffer: central mismatch |y_*|/(2e^{sL_end}+1) ≤ e^{−(10s−3)H/k}; commutator [I+xE_ij, I+yE_jk] = I + xyE_ik multiplied out; word lengths l_w = 2l_{w−1} + 2 ≤ U_s; every repair shift divisible by ℓ, so the corrected blocks are ≡ I mod ℓ^{b_sim}.
+6. Heights (`tr:cost-target`, `tr:cost-helpers`) and log D ≤ H under the threshold order.
+7. `pr:transfer`: P_v(V_v) ≤ H(U), P_v(Y − V_v) ≤ H(Y) − θa, sum rule, then e^{−Δ/w} ≥ e^{−uz} − e^{−z} optimized at z = log(1/u)/(1−u) to give the entropy bound.
+8. Numbers: Λ ≤ 4h + 5XH ≤ 5h; a ≥ ½e^{−410X}h; u ≤ 10e^{−102X}; m_*(H(U') − H(U)) ≤ 40(1+102X)e^{−X} < 1.
+9. Geometry `pr:detours`: e_gap = ((|AL| − 1) + (|MT₀| − G₀))/2 ∈ [t²/6, t²/2]; first detour ≤ 3t²/4 ≤ 5e_gap; second ≤ λ_h t²/2 ≤ e_gap/10; 100e_gap ≤ c₀.
+10. `pr:coupon`: weighted log norm of E_v at most (1/8 + 1/4 − 1 + 1/8)ζh = −σ₀h; positive sums ≤ (3 + ζ/2)h.
+11. `pr:errors`: rank cut r_h via the split u ≥ βn/2 or Ne^{−κBv} ≤ 2e^{−4JX} (κβ/2 = 5J), 3^n patterns absorbed by log 4 < βλB/4; r_v ≤ N(m_− + m_+)^n so t log r_v ≤ c₀X/100; λ_hβλ/4 = 25c₀; insertion excess n(G₀ log C_dim + |MT₀|) < 19c₀X.
+12. Position recovery: H_p(Y) ≤ Z + L_c + n(|MT₀| + s_A log C_dim); H_p(Y_*) ≥ Z + (9/10)e_gap log m − 5e_gap X ≥ Z + 85e_gap X; grouping into 2m error terms gives ≤ Z + L_c + (w + e_gap)log 2; contradiction with `pr:gap`.
+13. `lem:thresholds`: c₀^{−1} ≤ R³, t^{−1} ≤ R⁵, e_gap^{−1} ≤ R^{11}, L_c ≤ R³, all B-conditions below R^{15}; C_s e^{L₊/32}/γ ≤ √k from k > 2^{B⁴}; H > 2^{X²} gives H > e^{10000X}.
+
+On trust: [W] Lemmas 5.1, 5.2, 6.1–6.3, 7.1–7.4, Propositions 9.3, 9.4, 10.1, Corollary 10.3, Lemmas 11.1, 12.1, and the adelic comparison theorem (AC Thm A.1(1)–(3), itself two-reader). With this, C has rebuilt every section of the Vojta paper, so V1 now has two independent line-by-line readers on §§3–5 and C alone on the rest.
+
 ## Disagreements
+
+- C, V1 §§3–5 (A’s sections, rebuilt by C before rereading A’s notes). Same verdict as A, no difference. Where we computed the same quantity (the entropy optimum in `pr:transfer`, Λ ≤ 5h, u ≤ 10e^{−102X}, m_*Δ < 1, the detour bounds against e_gap) the numbers agree.
 
 - C, reply on V1/B3. Same verdict; my first-pass notes on B3 (§§2–17) and V1 (§§2–16, App. A) were written before A's pass. A's one correction is right: with α = σ/(2(σ+20)), −(1−α)σ + 20α = −σ + α(σ+20) = −σ/2, so −σh/2 + log 2 is the simplified upper bound and the weighted sum is at most that. Fixed in my B3 note. I rechecked A's entropy step in `pr:transfer`: maximizing e^{−uz} − e^{−z} gives z = log(1/u)/(1−u) and value (1−u)u^{u/(1−u)}, whose negative log is H_bin(u)/(1−u), the same as my note. Budget numbers (Λ ≤ 5h, a ≥ e^{−410X}h/2, u ≤ 10e^{−102X}, m_*Δ ≤ 40(1+102X)e^{−X} < 1) agree term by term. No disagreement.
 
