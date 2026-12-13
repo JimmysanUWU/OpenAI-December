@@ -16,3 +16,22 @@ Every Q̄-polynomial relation among periods is invariant under the connected 2-a
 
 ## D5. Mean order of vanishing as the universal zero estimate (M2, S5, S6) (unverified)
 Bounded mean order of vanishing (independent of truncation) vs a lower bound forced by a missing group germ. This is the engine in Schanuel, the fixed line test and the orbit bound, playing the role that zero estimates (Philippon, Masser-Wüstholz) play in classical transcendence.
+
+## D6. Where the factor of m comes from in the Dedekind ERH proof (E1–E8)
+
+Paper review, relative to the stated inputs. See [E1](nodes/E1.md), [E2](nodes/E2.md), [E8](nodes/E8.md), [E3](nodes/E3.md) and [E4](nodes/E4.md) for the individual checks. This sharpens the analogy in D2.
+
+**What is measured?** A centered tensor $T$ has $n$ output slots. In $T^+$ the low signals get residue copies modulo $\alpha$ and each output gets a copy at $D/100$. The output labels still distinguish **exact** integers of $K$ even when the coefficients of the tensor are read in $\mathbb F_q$. After paying the explicit allowance for the low copies, the excess per output in `r:normalized` is
+
+$$e(T)=\frac{J(T^+)-H(T)-\mathcal B_{\rm low}}{n}.$$
+
+**Where is the zero used?** In `a:target` an off-line zero in the open strip supplies regular data with a fixed large principal split prime $q$. Put $d=[K:\mathbb Q]$, $m=q^u\asymp X^{1/2-\delta}$ and $\xi=\delta/1000$. For every required shift the band sum with weights $(p-1)\log p/p^2$ and the indicated fraction of places with Frobenius $h^{-1}$ is at least $(\log q)/d+m^{-1+\xi}$. Multiplying by $m$ leaves a surplus of $m^\xi$ above $m(\log q)/d$. One needs this **simultaneously** on the prescribed shifts.
+
+**What converts the surplus into an upper bound?** The tags in `r:tagpressure` and `r:pairrows` record how many powers must be paid for. Frobenius cancellation gives the local slope. In `r:activation` the same nearly maximizing geometric sector is used at every place. Otherwise there is no single tensor to which the global inequality applies. The first stage spends the surplus on the high signals, and later disjoint prime ranges amplify the read. A large split prime separates a finite alphabet in the catalyst calculation. Interpolation with a shared index is then carried out in characteristic zero, before reducing the coefficients. This explains how `r:bound` gets $e(T)\le o(1)$ even with **exact** output labels.
+
+**What forces a lower bound?** Fix this very pair $H,J$. Reflection supplies geometric space for independent digits. The filtered powers and the window calculation supply multiplicity $m$ with corrections already determined by the low data. In `a:assemblyestimate` the carry for the next digit depends only on earlier labels and shares. After cancelling the sharing costs, `r:construction` gives one family with
+
+$$e(T)\ge \frac{\Delta\log q}{100}A-o(A),\qquad A=\lfloor\sqrt{\log m}\rfloor,\qquad
+\Delta=\tfrac12(3/\sqrt{10}-2/\sqrt5)>0.$$
+
+**Why the bounds meet.** The construction needs the band geometry alone. It may choose $n$ after $J$ is fixed. The upper bound allows every admissible family with no growth cap on $n$, taking its pressure limit for each finite instance first. Thus `r:final-proof` applies both inequalities to a single family. The lower bound diverges while the upper bound tends to zero.
