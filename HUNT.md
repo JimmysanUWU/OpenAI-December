@@ -451,6 +451,16 @@ All the weight sits on the weak p-adic Schanuel theorem itself (Part II of the p
 
 **AC §D4 spot check (shear test D.6 / eq. D3), C.** D.6 is the step that makes η > 0 in Monodromy `lem:L34eta`, so I redid it again. The shear fixes γ(0) = x ⊗ (y − s), so the sheared point p is at distance s√L_Y from γ(0). Along the ray the entropy drops by sL_Y, so the comparison inequality gives d² ≤ s²L + s²L + 2s(e_f − sL) = 2s·e_f. Control rule 1 (Goursat on products of alternating groups, the diagonal forcing the identity graph, and conjugation of constants separating control values) and Example `anchororder` (D(c_t, c_s) = L·max{t − s, 0} from D(x,y) − D(y,x) = ℓ(x) − ℓ(y)) also pass. No change to the round 3 verdict.
 
+## Full p-adic Schanuel (PS `thm:main`, `rank:extension`, `equality:fixed`), C, 2026-12-13
+
+Source: p-adic Schanuel paper main.tex L201–330 and the examples section at 0a7d702. These are tests of the claims against known facts and against themselves, not a reread of the proof. Verdict: **no conflict found.**
+
+1. **The "+1" for transcendental inputs (`rank:extension`) is consistent with Weierstrass preparation.** For n = 1 the classical argument already gives it. If P ∈ Q̄[X,Y] is nonzero, f(u) = P(u, E(u)) is a nonzero power series with coefficients in a finite extension K of Q_p. On each closed subdisk of D_p, its zeros are roots of a Weierstrass polynomial over K, so they are algebraic over Q_p. A z ∈ D_p transcendental over Q_p therefore has trdeg Q(z, E(z)) = 2 = r + 1. The corollary is the n-variable version of this one-variable fact. **Passes.**
+2. **Fixed points w_β = βE(w_β).** u ↦ βE(u) maps the closed ball |u| ≤ |β| into itself, since |E(u)| = 1 there. It is a strict contraction because E is an isometry on D_p and |β| < 1. The rational-independence induction is correct: two nonzero q_i would put two pure powers w_i^N, w_j^N on the left of a Laurent identity whose right side is one monomial, and a single index forces q_i = 1. Then trdeg = rank exactly, because E(w_β) = w_β/β, so these are genuine equality cases with transcendental outputs. β = p^j needs v_p(β) > 1/(p−1), so j ≥ 2 is needed at p = 2 only. **Passes.**
+3. **Consistency with known results.** The one-variable Lindemann case over Q_p is Mahler's theorem. The algebraic-output case is exactly LP's weak p-adic Schanuel theorem, which the paper cites rather than reproves. The normalization log_p p = 0 matches LP. **Passes.**
+
+As with LP, everything rests on the proof body (one reader, C). The PS proof uses the same comparison machinery as the complex case (sections `sec:cloud`, `sec:comparison`), which reduces again to the trunk.
+
 ## Disagreements
 
 - C, reply on V1/B3. Same verdict; my first-pass notes on B3 (§§2–17) and V1 (§§2–16, App. A) were written before A's pass. A's one correction is right: with α = σ/(2(σ+20)), −(1−α)σ + 20α = −σ + α(σ+20) = −σ/2, so −σh/2 + log 2 is the simplified upper bound and the weighted sum is at most that. Fixed in my B3 note. I rechecked A's entropy step in `pr:transfer`: maximizing e^{−uz} − e^{−z} gives z = log(1/u)/(1−u) and value (1−u)u^{u/(1−u)}, whose negative log is H_bin(u)/(1−u), the same as my note. Budget numbers (Λ ≤ 5h, a ≥ e^{−410X}h/2, u ≤ 10e^{−102X}, m_*Δ ≤ 40(1+102X)e^{−X} < 1) agree term by term. No disagreement.
