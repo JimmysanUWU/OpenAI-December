@@ -96,7 +96,7 @@ Lean interface (`lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Comparison/Crit
 
 | ID | Claim | Location | Owner | Status |
 |---|---|---|---|---|
-| V1 | Effective truncated Vojta for bounded degree, via AC | Vojta paper main theorem | A | abc route (App. A, §§3-7) read:C, no gap given abc paper §§2-12 and AC A.1 (nodes/V1.md); §2 and §§8-12 unread; A pending |
+| V1 | Effective truncated Vojta for bounded degree, via AC | Vojta paper main theorem | A | abc route (App. A, §§3-7) and §2 read:C, no gap given abc paper §§2-12 (B3) and AC A.1 (nodes/V1.md); §§8-12 unread; A pending |
 | B3 | abc paper §§2-12: Thm 2.1 `thm:obstruction` and the lemmas Vojta cites as [W] | abc paper §§2-12 | C | **checked:C** first pass of §§2-13 and the constants appendix, no gap (nodes/B3.md); §§14-17 unread; second reader pending |
 | B1 | Specialization to P¹ minus {0,1,∞} ⇒ explicit K_ε | abc paper | C | **checked:C**, conditional on V1 (nodes/B1.md) |
 | B2 | Numeric sanity: explicit K_ε vs the highest-quality known triples | abc paper tables | C | **checked:C** (nodes/B2.md) |
