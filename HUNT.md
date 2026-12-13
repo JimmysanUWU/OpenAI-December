@@ -293,3 +293,36 @@ Verdicts below are written before reading any of Astra's notes on these sections
 - Still not recomputed: the Forney–Trott cut count in A8 (followed only).
 
 **Depth statement for round 3 (C, written before reading any of Astra's notes on these sections).** Rebuilt line by line this round: the coarse sheet of `lem:Nreturns`; AC A2 and A4–A9; all of AC §B (B1–B10); all of AC §C (C1–C12); AC §D results D.1–D.15 including the shear test D.6 and the metric formula D.12; AC G.9, G.11, the horizontal Schwarz lemma and G.12; Prop H-ideal; Prop volume-concentration. Together with rounds 1–2 this means every result the Monodromy orbit bound cites from the adelic paper has now been rebuilt by me at least once. Followed but not recomputed: AC §G lemmas G.1–G.8 (sweep, transversality, heat paths), §E and §F beyond what §G and §H quote, the Forney–Trott cut count in A8, and cited outside theorems (Kirchheim, Lang–Schroeder, Strassen/AWZ, Mayer, Griffiths–Schmid, Simpson). No gap found anywhere in round 3. The one thing I suspected and then ruled out: in the leak composition lemma C.28 a hidden λ·log‖U‖ term; it is absent because the directed gap is index-like and cannot grow under any linear image.
+
+### Deep pass, round 4 (the last adelic lemmas not yet recomputed), C, 2026-12-13
+
+Written before reading any of Astra's notes on these sections.
+
+**AC §G lemmas G.1–G.8 (homogeneous pairs, diamond comparison, sweep variation, sweep estimate, conservation of shifted defects, parallel energy, heat paths, transversality), rebuilt.** No gap.
+- G.1 and G.2: diagonal formula M_{a,a}(α,γ) = ½(α+γ)²p(a)², so H(a,a) = 2p². √Y ≤ √H + √X from (0,1) = (1,1) − (1,0) and the seminorm triangle inequality. Output H ≤ H(a,b) + 2p₀² by parallel comparison with the diagonal. Checked.
+- G.3 (first variation):
+  - With U = [[0,z],[0,0]] = A + B, the commutators are [B,A] = diag(½,−½) at z = 1 and at z = i, so C = Σ[B_j,A_j] = diag(1,−1). Computed by hand. Checked.
+  - Upper generator A + B, lower A − B, and the ½ in M give X − Y = 2P(A,B) plus the alternating terms. Skewness of R_B turns 2Σ⟨πA_j, R_{B_j}v_E⟩ into −2⟨πC, v_E⟩. Checked.
+  - Parallel splitting d(πC,Mv)² = M²d₀² − 2M⟨πC,v_E⟩ + |πC|². Going via x_{Mt}, 2d₀(d(πC,Mv) − Md₀) → −2⟨πC,v_E⟩ as M → ∞. The label action (w_{s−u}, w_{s+u}) gives the sign in (G1). Checked.
+  - The alternating part (cylinder primitive vanishes in the parallel set, caps cancel) followed. It uses §C9 lower semicontinuity and the §C4/C6/C7 splitting, which I rebuilt in round 3.
+- G.4 (sweep estimate):
+  - Smoothing over s uniform on [0,k]: a shift by h moves mass |h|/k through distance O(√k), giving speed O(k^{−1/2}) in W₁. Checked.
+  - Diamond reduction: 2ℓ(a) − ℓ(b₋) − ℓ(b₊) = ℓ(a) − ℓ(b) because length sums are preserved. Checked.
+  - Form step: Δ_t ⪯ t(X+Y)I by convexity and the trace bound. The swapped geodesic and the diagonal midpoint give X(x_t) − X₀ ≥ −tη − O(t/k). A PSD form bounded on (1,−1) and (1,0) is bounded in norm. O(1/k) ⊂ o(r/k) because r = log k → ∞. Integrating over [0,k] gives o(r), and the change equals −2⟨w_k − w₀, a − b⟩. Checked.
+  - Property 1: from minimality, p(u')² ≥ p(w_s)² − k^{−2}(2·O(√k)·Ct√k + C²t²k) = p(w_s)² − O(t/k). Checked.
+  - Kernel: with 2cosh α = 2 + ε (ε = h²/k²), the normalized K_n = tanh(α/2)e^{−α|n|} satisfies the recursion away from 0, and at 0 since tanh(α/2)·2sinh α = 2(cosh α − 1) = ε. Contraction gives (2+ε)B ≤ 2B + εO(1), so B = O(1). Checked.
+  - Profile: α ~ h/k gives the Laplace density ½e^{−|x|} in units of k. For |x| < A, ∫_{−A}^{A}½e^{−|x−v|}dv plus the two atoms equals 1 exactly, so F' = 1/(2A+2). The band needs y and y − 1 in (−A,A) for y ∈ [−C₀log2, C₀log2), i.e. A > C₀log2 + 1. The paper takes A > C₀log2 + 2. Hence c_* = −T/(2A+2) ≠ 0. Checked.
+- G.5 (shifted defects): nonexpansion bounds the output distance by √(d(a,b)² + d(a',b')²) = o(r). Slicing for 0 < s < T followed.
+- G.6 (heating rows): product structure by U(n) mixing and the swap test (§D1, rebuilt in round 3). Elliptic pair: e₁ = (1,−i)/√2 and e₂ = (1,i)/√2 have h(e₁,e₁) = 1 and h(e₂,e₂) = −1 for h(u,v) = iω(ū,v), so the action is SU(1,1). The coordinate change (X + iY, X − iY)/√2 is unitary. Checked.
+  - Heat time t = k r^{3/5}: o(r^{3/2})/(k r^{3/5}) = o(r^{9/10}/k) ⊂ o(r/k), and the test energy is o(r/t) ⊂ o(r/k). Slow nodes are within o(r^{3/4}) = o(r) of each other, as the sweep theorem needs. Checked.
+- G.7 (heat paths):
+  - The diagonal choice of representatives gives closedness and completeness.
+  - Partial isometry from (G3). The factor ½ holds because the two output distances are equal and their sum contracts.
+  - Banach fixed point in the sup metric. y_i = x_{i+1} by uniqueness since R fixes S. The first output path equals x because successors are determined, so y_n is a genuine new successor. Checked.
+- G.8 (transversality):
+  - Harmonic measure: about k⁴ grid points with holes of radius ½e^{−k^{3/2}}. The nearest hole costs −O(k^{3/2}/k⁴) in the average of log|z − ζ|, and the rest is bounded below by ∫log t. On the outer circle the average is ≥ log(R − 1), so ω(outer) ≤ (u(0) + C)/(log(R − 1) + C) → 0. Checked.
+  - Shear error exp(Ck − k^{3/2}) → 0.
+  - Bad boundary bounded by d(a,b) + d(a,c) via (a,a), independent of R.
+  - Saturation gives the left side T(ℓ(b) + ℓ(c) − 2ℓ(a)). (D7)'s chord bound and the modular law give the right side ≤ T(ℓ(b) + ℓ(c) − 2ℓ(b∧c)). Checked.
+  - Band margin: 2^p ≤ k⁴ = e^{4r} gives p ≤ 4r/log2 < ⌈5r/log2⌉, which is what Lemma smithsqueeze (L9915) needs. Checked.
+  - Final squeeze: restricted defects can only drop, but T times their sum must still cover the preserved left side, so both are preserved. Checked.
