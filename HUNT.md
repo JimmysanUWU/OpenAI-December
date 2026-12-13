@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on Zilber–Pink §M1 (orbit estimate and the invariant-subspace test)](#round-9-adversarial-pass-on-zilberpink-m1-orbit-estimate-and-the-invariant-subspace-test-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §B (packet obstruction and fine packets)](#round-9-adversarial-pass-on-zilberpink-b-packet-obstruction-and-fine-packets-c-2026-12-13)
 - [Round 9: Lean soundness rescan of all 18 comparator targets (import all fix, dependency patches, metaprogramming)](#round-9-lean-soundness-rescan-of-all-18-comparator-targets-import-all-fix-dependency-patches-metaprogramming-c-2026-12-13)
 - [Round 9: B0 assembly trap check, equal-height predecessors in the price jump](#round-9-b0-assembly-trap-check-equal-height-predecessors-in-the-price-jump-c-2026-12-13)
@@ -1294,6 +1295,25 @@ Addendum, the first user of these lemmas, `thm:low-comparison` (L11687–11806).
 - With N as the new scale and g = 4, a negligible low value at z would give a low algebraic point within exp(−N^{4+c}) of z, below the separation exp(−N⁴). Checked. Independence passes to z² by substituting X² in a low polynomial. Checked.
 - Algebraic case: a non-low algebraic z with polynomially bounded degree and height is not a root of any low polynomial (else the root bound makes it low), and Liouville makes every nonzero low value at z have moderate inverse once g is large. If the degree or height exceeds every power of u, rescaling to that quantity reduces to the first case. Checked.
 - The test: the squaring map has degree e = 2[E:K] = u^{o(1)}, the two branches ±z are separated because z has moderate inverse and the disk radius exp(−k log k) is far below it, and the sizes at the two packets differ by exactly 2η_+ (active index 1 at +z, 0 at −z, other terms equal). Checked. No gap.
+
+## Round 9: adversarial pass on Zilber–Pink §M1 (orbit estimate and the invariant-subspace test), C, 2026-12-13
+
+Why this step. `prop:orbit` is what makes the comparison torsor in `thm:period` effective: it bounds the size of a rational basis of the span of an arithmetic orbit and the index of that span in its saturation. It feeds the jet bounds in §J as well. One reader so far (C). I reread the deduction and `lem:orbit-density` (ZP TeX L11274–11463), looking for a counting slip or a choice made in the wrong order.
+
+The deduction of `prop:orbit`.
+- Initial choice. e has subpower size, so its content has 2-adic valuation o(m) with m = ⌈log₂u⌉, and D = e^⊥ works with j = o(m). Checked.
+- Minimality. If the character bound failed for every standard ε, saturation gives a nonzero annihilating row f of subpower size. Its content c has ord₂c = o(m), the odd part is a unit on the dyadic group, and f/c is primitive, so 2^{ord₂c}Δ lies in (D ∩ ker f)[m], a subpower space of smaller dimension with j still o(m). This contradicts minimality. Checked.
+- Counting. The annihilator of L_e in (Z/2^m)^n has 2^{mc + Σ min(l_i, m)} elements (Smith normal form), and |Δ_*| ≤ 2^{nj}|2^jΔ_*| ≤ 2^{nj}|D[m]|. Both facts tested by brute force on 300 random small cases, with no failure (`tools/zp_orbit_snf.py`). Since D is stable and lies in e^⊥, it annihilates Γe, so dim D ≤ c. Then m(c − dim D) + Σ min(l_i, m) ≤ nj = o(m) forces c = dim D and every l_i = o(m), so the index is 2^{o(m)} = u^{o(1)}. Checked.
+- The reduction from the polynomial to the subpower statement (raise the scale until the inputs are subpower, and if the index or basis size beats every fixed power, rescale to it) is the same overspill pattern used throughout the release. Checked.
+
+`lem:orbit-density`.
+- If the stable depth l exceeds m, replacing u by 2^l and Δ by D[l] keeps every subpower bound (u only grows) and the character bound holds with ε = 1/2, since a row killing D[l] is divisible by 2^l. Checked.
+- The orbit of R = D[l+s] has at most 2^{n²s} elements (at most n basis lifts, each with 2^{ns} choices once the reduction mod 2^l is fixed). With s = ⌈τ log₂k⌉ and τ < 1/(2n²), coarse returns give mass at least k^{−n²τ−o(1)} > k^{−1/2}, so the measurement theorem applies with α = 1/2. Checked.
+- At gR. Because g attains the minimum valuation l of the off-diagonal block, one quotient row maps gR onto the full depth-s subgroup of a rank-one wire, whose leftmost s digits are cold for A negative enough. An arrow would make them hot, of size 2τ > 0. Checked.
+- At R. A character on D[h] that kills Δ is given by an integer row that also kills Δ inside D[m], so the hypothesis bounds its norm by u^ε = k^{ε/ν}, which beats k^{w−A} once ν(w−A) < ε. A row that vanishes on D[m] has norm at least 2^m, which is even larger. So the marker test makes the quotient hot and the test passes at R. Checked.
+- Order of choices. A and w are fixed first (coldness of one fixed rank-one target, and the inclusion arrow), then ν, then B, all before the embeddings are selected. No circularity. Checked.
+
+Verdict. No gap.
 
 ## Disagreements
 
