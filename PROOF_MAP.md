@@ -42,7 +42,7 @@ Deferred: Mumford-Tate, odd zeta values, Leopoldt, p-adic Schanuel, Zilber-Pink.
 
 | ID | Claim (short) | Location | Tag | Owner | Status |
 |---|---|---|---|---|---|
-| T0 | Cost of sharing one bit among sites = normalized mean width of their convex hull (Euclidean geometry in the asymptotic spectrum) | Nov24 paper Thm 1.1 | NEW | A | partial: **checked:C** Thm 4.1, Lemma 4.2, (4.5), Lemma 11.3, §11.1.3, Lemma 12.2; transplants into ATG hold (nodes/T0.md); §§2-3, 5, 13-16 not yet read |
+| T0 | Cost of sharing one bit among sites = normalized mean width of their convex hull (Euclidean geometry in the asymptotic spectrum) | Nov24 paper Thm 1.1 | NEW | A | **checked:C** for all results ATG/AC import (§§2-6, Lemmas 9.5, 11.3, 12.2, 13.2); combinatorial lemmas 9.4, 10.2, 13.3, 14.2 taken as black boxes (nodes/T0.md) |
 | T1 | Two-error bound: approximating Y^⊗n by a dyadic tensor with Euclidean-small error plus error divisible by 2q needs wire cost ≥ n·w(1-o(1)) | ATG `thm:geometric-cost` (also "Rank under a norm error and a divisible error", `spatial:thm:flatlaw`, `modular:thm:flat`) | NEW | C+A | **checked:C given T1c** (Thm 8.1 and Cor 1.2 follow from §8 once Thm 5.8 holds for d = 2; see T1a, T1c) |
 | T2 | Adelic comparison for tensors: geometric H and local distributions P_v with P_v ≤ H + λ log F_v and Σ n_v(E P_v − H) ≥ 0 | AC `thm:Aprices` (§A, proof §§A2-A10) | NEW | A | **read:C, no gap found**; 6 points for second reader (nodes/T2.md) |
 | T1a | ATG Part I + §5: Thm 2.1 rank bound, Cor 4.1, Thm 4.2 flat diagonal law on convex regions, Lemmas 5.2-5.5, Prop 5.7 | ATG §§2-5.2 | NEW/ADAPT | C | **checked:C** given T0 (nodes/T1a.md) |
