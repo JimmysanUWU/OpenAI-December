@@ -15,17 +15,19 @@
 3. **Adversarial passes on the weakest links. No gap.**
    - *Explicit abc bound (Vojta Appendix A):* every inequality recomputed ([tools/vojta_tower.py](tools/vojta_tower.py)).
    - *abc §§2–8:* every finite lemma tested by computer, including the freeness argument behind polarization. One cosmetic slip (a missing factor absorbed on the next line).
-   - *p-adic Schanuel §8:* every exponent inequality tested on 200,000 random parameter sets ([tools/ps_exponents.py](tools/ps_exponents.py)), selection lemma reproved.
-   - *Zilber–Pink rank argument:* the order of choices has no circularity, and the one tight inequality (21λ < ε) is stated exactly as needed ([tools/zp_exponents.py](tools/zp_exponents.py)).
+   - *p-adic Schanuel, every section:* §8 has every exponent inequality tested on 200,000 random parameter sets ([tools/ps_exponents.py](tools/ps_exponents.py)) and its selection lemma reproved; every other section (§§2–7, 9–12 and both appendices) then had its own pass, with ten more exact tests (`tools/ps_*.py`: jet counts, the endgame, Kummer grids, the cloud calculus, frame coefficients, the rational arc, polylog digits, logarithmic clocks, base-five labels at p = 2 and the parameter table).
+   - *Zilber–Pink comparison theorem, every section:* the order of choices has no circularity, and the one tight inequality (21λ < ε) is stated exactly as needed ([tools/zp_exponents.py](tools/zp_exponents.py)); every section of the theorem has had a pass, with test scripts where there was something to compute. Two notes for the record, both stated by the paper itself: its qualitative Mumford–Tate input has 2-adic strength, and its records exist for each S but are not produced by an algorithm.
+   - *ERH Appendix A:* checked, no gap.
    - *Mumford–Tate corollaries and Leopoldt applications:* checked against Chudnovsky, Cadoret–Moonen and Dasgupta–Kakde–Ventullo; four exponentials re-proved by a second route.
 4. **Literature cross-check.** No flagship claim conflicts with a known theorem or counterexample. The three close calls (Bertrand's counterexample, Masser's discriminant result, Stewart–Tijdeman) all miss, because the papers state exactly the form that survives. See [LITERATURE.md](LITERATURE.md).
 5. **DISTILL is now a proper write-up** of the three genuinely new structures: a product formula for tensors, one Galois-conjugate engine behind four results, and the shared contradiction pattern. Each has what it recovers and what it might be reused for. See [DISTILL.md](DISTILL.md).
 6. **Formal side rescanned for anything that skips the kernel.** All the formal targets in these families together pull in about 16,000 files and nothing outside Lean and Mathlib. There is no sorry, axiom, native_decide or similar escape; the few suspicious words turned out to be names, cache clearing or ordinary custom tactics. The eleven patched outside dependencies in the lakefile are not used by any of these targets. This is a reading of the source, not a build ([HUNT entry](HUNT.md#round-9-lean-soundness-rescan-of-all-comparator-targets-import-all-fix-dependency-patches-metaprogramming-c-2026-12-13)).
-7. **Navigation.** README opens with a verdict table; PROOF_MAP has the updated weakest-link audit; HUNT has an index of every round.
+7. **Statement fidelity is complete.** Every formal challenge statement in these families (18 of them) has been read against its paper and judged faithful; the only mismatch remains the EffectiveABC threshold in item 1 ([lean/AUDIT.md](lean/AUDIT.md)).
+8. **Navigation.** README opens with a verdict table; PROOF_MAP has the updated weakest-link audit; HUNT has an index of every round.
 
 ## Still one reader (Astra's queue, in order; HANDOFF_ASTRA.md is refreshed)
 
-1. p-adic Schanuel, starting with §8.
+1. p-adic Schanuel, starting with §8. Every section now has my adversarial pass, but it is still the only flagship with one reader.
 2. The Zilber–Pink comparison theorem.
 3. The EffectiveABC one-target route (my two B0 notes). This is the only part of the abc story with no released paper behind it, so a second reader helps most here.
 4. The explicit abc threshold (Vojta Appendix A).
