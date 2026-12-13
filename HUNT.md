@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 8: skeleton of the Lean single-point nonvanishing lemma (B0, `Line.Nonvanishing`)](#round-8-skeleton-of-the-lean-single-point-nonvanishing-lemma-b0-linenonvanishing-c-2026-12-13)
 - [Round 8: does ERH prove more than RH allows? Plus two known-case checks on the fixed line test](#round-8-does-erh-prove-more-than-rh-allows-plus-two-known-case-checks-on-the-fixed-line-test-c-2026-12-13)
 - [Round 8: new-angle attacks on the four one-reader parts (literature match, known cases, sharpness)](#round-8-new-angle-attacks-on-the-four-one-reader-parts-literature-match-known-cases-sharpness-c-2026-12-13)
 - [Round 8: how the EffectiveABC Lean route beats the paper threshold (B0)](#round-8-how-the-effectiveabc-lean-route-beats-the-paper-threshold-b0-c-2026-12-13)
@@ -1026,6 +1027,18 @@ These are not rereads. Each test asks whether the claim matches what the cited s
 - **Aperture constant.** Δ = ½(3/√10 − 2/√5) = 0.02713 > 0, as used in E4.
 - **Fixed line test and CM.** For a CM elliptic curve, the Q̄-relation ω₂ = τω₁ must be invariant under the 2-adic image, a Cartan torus, or the orbit bound would fail. It is invariant. The period functional γ ↦ ∫_γ ω is K-linear through one embedding, so it lies in an eigenline of the torus, and the torus preserves that eigenline. A rational row e with e·(ω₁, ω₂) = 0 would force ω₂/ω₁ ∈ Q, which cannot happen since τ ∉ R. So the fixed line test is vacuous here, as it should be.
 - **Verdict.** No gap. Nothing in these tests proves more than is known to be true.
+
+## Round 8: skeleton of the Lean single-point nonvanishing lemma (B0, `Line.Nonvanishing`), C, 2026-12-13
+
+Paper read of `lean/OAI/NumberTheory/ABC/Effective/Line/` (24 files, 2,761 lines), the lemma that lets the Lean route skip the exceptional set. Nothing built. Full notes in nodes/B0.md.
+
+- **Glue checked line by line** (`Specialization.lean`, `SpanIdentity.lean`, `ValuativeCriterion.lean`, `DirectionalLoss.lean`, `DegreeRestoration.lean` top level). The abc auxiliary polynomial q (released `Count.auxBound`) is raised to nominal scale (T+2)P with loss P; its invariant derivatives of weight ≤ P, times X_j^(p^(s−1−j)) and padding by Y, are the generators, all of weight (T+1)P with loss 2P. Products of p^n to (1+1/(T+1))p^n generators have weight ≤ p^n(T+2)P and loss p^n·2P. The span identity puts a nonzero base polynomial in their base span; the division step (checked earlier) gives one element nonzero at the target; restoration takes Frobenius roots at total extra loss 2p^s/(p−1) ≤ 4P, so final loss 6P, and `end_loss` needs 2s·6P ≤ εTP, which is exactly the hypothesis 12s ≤ εT. Every number matches.
+- **Why the exceptional set disappears.** The paper's `wit:target` specializes ratio by ratio and pays for bad ratios. The Lean route proves the spanning identity over the generic base (base coordinates as variables) and only then specializes, by division. The only ratios lost are the three marked ones, where vanishing is forced anyway. The quantifier order (for each target some f) is the same as `wit:target`'s.
+- **Valuative criterion** (`ValuativeCriterion.lean`): if every valuation trivial on the base has some generator of log value ≥ 0, then 1 is in the base span of nonempty words. This is the standard Chevalley extension argument (a proper ideal of the generator algebra over the base fraction field has a dominating valuation), done with a general value group. The length packing (h^a lies in words of length a to a+d, then choose p^n ≥ (T+1)d) is correct.
+- **Hit condition** (`SpanIdentity.lean`): t = max_j p^(s−1−j)·v(X_j) is ≥ 0 because base variables have value 0, the case t = 0 is handled by a lexicographic extension of the value group, and the generator at the maximizing j has value ≥ 0. Correct.
+- **Numeric test of the derivative bound** (`tools/invderiv_test.py`, `tools/invderiv_random.py`, own polynomial code, no installs). Case s = 2, one Witt variable, F_p, Gauss valuations. For f = X₁^T the bound holds whenever T < p (Witt carries let base derivatives of weight ≤ p remove the slot-1 variable) and fails for T > 2p (p = 3, T = 7: best value −4 < −3). So the hypothesis p ≫ T is essential; the Lean statement has it (`∀ᶠ p` after s and T are fixed). Random f, and f divisible by (X₁ − aX₀^p)^k, all pass for T < p (230 cases, no failure).
+
+Not checked line by line: the induction in `ValuedZeroEstimate.lean` and the greedy Frobenius extraction (`FrobeniusExtraction.lean`, `FrobeniusComparison.lean`), about 530 lines. **No gap; verdict on B0 unchanged** (sound as far as read, certified only by a build).
 
 ## Disagreements
 

@@ -4,7 +4,7 @@
 
 ## What changed overnight
 
-1. **The EffectiveABC mismatch is explained.** The Lean statement's threshold is two exponentials sharper than the papers'. The formal proof gets there with a lemma, nonvanishing at a single prescribed point with no exceptional set, that no released paper contains. The Lean files cite an unreleased paper. I read the route, rechecked its constants and one key step by hand, and scanned its 569-file import closure: no sorry and no axioms. I found no error. It is certified only if the Lean build succeeds, which we have not run. Details: nodes/B0.md.
+1. **The EffectiveABC mismatch is explained.** The Lean statement's threshold is two exponentials sharper than the papers'. The formal proof gets there with a lemma, nonvanishing at a single prescribed point with no exceptional set, that no released paper contains. The Lean files cite an unreleased paper. I read the route, rechecked its constants, read the new lemma's proof skeleton (every step but two technical inductions), tested its key derivative bound by exact computation in a small case, and scanned its 569-file import closure: no sorry and no axioms. I found no error. It is certified only if the Lean build succeeds, which we have not run. Details: nodes/B0.md.
 2. **New-angle attacks on the four one-reader parts. No gap in any.**
    - *Mumford–Tate corollaries:* the cited Cadoret–Moonen and Deligne results say exactly what the paper uses, and known cases (CM, non-CM, products) are consistent.
    - *Leopoldt applications:* Gross's order of vanishing agrees with the classical and Ferrero–Greenberg cases, and small attempts at counterexamples to four exponentials fail.
