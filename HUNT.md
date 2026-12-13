@@ -93,3 +93,35 @@ Source: ZP paper at `0a7d702`, lines 225–330.
 3. **The paper's own example checks.** In Y(1)³, three mutually isogenous non-CM curves give a point with special closure a special curve (defect 1), while a Hodge generic curve has defect 2, so the point is optimal but not special. **Passes.**
 
 **Verdict.** No inconsistency. The bound's dependence (on S and deg Y only) matches what is known to be achievable for the pieces that are already theorems.
+
+## Deep pass: orbit bound and the comparison theorem behind the fixed line test, C, 2026-12-13
+
+Written before reading Astra's notes on M1/M4. Monodromy and AC pinned at 0a7d702. Verdict: **no gap found.** Depth is stated per item: "redone" means every inequality and constant was recomputed by hand; "read" means the argument was followed but its inputs were not recomputed.
+
+**Redone line by line**
+1. `prop:P34mean` (L2972–3172): source size via 2h(G) = wt; target wire size 2R + (3 − 2η)a; the three arrow conditions; joint kernel on j digits ≤ 2^{2Σmin(j,v_l)} ≤ s_k²; Nakayama basis of the orbit module; subbands longer than 2R/ε; packet mass 2^{-m r₀²} ≥ k^{-ε r₀²} with ε r₀² < α − α₀; final algebra 2h/q ≤ (3 − η₀)a/η₀.
+2. `cor:fixedline`: choice order η₀ → n → R → ε is legitimate (η₀ depends only on β₊).
+3. `thm:period-orbit`: K = ∩ ker(eg) is G-stable; upper bound (2R + 3a)q; auxiliary Y gives size ≥ 2Rq − 3aq + 2η₀n, contradiction iff n > 3aq/η₀; one tensor power per monomial; trdeg ≥ dim G.
+4. `thm:Norbit`, `lem:Ndensity` (L2700–2972): minimal D argument, Smith count, rescaling k → 2^t, cold and hot sides; height-to-mass ratio n^{r_Y²τ+o(1)} so α = 1/2 is admissible.
+5. `lem:L34eta` with AC Prop F.15: η constant along edges by G.4/G.5; positivity on one square. In F.15, K² ≍ k^{1−β} and log(1/t) = O(k^β) give (K²/k)·log(16K²/t) = O(1); the harmonic majorant is positive on |q − 1| = t/(4K²) (value 2 log 2 − log|q|); final contradiction T log K = o(r) against log K/r → (1 − β)/2. F.15 is stated for fixed β, but its hypothesis is monotone in β, so taking β = β₊ gives one constant for all β in [β₋, β₊]. η₀(β₊) is therefore genuinely uniform in the grid, range, field and k.
+6. K5.4 `prop:K5concentration`, final accounting: after division by R = k√r and packet mass ≥ δ, the terms are √r/(Rδ) = 1/(kδ), λΣ n_v b_v → 0 as B → ∞, and (1 + Σ n_v a'_v)/(δS); discarded (bad) places have conditional mass O(Σ n_v a'_v/(δS)) by Markov at a'_v ≥ S/2. With δ ≥ (1+h+log k)k^{-α} and S ≤ k, all are O(k^α/S). Times P ≍ Hk/(θS) gives O(k^{1+α−2β₋}) → 0.
+7. K6 failure bound (eq K6loss): Markov at τR/P, then at τ on the phase fraction, gives O(k a_k/(τ²δS²)) = O(τ^{-2} k^{1+α−2β₋}). Correct.
+8. K6 selection: ultralimit of laws on {0,1}^ℕ; each tail union has mass ≥ 1/2, so "infinitely many successes" has mass ≥ 1/2; a support point in that event has every finite cylinder of positive limiting mass, compatible with admissibility (mass → 1). Embeddings are constant on an ultrafilter-large set (finitely many embeddings at fixed k). No quantifier swap: the B-threshold may depend on n and the argument never needs uniformity there.
+9. K6 phases and center: Chebyshev gives f > 2ε on ≤ 1/4 + o(1) of phases per packet, so success set minus both exceptional sets has positive measure once τ < 1/2. Constant chain 3ε (array) → 5ε (innovations) → 5√2ε (window P/2, via "≤ twice the mean on half the windows") → (5√2 + 2)ε with the two ε's from 𝒟 and the center comparison. Limits taken in the order of Table K6limits: k → ∞, then ε → 0, then u → ∞. Correct order.
+10. δ, E_k and truncation uniformity: (K5norm) bounds are absolute (normalized place weights), independent of n and B at fixed k; the adjoined multiquadratic totally real extension is linearly disjoint (every quadratic subfield is ramified at a prime unramified in the data field) and leaves heights unchanged. M1 ⇒ K1 after absorbing a fixed factor into α (possible because 1 + α < 2β₋ is strict). AC's own condition 1 + log k + h_b + A = o(δS) follows since S ≥ k^{β₋} > k^α.
+
+**Read, not recomputed**
+K2–K4 (geodesic interpolation, cloud transport, innovations, including the monotonicity behind "twice the mean" and λm₀ = O(√r) via λD ≍ η√r); K5.1–K5.3; the bridge inequality (AC Prop A.12) and the comparison rules of AC Thm A.1; cusp extraction (`thm:cuspextraction`); `thm:Mgeneration` beyond the shift lemma; `lem:Nreturns`; AC Thm H.1 itself.
+
+**Small points (not gaps)**
+- The 7/10 in β₋ > max(7/10, (1+α)/2) is used only qualitatively (AC §H puncture estimate needs e^{-S} small); the quantitative margin is 2β₋ − 1 − α.
+- M1 asks β₋ < β₊, K1 allows β₋ ≤ β₊. Harmless.
+- `lem:Mgraphs` checked on the point case: the Kummer system M_ζ(1) at a root of unity gives jumps −1 and 0 on the unit and Tate summand, and tensoring with Q(−1) gives +1. So every filtration on Q(0) at a point is generated, as Thm `thm:Mgeneration` requires when transversality is automatic.
+
+**Counterexample attempts (none succeeded)**
+- CM elliptic curve, 2 split: Norbit index bounded by v₂(N) ≤ 2 log₂H + O(1) = k^{o(1)}; rational lines cannot satisfy the density hypothesis. Conclusion trdeg = 2 = dim G matches Chudnovsky.
+- Artin motives, Q(0)⊕Q(1), Kummer at a root of unity and at α = 2 (reduces to Baker), 1-motives (matches Huber–Wüstholz).
+- Degenerate monodromy (Mumford-type fourfold, Hodge group smaller than Sp with End = Z): the theorem only claims trdeg ≥ dim G with G the closure of the 2-adic image, and G° ⊂ MT by Deligne's absolute Hodge result, so no conflict with Grothendieck's upper bound.
+- Small fields: replacing the base field changes G only by components, not dimension.
+
+**Honest limit.** This is one careful reader. The analytic core of K2–K4 and the bridge inequality in AC §A were followed, not rebuilt; if the release breaks, those are the places I have not personally closed.
