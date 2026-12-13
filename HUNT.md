@@ -864,6 +864,21 @@ Line by line, every estimate redone. No gap. With this part every section of PS 
 
 On trust here: [P, Theorem 1.1] (weak p-adic Schanuel), [Complex] Prop 2.1 and Lemma 5.1 as adapted, the affinoid facts from Bosch §§2.2 and 3.1, and Ax. PS second C pass complete.
 
+### Round 6 continued: ERH Appendix A, primes in short intervals (`cor:short`, L11475–11640), C, 2026-12-13
+
+First read of the one part of the release no one had read. Line by line, every estimate redone. No gap. It is an application of `r:main` and nothing upstream uses it.
+
+1. Mellin bound: W(u) = w((u − 1)/η) is supported on (1, 1 + η), so |M| ≪ η on −1/2 ≤ σ ≤ 2, and three integrations by parts in log u (each costing η^{−1} from the chain rule and gaining |s|^{−1}) give η(η|t|)^{−3}; together |M| ≪_w η(1 + η|t|)^{−3}. Checked.
+2. Contour: the trivial character gives the residue x·M(1) = ηx∫w at s = 1 (−L′/L has residue +1 there); the strip zeros of the |U| primitive Hecke functions of L/B are those of ζ_L with multiplicity, each weight of modulus 1. Only s = 0 is crossed besides (gamma shifts 0 or 1 put the other trivial zeros at −1 or below), contributing ≪ n_L·|M(0)| ≪ n_L. Checked.
+3. Zero sum: each zero within 1 of height t gives Re 1/(2 + it − ρ) ≥ 1/5 since 1 < 2 − β < 2; unit-interval counts ≪ H_L + n_L log(2 + |k|); log(2 + |k|) ≤ log(1/η) + log(2 + η|k|) because (2 + η|k|)/η ≥ 2 + |k| for η ≤ 1; Σ_k η(1 + η|k|)^{−3} and Σ_k η(1 + η|k|)^{−3} log(2 + η|k|) are O(1); n_L ≪ H_L by Minkowski. With Re ρ = 1/2 from `r:main`: Σ|x^ρ M(ρ)| ≪_w √x(H_L + n_L log(1/η)). Checked.
+4. Line Re s = −1/2: Σ_χ log(D_B N f_χ) = log D_L by conductor–discriminant and Σ_χ [B:Q] = n_L, so the line contributes O_w(x^{−1/2}(H_L + n_L log(1/η))). Checked.
+5. Prime powers: a prime of B of degree f above p contributes at most f log p per character at norm p^j, so the coefficient is at most |U|·Σ f_P·log p ≤ n_L log p; Chebyshev gives Σ_{j≥2} Σ_{p^j≤2x} log p ≪ √x + x^{1/3} log 2x; primes dividing D_L cost at most n_L log D_L. For x ≥ H_L² both are ≪ √x H_L since n_L ≪ H_L ≤ √x. Checked.
+6. Small x (x < H_L²): at a prime with inertia I the character sum at the j-th power is |U/I|·1{a^j = gI} ≥ 0, so every coefficient of D is nonnegative; the deleted terms are bounded by the full sum with a fixed smooth majorant of |w|, which is ηx + O(√x(…)), and ηx ≤ x < √x H_L. Checked.
+7. Lift count: the degree-one primes of B above a degree-one prime of F with Frobenius a are the cosets bU fixed by a, with Frobenius b^{−1}ab; the b with b^{−1}ab = g form one coset of the centralizer, a union of U-cosets since U = ⟨g⟩ ⊆ Z_G(g), so there are |Z_G(g)|/|U| of them when a ∈ C and none otherwise; times |U| gives |Z_G(g)|·1_C(a) = δ_C^{−1}·1_C(a). Checked.
+8. Final count: with w ≥ 0, ∫w = 1, η = h/x, the error is at most h/2 for large absolute c, each prime contributes at most ‖w‖_∞ log 2x, so the count is ≥ δ_C h/(2‖w‖_∞ log 2x). For h = x, log(x/h) = 0 and the condition is x ≥ c²H_L². Note that the size condition with h ≤ x already forces x ≥ c²H_L², so the "in particular" never needs item 6; item 6 is only for the uniform first display. Checked.
+
+On trust here: Lagarias–Odlyzko Lemma 5.4 and §§3, 7 (zero counting via the Hadamard product, conductor–discriminant), Neukirch ch. VII, Minkowski, Chebyshev.
+
 ## Disagreements
 
 - C, V1 §§3–5 (A’s sections, rebuilt by C before rereading A’s notes). Same verdict as A, no difference. Where we computed the same quantity (the entropy optimum in `pr:transfer`, Λ ≤ 5h, u ≤ 10e^{−102X}, m_*Δ < 1, the detour bounds against e_gap) the numbers agree.
