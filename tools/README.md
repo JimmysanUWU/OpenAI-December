@@ -1,0 +1,65 @@
+# tools: the test scripts behind the review
+
+All scripts are self-written, use only the Python standard library and numpy, and read nothing from the release except where noted (the two Lean scanners and `citeall.py` read the release's source text as data). Run each with `python3 -I tools/<name>.py`.
+
+**Full run, 2026-12-13 ~15:10 UTC (Claude):** every script below passes, except the two marked "long" (not rerun; their earlier results are in [nodes/B0-line-proof.md](../nodes/B0-line-proof.md) §11) and the two Lean scanners (which take a source root and module names as arguments; their results are in HUNT round 9 and [lean/AUDIT.md](../lean/AUDIT.md)). Lines that say False below are deliberate controls, which must fail.
+
+## abc, Vojta and the EffectiveABC Lean route
+
+| script | checks | result |
+|---|---|---|
+| `abc_rational_test.py` | abc §4: factorization, digit degrees, saving ledger | ALL PASS |
+| `witcount_test.py` | abc §3 `wit:count` constants | ALL PASS |
+| `witzero_test.py` | abc `wit:zero`: D^p = d/dY on W₂ over F_p, invariant derivation formula | ALL PASS |
+| `polar_test.py` | abc §5 polarization: sign matrices, commutator identity, Koszul freeness | ALL PASS |
+| `decoder_test.py` | abc §6: central translation, packet ratios, decoder budget | ALL PASS |
+| `vojta_tower.py` | Vojta App A (explicit tower threshold), every inequality | ALL PASS |
+| `derivbound.py`, `db_more.py` | Lean `Line.DerivativeBound`, exact, 16 cases up to p = 23, s = 4 | long; earlier: 0 failures, bound attained; controls with T > p fail |
+| `invderiv_random.py` | the same bound, random, s = 2 | 0 failures in 40 |
+| `invderiv_test.py` | shape test of the same bound | control (T > p) fails as it should |
+| `b0_assembly_constants.py` | fifteen scale inequalities of the one-target assembly | ALL PASS |
+
+## Trunk, ERH, Schanuel
+
+| script | checks | result |
+|---|---|---|
+| `erh_constants.py` | ERH E4 parameter table and bit identity (106 checks) | ALL PASS |
+| `monodromy_constants.py` | fixed line test, mean order bound, period orbit bound | ALL PASS |
+| `schanuel_finish.py` | Schanuel `sec:finish` and Prop mean | ALL PASS |
+
+## p-adic Schanuel (PS)
+
+| script | section | result |
+|---|---|---|
+| `ps_exponents.py` | §8 and the scale tables, 200,000 random draws | ALL PASS |
+| `ps_jet_count.py` | §4 `prop:contact-uniform` jet count, 7,584 cases | True |
+| `ps_endgame_check.py` | §5 endgame algebra | True |
+| `ps_approx_check.py` | §6 algebraic approximation, Kummer translations | True |
+| `ps_cloud_check.py` | §7 cloud calculus | True |
+| `ps_frames_check.py` | §9 `lem:frames-coeff`, 102 series | True; unstructured control exceeds the bound |
+| `ps_digit_check.py` | §10 Lemma `digit:finite`, the construction run | True |
+| `ps_arc_check.py` | §11 arc: digit expansion, jets, 1/P bound | True |
+| `ps_clocks_check.py` | §11 `clocks:coding`, single-prime step | True |
+| `ps_radix_check.py` | Appendix radix (base five at p = 2) | True |
+| `ps_transverse_check.py` | Appendix radix, transversality on finite bands | True |
+| `ps_scales_check.py` | Appendix scales, 499 values of γ at the box corners | True |
+
+## Effective Zilber–Pink (ZP)
+
+| script | checks | result |
+|---|---|---|
+| `zp_exponents.py` | rank argument exponents, order of choices | ALL PASS |
+| `zp_count_check.py` | `lem:count` bookkeeping | 0 failures |
+| `zp_jet_check.py` | §J3 arithmetic | True |
+| `zp_clifford_check.py` | `lem:jet-clifford` Koszul/Clifford identity | True; control fails as it should |
+| `zp_g_checks.py` | §G finite algebra | True |
+| `zp_orbit_snf.py` | the two counting facts behind `prop:orbit`, 300 tests | 0 failures |
+| `zp_poisson.py` | two-variable Poisson step, 400 trials | 0 failures |
+| `zp_sylvester.py` | Sylvester-row estimate in `lem:packet-obstruction`, 540 trials | all below the bound |
+
+## Release-wide scanners
+
+| script | does | result |
+|---|---|---|
+| `citeall.py` | resolves all 131 numbered cross-paper citations against the cited PDFs | 2 flags, both false positives checked by hand (an equation number and a § sign) |
+| `leanclosure.py`, `union_scan.py` | import closure of a Lean target and a scan for kernel escapes | args needed; results in HUNT round 9 and lean/AUDIT.md |
