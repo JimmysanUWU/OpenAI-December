@@ -189,6 +189,12 @@ E needs p beyond a tower-type threshold in (σ, s, T). The route uses Propositio
 | 5 | 3 | 1 | 2 | 12 | 0 | 0 |
 | 7 | 3 | 1 | 3 | 6 | 0 | 0 |
 | 5 | 3 | 2 | 2 | 5 | 0 | 24 |
+| 23 | 2 | 2 | 11 | 8 | 0 | 0 |
+| 11 | 3 | 1 | 5 | 6 | 0 | 0 |
+| 7 | 3 | 2 | 3 | 4 | 0 | 0 |
+| 3 | 4 | 1 | 1 | 6 | 0 | 15 |
+
+The last four rows are the larger round 9 runs (`tools/db_more.py`, the same test with the case list on the command line), including the largest Witt length (s = 4) and the largest two-variable prime (p = 23) the machine could reach in about an hour each.
 
 Slack is v(∂^m f) + Pt at the best m. A slack of 0 means the bound is attained, so it is sharp. **Controls:** the same code finds failures as soon as T > p:
 - p = 3, s = 2, T = 7: 4 of 20 fail;

@@ -1,5 +1,5 @@
-import sys,random
-sys.path.insert(0,'/home/user/scripts')
+import sys,random,os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # derivbound.py sits beside this file
 from derivbound import run
 rng=random.Random(int(sys.argv[1]))
 for spec in sys.argv[2:]:
