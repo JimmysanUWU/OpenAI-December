@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on abc §§5–6 (polarization and robust decoding), key lemmas tested by computer](#round-9-adversarial-pass-on-abc-56-polarization-and-robust-decoding-key-lemmas-tested-by-computer-c-2026-12-13)
 - [Round 9: adversarial pass on Vojta Appendix A (`thm:tower`, explicit tow₆ abc bound), every inequality recomputed](#round-9-adversarial-pass-on-vojta-appendix-a-thmtower-explicit-tow₆-abc-bound-every-inequality-recomputed-c-2026-12-13)
 - [Round 9: literature cross-check of every flagship claim](#round-9-literature-cross-check-of-every-flagship-claim-c-2026-12-13)
 - [Round 9: third rebuild of Schanuel's final contradiction (`sec:finish`, Prop `mean`), with the constants computed](#round-9-third-rebuild-of-schanuels-final-contradiction-secfinish-prop-mean-with-the-constants-computed-c-2026-12-13)
@@ -1122,6 +1123,22 @@ Full note: [LITERATURE.md](LITERATURE.md). For each flagship claim I listed the 
 **Proves-too-much test.** The only place the hypothesis c₀ > rad^(1+η) enters is the gain 1/N; with η → 0 the threshold tow₆(10¹⁵N) grows, and nothing in App A survives N = ∞. Triples just below the cutoff (rad^(1+η) ≥ c₀) leave no gain, so the argument does not rule them out. Correct shape.
 
 **Verdict.** No gap. Every explicit inequality in App A holds, most with enormous room; the only tight one is the gain margin, which holds exactly. Still one reader for App A (C, now twice).
+
+## Round 9: adversarial pass on abc §§5–6 (polarization and robust decoding), key lemmas tested by computer, C, 2026-12-13
+
+**Why this part.** PROOF_MAP rates abc §§2–8 (Witt interface, probes, packets) as one reader (C). These sections turn the certificate G into channel identities that survive arbitrary errors in a small fraction of channels. I re-derived the proofs of `polar:lemma`, `polar:signs`, `polar:dual`, `polar:linear`, `decoder:normal`, `decoder:packets` and `decoder:robust` (abc L1863–2640) without my round 6 notes, and tested every finite statement by computer (`tools/polar_test.py`, `tools/decoder_test.py`, both ALL PASS).
+
+**Sign matrices (`polar:signs`).** Built the BCH matrices over F₄, F₈, F₁₆ (rows (u, w) ∈ F_Q², entry (−1)^Tr(ux + wx³), columns any f ≤ Q distinct elements including 0). Checked: AᵀA = nI exactly; every product of four distinct columns has mean zero; Σ(a_i v)⁴ = n(3‖v‖⁴ − 2Σv_j⁴) ≤ 3n‖v‖⁴ for random v. The char-2 identity behind it (cubes sum to (x₁+x₂)(x₁+x₃)(x₂+x₃) when the four sum to zero) is what makes four-column products vanish.
+
+**Extension and translation.** σ_d(X + Z𝟏) = Σ C(d,k)σ_k(X)Z^(d−k) checked exactly for random rational inputs, n ≤ 6. The deletion bound (`polar:deletion`) is one Cauchy–Schwarz step from the fourth moment.
+
+**Freeness (`polar:linear`), the heart of §5.** I re-derived the Laplacian identity ∂∂* + ∂*∂ = ΣE_jE_j* + Σ[E_l*, E_j]ι_l*ι_j from ι_jι_l* + ι_l*ι_j = δ_jl, and [x*, x] = q − 1 − 2d on x^d (checked for all q < 8, d < q, including d = q − 1). The lower bound (q−1)(1−√(3c)) − 2q√(3c) ≥ (q−1)(1−5√(3c)) holds iff q ≥ 2; positivity needs c < 1/75, and c = 10⁻⁴ is safe. Then tested the mechanism itself: for the BCH matrix with n = 16, q = 2 and f = 2, 3, 4 I computed (exact enumeration) the last degree where every commutator matrix Σ(q−1−2d_i)a_iᵀa_i is positive definite, and (by rank computation) the last degree where (1−z)^f H_S = H_{S/(E)} holds. Results: f = 2: positive through 3, free through 4; f = 3: positive through 2, free through 4; f = 4: positive through 1, free through 3. Freeness always reaches at least as far as positivity, as the Koszul–Hodge argument predicts, and it fails soon after (f = 4 fails at degree 4: 240 vs 237), so the statement is not vacuous.
+
+**Specializations.** The two t-deformations (removing Witt carries with Y_j = t^(jp^j)X_j, then linearizing the pushforward by scaling generators) keep the graded spaces fixed and only need freeness at t = 0 by semicontinuity of the finitely many determinants; the descent from an algebraic closure is a standard Nakayama count. The channel quotient bookkeeping (lower digits contribute P − p^j, top digit (q−1)P, so all s slots fit in sqP; at most cn rows lost in range D) is right.
+
+**Decoding (`decoder:normal`, `decoder:packets`, `decoder:robust`).** Checked: the s = 2 commutator (1+xE₁₂)(1+yE₂₃)(1−xE₁₂)(1−yE₂₃) = 1 + xyE₁₃ on 500 integer pairs; W₀ = Σ_w w(s+1−w) = C(s+2,3) for s < 30; Carnot room (s² + sa) ≤ L₀ = 4s²; the cube-counting bounds for weighted monomials by brute force (200 random weight vectors), which give the two ratios in `decoder:counts`; and the decoder's weight budget ((n−|J|)a + |J|L₀)q < ρT together with C_*T ≤ cnq for 2000 random parameter sets obeying `decoder:params`. The unitriangularity argument for packet dimension and the "one perturbed factor kills the projected product" remark are correct.
+
+**Verdict.** No gap. One reader still (C, now twice for §§5–6).
 
 ## Disagreements
 
