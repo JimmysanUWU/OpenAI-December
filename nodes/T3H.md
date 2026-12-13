@@ -1,0 +1,23 @@
+# T3H. Second reading of arithmetic transport (AC §H), C
+
+- **Paper** — AC §H2–H5: recentering (Lemma H.2), quadratic tails (Lemma H.3), tangent entropy bound (Lemma H.4, (H3)), linear digit readings (Cor H.5), swap inequality (Lemma H.6, (H4)), rectangle readout (H5), ideal lower bounds (Prop H.7), Cauchy transport frames and accuracy (Lemma H.8), leakage (Lemma H.9, (H6)–(H7)), realization (§H4c), the determinant-one loop operator (§H4d), Lemma G.10 and Prop H.10. §H6–H10 not yet second-read here.
+- **Tag** — NEW
+- **Owner** — C (second reader of [T3](T3.md), whose owner is A; this node does not change T3's status).
+- **Status** — **checked:C** for §H2–H5, conditional on §§B–G ([T3B](T3B.md)–[T3G](T3G.md)) and the cited external results (asymptotic equipartition, finite étale descent, Riemann existence, Cauchy estimates).
+
+## Check log
+
+2026-12-13 C. §H2–H5 read (extract lines 9362–10185), TeX checked where the extract was unclear.
+
+1. **Lemma H.2 (recentering).** b⁺(X) ≥ 0 from 2b⁺(X) = b⁺(X) + b⁺(X′ − X) ≥ b⁺(X) + b⁺(X′) = b⁺(X) (entropy subadditivity, X′ at its reference), hence b⁻(z) ≤ 0 on the parallel set; the contraction Φ cannot raise the negative Busemann value and the explicit path through the lower cap gives value zero, so b⁻(z) = 0. Then d(x₁, x₂) = d(Φz₁,ₛ, Φz₂,ₛ) ≤ d(z₁,ₛ, z₂,ₛ) ≤ d(x₁, x₂) gives isometry. Spectator elimination by the two shears and the signed swap; step recentering with one carry per coordinate gives O(1). Agrees with A's log in T3. Correct.
+2. **Lemma H.3 (quadratic tails).** Apartment midpoint: ((0, 2b), (0, 2b)) and ((2a, 0), (0, 2a)) average to ((a, b), (0, b + a)); Walsh transform then a second midpoint replaces the spectator by Q(b + a/2). Correct.
+3. **Lemma H.4 (tangent entropy bound), recomputed.** Binning: E Σⱼ|Zⱼ − Σpᵢ/M| ≤ (M Σpᵢ²)^{1/2} (TeX line 14364; the extract's layout is ambiguous), which tends to zero when (log M)/L* < H(S | S′) − ε. Four-point pairing of AA′ and CC′ with nested pairs d(A, C)² = |A|² − |C|² and independent pairs d(A, C′)² = |A|² + |C′|² gives exactly |C|² + |C′|² = d(C, C′)²; the B5 four-point bound then gives d(A, A′) ≥ d(C, C′). Correct.
+4. **Cor H.5 (linear digit readings), recomputed.** (aᵤ + i, bᵤ − i) ∈ 2A × 2B′ determines (u, i), so |A ∩ B′||U| ≤ |2A||2B′|; joint fibers lie in translates of A ∩ B′, so I(S; S′) ≤ log(|Γ||A ∩ B′|/(|C||D|)) ≤ H(K) + O(1). CAT(0) diagonal inequality on K, (S, K), (S, S′, K), (S′, K) with nested sides gives r·d² ≤ H(S, S′, K) − H(K) ≤ H(S | S′) + H(S′ | S) + O(1). Correct.
+5. **Lemma H.6 (swap inequality), recomputed.** Quadrilateral b, E_ext, P, UE_ext has sides a, D, D, a and diagonals² a² + D² and ≥ 2a²; the CAT(0) inequality a² + D² + 2a² ≤ 2a² + 2D² gives D ≥ a. Tail splitting F_{P,UE}(s) ≤ F_{P,b}((1 − ε)s) + F_{b,UE}(εs) handles P without a second-moment bound. Correct.
+6. **(H5) rectangle readout, recomputed.** Busemann value at UE_ext: −a/2 at the common midpoint, convexity gives ≥ 0, the 1-Lipschitz bound from P gives ≤ 0, so the unit flow sends UE_ext to P at time a. Upper bound: (a + √((H − 1)²a² + u))² ≤ H²a² + u + u/(H − 1) using 2a√((H − 1)²a² + u) ≤ 2(H − 1)a² + u/(H − 1). Choice H = J³, J → ∞ removes both error terms. Correct.
+7. **Prop H.7 (ideal lower bounds).** Smith normal form: bounded nonzero integral determinant gives bounded kernel, so conditional entropy ≥ nats read − O(1); dim(V_e ∩ U⁻¹V_e) = dim(UV_e ∩ V_e) for the inverse; hot-baseline dual by missing lower digits. Correct.
+8. **Lemma H.8 and Lemma H.9.** Cauchy estimates give e^{CD}·2^{−C₁D} tail, so large C₁ gives e^{−cD} accuracy. Leak (H7) normalized by R = k√r with λD ≍ η√r: ε′kr/(λDR) = ε′/η and CkλD/R = Cη, so η → 0 slowly makes it vanish; an energy excess u adds O(u/(ηkr)). Frame F* by descent to a free module over a PID. Correct.
+9. **§H4d (determinant-one loop operator), recomputed.** [[1, A], [0, 1]]·[[1, 0], [−B′, 1]]·[[1, A], [0, 1]]·[[0, −1], [1, 0]] = [[2A − AB′A, AB′ − 1], [1 − B′A, B′]], determinant one, and equal to diag(A, B′) when B′ = A⁻¹. Equal normalized log volumes turn the one-directional leak bound into a two-sided gap bound. Correct.
+10. **Lemma G.10 and Prop H.10.** Lemma G.10 logged in [T3G](T3G.md) item 13 (level-four facts recomputed, non-circular). Prop H.10: two baselines give d(y, b_m)² ≥ d(x, b_e)² each, the right sides sum to the full length (B6 template geometry), the left sides are bounded by size and complement (D8), so all are equalities. Near a puncture: |u(t)| ≥ |t| − C₀²|t|²/(1 − C₀|t|) ≥ ½e^{−S}, and Cauchy–Schwarz in log radius bounds the squared change of circular means by π⁻¹log(a/ρ₀)·energy = O(k)·o(kr) = o(R²). Correct.
+
+**Verdict.** checked:C for §H2–H5. No gap. Agrees with A's reading in [T3](T3.md).
