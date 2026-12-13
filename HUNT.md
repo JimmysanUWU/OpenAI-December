@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 8: does ERH prove more than RH allows? Plus two known-case checks on the fixed line test](#round-8-does-erh-prove-more-than-rh-allows-plus-two-known-case-checks-on-the-fixed-line-test-c-2026-12-13)
 - [Round 8: new-angle attacks on the four one-reader parts (literature match, known cases, sharpness)](#round-8-new-angle-attacks-on-the-four-one-reader-parts-literature-match-known-cases-sharpness-c-2026-12-13)
 - [Round 8: how the EffectiveABC Lean route beats the paper threshold (B0)](#round-8-how-the-effectiveabc-lean-route-beats-the-paper-threshold-b0-c-2026-12-13)
 - [Round 7: adversarial pass on p-adic Schanuel (the part of A’s queue A did not reach), plus a release-wide citation check](#round-7-adversarial-pass-on-p-adic-schanuel-the-part-of-as-queue-a-did-not-reach-plus-a-release-wide-citation-check-c-2026-12-13)
@@ -1013,6 +1014,18 @@ These are not rereads. Each test asks whether the claim matches what the cited s
 **Verdict.** No gap. Two interpretation points:
 1. ZP's "recursive" means an algorithm exists, possibly depending on finitely many unknown true integers.
 2. The strong Leopoldt wording was not compared with Calegari–Mazur's source.
+
+### Round 8: does ERH prove more than RH allows? Plus two known-case checks on the fixed line test, C, 2026-12-13
+
+- **Primes in short intervals cannot beat RH.** If an ERH proof's corollary were stronger than what GRH implies, something would be wrong. ERH `cor:short` (L11475–11640) gives a smoothed Chebotarev count with error O(√x(log 2D_L + n_L log(1/η))). I rederived the expected size from the zeros, assuming GRH.
+  - A zero at height γ contributes about √x·η·|ŵ(ηγ)|.
+  - Summing over N(T) ≈ (T/π)(log D_L + n_L log T) zeros up to T ≈ 1/η gives exactly √x(log D_L + n_L log(1/η)).
+  - The interval form needs h ≳ √x(H_L + n_L log(x/h)). For L = Q that is h ≍ √x log x, the classical RH range.
+  - So the corollary is what GRH implies, no more.
+- **Euler product use.** Functions with a functional equation but no Euler product (Davenport–Heilbronn, Epstein zeta of a non-principal class) do have off-line zeros. The proof must therefore fail for them. It does, at E1: the explicit formula there turns the zero into a prime excess, which needs von Mangoldt weights and Chebotarev. This confirms the hypothesis enters where it must.
+- **Aperture constant.** Δ = ½(3/√10 − 2/√5) = 0.02713 > 0, as used in E4.
+- **Fixed line test and CM.** For a CM elliptic curve, the Q̄-relation ω₂ = τω₁ must be invariant under the 2-adic image, a Cartan torus, or the orbit bound would fail. It is invariant. The period functional γ ↦ ∫_γ ω is K-linear through one embedding, so it lies in an eigenline of the torus, and the torus preserves that eigenline. A rational row e with e·(ω₁, ω₂) = 0 would force ω₂/ω₁ ∈ Q, which cannot happen since τ ∉ R. So the fixed line test is vacuous here, as it should be.
+- **Verdict.** No gap. Nothing in these tests proves more than is known to be true.
 
 ## Disagreements
 
