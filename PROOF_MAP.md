@@ -64,7 +64,7 @@ Lean interface (`lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Comparison/Crit
 | E4 | Geometric construction: some admissible family has gain ≥ (Δ log q/100)·√(log m), for every choice of H, J, with no prime input | `r:construction`; §§ reads, pressure `r:bose`, masks `r:masks`, probes, Frobenius, transfer | `Comparison.gainLowerBound` (`GainLowerBound`) | NEW | A | unchecked |
 | E5 | Digit primes exist for every K and every bound | — | `Primes.Digit.hasDigitPrimes` | ROUTINE? | C | unchecked |
 | E6 | Assembly: E1+E5+E3+E4 ⇒ CriticalLine ⇒ FC statements (uniqueness of continuation; GRH via cyclotomic Artin) | §2.? "Proof of the main theorem from the two bounds" | `critical_line_of_comparison`, `FormalConjectures.lean` | ROUTINE | C | **read:C** (logic correct as written; Lean side: statements read and closures scanned, not built) |
-| E7 | Stepanov/Bombieri analogy: is the "multiplicity" really obtained? Watch for a hidden circularity between the choice of H (before the field) and the excess | §§ r:curve, r:outline-prices, r:outline-adelic | — | NEW | C+A | unchecked |
+| E7 | Stepanov/Bombieri analogy: is the "multiplicity" really obtained? Watch for a hidden circularity between the choice of H (before the field) and the excess | §§ r:curve, r:outline-prices, r:outline-adelic | — | NEW | C+A | **partly settled:C**: Thms 5.5 and 5.6 are both stated for every H from Thm 4.2 and every J from Lemma 4.3, so no circularity at the level of statements; still to confirm that the proofs use only the §4.2 rules for H and J (tracked as E2 point (c)) |
 
 ## 4. Node table: Monodromy and Schanuel (rank 3)
 
