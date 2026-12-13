@@ -125,3 +125,22 @@ K2–K4 (geodesic interpolation, cloud transport, innovations, including the mon
 - Small fields: replacing the base field changes G only by components, not dimension.
 
 **Honest limit.** This is one careful reader. The analytic core of K2–K4 and the bridge inequality in AC §A were followed, not rebuilt; if the release breaks, those are the places I have not personally closed.
+
+### Deep pass, round 2 (rebuilding what round 1 only read), C, 2026-12-13
+
+**Monodromy §§K2–K5.3, now redone.** No gap.
+- K2.4 reading bounds: lower bound is Busemann Lipschitz plus AM–GM; upper bound is convexity of g(t) = d(x,γ(t))² − t²L in CAT(0), with g(t)/2t → h_x. Residue length via ℓ(x_{V/U}) = ℓ(x_{X/U}) − ℓ(x_{X/V}).
+- `lem:K2split`: d(x,y)² ≤ 2∫₀^h (h−s)L ds = h²L, then d(F_hx,y)² ≤ h²L + h²L − 2h²L = 0 (Euclidean identity, CAT(0) inequality). Averaging error d/√M.
+- `lem:K2law`: one borrow per cyclic coordinate (kernel correction Σ n_j u_j over borrowed j), conditional entropy ≤ m log 2, discrepancy 2U_*√(m log 2/r) → 0 with m bounded.
+- `prop:K2prepare`: interpolation error (h/A)d(x,c₀) by convexity and contraction; cooling error (h/A)d(x_Q,c₀).
+- K3.1 frames: checked FF' = 1 from the diagonal idempotent of B₀⊗B₀ ≅ ∏_Γ B₀ and equivariance by reindexing; the e₀ patch is fine because e₀ is central. Loop formula (K3loop) multiplies out to diag(A₊, A₊⁻¹) in the ideal case. Taylor tail 2C e^{C₂D} 2^{−C₁D}.
+- K3.2 heights (the uniform-in-E_k input to K5): log e ≤ log|GL_d(Z/2^b)| = O(b) = O(log k); finite-place radius loss |4|_v^{log₂|Γ₂|} sums by the product formula to O(log k); binomial at p | e bounded by 2l log|e|_v^{-1} via ν_p(l!) ≤ l/(p−1), summing to O(l(1+log k)); archimedean binomial O(|j|+l). All weights normalized, so no dependence on [E_k:Q]. This also closes λm₀ = O(√r): m = O(D) + O_k(1), λD ≍ η√r, λ·O_k(1) → 0 in B.
+- K3.3 continuity: leak bound (λ/2)log(1 + e^{4M/λ}u²) ≤ (2M + λ log u)₊ + (λ/2)log 2; remainder λD(C_k + γ log q), choice uniform in n since λD ≍ η√r.
+- K3.4 tail chain: F_{0p}(u) ≤ Σ F_j(u/p) integrates to T_b ≤ pΣT_{b/p}; swap displacement √2 d(x,c).
+- K3.5 calibration: D₀² = J²L₋ + (J+T)²L₊ = a²; leak O(ε'kr/(RλD) + kλD/R) = O(ε'/η + η).
+- K3.6 recovery: expanded the two CAT(0) inequalities with t = 1/Z, d(o,B') = Za, d(P,B')² = D₀² + (Z−1)²a²; the (Z−1)² terms cancel exactly, giving t²a² + (1−t)(2a² − d_*²). Exit probability h = log(c'/c)/(Ck + log c').
+- K4 window lemma: monotonicity via submodularity (larger start gains less), so F_{I_p,D} increases and F_{D,I_p} decreases in p; factor max{P/(P−p), P/(p+1)} = 2 at p = P/2. This closes the "twice the mean" step in K6.
+- K4.3: failing-window fraction f ≤ 4LR/(λN u_min) + 1/P = O(L/H) + o(1) (u₁ ≈ S/5, needs S = o(k), true since β₊ < 1); b₂ = O(θC'), b₁ → 0; B_z changes volume by exactly b_aR/2; sum of gaps = v(X₁) + v(X₂) − 2v(X₁∧X₂) by modularity; second moment ≤ (4L+b)(b+8Lf). All uniform in n.
+- K5.1–5.3: midpoint temperatures average correctly, geodesic mesh formula attains uξ at x = ξ, second-moment identity E X² = L² − 2L C(−L) + 2∫C checked; Fourier conjugation needs only μ_e, not μ_N.
+
+Still taken on trust inside K: the AC results these cite (B.4–B.13, C.2–C.29, D.6, D.12, G.12, H.3, H.6, H.9, H.13, H.14). Next: AC §A bridge inequality, cusp extraction, generation proof, AC H.1 and `lem:Nreturns`.
