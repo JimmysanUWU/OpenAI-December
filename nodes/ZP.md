@@ -1,9 +1,9 @@
 # ZP: Effective Zilber–Pink for mixed Shimura varieties
 
 - **Paper / location:** Effective Zilber–Pink preprint (openai/math, `build/main.tex`, 13307 lines), `thm:main`, `thm:list`.
-- **Lean counterpart:** `ComparatorChallenges/EffectiveZilberPink.lean` (to check).
+- **Lean counterpart:** `ComparatorChallenges/EffectiveZilberPink.lean` (statements `computable_degree_bound`, `computable_optimal_listing`; judged faithful, see below).
 - **Tag:** NEW
-- **Owner:** C. **Status:** **in progress:C**. First pass under way.
+- **Owner:** C. **Status:** **checked:C** (single-reader first pass of the whole paper, §§1–listing, no gap; needs an independent second pass).
 
 ## Exact statement
 - `thm:main`: S complex mixed Shimura variety with a fixed locally closed projective embedding. There is a recursive F_S such that for every irreducible locally closed complex Y ⊆ S with deg Y ≤ d, Σ_{Z∈Opt(Y)} deg Z ≤ F_S(d). (Opt = Habegger–Pila optimal subvarieties; defect δ = dim S_Z − dim Z; degrees of projective closures.)
@@ -15,3 +15,85 @@
 - Pink's definitions; Habegger–Pila Def 2.5; Barroero–Dill Prop 8.2 (optimal ⇒ weakly optimal).
 
 ## Check log
+
+Single-reader first pass (Claude). Deep reliance on T02 (adelic comparison, §§A–H) and T03 (monodromy, §§2–14) is taken as cited, consistent with the earlier checks of those papers. Items marked "checked" were recomputed by hand.
+
+### §§2–5 Special closures, reduction, counting, presentations
+- Lemmas center, subdatum, closed; Lemma gain (eq:gain) monotone, checked; Lemma shimura-level (Opt correspondence under change of level) checked; Prop flags.
+- Lemma common checked in full: T maximal with δ(T) ≤ δ(P) is optimal; fiber dimension; two uses of gain give a(T) − a(P) ≥ m + dim T − dim T_0 − dim P ≥ 1 + dim T − dim P, contradicting eq:upper.
+- Proof of thm:reduction: h = C(n+d, n), t = h², m = t+1, separation argument, checked.
+- Lemma count: A = 2^{Q+2QH}, L = C(N+M, N)^{N+1}, J = Q²(2A+1)^{Q+1}, σ ≤ (N+1)M²(1+J)^L, checked.
+- §5: c = g·C(n'+s, n'); F_S(d) = d in dimension one, checked.
+
+### §§6–7 Canonical periods, finite-precision comparison
+- Bounded tensor detection; Lemma orbit (ker Σ Ad^j = im(1 − Ad)); Lemma level (1 + 4Z̄_2 torsion free).
+- Truncated algebra Q[Λ]/J³ ≅ U(w)/I³ via exp X ↦ 1 + X + X²/2: multiplicativity and PBW injectivity checked. Beilinson paths realization; suspension u_i v_i = f_i.
+- Settings U, R; Lemma proof-search (compactness and reflection) checked; low data, low calculus, exact low loci, gap lemma checked; thm:period stated; Lemma period-rank.
+
+### §§8–9 Individual bounds, outline
+- Lemma sample: excluded set |f| < τ, |∂f| > τ^{1/8} has measure ≤ 8τ^{5/8}, checked.
+- Prop one checked in full: upper bound dim π(T) ≤ dim Y + d_Z via the orbit closure; lower bound from dF(ξ) − η = Ω(v)·F (rederived) gives d_Y + s ≤ dim Y + d_Z, so Y = Z.
+- Mean-order bound μ ≥ n − C(n+h−1, h)/C(d_0+h, h) (hockey stick), checked. Parameter table: H ≤ δk^{1−20λ}; total O(δk^{1−18λ}) ≤ (δ/2)k^{1−8λ}; β_* ∈ (1−2λ, 1−λ) gives 2β_* > 1+α = 2−8λ and η ≥ λ; all checked.
+
+### §G Generating transverse filtrations
+- Smooth source, log-lattice lemma, Lemma regularized, Kummer system X_u.
+- thm:tangent (Beilinson–Bernstein unipotent blocks, H_∞(−r−1) ≅ Q(E)_sym); Lemma principal (G_m and (P¹×P¹)∖Δ copy counts, blowup residue twists) checked.
+- thm:seed (Radon transform, checkpoint, bridge with differences r_i − r_1); Prop seed-weights.
+- Lemma detection: antipodal degree −1 for n even; [A,[A,D]] = −2ACA and the C = 0 argument checked.
+- thm:generation, Lemma seed-operators (binomial commutator expansion), Lemma forcing, Lemma first-rate (CKS SL2), Lemma cusp, Lemma pgmetric, Lemma generationspread.
+
+### §F Measurement
+- Wire calculus; Prop flag-rules; eq:PGsize = (2/N)(bn + η(h(F) − h(G))) checked via log covol = r h(G) + O(N); unit test 2b + 2η; thm:availability with I ⊂ (max{7/10, (1+α)/2}, 1).
+
+### §L Active length
+- Register spaces and grid (uses T02 §§B–H); Lemma grid-uniform: rank-two transport leakage O(ε'/ξ + ξ) = o(1) with λD ≍ ξ√r, checked; fourth-moment chain bound (m³ factor) and midpoint argument read.
+- Lemma split: modular-lattice identities |A ∨ sx| = |x| − |x ∧ K_s|, the chain |x| = |A∨tx| + |x_d| ≤ |x_a| + |x_d| ≤ |x|, checked.
+- thm:activity: edge increments equal via sweep comparison; lower bound η ≥ 1 − β_*. Checked: the exact identity {sv} − {s⌊v⌋} = s{v} (uses {s⌊v⌋} ≤ 1 − s for s = 2^{−h}); amplification w = Mμ log q/(ks) gives exp(kzw) = q^{Jμ} with |w| bounded on |q−1| ≤ s/(4MB_1); harmonic barrier 2log(2|q−1|/b) − log|q| positive on the disk boundary, with unit-circle cost O(MB_1 log(4/b)/k) = O(k^{c+δ+β_*−1+o(1)}) = o(1); entropy step h(J_1) ≤ h(J_1+V).
+- Cor fullactivity; Lemma common-frame (g∗x = A ∨ s^m g x is an action); Lemma flag-stability; eq:pad-flag-length = (2/N)(ηh(F) + (1−η)h(G)).
+- Lemma band-resolution; Lemma marker-count: H(P_2) ≤ log(|E|/V_0) + O(d) from the cell-size bounds, checked; residues with nonorthogonal splitting (swap display) read.
+- Lemma seed-profile: two-hole energy, swap inequality, final transfer O(k)·o(1/k) = o(1), checked. Prop seed-extraction.
+- Lemma disk: derivative bound k^{O(1)}e^{−S/2+o(S)} = o(1); signed Gram–Schmidt; meet-of-constant-size claim.
+- thm:specialization stated; deduction of availability: depth Markov bound gives packet loss O(k^{α−γ}), dormant move e^{−S+O(k^γ)} ≤ t^{1/2}, checked.
+
+### §T Arithmetic transport
+- Units R = k√ρ, λ = (nB)^{−1/2}; tail integrals and triangle inequality; template tails.
+- eq:quotient-reading: lower bound from the Busemann function and 2u√L_Q d ≤ d² + u²L_Q, checked; separation estimate d(x,y)² ≤ 2∫_0^T (T−h)L_Q dh = T²L_Q, checked; borrow bound 2U_*√(m log 2/ρ) = o(1).
+- Lemma square-frame (Lindel–Popescu Bass–Quillen; Dedekind base) read. Loop transport U_c has determinant one; U = M^{−1}U_cM.
+- Prop gate-height: |GL_d(Z/2^ν)| = 2^{d²(ν−1)}|GL_d(F_2)|; Gauss-line reduction for two variables; convolution weight sum (1−e^{−1})^{−1}(1−e^{−1/e})^{−1}; binomial loss 2l log|e|_v^{−1} via ord_p(l!) ≤ l/(p−1); checked.
+- Lemma gate-continuity: rank bound eq:transport-rank; leak of rank-fraction perturbation.
+- §T4 square: a² = J²L_− + (J+T)²L_+ from the profile, checked; leak O(ε'/η + η), checked; recovery: the two convexity inequalities give d(P,X)² ≤ D_0² + (1−t)²a² − (1−t)d(v,E)² ≤ t²a² (the (Z−1)² terms cancel), recomputed.
+- §T5 windows: middle-window bound; ½d_test² = E X² = a² − 2aC_X(−a) + 2∫_{−a}^{a}C_X, checked; mesh clipping max_x min(ux, ξ−(1−u)x) = uξ, checked; Lemma windowcomparison constant (4√2+2)ε, checked.
+- Prop windowconcentration: Poisson factor ((e−1)/(e+1))² from the minimum of the Poisson kernel at radius ratio e^{−1}, checked; mean error O(1/(δk) + H/(δS)) = O(k^α/S) using H ≥ 1 ⇒ δ ≥ k^{−α}; Markov at tolerance τ/P gives O(k^{1+α}/(τS²)) = o(1) since 2β_− > 1+α, checked.
+- §T6 simultaneous selection (saturation, success bits along replicas) read.
+
+### §B Conjugates on prescribed sheets
+- Lemma fine-packet, r = 0 case: needs ε < κ(1−ε), checked.
+- Lemma packet-obstruction: resultant descent; first q_0 = ⌊L/(8rH)⌋ Sylvester rows have entries ≤ e^{−L/2}; q_0L ≫ L²/H ≥ m²k^{1−o(1)} beats Liouville since κ > g; checked.
+- Concentration via Ikoma's criterion; packet bound ek^{1−ε}δ_S > (1/8)k^{ξ'−ε}(M + u^{ξ'}) ≥ h(A) + u^ε, checked.
+- Lemma coarse-return: I_{P_0+[2]}(P_0) = ½Σ_{j≤r}H_j + 2r, using −(j/2)∫_0^1 log t (1−t)^{j−1}dt = H_j/2, checked.
+- Cor fine-return; transport prescription (§B-transport).
+
+### §M Arithmetic orbits
+- Prop orbit and Lemma orbit-density (marker test inside D, hot/cold contradiction at gR): Smith normal form count mc + Σ min(l_i, m) ≤ nj + m dim D, checked.
+- thm:qualMT: squaring step (g²−1)v = 2(1+2C)(g−1)v for g = 1+4C, checked; Hodge-line argument via gauge length k^{m/2} and Frobenius weight.
+- Prop small-tensors; thm:low-comparison: transcendental case separation exp(−N⁴) vs Liouville exp(−O(N³)), checked; size difference 2η_+ between sheets ±z (row value 2z at −z), checked.
+- Prop extension: no logarithmic poles (nilpotent residue), deg Z = m^{dim X} deg X̄, Bézout order Δ².
+
+### §J Rank of period comparison
+- Parameter checks: 21λ < ε gives h(b) ≤ k^{1−20λ}δ; κλ < ε gives k^λ ≤ u^ε; α = 1−8λ; 1−2λ > max(7/10, 1−4λ) since 30λ < 1; checked.
+- eq:J-rank codimension bound; J3 chain: lower bound eq:J-lower (index term enters with + sign), upper eq:J-upper, giving λh(F_Q) + log I/log k ≤ 4Cd_0q, recomputed; final contradiction with C(Ad_0+h−1, h)/C(d_0+h, h) ≤ A^h, checked.
+- Lemma integer-cuts; Lemma jet-adaptation; Kummer power test: |log|μ(T(b))|| ≪ k^{g/κ+λ+o(1)} is controlled since g/κ + λ < 1 − 3λ, checked.
+- Lemma jet-clifford: R·DLD^{−1} + DLD^{−1}·R = P_l·I from R_iL_{i'} + L_{i'}R_i = δ_{ii'}, with DL_iD^{−1} = μ_iL_i; checked. N = 2^r with r = k^{o(1)}; distinct diagonal entries k^{o(1)}.
+- Proof of Lemma circuit: call heights O(k^{2λ}H) = O(δk^{1−18λ}) < (δ/2)k^{1−8λ}; minor discard fraction O(k^{λ}H/(δk^{1−4λ})) = O(k^{−15λ}); checked.
+
+### §listing Computing the optima
+- Lemma point-tests (proof-search; separation via thm:period(ii) at g = 0); threshold 2^{−n−1} decides vanishing (3·2^{−n−2} vs 2^{−n−2}), checked; iterated-integral tail 2b^{m+1}/(m+1)! once m+2 ≥ 2b, checked.
+- Generic Hodge vectors via D_i-stable ideals (Noetherian stop); orbit rank at x.
+- Prop listing: Chow-form point test using f = (fw^T − wf^T)y when f^Ty = 0, checked; optimality filter via Habegger–Pila enlargement observation; special closure search dim Y = a(Y) = a(A).
+
+## Lean statement `ComparatorChallenges/EffectiveZilberPink.lean`
+Verdict: **faithful** (statement level; proof module not released).
+- `computable_degree_bound`: from `Mixed S special` (S an open and closed union of components of a Pink mixed Shimura variety Sh_K(P,X), special = images of components of subdata after Hecke translation), conclude `SpecialSpec` and, for each projective immersion j over ℂ, a `Computable F` such that every irreducible locally closed Y with `degree (j '' Y) ≤ d` has a finite set of optima with Σ degree ≤ F d. Matches thm:main: F depends on S and j only; the Finset carries finiteness; degree is of the projective closure (Hilbert polynomial of the closure).
+- `Optimal`: irreducible, relatively closed (zcl Z ∩ Y = Z), and every strictly larger irreducible relatively closed W has strictly larger defect (integer comparison). Matches Habegger–Pila Def 2.5 as used in the paper.
+- `computable_optimal_listing`: S connected with a Q̄ form, `CanonicalModel` (Pink's canonical model over Q̄), j a projective immersion over Q̄; a computable map from formula codes (Boolean combinations of equations with algebraic coefficients) to a duplicate-free list of triples (j''Z, defect, j''S_Z), exactly the optima of X = j⁻¹(decode p) when X is locally closed. Matches thm:list. Outputs are given as decoded constructible sets rather than Chow forms; the algorithm can produce these from the Chow forms and the fixed equations of j(S), so this is equivalent. `Level` allows every compact open subgroup, which is Pink's notion of level.
+- No mismatch found.
