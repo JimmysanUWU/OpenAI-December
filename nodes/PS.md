@@ -1,7 +1,7 @@
 # PS: the p-adic Schanuel conjecture (full), geometry of the exponential graph
 
 - **Paper:** p-adic Schanuel preprint (openai/math, `build/main.tex`, 13705 lines).
-- **Owner:** C. **Status:** **in progress:C**. First pass under way; read so far: §§1–4 (lines 1–2897), no gap.
+- **Owner:** C. **Status:** **in progress:C**. First pass under way; read so far: §§1–7 (lines 1–5958), no gap.
 - **Main claims:**
   - `thm:main` (Theorem A): for z ∈ D_p^n over any complete rank-one valued F ⊇ Q_p, trdeg_Q Q(z, E z) ≥ r(z) (rational rank), and the discrepancy forms ω(z_i) = dE(z_i)/E(z_i) − dz_i have rank r(z).
   - `prop:germ`: at a graph point the germ of (graph ∩ algebraic locus) is smooth of dimension δ(z) = trdeg − r(z).
@@ -47,4 +47,21 @@
 - Lemma endgame:packet: Newton basis Q_β, determinant L^{s Σ|β|} ∏ β_r!, valuation o(log k); interval transfer. Correct.
 - Final inequality wR ≤ 2(B_0h + 1 − η)d/(h+1) + wC_0R^h / C(d+h,h); mean |β| = hd/(h+1); d = ⌊R^{n/(n+1)}⌋ gives a contradiction. Arithmetic re-derived. Correct.
 
-Next: §6 approx (2897), §7 cloud (4056), comparison (5958), seeds, frames, arc, ordinary, radix, scales; then Lean `PadicSchanuel.lean`.
+**§6 approx (2897–4056).**
+- Root separation (3ε < 1 − 2ε); selection of an algebraically independent subtuple with the avoid bound; Gelfond factorization. Correct.
+- Newton continuation on split sheets: map Lipschitz with constant M²R_0^{1/2} < 1, variation e^{−K}R_0^{−1/2}; characteristic polynomial vanishing test. Correct.
+- Lemma approx:ball: Gauss-norm weights, q = ⌊dL_0/(16sK)⌋ Sylvester rows giving −c_s d²L_0²/K, induction. Correct.
+- Vertical divisors: forcing mass M + 2 < A_0ρ, ν(Ω_K) ≥ ρ/d_0 (Chambert-Loir measure, Ikoma criterion, Szachniewicz equidistribution, used as cited); sheet mass ν_J(Ω_K)/(e d_E) and c_0 = 1/(4d_0) with tolerances. Correct.
+- Scale exponents: α = 1 − γ/4, c = γ/8; (1−γ/4)² > 1−γ and (1−γ/4)(1+γ/8) < 1 checked. Correct.
+- Kummer lattices: T saturated, rz = 0 on Z, contact motion, πU_L ⊇ L^{s_k}Z_L^h, right translations permute sheets (scalar conjugation). Lemmas kummer-index, kummer-grid. Correct.
+- Prop kummer-sampling: densities D_1 = k^{C'ε+o(1)}/ρ, D_2 = [E_0:Q]; martingale L² bound (M_0p_0)^{−1/2}. Correct.
+
+**§7 cloud (4056–5958).**
+- Bridge lemma: inequality rederived exactly. Direct-sum entropy correction −cΣp_i log p_i with c = λ(t−b)/2 + γ_v checked. Per-row normalized log volume (θ/D)Σ log s_i. Correct.
+- Gap bound O(g + k^{2a}c/g + λ_p), optimized at g ≍ k^a√c to O_k(√c). Correct.
+- Templates, apartments, signal speed log|X|/r_*; support and splitting; readings and entropy h_x(Q). Correct.
+- Shear inequality d² ≤ 2(u − l)e_f rederived; grading. Correct.
+- Lemmas lengths-linear, lengths-columns; Prop lengths-specialize (p-adic distances ≤ archimedean, opposite Busemann sum gives m_p(S) ≥ m_∞(S)); Cor lengths-output. Correct.
+- Reliance on Adelic §§B, D (geometric functional, translation invariance, sum inequality) accepted as cited, consistent with the trunk node statements.
+
+Next: §8 comparison (5958), seeds (7886), frames (9535), arc (10230), ordinary (11114), radix (12203), scales (12991); then Lean `PadicSchanuel.lean`.
