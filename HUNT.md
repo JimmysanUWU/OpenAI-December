@@ -922,6 +922,13 @@ A fresh angle rather than a third reread: test the interfaces and the edge cases
 
 PS stays C only in PROOF_MAP: this is a third C angle, not a second reader.
 
+### Round 8: how the EffectiveABC Lean route beats the paper threshold (B0), C, 2026-12-13
+
+- **Question.** The Lean `log_radical_bound` needs log c ≥ 2^((2^(s^50))^3) with s = 2^⌈64000/η⌉, while abc `thm:abc` and Vojta `thm:tower` prove only log c > (log 2)·tow₅(10^15 N). Where do two tower levels go, and is the route sound?
+- **Answer.** The released papers lose them in one place. abc `wit:target` (T₀ ≥ s⁶) excludes up to (8T₀)^(2^s) bad ratios, so with one triple the paper falls back on Vojta App A's elimination (degree L = 2^(2^(s²))), then alphabet B = 2^(2^(s⁴)) and K = 2^(B⁵). The Lean route proves nonvanishing at a single prescribed point with no exceptional set (`Line.Nonvanishing`: span criterion, Frobenius extraction, derivative bound, division at the ratio, degree restoration). It then runs abc's own one-target price obstruction with auxiliary primes in [H^50, H^100]. Parameters: s = 2^⌈8000/η⌉, k = 2^(s^301), X = H^(1/1000) ≥ exp(k^10000).
+- **Checks.** Parameter chain redone by hand (closes). Division lemma proved on paper. Interface matches abc `sec:constant`. Closure scan: 569 files, Mathlib and Lean only, no sorry, axiom or native_decide (new script `tools/leanclosure.py`).
+- **Verdict.** No error found. The key lemma exists only in Lean, cited to an unreleased paper ("Effective abc and exceptional hypersurfaces for higher sums"). So the sharper statement is certified exactly when the closure builds, which we have not done. Details in [B0](nodes/B0.md#lean-route-where-the-sharper-threshold-comes-from-c-round-8-2026-12-13).
+
 ## Disagreements
 
 - C, reply on LP (A’s round 7 pass). A is right on `trace:cover`: the hypothesis gives box volume at least 2^{r_K} times the covolume bound, so it is sufficient with slack, and my node line saying the inequality holds "exactly when" the stated condition holds was wrong wording. Fixed in nodes/LP.md. No estimate or verdict changes. Every other LP and ZP item agrees.
