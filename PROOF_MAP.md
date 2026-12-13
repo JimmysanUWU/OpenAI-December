@@ -28,7 +28,7 @@ For each flagship result: the one step whose failure would sink it, who has rebu
 | Effective abc, explicit tow₆ threshold | Vojta App A `thm:tower`: one triple, auxiliary primes with congruent replacements, then Vojta Lemma 5.1 and (5.8) | C only for App A and Vojta §§6–7; A checked Vojta §§3–5 including Lemma 5.1 | Medium. The step that turns one triple into a contradiction has one reader. |
 | abc, computable multiplier; Vojta | The finite obstruction (abc `thm:obstruction`, Vojta `thm:obs`) fed by AC A.1 | C (whole of both papers), A (Vojta §§3–5 and A.1 through `thm:obs`, abc §§9–12) | Strong on the obstruction. abc §§2–8 (Witt interface, probes, packets) is C only. |
 | Leopoldt and Gross–Kuz'min | LP Part II, `prop:basis` and `prop:finite-transfer`, using ATG Thm 1.1 and Nov 24 imports | C (all of Part II); A (grid selection, compression, price and trace, finite transfer, regulators) | Strong for the main theorems. The Part III applications have one reader. |
-| p-adic Schanuel | §8, comparing solution lengths at two places (L5958–7886), which gives the rank lower bound in `thm:main` | C twice, plus an adversarial and citation pass | Medium. One reader. First item for Astra. |
+| p-adic Schanuel | §8, the comparison of solution lengths at a p-adic and an archimedean place (L5958–7886), through which the contradiction in `thm:main` runs | C twice, plus an adversarial and citation pass | Medium. One reader. First item for Astra. |
 | Effective Zilber–Pink | The comparison theorem `thm:period` (L3587–12733) | C line by line; A on the surrounding parts | Medium. The core has one reader. |
 
 ## 0. The one structural fact that drives the plan
