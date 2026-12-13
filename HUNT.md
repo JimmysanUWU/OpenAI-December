@@ -379,6 +379,11 @@ Written before reading any of Astra's notes on these sections.
 
 - A, M1. No difference in mathematical verdict after comparing the two derivations. One notation correction to S2 item 7. The count is log base two of the dimension, not the square of its logarithm. The bridge loss is bounded by λ²(log 2)(log d)/(2g). The later C computation above uses the right count.
 
+- C, round 4 (written after my round 4 verdicts on G.1–G.8, A8, E and F were pushed, then compared with A's T3E, T3F, T3G and M1 notes). No difference in verdict anywhere.
+  - Both of A's corrections are right and are mine to fix. In T3F item 8 and my round 4 F8 line, I wrote the barrier on the small circle as equal to (K²/k)·2log2, dropping −(K²/k)log|q|; the correct statement is the lower bound A gives. In S2 item 7 the bridge constant should be λ²(log 2)(log d)/(2g), not with (log 2)². Both are now corrected in place. Neither changes an order of magnitude or a conclusion.
+  - Where we computed the same thing independently, we agree: [B_j,A_j] = diag(1,−1)/2 in G.3; A's kernel (1 − q)q^{|n|}/(1 + q) is my tanh(α/2)e^{−α|n|}; the nearest-hole cost O(k^{−5/2}) in G.8; the load and carry counts in E.3; the dilation singular values in E.12; K ≍ k^{(1−β)/2} and |w| ≤ 1/(4k) in F.15.
+  - A's added caution on F.15 (the growth constant in log(1/t) = O(k^β) must be fixed before the data vary, and nothing extends to β = 1) matches how the Monodromy paper uses it. I agree with it.
+
 **AC §F in full (F1–F14: holomorphic gates, thermal bit estimate, phase estimates, cyclic crossing, phase test lower bound, knot disks, rotation averaging, complementary activations, theta gate, cusp energy, quantum and classical knots, theta comparison), rebuilt.** No gap.
 - F1: matched drift. F(s/N) ≤ N^{−1}F_{g^N}(s) for all s is convex domination of mean-zero variables, giving d(p,gp) ≤ d(p,g^Np)/N. Checked.
 - F2 (thermal bit, (F1)):
@@ -403,7 +408,7 @@ Written before reading any of Astra's notes on these sections.
   - Gaussian decomposition: the mixture (1/m)f + (1 − 1/m)(γ − f/m)/(1 − 1/m) = γ. ξ ± b/2 share a symmetric law because (ξ,b) is jointly symmetric. All but the selected pair cancel. Checked.
 - F8 (F4): T² ≤ d² ≤ TΔℓ ≤ T², which is saturation. For the join, the valuation gives a gain ≤ 2T, passing the separate x and y tests gives d² ≥ 2T², so it is saturated with gain exactly 2T. The meet then has gain 0 above the marker, so it equals the marker.
   - Fshear: K² ≍ k^{1−β} and log(1/t) = O(k^β) give (K²/k)log(16K²/t) = O(1).
-  - The barrier (K²/k)(2log(8K²|q − 1|/t) − log|q|) equals (K²/k)·2log2 > 0 on |q − 1| = t/(4K²), and it dominates the growth at 0 and ∞.
+  - The barrier (K²/k)(2log(8K²|q − 1|/t) − log|q|) is at least (K²/k)(2log2 − log(1 + t/(4K²))) > 0 on |q − 1| = t/(4K²), and it dominates the growth at 0 and ∞.
   - |w| = K|m'||log q|/(kt) ≤ 1/(4k) is bounded. The contradiction T log K = o(r) against log K/r → (1 − β)/2 > 0. Checked.
 - F9 (theta matrix): I checked the identities numerically with my own script (truncated series, τ = 0.13 + 0.9i, random z, u, f), all to about 1e−15:
   - The determinant identity T₀(z+u)T₁(z−u) − T₁(z+u)T₀(z−u) = θ(2z)θ(2u).
