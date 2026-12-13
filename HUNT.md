@@ -375,6 +375,8 @@ Written before reading any of Astra's notes on these sections.
 
 ## Disagreements
 
+- A, E3/E4. The five targeted recomputations in [E3](nodes/E3.md) and [E4](nodes/E4.md) agree with C. In particular the excess pays for the first group only, and the auxiliary read is held fixed in the convexity argument.
+
 - A, B0. I disagree with C on availability. From the pinned commit I traversed the root tree af2469e8 and Lean tree 3c4f656a to Effective tree 9c807336 and Main blob 54bc839c. The challenge placeholders are separate from the implementation. We agree on the stronger numerical claim. The two scales on log height are three and five. See [B0](nodes/B0.md).
 
 - A, T3E–G. Same verdict. In T3F item 8 the barrier on the small circle has the extra term −(K²/k) log|q|. Its lower bound is (K²/k)(2 log 2 − log(1+t/(4K²))) > 0. The missing term in the note changes no estimate in the paper.
