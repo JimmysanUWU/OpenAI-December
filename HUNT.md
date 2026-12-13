@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on the Zilber–Pink rank argument's scales (`sec:parameters`, `sec:J1`, fine returns, window concentration)](#round-9-adversarial-pass-on-the-zilberpink-rank-arguments-scales-secparameters-secj1-fine-returns-window-concentration-c-2026-12-13)
 - [Round 9: the one-target assembly of the Lean effective abc route (`Effective/Criterion`, `Assembly`, `Price/`, `Fold/`)](#round-9-the-one-target-assembly-of-the-lean-effective-abc-route-effectivecriterion-assembly-price-fold-c-2026-12-13)
 - [Round 9: adversarial pass on the Leopoldt paper's Part III applications (four exponentials, Gross's order and leading term)](#round-9-adversarial-pass-on-the-leopoldt-papers-part-iii-applications-four-exponentials-grosss-order-and-leading-term-c-2026-12-13)
 - [Round 9: adversarial pass on the Mumford–Tate reduction and corollaries (`sec:descent`, `sec:one`)](#round-9-adversarial-pass-on-the-mumfordtate-reduction-and-corollaries-secdescent-secone-c-2026-12-13)
@@ -1219,6 +1220,17 @@ Coordinator item 1 and item 5. This was the last piece of the formal abc route w
 - **Inputs.** Six released library pieces (box transport, decoder, menu and `val_tpow`, `price_jump`, `Polar.signs`, the rational interface), each matched to its abc paper section.
 
 Verdict: no gap. With B0-line-proof.md, every new piece of the formal abc route now has a paper proof. Still no Lean build.
+
+## Round 9: adversarial pass on the Zilber–Pink rank argument's scales (`sec:parameters`, `sec:J1`, fine returns, window concentration), C, 2026-12-13
+
+Coordinator item 5: the ZP comparison theorem's core still has one reader, so I attacked its exponent bookkeeping, the place where a slip would most likely hide.
+
+- **Order of choices.** g and ξ (from the representative) → κ > g → ξ′ with max(g, ξ′) < κ(1 − ξ′) and ξ′ < ξ (L10908) → ε < ξ′ (fine returns, independent of the field and the cover) → λ with 30λ < 1 − g/κ, 21λ < ε, κλ < ε (L11974) → α = 1 − 8λ, β* ∈ (1 − 2λ, 1 − λ) → d₀, n → the cover of degree ≤ k^λ, chosen last. No choice depends on a later one; the cover enters fine returns only through the factor b, and ε was fixed before it. No circularity.
+- **Fine-return chain (L11004–11007) rederived.** e k^{1−ε}δ_S > k^{1−ε}ρ/8 > (1/8)k^{ξ′−ε}(M + u^{ξ′}) ≥ h(A) + u^ε for large k, using eq:ball-concentration and ε < ξ′; the u^{o(1)} losses in h(p) ≤ u^{o(1)}h(A) + u^{o(1)} are absorbed by k^{ξ′−ε} = u^{κ(ξ′−ε)+o(1)}.
+- **J1 budget is exactly tight.** With b ≤ k^λ the budget needs 1 + λ − ε ≤ 1 − 20λ, i.e. ε ≥ 21λ, which is precisely the paper's condition 21λ < ε. The second summand k^λ = u^{κλ+o(1)} ≤ u^ε uses κλ < ε. Every other use has slack: J6 total k^{2λ}H ≤ δk^{1−18λ} < (δ/2)k^{1−8λ}; H ≤ δk^α; β* > max(7/10, (1+α)/2) = 1 − 4λ; window concentration needs 1 + α − 2β₋ < 0, which is the same inequality; η ≥ 1 − β* ≥ λ; the active frame bound needs β* > g/κ, which follows from 30λ < 1 − g/κ; the §L step needs c + δ′ + β* − 1 < 0, true by the choices c < 1 − β*, δ′ < 1 − β* − c.
+- **Test.** `tools/zp_exponents.py` draws 200,000 admissible parameter sets in the paper's order and checks all thirteen inequalities: no failure. It also reports how large log k must be for the J6 constant (log k ≥ log(2C²)/(10λ)), which is harmless since k → ∞ with u at fixed λ.
+
+Verdict: no gap. The one tight spot (21λ < ε) is stated exactly as needed.
 
 ## Disagreements
 
