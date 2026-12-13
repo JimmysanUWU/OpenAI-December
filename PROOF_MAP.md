@@ -80,7 +80,7 @@ Lean interface (`lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Comparison/Crit
 | S2 | Algebraic endpoints via fixed line test | §`sec:kummer` | ADAPT | C | **checked:C**, no gap; rests entirely on [19] Cor 7.2 (M4) and [19] §8.1 (nodes/S2.md) |
 | S3 | Residue argument reducing to a group germ in the local image | §`sec:residue` | ADAPT | C | **checked:C**, no gap; conditional on Prop 2.1 (S4, S6) and Prop 3.2 (S2) (nodes/S3.md) |
 | S4 | Branch image lies in the arithmetic monodromy group | §`sec:sheets` | NEW | A | unchecked |
-| S5 | Jet count O(j^{h-1}) if the germ is not contained | §`sec:jets` | ADAPT | C | unchecked |
+| S5 | Jet count O(j^{h-1}) if the germ is not contained | §`sec:jets` | ADAPT | C | **checked:C**, no gap; includes the §7 count and transfer to x (nodes/S5.md) |
 | S6 | Mean-order upper bound C·d (from M2) and contradiction; transfer to original point | §§`sec:size`, `sec:finish` | NEW | A | unchecked |
 | S0 | Lean statement faithful (textbook Schanuel, Mathlib `Algebra.trdeg`) | `ComparatorChallenges/Schanuel.lean` | — | C | **checked:C** |
 
