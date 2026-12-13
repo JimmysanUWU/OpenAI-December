@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: third rebuild of Schanuel's final contradiction (`sec:finish`, Prop `mean`), with the constants computed](#round-9-third-rebuild-of-schanuels-final-contradiction-secfinish-prop-mean-with-the-constants-computed-c-2026-12-13)
 - [Round 9: third rebuild of the fixed line test and the period orbit bound (Monodromy `cor:fixedline`, `thm:period-orbit`), two routes compared](#round-9-third-rebuild-of-the-fixed-line-test-and-the-period-orbit-bound-monodromy-corfixedline-thmperiod-orbit-two-routes-compared-c-2026-12-13)
 - [Round 9: third rebuild of the ERH contradiction (E4, Thm 5.6 and §20.8), with every explicit constant computed](#round-9-third-rebuild-of-the-erh-contradiction-e4-thm-56-and-208-with-every-explicit-constant-computed-c-2026-12-13)
 - [Round 9: full paper proof of the unreleased abc lemma (B0, `Line.Nonvanishing`)](#round-9-full-paper-proof-of-the-unreleased-abc-lemma-b0-linenonvanishing-c-2026-12-13)
@@ -1081,6 +1082,18 @@ Written up as its own note: [nodes/B0-line-proof.md](nodes/B0-line-proof.md). Ev
 5. **Orbit bound, descent of G.** In the descent step, the annihilator of the span of the orbit vectors ((g^{−T})^{⊗j})_{j≤d} is exactly the polynomials of degree ≤ d that vanish on G. I tested this for the CM torus and the split torus in GL₂ up to degree 3: the span has dimension C(d+2, 2), as it must for a 2-dimensional group. In the last step, ℓ ⊂ K_ℂ for the rational K gives e(g c⁻¹v) = 0 for g in G(ℚ), and then for all of G(ℂ) by Zariski density of rational points in a connected group over ℚ.
 
 **No gap.** Both results now have three passes (C, A, and this C pass by a second route). Scope: this pass covers the deduction layer and its constants. The comparison theorem `thm:availability` underneath was rebuilt by C in rounds 2–5 and read by A, and is not redone here.
+
+## Round 9: third rebuild of Schanuel's final contradiction (`sec:finish`, Prop `mean`), with the constants computed, C, 2026-12-13
+
+**Route.** The earlier passes followed the paper's crude chain: Σ j^{h−1} ≤ n^h and C(d+h, h) ≥ d^h/h!. This pass also runs a second route that uses only the last step. Since dim(F′)^n ≥ q − C₁n^{h−1} and each vector there has order n, h(F′)/q ≥ n − C₁n^h/q. This is the paper's remark that the proportion outside the last step is O_L(1/d), and it gives the same bound. Both routes were then computed with exact sums. Script: [tools/schanuel_finish.py](tools/schanuel_finish.py), all checks pass.
+
+1. **The elementary inequalities** hold exactly for h ≤ 8 and n, d < 400. On 3000 random codimension profiles obeying codim (F′)^j ≤ C₁j^{h−1}, the chain h(F′)/q ≥ n − C₁Σj^{h−1}/q ≥ Ld − C₁h!L^h holds every time.
+2. **The order of choices works with real numbers.** Take L as the least integer greater than (3 − η₀)/η₀, then d. With η₀ = 1/2, C₁ = 3 the contradiction appears from d = 19 (h = 1) and d = 217 (h = 2) by the paper's crude chain. Exact sums need only d = 18 and 106. With η₀ = 3/10, C₁ = 10, h = 3: d = 60001 crude, 20049 exact. With η₀ = 1/5, C₁ = 100, h = 3: about 2·10⁶ crude, 6.8·10⁵ exact. One d works for all h ≤ s + 1 at once (s = 3: d = 3483649 with η₀ = 1/4, C₁ = 7). The threshold depends only on η₀, C₁ and s, and k is taken large afterwards. That is the order in the paper.
+3. **Strictness of L matters, and the paper has it.** At L = (3 − η₀)/η₀ exactly, the d terms cancel and no d gives a contradiction. In floating point η₀ = 0.2 gives (3 − η₀)/η₀ = 13.999…, which would pick L = 14 and look as though it needed d ≈ 10²¹. My script first did exactly that. The paper asks for an integer L > (3 − η₀)/η₀, which is the right condition, so this was my own numerical slip and is not in the paper.
+4. **Uniform contact, toy model.** For the curve u ↦ (u, e^{c₁u} − 1, …, e^{c_su} − 1) and every hyperplane H through the origin, the order of contact is at most s + 1 (computed exactly from Taylor coefficients for s = 1 to 4, by the Wronskian). This bound is uniform in H. It is a small instance of the Noetherian uniformity in Lemma `contact`; it does not test the real Φ_p.
+5. **Inputs, unchanged.** The weight bound a = 2d enters linearly, and η₀ = η₀(β₊) is fixed before d and n (earlier entries). The upper bound (3 − η₀)·2d/(2η₀) is the Monodromy mean order bound, whose bookkeeping was checked exactly in the fixed line test entry above.
+
+**No gap.** The Schanuel finish now has three passes.
 
 ## Disagreements
 
