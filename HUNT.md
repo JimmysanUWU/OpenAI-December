@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on Vojta §8 (rational points and logarithmic Jacobians, L4275–4921)](#round-9-adversarial-pass-on-vojta-8-rational-points-and-logarithmic-jacobians-l42754921-c-2026-12-13)
 - [Round 9: adversarial pass on Vojta §§6–7 (auxiliary polynomial, elimination, gluing, probes, certificate; L2958–4275)](#round-9-adversarial-pass-on-vojta-67-auxiliary-polynomial-elimination-gluing-probes-certificate-l29584275-c-2026-12-13)
 - [Round 9: proves-too-much test for the full p-adic Schanuel theorem](#round-9-proves-too-much-test-for-the-full-p-adic-schanuel-theorem-c-2026-12-13)
 - [Round 9: adversarial self-review of the B0 paper proofs (line lemma and one-target assembly)](#round-9-adversarial-self-review-of-the-b0-paper-proofs-line-lemma-and-one-target-assembly-c-2026-12-13)
@@ -1779,6 +1780,19 @@ These two sections had only C's round 6 rebuild. This pass reread every step loo
 5. **Probes and certificate (§7.5–7.6).** Saving: numerator d_a + 1/K − (1−3ρ)D_0 < −Δ/2, so the ratio is < −ζ given (C+1)ζ < Δ/4; the whole parameter chain was checked on 20k random choices. Taylor recentering is exact and its truncation error is divisible by ℓ^{s(J+1−j_0)} (tested), which exceeds ℓ^{b_sim}. The lifting steps (i)–(iv) keep residues mod ℓ^s and the exact label equations, with log size O_K(log ℓ). Amplification: Φ_b − Φ_a has (F_b − F_a)^{⌊2ρT⌋+1} as a factor (tested), index > ρTP, and deg Φ_a ≤ Kd_aTP by D_0 − δ + 2ρC < d_a. Separation: |α| ≤ 2J survive, Witt degree ≤ (C+1+2ρ)TP ≤ (C+2)TP, and m_0(Z′)^{T−2J} divides block b. The pairing lemma's identity G·S_{z,•} = [u^R](V_αΩ_z) and the F̄_p-to-F_p descent are right.
 
 Verdict: no gap. Vojta §§6–7 now have a round 9 adversarial pass; still one reader (C).
+
+## Round 9: adversarial pass on Vojta §8 (rational points and logarithmic Jacobians, L4275–4921), C, 2026-12-13
+
+Vojta §§8–16 had only C's round 6 rebuild. §8 is where Theorem `thm:product` becomes the rational-points theorem `thm:rat`; it is not on the explicit tow₆ route. Checks in `tools/vojta_switch_check.py` (7 checks, all pass).
+
+1. **Separated charts and Belyi.** F_i·f_i′/f_i is a polynomial of degree ≤ d_i − 2 (simple finite poles, a zero at ∞), U_p ≥ log p at good contact primes and U_p ≥ 0 elsewhere outside S, so Σ_S U_v ≤ s(S) + o(H). The Belyi iteration strictly lowers the number of nonsplit marks (old ones go to 0, new ones lie among ≤ l − 1 finite critical values), and Riemann–Hurwitz #E − 2 = deg R·(#S − 2) was tested on random polynomial steps. The extra weight Σ(deg E_i − d_i)h(x_i) cancels exactly. Passes.
+2. **Lemma `lem:sw-root`.** At p the ultrametric step gives B|u − β|_p ≥ min_j |j!|_p^{1/j}, tested on 20k rational examples with equality in about 7.6k of them (so the constant is sharp). At ∞ the bound is e^{B r} − 1 ≥ 1, i.e. Br ≥ ln 2 > 1/2; the test's minimum was 0.717. Passes.
+3. **Interpolation lemma.** λ_0 = 4t/(1+t)², λ_1 = t²/(2−t)² take 0, 1, a at 0, 1, ∞. Affine charts: ∂Y_1/∂X_1 = D(D−2A)/L_0², M_0 + L_0 = D(1+X_1), M_0 − L_0 = (D−2A)(X_1 − 1), all checked exactly; in each nonunit case the surviving numerator is a unit for p > 2. Monic maps: roots of G′ are integral, so the nearest root has R < 1; |Y − G(α)|_p ≤ |G′(U)|_p R by termwise integration with unit denominators (p > d); with c_{m,p} = 1 for p > m the chart d log P_j(Y) gives |G′(U)P_j′(Y)/P_j(Y)|_p ≥ 1/R > 1, hence ≥ p because the value is in *Q. Passes.
+4. **Proposition `prop:sw-generated`.** Lexicographic induction on level counts; the congruence t ≡ τ_{j(p)} mod p^{m_p} fixes the norm at each p ∈ S; at ∞ the large t reproduces the limit for τ = a; the extra terms satisfy Σ_S log|t − τ_{j(v)}|_v ≤ log t − log M ≤ ηH. Bad primes added to S cost o(H) and cannot hurt because the identity chart has |J| ≥ 1 at integral primes. New primes of S′ are paid for by (eq:sw-prime). Passes.
+5. **Domination and `prop:rat-small`.** The radius bound (eq:rat-radius) at ∞ with constant 2^{d−1}·2^d was tested (worst ratio to the bound 0.23); Arnold's relation checked as an identity of 2-forms. In `prop:rat-small` the extra strata charts give |J(z)|_p = R_p/|g(z)|_p ≥ pR_p, which cancels exactly the primes reducing into (Z∖V)∖D. Passes.
+6. **Theorem `thm:rat`.** The map π*(K_Y + E) → K_Z + D: pullback is injective of rank a = dim Y at the generic point (separable extension), its relative projection has rank b = dim Z, and choosing b vectors lifting a relative basis plus a − b in the base part gives a nonzero projection to (K_{Z_0} + D_0) ⊗ ∧^{a−b}Ω_{k_0/Q}. z avoids the effective divisor of the map, and D and π*E have equal support. Passes.
+
+Verdict: no gap in Vojta §8.
 
 ## Disagreements
 
