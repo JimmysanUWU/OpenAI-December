@@ -2,19 +2,91 @@
 
 Each entry names the nodes it summarizes. Mark an entry "(unverified)" until its nodes are checked.
 
-## Structures at a glance (C, round 8)
+## Part 1. The three new structures (C, round 9 write-up)
 
-The release rests on five ideas. Each row says which entries below describe it, which nodes verify it, and how many readers checked it.
+This part is a write-up for a reader who has not opened the papers. It describes the three ideas that carry the release and how each is proved. It then lists the known results each one recovers or implies, which serve as consistency checks, and what each might be reused for. Every claim about the papers is backed by a node or a HUNT entry. Ideas about reuse are marked as hypotheses. Part 2 summarizes the supporting devices, and Part 3 keeps the original entry catalogue (D1 to D11), which both readers edit.
 
-| Idea | Entries | Where it is verified | Readers |
-|---|---|---|---|
-| A product formula for tensors: local measurements bounded by a global geometric functional, with a sum inequality over places | D1, D8 | T0, T1, T2 (AC Thm A.1) | Two |
-| Stepanov–Bombieri over Z: one tensor replaces the single auxiliary integer, so many primes can each get high multiplicity | D2, D6 | E1–E8 | Two |
-| Galois invariance of a limiting measurement at conjugate embeddings, which gives the fixed line test and the period orbit bound | D4, D7 | M1–M5 | Two, plus five adversarial rounds |
-| Mean order of vanishing as a universal zero estimate | D5, D9 | M2, S5, S6 | Two |
-| One target instead of many: replace a long list of exceptional objects by one target and cheap congruent copies at auxiliary primes | D10 | abc `sec:constant`, Vojta App A, Lean `Effective/` | One on paper (C); the Lean route is unbuilt |
+### 1. A product formula for tensors
 
-Two further devices are technical rather than conceptual: the explicit-threshold-then-finite-search pattern (B0 hook) and proof search over countably saturated models for effectivity (D11).
+**What it says.** For a nonzero number c in a number field, the product formula says Σ_v n_v log|c|_v = 0. Its integral form gives Liouville's principle: a nonzero integer cannot be small at every place. Adelic comparison Theorem A.1 (node T2) carries this over from numbers to tensors. It has three ingredients.
+- A **global value H(T)** of a tensor placed at points of the plane. H does not depend on the number field (E2 makes it field-independent by compactness, as for absolute heights). It behaves like a rank: for a matrix at two points at unit distance, H is log rank.
+- A **local measurement P_v(T)** at each place v. These are random tensor functionals, translation invariant, with P_v(c) = λ log|c|_v on scalars.
+- **Two inequalities.** Locally, P_v(T) ≤ H(T) + λ log F_v(T), where F_v is the coefficient norm. Globally, Σ_v n_v(E P_v(T) − H(T)) ≥ 0.
+
+So the total local shortfall is at most λ times the height. On average, the places see at least as much "rank" as the global geometry allows.
+
+**How it is proved.**
+1. ATG (T1) builds a geometric theory of tensor networks in Euclidean space and proves a two-error assembly bound. It rests on Nov 24's CAT(0) spectral geometry and expanders (T0, D8).
+2. AC §A characterizes a blocked comparison preorder by spectral points, via Strassen's duality.
+3. It builds a minimal homogeneous plane functional H by geodesic extension.
+4. It proves a height estimate by amplifying the tensor on a grid. Block maps are lifted to a large extension with random entries, and the unnormalized trace is taken, as in a Siegel's lemma argument.
+5. A minimax step selects one local functional per place.
+Two readers have rebuilt this line by line (T1, T2, T3B to T3H).
+
+**Known results it recovers.** On 1×1 tensors both inequalities reduce to the scalar product formula; the diagonal example diag(1, p^m) in T2a checks the λ-twist numerically. Strassen's spectral theorem is an input, not an output. Classical results come back only through the downstream papers (Structures 2 and 3).
+
+**What is new.** A local-to-global inequality for an invariant that is not multiplicative in any classical sense (asymptotic tensor rank), with one global value for all places. We know of no earlier version (round 8 literature check).
+
+**Possible reuse (hypotheses).**
+- **Auxiliary tensors in place of auxiliary integers.** Many Diophantine proofs (Thue–Siegel–Roth, Baker, Stepanov) build one auxiliary number or polynomial whose size is forced up by vanishing. A tensor can carry independent multiplicities at many primes at once, which is how ERH uses it (Structure 3).
+- **One target with congruent copies** (D10). The inequality sees copies that are small at infinity and congruent to the target at auxiliary primes. That turns one example into a list and makes bounds explicit.
+- **Arithmetic constraints on tensor degenerations.** The inequality limits how a tensor over a number field can degenerate p-adically compared with archimedean places. This may be relevant to asymptotic-rank questions in algebraic complexity. It is speculative.
+
+### 2. One Galois-conjugate engine
+
+**What it says.** Take a motive U over a number field with comparison c from Betti to de Rham, and one fixed complex line ℓ = ℂ·c⁻¹v, with v an algebraic de Rham vector. At a number field point, every packet of embeddings used in the proof sees the same line ℓ and the same Betti lattice. Only the 2-adic marking changes, by a Galois element g. The comparison theorem (`thm:availability`, M1) then says one thing: measuring ℓ through the integral row e·g gives the same limiting size as measuring it through e. This is a Galois-invariance statement about one complex line, with the strength of a linear period conjecture. No complex-analytic argument could give it. Here it comes from the tensor product formula (Structure 1), applied over number fields E_k that grow with the 2-adic level k, to digit readings of ℓ (AC Thm H.1, node T3).
+
+**What follows from that one statement.** Each step below is checked by two readers and, from round 9, a third pass by a second route (HUNT).
+1. **Fixed line test** (`cor:fixedline`). If an integral row e kills ℓ and the Galois translates of e span the dual over ℚ₂ after every finite extension, then v = 0. The proof: assign the line a large order n in a flag. The mean order bound (`prop:P34mean`) caps the mean order at (3 − η₀)a/(2η₀), and n beats it.
+2. **Period orbit bound** (`thm:period-orbit`). Every Q̄-polynomial relation among the periods c_U⁻¹ is invariant under the connected 2-adic monodromy group G, which descends to ℚ. So trdeg Q̄(c_U) ≥ dim G. This is the lower half of Grothendieck's period conjecture.
+3. **Applications.**
+   - Schanuel's conjecture: Kummer 1-motives of z and e^z, through the mean jet order and a residue argument.
+   - The Mumford–Tate conjecture for abelian varieties: G identified, plus a normalizer criterion.
+   - Algebraic independence of odd zeta values: the path-pair realization of mixed Tate motives.
+   - Effective Zilber–Pink.
+
+**Known results it recovers or implies (all true, so none is a contradiction).**
+- U = ℚ(1): trdeg ≥ dim 𝔾_m = 1, so π is transcendental (Lindemann).
+- CM elliptic curves: trdeg = 2 = dim of the CM torus, which is Chudnovsky's theorem (round 8 checked that the relation ω₂ = τω₁ is torus-invariant).
+- The fixed line test for an elliptic curve: ω_γ and η_γ are Q̄-linearly independent (Masser). For Kummer 1-motives it lies in the direction of Baker's theorem and Huber–Wüstholz's linear period theorem for 1-motives. I have not written out the reduction, so take this as consistency, not a derivation.
+- Through Schanuel: Lindemann–Weierstrass, Gelfond–Schneider and Baker's Q̄-linear independence of logarithms are all implied, and all known.
+- The function-field analogue is Ax's theorem, which is true.
+- **New, not previously known:** algebraic independence of ω₁, ω₂, η₁, η₂ for non-CM elliptic curves (dim G = 4; Chudnovsky had two of four), Schanuel itself, Mumford–Tate, and odd zeta values.
+
+**Why the hypotheses are the right ones** (HUNT, fixed line test entry). For an Artin motive the translates do not span, and the conclusion would be false. For ℚ(1)² with a non-spanning row there is a genuine relation. A K-rational eigenrow for a CM curve kills an algebraic vector, but it is not rational. Each hypothesis is necessary, and the proof uses it.
+
+**Possible reuse (hypotheses).**
+- **Other cohomology theories.** The engine needs only a compatible Betti, de Rham and 2-adic presentation, plus the product formula over growing fields. A p-adic version (crystalline periods in place of complex ones) is the natural next target. The p-adic Schanuel paper (PS) already runs a related comparison between a p-adic and an archimedean place.
+- **Quantitative transcendence.** The mean order bound is a zero estimate whose constant (3 − η₀)/(2η₀) does not depend on the truncation order. Making η₀ explicit would give transcendence measures.
+- **Upper half of the period conjecture.** The engine gives trdeg ≥ dim G. The matching upper bound, that all relations come from geometry, is a separate statement, which the engine does not touch.
+
+### 3. The contradiction pattern: one quantity, measured twice
+
+**What it is.** Each flagship proof ends the same way. One quantity is bounded above by an arithmetic argument that holds uniformly over every admissible object. It is bounded below by a geometric construction of one object, built after the arithmetic data are fixed. The hypothesis being refuted enters exactly once, at the size the contradiction needs (table D9).
+- **ERH.** The excess per output e(T) is at most o(1) for every admissible family; this uses the prime excess m^ξ that an off-line zero forces. One family, built after fixing the functionals H and J, has e(T) ≥ (Δ log q/100)√(log m), with Δ = (3/√10 − 2/√5)/2.
+- **Fixed line test and orbit bound.** The mean order is at most a constant times the weight bound a, while the proposed kernel line forces mean order n, with n chosen after η₀.
+- **Schanuel.** The mean jet order is at most (3 − η₀)d/η₀, while a missing group germ forces at least Ld − C₁h!L^h. Here L > (3 − η₀)/η₀ is fixed first, then d.
+
+**Why the order of choices is the whole proof.** The upper bound must allow every admissible object, with no cap on the number of outputs n. Otherwise the constructor could not choose n after J. The lower bound must use only data fixed before the arithmetic side. Round 9 checked the ERH order (q, then H and J, then the family), the Monodromy order (η₀, then n, then the ranges and spreading) and the Schanuel order (η₀, then L, then d, then k) with actual numbers. For Schanuel, L must be strictly greater than (3 − η₀)/η₀: at equality the d terms cancel and no d works.
+
+**Known results it recovers.**
+- Over a finite field this is the Stepanov–Bombieri proof of the Riemann hypothesis for curves. An auxiliary function vanishes to order r at N rational points, so its pole degree is at least rN. Over ℤ a single auxiliary integer cannot give every prime a high multiplicity cheaply, and the tensor of Structure 1 is what replaces it (D2, D6).
+- In transcendence theory it is the auxiliary function method: an arithmetic upper bound from a Siegel lemma against an analytic lower bound from a zero estimate. Here the zero estimate is the mean order bound.
+
+**Possible reuse (hypotheses).**
+- **Other L-functions with an Euler product.** The Euler product enters at E1, where the off-line zero becomes a prime excess, and nowhere else (round 8). Functions without one, such as Davenport–Heilbronn, have off-line zeros, and the proof correctly fails for them. So the natural extensions are Hecke and Artin L-functions, which the paper's Cor 1.2 already handles through Brauer induction. Automorphic L-functions with a Chebotarev-type prime distribution are next. This would need its own E1.
+- **Any statement of "uniformly over all objects" versus "one object built afterwards" type.** The pattern is general. Its delicate part is always the order of choices, which should be the first thing checked in any reuse.
+
+## Part 2. Supporting devices
+
+- **Mean order of vanishing as a universal zero estimate** (D5): the engine of Structure 2, in the spirit of Philippon and Masser–Wüstholz.
+- **Expanders for spaces without large flats** (D8): what lets ATG compress tensor networks with bounded degree.
+- **One target plus congruent copies** (D10): turns a list argument into an explicit threshold (abc, Vojta App A, the Lean route).
+- **Effectivity by proof search** (D11): turns a compactness proof into a recursive bound (Zilber–Pink).
+
+## Part 3. Entry catalogue
+
+The original entries, kept as written by both readers. Each names the nodes it summarizes.
 
 ## D1. A product formula for tensors (T2, E2) (nodes checked:2)
 For a scalar the product formula says Σ n_v log|c|_v = 0. AC replaces |c|_v by a tensor measurement P_v at each place and the "global" value by a geometric functional H (for a matrix at two unit-distance points, log rank). The theorem: each P_v ≤ H + λ log(local coefficient norm), and on average the local measurements are at least H. So the total local deficit is at most λ × height. E2 makes H independent of the number field by compactness, as absolute heights are made independent of the field.
