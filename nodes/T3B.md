@@ -23,3 +23,11 @@ Every distance in AC §H and Monodromy §§10–14 is a distance in this metric,
 8. **Row actions.** Gram matrix I + e^{−2s/λ}gg* gives per-singular-value terms (λ/2) log(1 + e^{2(λ log σ − s)/λ}) ∈ [(λ log σ − s)⁺, (λ log σ − s)⁺ + (λ/2) log 2]. So the empirical law of λ log σ_i is the relative law up to (λ/2) log 2 → 0. Correct.
 
 **Verdict so far.** No gap in §B1–B3. The metric is well defined and its completion is CAT(0), given the §A functional (T2). Next: §B4–B5 (Lemma B.10, Prop B.11, Thm B.12 tensor product metric) and Thm B.13 (templates).
+
+2026-12-13 C. §B4–B5 read (extract lines 1836–2110).
+
+9. **Lemma B.10 (complementary rows).** The entropy correction (λ/2)(c/D)log(D/c) is at most λ/(2e) since x log(1/x) ≤ 1/e. The Gram–Schmidt reduction gives determinant terms λ log|det G₁| and −λ log|det G₂| with |det G| = |det G₁||det G₂|. Correct at the level of the stated sector computation; the norm-one sector map and the bound h log D on its increase use §A1 inheritance (T2).
+10. **Prop B.11 (interchange), recomputed.** Strip equality f(I×U′ ∪ U×J) + f(I×J) = f(I×U′) + f(U×J): passing to complements I^c×J^c, I^c×U′ by Lemma B.10 and using the rectangle formula for f^opp together with F(I) = F^opp(I^c) + c₁ and G(J) = G^opp(J^c) + c₂, both sides agree term by term. The conditional volume of the output rectangle then reduces by the rectangle formula to e(F(I∪i) − F(I)) + b(G(J∪j) − G(J)) = dim(A′)V_tot(A) + dim(A)V_tot(A′). Correct.
+11. **Thm B.12 (tensor product metric).** Additivity of b on concatenation: with x_i = A_i ⊗ C^{⊗n}, y_j = A_j ⊗ C′^{⊗n}, the mixed combination d(x₁,y₃)² + d(x₂,y₂)² − d(x₁,y₂)² − d(x₂,y₃)² equals a bounded A-term plus 2n(b₁₃ − b₁₂ − b₂₃) (b₂₂ = 0); Reshetnyak's bound 2d(A₁,A₂)d(A₂,A₃) in both orientations (telescoping infimum of qa²/p + pb²/q over rationals is 2ab) forces b₁₃ = b₁₂ + b₂₃. Positivity by n|m_i| copies. Vanishing of the center offset for |det g| = 1: displacement² O(n) against offset² of order n². Correct.
+
+**Verdict so far.** No gap in §B1–B5. Next: Thm B.13 (templates) and §B6–B10 (wire law, masks, comparison with local functionals, thermal = cold).
