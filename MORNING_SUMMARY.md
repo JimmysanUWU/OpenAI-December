@@ -5,7 +5,7 @@
 ## What changed overnight
 
 1. **The EffectiveABC mismatch is explained, and the whole formal route now has a paper proof.** The Lean statement's threshold is two exponentials sharper than the papers'. The formal proof gets there with two pieces that no released paper contains, and I rebuilt both on paper:
-   - *The lemma* (nonvanishing at a single prescribed point, no exceptional set): full proof, every constant checked, and its key derivative bound tested by exact computation in fifteen cases up to p = 23 and Witt length 4. Nothing failed, and the bound is attained, so it is sharp. [nodes/B0-line-proof.md](nodes/B0-line-proof.md)
+   - *The lemma* (nonvanishing at a single prescribed point, no exceptional set): full proof, every constant checked, and its key derivative bound tested by exact computation in sixteen cases up to p = 23 and Witt length 4. Nothing failed, and the bound is attained, so it is sharp. [nodes/B0-line-proof.md](nodes/B0-line-proof.md)
    - *The one-target assembly* that turns the lemma into the abc bound: one target plus prime "replacements" in place of the paper's N labels of growing height. Its two new ideas, a price transfer lemma and a folding of the transport modulo ℓ^s, both close, with every scale inequality checked ([tools/b0_assembly_constants.py](tools/b0_assembly_constants.py)). I also checked the one trap I could find (many equal-height predecessors) against the released code: it is fine. [nodes/B0-assembly.md](nodes/B0-assembly.md)
    - The Lean files of the lemma that had not been read line by line now have been, and each step matches the paper proof.
 2. **Third rebuilds of the four heaviest steps, each by a different route where possible. No gap.**
