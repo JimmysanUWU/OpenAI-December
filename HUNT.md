@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on p-adic Schanuel radix transversality against AC Lemma G.8](#round-9-adversarial-pass-on-p-adic-schanuel-radix-transversality-against-ac-lemma-g8-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel flags at two scales (seeds:flags)](#round-9-adversarial-pass-on-p-adic-schanuel-flags-at-two-scales-seedsflags-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel appendices (base-five labels, parameters)](#round-9-adversarial-pass-on-p-adic-schanuel-appendices-base-five-labels-parameters-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel §12 (proof of the simultaneous realization theorem)](#round-9-adversarial-pass-on-p-adic-schanuel-12-proof-of-the-simultaneous-realization-theorem-c-2026-12-13)
@@ -1710,6 +1711,19 @@ Target: PS TeX L7886–8240 (Proposition `seeds:flags`, its proof and the C² ex
 8. **The C² example.** Frame e₁, e₁ + exp(−k^s)e₂ is adapted to the flag and to ℂe₁ with inverse norm ≍ exp(k^s), allowed only on F₁; on F₂ and F₃ the entry exp(−k^s) is within exp(−ck^s) (c = 1) and exp(−ck^a), so it may be set to zero. Induced indices 0, 1, 1 give size 2J + 2(η_a − η_s) + 2(1 − η_a) = 2J + 2 − w, against 2J + 2 without the entry; the loss w = 2η_s ≥ 2η_*(s₊) is independent of d and R, as the endgame needs. Correct.
 
 Verdict: no gap. The three-flag adaptation is a faithful two-fold use of Monodromy Lemma 9.1 with the order relations of item 1; nothing in it needs more than the cited lemmas give.
+
+## Round 9: adversarial pass on p-adic Schanuel radix transversality against AC Lemma G.8, C, 2026-12-13
+
+Target: PS TeX L12509–12530 and L12735–12816 (Appendix radix, "Transversality on finite bands"), read side by side with its source, AC §G7 Lemma `lem:grid-transverse` (AC TeX L13053–13203), and the sweep constant in AC §G4 (L12648). New test: tools/ps_transverse_check.py. This was the third item in HANDOFF_ASTRA where my checks were thinnest.
+
+1. **Why the source needs changing.** AC puts its grid on the coincidence line Re z = 1/2 of the parameters z and 1 − z̄, with dyadic imaginary parts; in base two, 1/2 is a radix fraction. In base five it is not, so the common shear would not have power-of-five denominators and the Smith bound would not apply. The diagnosis is right.
+2. **The replacement parameters.** P(z) = 2z² − z: P∘f is holomorphic and P∘(1 − f̄) antiholomorphic, so the positive and negative interpolation properties of AC §G7 apply to the two graphs, each with a bounded image (|P| ≤ 2R² + R on the disk of radius R). On Re z = 1/2, 1 − z̄ = z, so the two parameters agree there; near a grid point ξ both lie within (4R + 1)|z − ξ| of P(ξ), because 1 − ξ̄ = ξ. P(1/2 + iy) = −2y² + iy, so at y = j/q both real coordinates have denominators dividing q² (exact check). P(0) = 0 and P(1) = 1, so the center basis vectors (0, 1) and (1, 1) are those of AC and the change is integral unimodular. Correct.
+3. **Harmonic measure.** Spacing 1/q with q ∈ (k²/5, k²] in place of AC's ≈ k⁻⁴. The nearest hole adds −(k^{3/2} + log 2)/(q + 1) = O(k^{−1/2}) to the average, so it is still o(1); the average is −0.561 at zero for every q, the worst average over the other points on a hole stays above −1.70 (q = 5² to 5⁶), and the outer circle of radius 10 gives at least log 9. The error exp(−k^{3/2}) still beats the orbit bound exp(O(k)). Correct.
+4. **Smith enlargement.** Denominators q² ≤ k⁴ = 5^{4r_*/log 5}, so the shifts are at most 4r_*/log 5 and the stated ⌈5r_*/log 5⌉ leaves the same margin as AC's ⌈5r/log 2⌉ against k⁴ = 2^{4r/log 2}. Correct.
+5. **Length comparison and restriction.** The center calculation (common basis, triangular change colder to hotter, tensorization), the bound on the bad boundary by (a, a), subharmonicity of distance, saturation and the defect formula give d(a,b)² + d(a,c)² ≤ d(b,c)² and b ∧ c = a exactly as in AC; the restriction paragraph is AC's word for word in content. Correct.
+6. **Sweep constant.** AC §G4 needs A > C₀ log 2 + 2 so that dilations by kv, |v| ≤ A, cover a band of C₀k binary digits; in base five the same band is C₀k log 5 in natural units, so A > C₀ log 5 + 2. Correct.
+
+Verdict: no gap. The only real change from AC is the parameter map P, and it keeps every property the AC proof uses.
 
 ## Disagreements
 

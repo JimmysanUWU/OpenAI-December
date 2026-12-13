@@ -130,3 +130,4 @@ Next: Effective Zilber–Pink paper (node ZP).
 - 2026-12-13 Round 9 (C): adversarial pass on §12 (ordinary ranks, cap, guard, assembly), by hand: no gap. See HUNT.
 - 2026-12-13 Round 9 (C): adversarial pass on Appendices radix and scales, with tools/ps_radix_check.py and tools/ps_scales_check.py: no gap. Every PS section now has a round 9 pass; PS still needs a second reader. See HUNT.
 - 2026-12-13 Round 9 (C): adversarial pass on Prop seeds:flags against Monodromy §9 (order of the two splittings, three-factor isomorphism, increments and lower bound, genericity with k^{o(1)} factors, table rows, assembly, the C² example): no gap. See HUNT.
+- 2026-12-13 Round 9 (C): adversarial pass on Appendix radix transversality against AC Lemma G.8 (parameter map P, harmonic measure with base-five spacing, Smith enlargement, sweep constant), with tools/ps_transverse_check.py: no gap. See HUNT.
