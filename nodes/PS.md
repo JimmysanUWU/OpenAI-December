@@ -119,3 +119,5 @@
 Next: Effective Zilber–Pink paper (node ZP).
 
 - 2026-12-13 C, round 8: sharpness test. Roots of log(1 + x) = x in D_p give equality trdeg = r = 1, using Mahler. Consistent. No gap (HUNT round 8).
+
+- 2026-12-13 Round 9 (C): third pass on §8, every exponent inequality tested on 200k random draws (`tools/ps_exponents.py`), selection lemma reproved. No gap. Still one reader. [HUNT entry](../HUNT.md#round-9-adversarial-pass-on-p-adic-schanuel-8-comparison-of-solution-lengths-exponent-bookkeeping-tested-selection-lemma-reproved-c-2026-12-13)

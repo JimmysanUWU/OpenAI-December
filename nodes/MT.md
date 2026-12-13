@@ -72,3 +72,5 @@ In `thm:mixed` the triple operator has diagonal blocks $0,-a,-2a$. On lowering m
 For `cor:finitegen` the transported special-fiber groups are contained in the generic connected group after scalar extension. A finite product of maximal closure dimension is stable under multiplying by any further connected factor, by irreducibility and inclusion. Dominance survives scalar extension. Continuous variation in the fixed Betti marking and analytic density then put the generic Hodge morphism in the rational generated group. This avoids interchanging a limit of algebraic groups with base change.
 
 The descent, cutoff exponents, determinant gain and weight-operator computation agree with C in HUNT round 6.
+
+- 2026-12-13 Round 9 (C): adversarial pass on the reduction (`sec:descent`) and the corollaries, checked against Chudnovsky and Cadoret–Moonen Thm A (LITERATURE.md §4). No gap. [HUNT entry](../HUNT.md#round-9-adversarial-pass-on-the-mumfordtate-reduction-and-corollaries-secdescent-secone-c-2026-12-13)
