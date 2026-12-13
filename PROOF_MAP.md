@@ -10,10 +10,10 @@ Labels are `\label{...}` names in each paper's `build/main.tex`.
 
 No mathematical gap has been found by either reader anywhere. The one mismatch is formal: the EffectiveABC Lean statement claims a much sharper threshold than the papers prove (node B0, ISSUES B0-a).
 
-- **Two independent readers (checked:2 or settled:2).** Trunk: T1a, T1b, T1d, T2, T2a, T3 (the §H implication, A in T3 and C in T3H), T3B for §B7, every plane import of T0, and T1c for d = 2. ERH: E1 to E8. Monodromy: M1 to M5 (C also rebuilt §8 and §§9.3 to 14 line by line in round 5). Schanuel: S2, S4, S6. abc: B0 (threshold comparison).
+- **Two independent readers (checked:2 or settled:2).** Trunk: T1a, T1b, T1d, T2, T2a, T3 (the §H implication, A in T3 and C in T3H), T3B for §B7, every plane import of T0, and T1c for d = 2. ERH: E1 to E8. Monodromy: M1 to M5 (C also rebuilt §§8 to 15 line by line in rounds 5 and 6). Schanuel: S2, S4, S6. abc: B0 (threshold comparison).
 - **C throughout, A on named parts.** T3E (A: E.3 to E.6, Maxwell speed), T3F (A: crossing, phase bound, F.15), T3G (A: G.1 to G.8, grid assembly), V1 (A: AC A.1 through `thm:obs`), B3 (A: §§9 to 12).
 - **One reader (C only).** Trunk: T0 ATG and AC imports, T1 assembly, T1c for d > 2, T3B outside §B7, T3C, T3D. Schanuel: S1, S3, S5. abc and Vojta: B1, B2, and the rest of V1 and B3. Downstream papers: MT, ZV, LP, PS, ZP. Lean statement checks: E0, S0.
-- **Open.** No open gap. Not read: ERH Appendix A (an application). Rebuilt by only one reader: Monodromy §§9.1 to 9.2 (L3, L4; A's pass covers them). Cited outside theorems are taken on trust. Lean proofs are not built, by Jimmy's decision.
+- **Open.** No open gap. Not read: ERH Appendix A (an application). Monodromy §§8 to 15 are now rebuilt line by line by C (HUNT rounds 5 and 6) on top of the two readings. Cited outside theorems are taken on trust. Lean proofs are not built, by Jimmy's decision.
 
 ## 0. The one structural fact that drives the plan
 
