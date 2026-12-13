@@ -41,6 +41,11 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `ac_f2_check.py` | Adelic comparison §§F1–F3: sl₂ string and Casimir, mean highest weight O(√B), damped shear, logistic E(Z)₊ = log 2, extra-basis gain, choice of h and the Lyapunov interpolation, shear commutator, span of unitary conjugates, rotated-basis shears, trimming | ALL PASS |
 | `ac_f56_check.py` | Adelic comparison §§F5–F6: ghost frequency list and Fourier translation, entropy of a sum, midpoint identity, annulus and Azuma bounds of the exit estimate (plus a small-k simulation), knot entropy, truncation error | ALL PASS |
 | `ac_f9_theta_check.py` | Adelic comparison §F9 theta matrix: DLMF conventions, the addition identity, Jacobi product of S, q-orders, translation laws of S, R and G, eta identities, modular multipliers under τ+1 and −1/τ | ALL PASS |
+| `ac_f78_check.py` | Adelic comparison §§F7–F8: second moment of wᵗb, circular Gaussian invariance, domination γ ≥ f/m, Gaussian decomposition run, optimal coupling as a matching, fractional carry, `prop:Fshear` in logs (frequency bound, majorant on the small disk, phase identity, unit-circle excess) | ALL PASS |
+| `ac_f10_check.py` | End of `lem:Fgate` and §F10 `prop:Fcheap`: Clifford group of order 24 mod scalars, q-orders of S, R columns, G columns and det G, v_j bounded and Lipschitz, Busemann step inequality, digit series, log M/L ≤ 1/k | ALL PASS |
+| `ac_f11_check.py` | §F11 `lem:Fquantum`: rows of G holomorphic after θ², determinant zeros simple on ½Λ, interpolation by U = θ(2z) with cotangents, Gaussian decay of 1/U′, det B_p independent of p, row subtraction near w = 0 | ALL PASS |
+| `ac_f1214_check.py` | §F4 carries; §§F12–F14: Fourier bit identity and Hadamard factorisation, CAT(0) fraction maps and motion to an end, the scalar c in (1,i)G⁻¹ = c(1,τ), entropy bookkeeping, evolution variational inequality bounds, weighted Hardy step in a cusp | ALL PASS |
+| `ac_g910_check.py` | §§G9–G10: Simpson's curvature identity, positivity of c_d for Hodge-lowering R (sharp value 2 in rank two, met by the elliptic family), ∂∂̄ log ρ², phase averaging kills cross terms, join map in a modular lattice | ALL PASS |
 
 ## p-adic Schanuel (PS)
 
