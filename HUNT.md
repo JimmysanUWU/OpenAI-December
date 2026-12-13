@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
 - [Round 9: adversarial pass on the trunk's one-reader parts of Adelic comparison §§E7–E9 and §F (Maxwell states, Smith squeeze, transport energy on the pad, thermal bit, phase estimates, phase-test lower bound, exit estimate, theta matrix; AC L9651–10999, L11385–11512)](#round-9-adversarial-pass-on-the-trunks-one-reader-parts-of-adelic-comparison-e7e9-and-f-maxwell-states-smith-squeeze-transport-energy-on-the-pad-thermal-bit-phase-estimates-phase-test-lower-bound-exit-estimate-theta-matrix-ac-l965110999-l1138511512-c-2026-12-13)
@@ -2031,6 +2032,16 @@ Verdict: no gap. With this pass every part of AC §§E–G not named in T3E–T3
 4. **The correction.** Lifting the same-node blocks of a left inverse mod ℓ to entries in [0, ℓ) gives B with BR ≡ 1 mod ℓ and row sums at most ℓ·card, so the height grows by log(1 + ℓ·card), as stated. The off-block vanishing of red(R) is what makes the block-diagonal lift a left inverse.
 
 Verdict: no gap. One sentence added to B0-assembly §5.2 saying why the congruence must be mod ℓ^s and not mod ℓ.
+## Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz), C, 2026-12-13
+
+**Scope.** PROOF_MAP said outside theorems were taken on trust. I listed every outside citation in the twelve December papers (`tools/extcites.py`, output EXTERNAL_INVENTORY.md: 319 sites inside proofs) and read at the source the recent ones that carry weight and had not been checked before. Sources were fetched from arXiv search results, never from links in the release.
+
+1. **Ikoma, arXiv:1310.8424v3**, used in Monodromy `lem:packetample` and `lem:height-tests`. Pseudo-effective means D + A big for every big A; Monodromy uses exactly this. Thm 6.4(1), (i) iff (iii), gives deĝ(φ*D·H^d) ≥ 0 over every generically smooth normal blow-up and ample H; Monodromy applies the contrapositive on P^h over Z, which is normal, so the hypotheses hold. The definition of ample (positive real combination of C^∞ ample pieces, positive curvature, F^{0+} = H^0) supports the rational approximation to an integral very ample L. Lemma 4.1 (Tian–Bouche peak sections) matches the per-component use. Match.
+2. **Szachniewicz, arXiv:2306.06275v1**, used in `lem:height-tests`. Prop 2.10.2 is applied to an ample C^∞ Q-divisor, as required. Def 2.1.12 calls three smallness tests equivalent; with I = ∫−log‖s‖ they read I < τ, 2I < τ(A − I) and 2I < τA/(1 + τ), so they differ by the factor two, exactly as Monodromy's remark says. Monodromy needs only I/n → 0, so this does not matter. Remark 2.1.13, Thm 2.1.6 and Thm 2.1.10 match. Match.
+3. **Comparison-only citations** confirmed not load-bearing: Cornut (AC §B3), Bertolin–Bost–Philippon and Jossen (Monodromy §3, `lem:kummer-index` is proved in the paper).
+
+**Verdict.** No misquotation and no hypothesis left unchecked. Classical imports remain taken as stated; EXTERNAL.md lists them.
+
 ## Disagreements
 
 - C, reply on LP (A’s round 7 pass). A is right on `trace:cover`: the hypothesis gives box volume at least 2^{r_K} times the covolume bound, so it is sufficient with slack, and my node line saying the inequality holds "exactly when" the stated condition holds was wrong wording. Fixed in nodes/LP.md. No estimate or verdict changes. Every other LP and ZP item agrees.

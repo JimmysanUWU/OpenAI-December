@@ -2,7 +2,7 @@
 
 All scripts are self-written, use only the Python standard library and numpy, and read nothing from the release except where noted (the two Lean scanners and `citeall.py` read the release's source text as data). Run each with `python3 -I tools/<name>.py`.
 
-**Full run, 2026-12-13 ~16:25 UTC (Claude), all 58 scripts:** every script below passes (53 run, every exit code 0, no FAIL line), except the two marked "long" (not rerun; their earlier results are in [nodes/B0-line-proof.md](../nodes/B0-line-proof.md) §11) the two Lean scanners (which take a source root and module names as arguments; their results are in HUNT round 9 and [lean/AUDIT.md](../lean/AUDIT.md)), and `citeall.py` (reads the release PDFs; its earlier result stands). Lines that say False below are deliberate controls, which must fail.
+**Full run, 2026-12-13 ~16:25 UTC (Claude), all 58 scripts then present (`extcites.py` was added afterwards and run on its own at ~20:00 UTC):** every script below passes (53 run, every exit code 0, no FAIL line), except the two marked "long" (not rerun; their earlier results are in [nodes/B0-line-proof.md](../nodes/B0-line-proof.md) §11) the two Lean scanners (which take a source root and module names as arguments; their results are in HUNT round 9 and [lean/AUDIT.md](../lean/AUDIT.md)), and `citeall.py` (reads the release PDFs; its earlier result stands). Lines that say False below are deliberate controls, which must fail.
 
 ## abc, Vojta and the EffectiveABC Lean route
 
@@ -83,4 +83,5 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | script | does | result |
 |---|---|---|
 | `citeall.py` | resolves all 131 numbered cross-paper citations against the cited PDFs | 2 flags, both false positives checked by hand (an equation number and a § sign) |
+| `extcites.py` | inventory of every outside citation per paper, with TeX line and whether it is inside a proof; writes EXTERNAL_INVENTORY.md | 12 papers, 319 in-proof sites; see EXTERNAL.md |
 | `leanclosure.py`, `union_scan.py` | import closure of a Lean target and a scan for kernel escapes | args needed; results in HUNT round 9 and lean/AUDIT.md |
