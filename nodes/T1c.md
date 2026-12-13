@@ -30,8 +30,8 @@ AC Lemma A.5 starts from "the rational modular plane of [34, Theorem 5.8, d = 2]
 - **§15 final contradiction:** E = 2^{h+o(h)}, so d*E/2 ≫ O(log h); denominator exponent E h^{O(1)} meets log₂(B + 1) = o(E). OK.
 
 ## Transplant points for the second reader (highest priority)
-1. **[32] Prop 11.2 / Lemma 11.3 (port graphs) applied to modular spaces.** ATG states the proposition is for ordinary spectral spaces over a finite field and argues it transfers because the Grassmannian argument only uses CAT(0) quadrilateral comparison plus uniform cube exclusion (B_b ≤ (b − ε_b)B_1). This must be checked against [32] §11 directly.
-2. **[32] Lemma 12.2 (six-point inequality with J = 31/16).** Used for modular spaces "since Prop 5.7 supplies the requisite CAT(0) metric". Check that [32]'s proof of Lemma 12.2 uses only CAT(0) and not other properties of ordinary spectral spaces over a specific field.
+1. **RESOLVED 2026-12-13 (see nodes/T0.md): holds.** **[32] Prop 11.2 / Lemma 11.3 (port graphs) applied to modular spaces.** ATG states the proposition is for ordinary spectral spaces over a finite field and argues it transfers because the Grassmannian argument only uses CAT(0) quadrilateral comparison plus uniform cube exclusion (B_b ≤ (b − ε_b)B_1). This must be checked against [32] §11 directly.
+2. **RESOLVED 2026-12-13 (see nodes/T0.md): holds.** **[32] Lemma 12.2 (six-point inequality with J = 31/16).** Used for modular spaces "since Prop 5.7 supplies the requisite CAT(0) metric". Check that [32]'s proof of Lemma 12.2 uses only CAT(0) and not other properties of ordinary spectral spaces over a specific field.
 3. **[32] §§13-16 slot assignment, routing and controller.** ATG adds precision bookkeeping (both error levels tracked through every substitution). The bookkeeping lemmas (5.10, 5.11, 9.2) check out; the claim that every later step only multiplies path weights by 2^{O(·)} within the stated windows has to be read step by step in §§10.5-14.
 4. **Self-application (§15.4).** Same as [32] §16.3. Check the time and advice bounds are independent of the program bits, as claimed.
 
