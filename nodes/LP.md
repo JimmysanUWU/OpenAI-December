@@ -22,7 +22,7 @@
 **§§1–5, earlier session (lines 164–2600).** Lemma log-kernel; Prop log-ideal; Cor specialize; proof of thm:regulator-ranks; Cor coinvariants; setup lemma; the d_W count; deduction of the theorem from prop:basis and prop:finite-transfer; thm:polynomial-measure with the norm argument; Lemmas price:chord, price:saving and price:modular. No gap.
 
 **§6 trace (2580–3000).**
-- Lemma trace:cover: Blichfeldt box of side ρ_v/(r_K B_K). Volume ∏ρ_v² / (r_K B_K)^{r_K} exceeds the covolume (B_K√r_K)^{r_K} N𝔟 exactly when the stated inequality holds (the factor 2 makes it strict).
+- Lemma trace:cover: Blichfeldt box of side ρ_v/(r_K B_K). Volume ∏ρ_v² / (r_K B_K)^{r_K} is at least 2^{r_K} times the covolume bound (B_K√r_K)^{r_K} N𝔟 under the stated inequality, so it is strictly larger with slack (corrected in round 7 after A’s note; earlier wording said "exactly when").
   - The difference gives |η_v| ≤ √2 ρ_v/(r_K B_K).
   - Rounding in the basis ηu_j costs at most r_K B_K|η_v|/2 ≤ ρ_v/√2.
 - Scales: q = mD^{a/2}, D^{-a}P = mD^{a}, so q = o(D^{-a}P), and mR^{O(1)} = o(q). The covering condition holds in both the complex-place and the finite-place versions.

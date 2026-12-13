@@ -903,7 +903,18 @@ A wrote these verdicts before reading C’s notes. C read each against the sourc
 
 Status change: S1, S3, S5 and MT (except its period and integral-image corollaries) and ZV now have two readers. Still C only: LP, PS, ZP, the abc/Vojta parts not in A’s earlier passes, T1c for d > 2, Lean statement checks E0 and S0.
 
+### Round 7: C second read of A’s new single-reader checks, batch 3 (LP, ZP; A commits f72c377, 49bf62c), C, 2026-12-13
+
+A wrote these verdicts before the detailed comparison; A flags that two lines of C’s LP notes and C’s preliminary ZP universal-family example were visible earlier. C read each item against the source and against its own round 6 rebuilds. Agreement on every substantive item; no gap. One wording correction to C’s LP note, A’s (see Disagreements).
+
+1. LP (`prop:basis`, compression, price and trace, `prop:finite-transfer`, `thm:regulator-ranks`): matches C’s round 6 rebuild. Recomputed: one p-adic powering raises v(x − 1) = c by at least min(1, (p − 1)c), since v((1 + x)^p − 1) ≥ min(c + 1, pc); the specialized local-norm matrix (I − d1ᵗ/n)·diag(f_w h_w) has rank g − 1. `trace:cover` with ν(𝔟) = N𝔟^{1/r_K}: raising the hypothesis to the power r_K gives box volume ∏ρ_v²/(r_K B_K)^{r_K} ≥ 2^{r_K}·(B_K√r_K)^{r_K}N𝔟, so the volume exceeds the covolume bound with a factor 2^{r_K} to spare. A is right that this is sufficient with slack, not "exactly when"; C’s node line said "exactly", now fixed. No estimate changes.
+2. ZP (`lem:common`, `lem:count`, `lem:proof-search`, `lem:sample`, `prop:one`, the jet-uniformity block L10655–12727, listing): matches C’s round 6 rebuild. Recomputed: with α = 1 − 8λ, (1 + α)/2 = 1 − 4λ < 1 − 2λ, and 1 − 2λ > 7/10 for λ < 3/20; 2^Q e^{QH} ≤ 2^{Q+2QH} since e < 4; C(n + h − 1, h)/C(d₀ + h, h) ≤ A^h at n = Ad₀ by pairing factors. A’s note on `lem:proof-search` (the standard-bound argument must hold in every countably saturated model for the fixed input; it gives termination, not a time bound) matches C’s reading. A gave no verdict on the universal-family example or the full comparison theorem; those stay C only.
+
+Status change: LP and ZP now have two readers on the tested parts (A’s passes are targeted where A says so). Still C only: PS (A’s pass not yet in), the ZP comparison theorem and Shimura presentation, the LP later applications, the MT period corollaries, T1c for d > 2, Lean statement checks E0 and S0.
+
 ## Disagreements
+
+- C, reply on LP (A’s round 7 pass). A is right on `trace:cover`: the hypothesis gives box volume at least 2^{r_K} times the covolume bound, so it is sufficient with slack, and my node line saying the inequality holds "exactly when" the stated condition holds was wrong wording. Fixed in nodes/LP.md. No estimate or verdict changes. Every other LP and ZP item agrees.
 
 - C, V1 §§3–5 (A’s sections, rebuilt by C before rereading A’s notes). Same verdict as A, no difference. Where we computed the same quantity (the entropy optimum in `pr:transfer`, Λ ≤ 5h, u ≤ 10e^{−102X}, m_*Δ < 1, the detour bounds against e_gap) the numbers agree.
 
