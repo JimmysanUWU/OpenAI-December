@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on Zilber–Pink §§M2–M3 (`thm:qualMT`, the 2-adic image and the generic Mumford–Tate group; short generic tensors)](#round-9-adversarial-pass-on-zilberpink-m2m3-thmqualmt-the-2-adic-image-and-the-generic-mumfordtate-group-short-generic-tensors-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §J3 (mean jet order, the change of lattice and the final contradiction)](#round-9-adversarial-pass-on-zilberpink-j3-mean-jet-order-the-change-of-lattice-and-the-final-contradiction-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §geometry (special closures in a product: central quotient, smallest subdatum, closedness, the gain lemma)](#round-9-adversarial-pass-on-zilberpink-geometry-special-closures-in-a-product-central-quotient-smallest-subdatum-closedness-the-gain-lemma-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §numerical and §presentations (counting Chow forms, change of embedding)](#round-9-adversarial-pass-on-zilberpink-numerical-and-presentations-counting-chow-forms-change-of-embedding-c-2026-12-13)
@@ -1396,6 +1397,18 @@ Target: ZP TeX L12057–12250, where the rank argument closes. Round 6 recompute
 5. **Final contradiction, exactly.** C(Ad₀ + h − 1, h)/C(d₀ + h, h) ≤ A^h termwise (h − 1 − i ≤ A(h − i)); checked for A < 30, h < 8, d₀ < 60. Then n − C(n + h − 1, h)/C(d₀ + h, h) > 4Cd₀/λ as soon as (A − 4C/λ)d₀ > A^h. Verified in exact rational arithmetic at the first such d₀ for three parameter sets, up to h = 6 with d₀ about 6·10²⁰ (`tools/zp_jet_check.py`). A first version of my script used floating point and reported a false failure at the largest case; exact arithmetic confirms the paper.
 
 Verdict: no gap.
+
+## Round 9: adversarial pass on Zilber–Pink §§M2–M3 (`thm:qualMT`, the 2-adic image and the generic Mumford–Tate group; short generic tensors), C, 2026-12-13
+
+Target: ZP TeX L11461–11683. One reader (C, round 6). Different angle: test the theorem against a known case where a naive version fails, and check what the level hypothesis does.
+
+1. **What the theorem says.** For the systems in the paper, the Zariski closure of the 2-adic arithmetic image equals the generic Mumford–Tate group over ℚ₂. At a fiber this is the 2-adic Mumford–Tate conjecture for these systems, including the hard direction (a rational line stable under the arithmetic image is a Hodge line). So ZP relies, through its own proof, on a statement of the same strength as the release's Mumford–Tate paper. LITERATURE.md §6 now says so.
+2. **Known trap: disconnected images.** For a CM elliptic curve over ℚ, the closure of the ℓ-adic Galois image is the normalizer of the Cartan torus, which is disconnected, while the Mumford–Tate group is the torus with scalars. A statement "on any base of definition" would be false there. The paper avoids this with its level convention: on level every element of the image is 1 + 4C over ℤ₂ (`lem:level`, L1602–1622), the closure of every cyclic subgroup is then connected, so the closure H of the image satisfies Γ ⊂ H° and is connected. In the CM example, adjoining the field of 4-torsion puts the image in the torus. The squaring step (g² − 1)v = 2(1 + 2C)(g − 1)v also uses g = 1 + 4C, so the same convention is used twice. Consistent.
+3. **Direction of each inclusion.** MT ⊂ H: the determinant line of the equations of H through a fixed degree has stabilizer exactly H (Chevalley), is stable under the arithmetic image at an algebraic point, hence a Hodge line there by the second fiber assertion, hence Hodge at every point by density of algebraic points and closedness of the Hodge condition in flat frames. A Hodge line need only be stabilized, not fixed, by the Mumford–Tate group, which is what membership in H needs. H ⊂ MT: the detecting Hodge vectors are fixed by the arithmetic image at a point (first fiber assertion) and by geometric monodromy, and these generate the arithmetic image of the base by the fundamental exact sequence with the section from the point.
+4. **Weight.** A fixed nonzero vector in Gr^W_m has a Frobenius eigenvalue 1, and Frobenius eigenvalues on Gr^W_m have weight m, so m = 0.
+5. **Short tensors (`prop:small-tensors`).** Hodge vectors are the solutions of gv − v = 0 modulo the equation spaces, so minors bound them. Transport preserves the positive form pulled back from Gr^W_0, and a Gram determinant in a short rational basis is at least the reciprocal of its denominator, which turns the preserved length into a polynomial bound on coordinates.
+
+Verdict: no gap. The level-4 convention is necessary for the theorem as stated, and the paper imposes it.
 
 ## Disagreements
 
