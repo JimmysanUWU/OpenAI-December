@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: third rebuild of the ERH contradiction (E4, Thm 5.6 and §20.8), with every explicit constant computed](#round-9-third-rebuild-of-the-erh-contradiction-e4-thm-56-and-208-with-every-explicit-constant-computed-c-2026-12-13)
 - [Round 9: full paper proof of the unreleased abc lemma (B0, `Line.Nonvanishing`)](#round-9-full-paper-proof-of-the-unreleased-abc-lemma-b0-linenonvanishing-c-2026-12-13)
 - [Round 8: skeleton of the Lean single-point nonvanishing lemma (B0, `Line.Nonvanishing`)](#round-8-skeleton-of-the-lean-single-point-nonvanishing-lemma-b0-linenonvanishing-c-2026-12-13)
 - [Round 8: does ERH prove more than RH allows? Plus two known-case checks on the fixed line test](#round-8-does-erh-prove-more-than-rh-allows-plus-two-known-case-checks-on-the-fixed-line-test-c-2026-12-13)
@@ -1052,6 +1053,21 @@ Not checked line by line: the saturation and determinant step (`Saturation.lean`
 ## Round 9: full paper proof of the unreleased abc lemma (B0, `Line.Nonvanishing`), C, 2026-12-13
 
 Written up as its own note: [nodes/B0-line-proof.md](nodes/B0-line-proof.md). Every step of `Line/` is rebuilt as mathematics: the valuative criterion (Chevalley extension plus length packing), the hit condition with t ≥ 0 and the lexicographic extension, the derivative bound from the valued zero estimate (Gauss norm at radius (T+1)t), the valued estimate itself (Frobenius extraction, saturation with Wronskian-type elimination, word bound, advance, tensor-power amplification), division, and degree restoration. The constant ledger closes at every line (§10 of the note). Exact computation of the derivative bound with my own Witt-vector code: s = 2 and 3, one and two Witt variables, p up to 23, random and adversarial f, shifted Gauss valuations: no failure, slack 0 attained (sharp); controls with T > p fail as they should. **No gap.** Not covered: the one-target assembly (`Fold/`, `Price/`) and the build.
+
+## Round 9: third rebuild of the ERH contradiction (E4, Thm 5.6 and §20.8), with every explicit constant computed, C, 2026-12-13
+
+**Route.** The two earlier passes read the derivations in order. This pass works the other way round. I took the parameter table of §17 (L8790–8800) and the final inequality of §20.8 as fixed, recomputed every explicit constant from its definition by machine, and then audited the quantifiers top down without rereading the intermediate prose. Script: [tools/erh_constants.py](tools/erh_constants.py), 106 checks, all pass.
+
+1. **Logical skeleton (top down).** Lemma `a:target` turns an off-line zero into regular data with prime excess and q as large as needed. `r:construction` needs only "q large and fixed", with the threshold chosen before the bands and no prime excess. `r:bound` holds for every admissible family of the same H, J. Both bounds use one normalization, e(T) = (J(T⁺) − H(T) − B_low)/n with final copies at D/100 (L2708, L2720), and the construction evaluates at v = 1/100 (L7293, L7508), which is inside the range 0 < v ≤ 3/4 that `r:deeper` allows. The o(A) and o(1) are both as X → ∞ along one family with q fixed. So the contradiction is between two bounds on the same quantity. Correct.
+2. **Aperture constant.** Δ = (3/√10 − 2/√5)/2 = 0.0271280… by Simpson on the arc, by a whole-circle rule, and in the form (1/2)∫₂³(1+t²)^{−3/2}dt used in the theorem statement. The smoothed profile F gives 0 ≤ I_F − Δ ≈ 0.09/L₀ ≤ 2/L₀ at L₀ = 10, 100, 1000.
+3. **Mirror bound (16.1).** The integral (√2 − (T+1)/√(T²+1))/2 matches quadrature for T from 1.5 to 1000, the reflected integrand (−s−r on −Ts ≤ r < −s) gives the same value, and the tail is at most 1/(2T) (tail·2T rises to 1 as T grows, so the bound is sharp). The worked example W({O,V,V′}) − W({O,V}) = 1 holds.
+4. **Splits.** The width identity of Lemma 15.1 holds on 10⁵ random triples. The fan overlap ∫(2D₀|t·P| − L|n·P|)₊dμ equals 4D₀²/L asymptotically, so the stated O(D₀²/L) holds with constant 4, and h_A ≥ D₀ on n·P ≤ 0.
+5. **§17 exponent ledger.** From the table alone: b_f = B³⁸⁰; k²b_f² ≤ B⁷⁶²; fan error B⁻¹³⁸; Q = (2+h)b_f W₀/ε = B^{4+380+5000+900} = B⁶²⁸⁴ (this recovers the paper's Q exactly, confirming D₀ = W₀ and ε = B⁻⁹⁰⁰); gap split B⁻¹⁸⁶; total ≤ B⁻¹²⁰; slope error B⁻⁵⁰ ≪ χ; c σ = B⁻¹⁰⁵ and B⁻¹²⁰/(cσ) = B⁻¹⁵; 3χs < B⁻⁸; η(B⁻¹⁵ − B⁻⁵⁰)² > B⁻⁴⁰ = ζ; w₀ + 3χs < B⁻³/2; ζ/κ = B¹²⁵ < U = B¹³⁰; tilt o(ζ); M = B²¹⁰ meets U < M and 1/(2g) ≤ M. All hold, also numerically at B = 10³ and 10⁶.
+6. **§20 clock.** The Lipschitz bound 100M + 20000M⁴ is confirmed by sampling the clipped clock for random slope data (maximum 1.2·10⁵ against the bound 1.25·10¹¹ at M = 50). It is at most M⁷ exactly when M ≥ 28, and M ≥ B²¹⁰ there. Bands [2s, 128s] ⊂ (s, qs) for q > 128; 0.9(1 − 2/q) > 0.7; 1/0.8 + 1.2/(0.64q²) < 2; anchor to output time gap ≥ 1/(2q−1) ≥ 1/(3q) > 1/(50q) = 2kv₀; cell sampling M⁷(mM)⁻³⁰ ≤ (mM)⁻²⁰; pad error 2u⁻²⁰ + 20πM⁹u⁻³⁵ far below v₀.
+7. **Bit identity (Lemma 19.3), exact.** For k = 2 to 5, with random integer matrices W_i and random non-symmetric idempotents M over ℚ, the identity M = Σa_nS_n + Σ_{i≥k}W_i(c_i + d_iM) holds exactly. Also a_i = 0 for i < k, Σa_i = 1, d_{2k−1} = 0, and Σ|a_i| (5, 31, 209, 1471) is well below 3^{2k−1}.
+8. **Assembly.** τ = R^{−1/2} balances τ and 1/(Rτ); L* = exp((log log m)²) beats every power of log m. One remark, not a gap: the carry overhead (log log m)^{C₀} is o(√log m) only for astronomically large m (at m = 10²⁰⁰ the ratio with C₀ = 3 is still about 10). This affects nothing, because the contradiction only needs the limit along the family.
+
+**No gap.** E4 now has three independent passes (C, A, C by a different route).
 
 ## Disagreements
 
