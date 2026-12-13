@@ -14,6 +14,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `polar_test.py` | abc §5 polarization: sign matrices, commutator identity, Koszul freeness | ALL PASS |
 | `decoder_test.py` | abc §6: central translation, packet ratios, decoder budget | ALL PASS |
 | `vojta_tower.py` | Vojta App A (explicit tower threshold), every inequality | ALL PASS |
+| `vojta_aux_check.py` | Vojta §§6–7: barycentric variance, rounding, Minkowski constant, Witt homogeneity and index (with a control), Taylor recentering, amplification, §7 parameter chain | ALL PASS |
 | `derivbound.py`, `db_more.py` | Lean `Line.DerivativeBound`, exact, 16 cases up to p = 23, s = 4 | long; earlier: 0 failures, bound attained; controls with T > p fail |
 | `invderiv_random.py` | the same bound, random, s = 2 | 0 failures in 40 |
 | `invderiv_test.py` | shape test of the same bound | control (T > p) fails as it should |
