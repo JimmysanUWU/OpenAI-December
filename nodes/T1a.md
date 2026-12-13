@@ -4,7 +4,7 @@
 - **Lean counterpart:** none traced
 - **Tag:** mixed. §2 NEW but elementary; §3 recalled from the Nov 24 paper [32]; §4 ADAPT of [32]/[31]; §5 NEW (two-error comparison)
 - **Owner:** C
-- **Status:** **checked:C** for Thm 2.1, Cor 4.1, Thm 4.2, Lemma 4.3, Lemmas 5.2-5.5, Prop 5.7 (modulo the [32] results listed below). Theorem 5.8 is only *stated* in §5; its proof is §§6-15 (node T1c).
+- **Status:** **checked:2** given T0 geometry, after A's second read (see Second reader below and PROOF_MAP). First pass: **checked:C** for Thm 2.1, Cor 4.1, Thm 4.2, Lemma 4.3, Lemmas 5.2-5.5, Prop 5.7 (modulo the [32] results listed below). Theorem 5.8 is only *stated* in §5; its proof is §§6-15 (node T1c).
 
 ## What is used downstream
 - AC Lemma A.2-A.5 cite ATG Prop 3.1, Lemma 3.2, Prop 3.3, Thm 3.4, Thm 4.2, §5.1 (modular order), Lemma 5.3, Lemma 5.5, Prop 5.7, **Thm 5.8 (d = 2)**.

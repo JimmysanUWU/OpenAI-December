@@ -4,7 +4,7 @@
 - **Lean counterpart:** none traced
 - **Tag:** NEW (Forney-Trott state spaces + Lovász extension; the spectral part is new)
 - **Owner:** C
-- **Status:** **checked:C** (every step verified line by line; depends only on cited earlier results listed below)
+- **Status:** **checked:2** for a given flat, after A's second read (see Second reader below and PROOF_MAP). First pass: **checked:C** (every step verified line by line; depends only on cited earlier results listed below)
 
 ## Exact statement
 Finite J, finite abelian groups A_j, subgroup (code) C ≤ ∏A_j, T_C = Σ_{c∈C} ⊗_j e_{c_j} over a field F. For any ordinary spectral system H on a whole Euclidean flat R^d over F (factors at one point grouped; a common binary index on points P has value the normalized mean width W(P)), and any placement x,

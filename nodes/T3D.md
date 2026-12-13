@@ -3,7 +3,7 @@
 - **Paper** — AC §D1–D9: stabilization and the swap test, anchor lines and readings, entropy defects, caps and the shear test, projection onto products, grading, the macroscopic lattice, the metric formula, clipping and purity. Used by AC §§E–H.
 - **Tag** — NEW
 - **Owner** — C (second line on an input that [T3](T3.md) lists as open).
-- **Status** — **checked:C** for §D1–D9, conditional on §§B–C ([T3B](T3B.md), [T3C](T3C.md)) and the cited CAT(0) and information-theory facts.
+- **Status** — **checked:2** (A second read, round 7, see Second reader below). First pass: **checked:C** for §D1–D9, conditional on §§B–C ([T3B](T3B.md), [T3C](T3C.md)) and the cited CAT(0) and information-theory facts.
 
 ## Check log
 

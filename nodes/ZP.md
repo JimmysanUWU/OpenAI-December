@@ -3,7 +3,7 @@
 - **Paper / location:** Effective Zilber–Pink preprint (openai/math, `build/main.tex`, 13307 lines), `thm:main`, `thm:list`.
 - **Lean counterpart:** `ComparatorChallenges/EffectiveZilberPink.lean` (statements `computable_degree_bound`, `computable_optimal_listing`; judged faithful, see below).
 - **Tag:** NEW
-- **Owner:** C. **Status:** **checked:C** (single-reader first pass of the whole paper, §§1–listing, no gap; needs an independent second pass).
+- **Owner:** C. **Status:** **checked:2** on the parts A tested (A targeted second read, round 7); the comparison theorem `thm:period` has one reader. First pass: **checked:C** (single-reader first pass of the whole paper, §§1–listing, no gap; needs an independent second pass).
 
 ## Exact statement
 - `thm:main`: S complex mixed Shimura variety with a fixed locally closed projective embedding. There is a recursive F_S such that for every irreducible locally closed complex Y ⊆ S with deg Y ≤ d, Σ_{Z∈Opt(Y)} deg Z ≤ F_S(d). (Opt = Habegger–Pila optimal subvarieties; defect δ = dim S_Z − dim Z; degrees of projective closures.)

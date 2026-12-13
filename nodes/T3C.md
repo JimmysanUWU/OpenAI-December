@@ -3,7 +3,7 @@
 - **Paper** — AC §C1–C12, ending in Thm C.29 (meromorphic transport), used by AC §H4 and Monodromy Lemma 11.4.
 - **Tag** — NEW
 - **Owner** — C (second line on an input that [T3](T3.md) lists as open).
-- **Status** — **checked:C** for §C1–C12, conditional on §B and cited external results.
+- **Status** — **checked:2** (A targeted second read, round 7, see Second reader below). First pass: **checked:C** for §C1–C12, conditional on §B and cited external results.
 
 ## Check log
 

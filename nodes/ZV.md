@@ -4,7 +4,7 @@
 - **Lean counterpart:** `ComparatorChallenges/HoffmanBasis.lean` (`algebraicIndependent_pi_oddZeta`, `hoffman_basis_rat`, `hoffman_basis_alg`), `RiemannZetaValues.lean`, `ZagierMZV.lean`
 - **Tag:** ADAPT (presentation and density), NEW only through M4
 - **Owner:** C
-- **Status:** **checked:C** first pass of the whole paper (§§1–5 and Appendix A), no gap; conditional on Monodromy M4 (`thm:period-orbit`, which itself uses M3 and M1) and cited published results. Lean statements faithful. Second reader pending.
+- **Status:** **checked:2** (A second read, round 7). First pass: **checked:C** first pass of the whole paper (§§1–5 and Appendix A), no gap; conditional on Monodromy M4 (`thm:period-orbit`, which itself uses M3 and M1) and cited published results. Lean statements faithful. Second reader pending.
 
 ## Exact statement
 `thm:headline`: π, ζ(3), ζ(5), ζ(7), … are algebraically independent over Q̄.

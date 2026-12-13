@@ -4,7 +4,7 @@
 - **Lean counterpart:** none (no Mumford–Tate statement in `lean/ComparatorChallenges`)
 - **Tag:** NEW (normalizer criterion by an interpolation determinant), ADAPT (reduction, 1-motives)
 - **Owner:** C
-- **Status:** **checked:C** first pass of the whole paper (§§1–6), no gap; conditional on Monodromy M3 (`thm:Norbit`, used as [Estimates, Thm 6.1]) and M4 (`thm:period-orbit`, only for the period corollary), plus cited published results. Second reader pending.
+- **Status:** **checked:2** except the period and integral-image corollaries, which have one reader (A second read, round 7). First pass: **checked:C** first pass of the whole paper (§§1–6), no gap; conditional on Monodromy M3 (`thm:Norbit`, used as [Estimates, Thm 6.1]) and M4 (`thm:period-orbit`, only for the period corollary), plus cited published results. Second reader pending.
 
 ## Exact statement
 `thm:mt`: for every abelian variety A over a number field F ⊂ C and every prime ℓ, G_ℓ = MT(A)_{Q_ℓ} inside GL(W_{Q_ℓ}), where G_ℓ is the identity component of the Zariski closure of Galois.
