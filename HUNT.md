@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on Zilber–Pink §B (packet obstruction and fine packets)](#round-9-adversarial-pass-on-zilberpink-b-packet-obstruction-and-fine-packets-c-2026-12-13)
 - [Round 9: Lean soundness rescan of all 18 comparator targets (import all fix, dependency patches, metaprogramming)](#round-9-lean-soundness-rescan-of-all-18-comparator-targets-import-all-fix-dependency-patches-metaprogramming-c-2026-12-13)
 - [Round 9: B0 assembly trap check, equal-height predecessors in the price jump](#round-9-b0-assembly-trap-check-equal-height-predecessors-in-the-price-jump-c-2026-12-13)
 - [Round 9: the Lean saturation and recovery files of `Line/` read line by line against the paper proof](#round-9-the-lean-saturation-and-recovery-files-of-line-read-line-by-line-against-the-paper-proof-c-2026-12-13)
@@ -1267,6 +1268,26 @@ What I did. I rescanned the formal side for anything that could let a Lean proof
    - The `set_option` lines are all elaboration settings (heartbeats, transparency and similar); none skips kernel checking.
 
 Verdict. The source scan finds no way for the 18 formal targets to be accepted without a kernel check, and they depend on nothing outside Lean and Mathlib. What this does not show: that the files compile, and that the statements in the comparator files match the theorems (that second point was checked earlier for Schanuel, RH, GRH, ERH and abc).
+
+## Round 9: adversarial pass on Zilber–Pink §B (packet obstruction and fine packets), C, 2026-12-13
+
+Why this step. The Zilber–Pink comparison theorem still has one reader, and §B is where the arithmetic input enters: it produces one algebraic point whose conjugates fall on every prescribed sheet with small height relative to the mass on each sheet. I reread `lem:packet-obstruction` and the positive-dimension proof of `lem:fine-packet` (ZP TeX L10703–11082) trying to break each inequality.
+
+`lem:packet-obstruction` (resultant descent).
+- Passing to a factor. The per-degree values of L can be negative at a factor (the sup on the small polydisk can exceed the coefficient maximum when t is large). The selection still works: if the weighted average is A and the maximum is O(H), the factors with value at least A/2 carry weight at least A/(2·O(H)) = k^{-o(1)}, and negative values only help. Checked.
+- Normalizing a coefficient of maximum modulus to exactly 1 makes the affine and projective coefficient heights equal, because that coefficient has absolute value 1 at every place. Checked.
+- If m were u^{o(1)}, P would be low and |P(t)| ≤ exp(−m k^{1−o(1)}). Since k = u^{κ+o(1)} and κ > g, this is below exp(−u^{g+c}) for a standard c > 0, so it is negligible in the sense of L2702, contradicting independence. Checked.
+- q_0 = ⌊L/(8rH)⌋ is infinite and q_0 < n, because L ≤ m(H + u^{g+o(1)}) = mH(1+o(1)) and n ≥ m/r. Checked.
+- The first q_0 Sylvester rows: an entry in row d is a coefficient of index at most d+1 (the derivative shifts by one and multiplies by at most n), so its log modulus is at most −L + q_0H + log n ≤ −L + L/8 + log n ≤ −L/2. Checked, and tested numerically on 540 random toy matrices (`tools/zp_sylvester.py`): every entry bound holds and log|Res| stays below the Hadamard form of the paper's bound in every trial.
+- The gain q_0L/2 ≥ L²/(16rH)(1−o(1)) ≥ m²k^{1−o(1)} beats both the Liouville loss m²u^{o(1)} and the other rows' m²u^{g+o(1)} = m²k^{g/κ+o(1)}, since g/κ < 1. So J satisfies the descent hypothesis with degree 2m² in r−1 variables; in zero variables L = 0. Checked.
+
+`lem:fine-packet` in positive dimension.
+- The section of j(𝓗 + P_0 + [2]) with sup norm at most one gives an integer polynomial of degree 2j with h(P) ≤ m u^{ξ'} (Cauchy on the unit polydisk, f ≥ 0) and, on the small polydisk where f = 1, L(P) ≥ (1−o(1)) m k^{1−ξ'}/2. Because max(g, ξ') < κ(1−ξ'), the term k^{1−ξ'} dominates both u^{ξ'} and the coordinate growth u^{g+o(1)}, and k^{1−ξ'}/2 ≫ k^{1−ξ} since ξ' < ξ. This contradicts the obstruction. Checked.
+- The half-mass on π^{-1}(𝒟) holds even if 𝒟 meets its conjugate, since ∫f ≤ ∫_𝒟 f + ∫_{𝒟̄} f = 2∫_𝒟 f. Checked.
+- The cover has degree 2e over the base model (degree two from Q to K in the function field), so the projection formula leaves M unchanged and divides the test mass by e: I([f_S]) = 2∫ψ/(2e) > ρ/(3e). Checked.
+- After approximation within ρ/(12e), h_{[f_S]}(w) > ρ/(4e) and h_{[f_S]}(w) ≤ 2δ_S(q), because f_S ≤ 1 lives only on the sheet's copy and its conjugate. Then e k^{1−ε}δ_S > (1/8)k^{ξ'−ε}(M + u^{ξ'}) ≥ M + 1 + u^ε ≥ h(A) + u^ε for standard ε < ξ'. Checked. The r = 0 case needs ε < κ(1−ε), and one ε serves both cases.
+
+Verdict. No gap. The two places I expected trouble (negative factor values in the averaging, and the overlap of the polydisk with its conjugate) are both handled by the argument as written.
 
 ## Disagreements
 
