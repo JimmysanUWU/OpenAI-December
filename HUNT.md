@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on p-adic Schanuel appendices (base-five labels, parameters)](#round-9-adversarial-pass-on-p-adic-schanuel-appendices-base-five-labels-parameters-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel §12 (proof of the simultaneous realization theorem)](#round-9-adversarial-pass-on-p-adic-schanuel-12-proof-of-the-simultaneous-realization-theorem-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel §11 (power series on the exponential graph)](#round-9-adversarial-pass-on-p-adic-schanuel-11-power-series-on-the-exponential-graph-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel §§9–10 (seeds and frames)](#round-9-adversarial-pass-on-p-adic-schanuel-910-seeds-and-frames-c-2026-12-13)
@@ -1679,6 +1680,20 @@ Target: PS TeX L11114–12202. This section measures every column of the endgame
 7. **Assembly.** The tests are prescribed before sampling; only the guard and the guarded constant use Common 2, and neither depends on a sheet. The label change λ ↦ λ∘M⁻¹ carries the partition for U to that for MU. The extra constant-coefficient condition uses j′ − j ≤ m_k digits, exactly the prescribed row length. The order of choices refers to Appendix scales, which is the next pass. Correct as far as it depends on this section.
 
 Verdict: no gap.
+
+## Round 9: adversarial pass on p-adic Schanuel appendices (base-five labels, parameters), C, 2026-12-13
+
+Target: PS TeX L12203–12990 (Appendix radix) and L12991–13705 (Appendix scales). New tests: tools/ps_radix_check.py, tools/ps_scales_check.py.
+
+1. **Why base five at p = 2.** The unnormalized Walsh matrix H^{⊗B} has 2-adic invariant factor valuations j with multiplicity C(B, j), so W^{⊗B} has j − B/2 with mean zero and root mean square √B·log2/2, which scaled by λ_p = k^a(n_*B)^{−1/2} is k^a log 2/(2√n_*), as stated (exact Smith forms for B ≤ 4). The normalized 𝔽₅ transform squares to x ↦ −x and is a 2-adic isometry. Correct.
+2. **Templates.** The cut-rank count (away side d^{a+r}, hub side d^{3n+j−a}, code d^{3n}, cut rank d^{j+r}) holds in 600 random cuts over 𝔽₅ with n = 1, 2 and random pairs of bases, brute force; orthogonality removes the mask exactly. Correct.
+3. **Controls, entropy, routing.** The Goursat argument for ∏_x A_d (d ≥ 8, trivial centralizer, simplicity) is standard; the hash count divides because R + H(S′) ≤ H(S, S′) and all sizes are powers of five; the borrow vector has entropy ≤ m log 2; the expected load after j digit replacements is 5^j · 5^{−j} = 1 and E e^N ≤ exp(e − 1), so a union bound over 2b·5^b tests gives load O(b + 1); the ten letters over a pair are connected by the fiber edges plus (x, 0)–(x + d, 1). Correct.
+4. **Bands, Smith shifts, cyclic crossing.** If 5^h g and 5^h g⁻¹ are integral then the invariant factors of 5^h g divide 5^{2h}, so shifts lie in [−h, h] (tested on 60 random g). The staggered offsets give the stated interval inclusions in both paths (h − c < ε_j − ε_i, resp. a − h < ε_i − ε_j). The base-five factorization x(5c + e)/5^d ≡ ae/5 + be/5^d + bc/5^{d−1} holds (tested). Correct.
+5. **Theta matrix and transversality.** With M, N powers of five, 3 ∤ 2MN, so 2f is nonintegral and f stays ≥ 1/(6M) from the half-lattice (tested exhaustively for M ≤ 125). P(z) = 2z² − z has P(0) = 0, P(1) = 1 and P(1/2 + iy) = −2y² + iy, equal to P(1 − z̄) on the line, with denominators dividing q² (tested). The nearest hole costs −O(k^{3/2}/q) = o(1) with q ≍ k², the error exp(−k^{3/2}) beats the orbit bound exp(O(k)), and q² ≤ k⁴ fits the enlargement ⌈5r_*/log 5⌉. The saturation step forces d(a,b)² + d(a,c)² = d(b,c)² and b ∧ c = a. Correct.
+6. **Flags and arithmetic preparation.** v₅C(1/5, j) = −j − v₅(j!) ≥ −5j/4 (tested to j = 199), so after shrinking by |25|_v the binomial root converges; one factor |25|_v per central step of order five gives the radius in `radix:torsor`. The level kernel has order 5^{d²(ν−1)}; the adjugate gives 5^h(ℤ/5^ν)^d ⊆ im A with h = v₅(det A) (tested); the odd-register shear trick (half shear on all pairs, then the sign-conjugated half shear) leaves exactly the prescribed pair on each copy (tested). Correct.
+7. **Parameters.** With a₊ = γ/1600, α = 1 − γ/4 and c = γ/8, every exponent inequality the appendix and §§10–12 use holds on a grid of 499 values of γ in (0, 1/2) and all corners of the (a, s) box (ps_scales_check.py): 100a₊ < min(1 − α, c), (1 − γ/4)α > 1 − γ, (1 − γ/4)(1 + c) < 1, s > max(α + 10a₊, 6a₊), a − s ≤ 4a₊ − 1, the three loss exponents of Table scales:losses, 4a₊ + s ≥ 1 + a₊ and σ = a₋/4 < a. With d = ⌊R^{n/(n+1)}⌋ both d/R and R^{h−1}/C(d + h, h) are O(R^{−1/(n+1)}) (checked for n ≤ 6). The leak terms are k^{−11} and k^{−5}; the guard term e₀(log k)^{O(1)}/H_k tends to zero for subpower e₀. The bridge term reduces to A√r_*, i.e. O(A/k) after dividing by R_*. Two phase sets of measure > 1/2 intersect. Correct.
+
+Verdict: no gap. With this, every section of the p-adic Schanuel paper has a round 9 adversarial pass by C; it still has only one reader in total, so a second reader remains the main open item for it.
 
 ## Disagreements
 
