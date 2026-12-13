@@ -378,3 +378,52 @@ Written before reading any of Astra's notes on these sections.
 - A, T3E–G. Same verdict. In T3F item 8 the barrier on the small circle has the extra term −(K²/k) log|q|. Its lower bound is (K²/k)(2 log 2 − log(1+t/(4K²))) > 0. The missing term in the note changes no estimate in the paper.
 
 - A, M1. No difference in mathematical verdict after comparing the two derivations. One notation correction to S2 item 7. The count is log base two of the dimension, not the square of its logarithm. The bridge loss is bounded by λ²(log 2)(log d)/(2g). The later C computation above uses the right count.
+
+**AC §F in full (F1–F14: holomorphic gates, thermal bit estimate, phase estimates, cyclic crossing, phase test lower bound, knot disks, rotation averaging, complementary activations, theta gate, cusp energy, quantum and classical knots, theta comparison), rebuilt.** No gap.
+- F1: matched drift. F(s/N) ≤ N^{−1}F_{g^N}(s) for all s is convex domination of mean-zero variables, giving d(p,gp) ≤ d(p,g^Np)/N. Checked.
+- F2 (thermal bit, (F1)):
+  - sl₂ string: E₊E₋^jξ = j(s − j + 1)E₋^{j−1}ξ, which vanishes first at j = s + 1. The Casimir H₀² + 2H₀ + 4E₋E₊ = s(s + 2). Checked.
+  - Shear norm ≤ e^{√ε} on |z| = √ε, so the damping e^{−2√ε s} is contractive. The mean highest weight O(√B) times λ = B^{−1/2} gives a volume cost of O(√ε). The Cauchy step gives −jp with p = ak/(2√B). Checked.
+  - Gain term: ∫(A − h|x|)₊ dx ≤ 2A²/h with A = (|Δy| − p)₊. Only |y| ≥ a/(2C) contributes, giving Ck²e^{−ca}/(Bh). Checked.
+  - h = ke^{−ca/2} balances to Cke^{−c'a}. ‖X‖₂ ≤ ‖X‖₁^{1/3}‖X‖₄^{2/3} (Hölder θ = 1/3) with ‖X‖₄ = O(k), and the units factor √2/k, give (F1). Checked.
+  - The commutator [I + αE_{u₁l}, I + βE_{lu₂}] = I + αβE_{u₁u₂} transmits e^{−ak/2}·e^{−ak/2}. Checked.
+- F3 and Fshift: (C₁ke^{−ak})^j ≤ e^{−ajk/2} for large k. Special unitary control by commutators on the pair (x₀,y) uses that SU is perfect. The positive diagonals span [0, 2Ck] by inserting a unitary between two fixed factors. Checked.
+- F4: the bitwise apartment rule plus staggered offsets for carries followed.
+- F5 (phase test lower bound (F3)):
+  - Frequencies 2πim/k with |m| < K/2 twice and ±K/2 once give each residue twice, symmetric and bounded, so exp(2πimj/K) is the correct character.
+  - Entropy: h(J₀) + h(T₀) = h(J₀+T₀, T₀) ≤ h(J₀ + T₀) + h(T₀).
+  - √L-Lipschitz (tight on the anchor line, |Δh| = L|Δt| = √L·d) gives √L·d ≥ TL − o(r), so d² ≥ sT²r − o(r).
+  - The CAT(0) midpoint gives uniqueness. Checked.
+- F6:
+  - Annulus: P(hit) ≥ log2/log(2d₀e^{Ck}) ~ c/k. Survival over Ak steps is ≤ e^{−cA}. Azuma over Ak steps of size 3d₀ at threshold ~C₁A√k gives e^{−cA}. Checked.
+  - Knot entropy: E|j|² = O(k), so the entropy is ≤ log Σe^{−|j|²/k} + 1 = log k + O(1). Checked.
+  - Hole radius e^{−2k} and depth R = ⌈4k⌉ give fixed a in (F2). Checked.
+- F7:
+  - E|wᵗb|² = E|w₁|²‖b‖² by independence and centring.
+  - Gaussian decomposition: the mixture (1/m)f + (1 − 1/m)(γ − f/m)/(1 − 1/m) = γ. ξ ± b/2 share a symmetric law because (ξ,b) is jointly symmetric. All but the selected pair cancel. Checked.
+- F8 (F4): T² ≤ d² ≤ TΔℓ ≤ T², which is saturation. For the join, the valuation gives a gain ≤ 2T, passing the separate x and y tests gives d² ≥ 2T², so it is saturated with gain exactly 2T. The meet then has gain 0 above the marker, so it equals the marker.
+  - Fshear: K² ≍ k^{1−β} and log(1/t) = O(k^β) give (K²/k)log(16K²/t) = O(1).
+  - The barrier (K²/k)(2log(8K²|q − 1|/t) − log|q|) equals (K²/k)·2log2 > 0 on |q − 1| = t/(4K²), and it dominates the growth at 0 and ∞.
+  - |w| = K|m'||log q|/(kt) ≤ 1/(4k) is bounded. The contradiction T log K = o(r) against log K/r → (1 − β)/2 > 0. Checked.
+- F9 (theta matrix): I checked the identities numerically with my own script (truncated series, τ = 0.13 + 0.9i, random z, u, f), all to about 1e−15:
+  - The determinant identity T₀(z+u)T₁(z−u) − T₁(z+u)T₀(z−u) = θ(2z)θ(2u).
+  - The Jacobi product for S with the stated −i·e(½B₂(f₂)τ + ½f₁(f₂ − 1)) prefactor.
+  - R(f+h) = e([h,f])R(f)P_h for all six h ∈ ½Z² tested.
+  - S(f+t)² = e([t,f])S(f)².
+  - τ ↦ τ + 1 multipliers e(1/12) on S and e(−1/24)diag(1,i) on R.
+  - τ ↦ −1/τ multiplier −i on S and the binary Fourier matrix on R.
+  - Translation G(f+t,p)_σ = e([t,σp])G(f,p)_σ derived by hand from these.
+  - Cusp orders: by hand, S has lowest exponent D(f₂ + ½)²/2 − 1/24 and column j of R has D(f₂ + σw₂ + j/2)² − 1/24. Since D(x + ½) = ½ − D(x), the column minima sit in opposite rows. I checked numerically (slope of log|det| as y → ∞) that the determinant order equals the sum of column orders on three random (f,w): predicted vs measured −0.02893/−0.02886, 0.01527/0.01520, 0.00167/0.00165.
+- F10:
+  - The Busemann inequality (d(I,r(L))² − d(I_*,r(L))²)/(2L) ≤ b(I) − b(I_*) + d(I,I_*)²/(2L), from the CAT(0) inequality on the ray at fraction L/T. Checked.
+  - d(I,I_*)² = 2log M.
+  - The digit-by-digit Busemann increments O(2^{−j}/k) sum to O(1/k). Checked.
+- F11:
+  - The interpolating function F = U·Σπcot π(z − t)/U'(t) equals 1 at the chosen class and 0 at the others. Checked.
+  - Modification error: B ~ |ζ|² ~ k, so (E B²)^{1/2}/k = O(1). Checked.
+- F12: Fourier factorization e(xy/2^d) = (−1)^{bε}e(x'ε/2^d)e(x'y'/2^{d−1}). Checked.
+- F13:
+  - H(S) − H(S₀) = 2log P = r + O(1) with P ≍ √k.
+  - The estimate error (n − f)/P has bounded second moment.
+  - The congruence {s} + (n + β − f)/P ≡ (S + β − b)/P (mod Z²) follows from Ps + b = a + f. Checked.
+- F14: EVI gives d₂(F_t, F₀) ≤ 2δ + √(2tJ(G)) and J(F_t) ≤ J(G) + δ²/(2t). With J(G) = O(1/k) and t = o(kr), both are o(√r) and o(r/t), and 1/k = o(r/t). The cusp Poincaré inequality via the kernel e^{−s/2}1_{s≥0} followed. Checked.
