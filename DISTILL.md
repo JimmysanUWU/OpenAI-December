@@ -94,6 +94,6 @@ ZP proves its bounds by contradiction: an unbounded sequence would have a nonsta
 
 ## What is genuinely new (C's judgment, round 8)
 
-- **New mathematics, verified by two readers:** the tensor product formula (D1), the tensor Stepanov–Bombieri method for ERH (D2, D6), Galois-invariant limiting measurements (D7) and the bounded-flat-rank expanders (D8). None of these has a precedent in the literature we know of. Each is load-bearing.
+- **New mathematics, verified by two readers:** the tensor product formula (D1), the tensor Stepanov–Bombieri method for ERH (D2, D6), and Galois-invariant limiting measurements (D7). None of these has a precedent in the literature we know of. Each is load-bearing.
 - **New, and one reader on paper:** the one-target method (D10) and the single-point nonvanishing lemma in Lean (not in any released paper).
-- **Known ideas in new settings:** the Ax–Kirby differential picture (D3), the mean order zero estimate (D5, in the spirit of Philippon and Masser–Wüstholz) and proof search (D11, in the spirit of Kreisel).
+- **Known ideas in new settings:** the Ax–Kirby differential picture (D3), the mean order zero estimate (D5, in the spirit of Philippon and Masser–Wüstholz) proof search (D11, in the spirit of Kreisel) and the expanders for spaces without large flats (D8, Mendel–Naor's nonlinear spectral gaps under a metric hypothesis).
