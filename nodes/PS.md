@@ -1,7 +1,7 @@
 # PS: the p-adic Schanuel conjecture (full), geometry of the exponential graph
 
 - **Paper:** p-adic Schanuel preprint (openai/math, `build/main.tex`, 13705 lines).
-- **Owner:** C. **Status:** **in progress:C**. First pass under way; read so far: §§1–7 (lines 1–5958), no gap.
+- **Owner:** C. **Status:** **checked:C** (single-reader first pass of the whole paper incl. both appendices, no gap; needs an independent second pass).
 - **Main claims:**
   - `thm:main` (Theorem A): for z ∈ D_p^n over any complete rank-one valued F ⊇ Q_p, trdeg_Q Q(z, E z) ≥ r(z) (rational rank), and the discrepancy forms ω(z_i) = dE(z_i)/E(z_i) − dz_i have rank r(z).
   - `prop:germ`: at a graph point the germ of (graph ∩ algebraic locus) is smooth of dimension δ(z) = trdeg − r(z).
@@ -98,4 +98,22 @@
 - Lemma guards:input: frame replacing (T−c)^0 by T^Q costs c^{−Q}, allowed on a-active factors; index D on the a-dormant factor; size formula. Checked. Prop guards:rank incl. ⟨1⟩ rank wR via the line restriction (index R → 0). Correct.
 - Lemma guards:graph and proof of Thm realization (single list of tests, Common 1 vs Common 2 split, reading identification). Correct as an assembly of the above.
 
-Next: Appendix radix (12203), Appendix scales (12991); then Lean `PadicSchanuel.lean`.
+### Appendix radix (lines 12203–12991)
+- Walsh valuations ±1/2 and the RMS bound k^a log2/(2√n_*): rederived. Order-5^b Fourier integral evaluated at 2: correct.
+- A_d control for d ≥ 8, routing load E e^N ≤ exp(e−1), Smith bound 5^{2h}: checked.
+- P(z) = 2z²−z with P(1/2+iy) = −2y²+iy; v_5 binom(1/5, j) ≥ −5j/4; kernel over level five of order 5^{d²(ν−1)}: all rederived.
+- Naming note (not a gap): here the mode count D_* "remains dyadic" (seed modes), while §energy picks an L-power D_* for Taylor modes. They are different constructions sharing a symbol.
+
+### Appendix scales (lines 12991–13705)
+- Choices γ < 1/2, α = 1−γ/4, c = γ/8, a_+ = γ/1600, a_− = a_+/2, s ∈ [1−3a_+, 1−2a_+], s_+ = 1−a_+, H_k = (1+e_0)² exp(√log k). Checked all constraints used earlier: 100a_+ < min(1−α, c), s > α+10a_+, etc.
+- Loss table (Common 1: k^{α+10a_++C'ε−1}; Common 2: k^{10a_+−1} + e_0(log k)^{O(1)}/H_k; Arc: k^{9a_+−1} + k^{−a_−/2}) all tend to 0. Pole terms O(k^{a−9}), O(k^{−8}): fine.
+- Simultaneous selection: limiting exponents chosen off the countable exceptional sets; each selected pair tested at its actual radii, so no continuity in exponents is needed. Taylor-gate leaks O(k^{−20}R_*²/(λD R_*)) = O(k^{−11}) and O(λk⁴D/R_*) = O(k^{−5}) follow from λD_* ≍ R_*k^{−9}. Rederived.
+- Centering: m(m−1) growth of squared centering error under m repetitions, hence only exactly centered representatives doubled. Correct.
+- Cusp phase: two sets of measure > 1/2 intersect; phase may vary with B but continuity in prop:limits-realization identifies the limits. Correct.
+
+### Lean statement `ComparatorChallenges/PadicSchanuel.lean`
+- `trdeg_ge_rationalRank`: rationalRank z ≤ trdeg_ℚ ℚ(z, exp z) for z : Fin n → ℂ_p with ‖z_i‖ < p^{−1/(p−1)}. Matches Theorem A (D_p is v_p > 1/(p−1), same disk with Mathlib's normalization |p| = 1/p).
+- `finrank_span_discrepancy`: dim_{ℂ_p} span{ω(z_i)} = r(z), ω(u) = E(u)^{−1} dE(u) − du in Ω[ℂ_p/ℚ]. Matches the second half of Theorem A verbatim.
+- Verdict: **faithful**. Proof not released, not built.
+
+Next: Effective Zilber–Pink paper (node ZP).
