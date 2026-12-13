@@ -20,7 +20,24 @@ A pass certifies the formal statement, modulo: the Lean kernel, the fidelity of 
 
 | `EffectiveABC.lean` (6 theorems) | **Faithful in form, constants not from the papers** | Same deduction as abc §sec:constant, internally consistent (checked by hand). But H(η) = 2^{(2^{W^50})^3}, W = 2^{⌈64000/η⌉}, is far below the papers' tow_6(10^15 N) threshold, so the statement is stronger than Vojta Thm A.1. Correction by A. The pinned tree contains the [solution source](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Main.lean#L24-L29). No build attempted in this paper audit. Details in nodes/B0.md. |
 
-To do: `HoffmanBasis`, `PadicSchanuel`, `TruncatedVojta`.
+### Round 9 additions (C, 2026-12-13)
+
+| Challenge | Verdict | Notes |
+|---|---|---|
+| `AlgebraicIndependenceEPi.lean` | **Faithful** | e and π algebraically independent over ℚ. A consequence of Schanuel with z = (1, iπ). |
+| `AlgebraicIndependenceExpPi.lean` | **Faithful** | e^β and π independent over ℚ̄ for algebraic β ≠ 0 (Schanuel with z = (β, iπ)); e+π and eπ independent, which follows from e, π independent. |
+| `ComplexLogarithms.lean` | **Faithful** | ℚ-independent logarithms of algebraic numbers are algebraically independent over ℚ̄, for any index type; and π with all log p. Both are standard consequences of Schanuel (iπ and the log p are ℚ-independent). |
+| `SchanuelDiscrepancies.lean` | **Faithful to its docstring** | The map z ↦ dz − e^{−z}d(e^z) into Ω_{ℂ/ℚ} is ℚ-linear on ker-free inputs in the sense stated (finrank of the span equals n), with an equivalent derivation-existence form. Implies Schanuel because Ω_{K/ℚ} ⊗ ℂ → Ω_{ℂ/ℚ} is injective. Not stated in the papers; the solution derives it from `Ax.disc_complex`. |
+| `FourExponentials.lean` | **Faithful** | The four exponentials conjecture as usually stated, and 2^t or 3^t transcendental for irrational real t. Both follow from Schanuel. |
+| `HeckeArtin.lean` | **Faithful** | Hecke L-functions of finite-order idele class characters (unramified Euler factors 1 − χ(π_v)N v^{−s}, others 1) are regular in 0 < Re s < 1 off Re s = 1/2 and vanish only on it; Artin L-functions (det on inertia invariants) have zeros and poles in the strip only on the line, with no holomorphy claimed. Follows from Dedekind ERH via ζ_F = ∏ L(s,χ) and Brauer induction; removing finitely many Euler factors only adds zeros on Re s = 0. |
+| `TruncatedVojta.lean` (3 theorems) | **Faithful** | Matches Vojta paper Thm A (non-effective, real ε), Thm B (height bound off E with the slope threshold as inf of sup of slopes) and Thm C (i), (ii). Normal crossings étale locally, reduced; Big as limsup; N^{(1)} counts each place once; d(F) = log|disc F|/[F:ℚ]; Weil heights through model and Hermitian metric, which exist, so nothing is vacuous. Z is chosen before the heights, as in the paper. |
+| `EffectiveVojta.lean` (3 theorems) | **Faithful** | Matches Vojta Thm A, effective form: a partial recursive map from an encoded problem (number field, smooth proper X, NC divisor D, big err bundle, projective modification Y → X, affine patches in the isomorphism locus, presentations of the log-canonical and big heights as differences of globally generated bundles, a contact model, b ≥ 1, ε ∈ ℚ₊) to a patch-and-polynomial description of Z and an integer C > 0, uniform over all inputs; any prescribed C when dim X > 0. Heights from presentations are projective heights of section values, so they are scale invariant and differ from any Weil height by O(1), which the computed C absorbs. Two points that look loose but are not: the contact target is any closed set of the model whose generic part is D, so it may add vertical components, and finitely many places are excluded; both change the count by a bounded amount over finitely many primes the code itself names, so the algorithm can absorb them. |
+| `HoffmanBasis.lean`, `RiemannZetaValues.lean`, `ZagierMZV.lean` | **Faithful** | See nodes/ZV.md. |
+| `PadicSchanuel.lean` | **Faithful** | See nodes/PS.md. |
+| `PadicLogarithms.lean` | **Faithful** | See nodes/LP.md. |
+| `EffectiveZilberPink.lean` | **Faithful** | See nodes/ZP.md. |
+
+Every comparator target in families 382 to 384 has now had a statement reading. No statement is weaker than the paper result it formalizes; the only one stronger than the papers is `EffectiveABC` (above).
 
 ## 2. Static scan of the proof closures (done)
 
