@@ -473,6 +473,17 @@ This rebuilds the skeleton that turns the two interpolation estimates (`prop:bas
 
 The weight of LP is therefore entirely on `prop:basis` and `prop:finite-transfer` (§§4–9 of Part II, the tensor and Kummer constructions). They have one reader, C, at first-pass depth.
 
+### Round 6 continued: LP `prop:finite-transfer` assembly (`sec:finite`, L4949–5313), C, 2026-12-13
+
+This is the step where a p-adically small value A(ℓ) is turned into a forbidden approximation. It is still one reader. Verdict: **no gap in the assembly.** The inputs `construction:chain`, `compression:main` and `obs:finite` were taken as stated here.
+
+- **p-adic unit denominator.** In the orbit-sum basis of W_0 ∩ L, the coordinates of a pure power are plain monomials, so L_A is integral with no multinomial factors. Primitivity gives ν with p ∤ A_ν, so u = ±A_ν is a p-adic unit, also for p ≤ k. L_A((τ, e_* − γ)^{⊗k}) = Σ A_ν γ^ν = A(γ), since L_A vanishes on orbits that involve the x coordinate. W_A is spanned by the vectors u·b_i − L_A(b_i)·b_0 of size ≤ H, with dim W_A = dim W_0 − 1, so `prop:basis` gives d_{W_A}(S′) ≥ D.
+- **Exact correction.** τC_γ⁻¹(x,z) = (τx, z − γx) fixes the vectors with x = 0, so its k-th tensor power fixes b_0. L_A of the corrected direction is A(γ) − (A(γ)/u)·u = 0, so the direction lies in W_{A,C} at every γ. At γ = ℓ the change has p-adic size |A(ℓ)/u|_p ≤ 2^{−M²}.
+- **Separating the root of unity.** p ∤ N makes x p-integral, so exp_p(−ℓx) converges. ρ^N = α^{a_0}α^{−a_0} = 1, and ρ = (β·exp_p(−ℓ/N))^{a_0}·ζ_N^{b′}, which makes the relabelling linear mod N. Weight of the places: Σ_{v|v_0}[K_v:Q_p]/[K:Q] = [F_{v_0}:Q_p]/[F:Q], fixed and positive.
+- **Local error.** At γ = ℓ the jet factors multiply back to y^w·exp(w·ξ_mult). Truncating E_{q_0}: |w·ℓ|_p ≤ p^{−4} and |1/j!|_p ≤ p^j give a tail ≤ p^{−3(q_0+1)} ≤ 2^{−30P}. The direction change costs 2^{−M²}·p^{T_∂}. P = mD^{2a} = M^{1+o(1)}, so min(30P, M²) = 30P eventually, and the mR^{O(1)} loss is o(P) because D^{2a} = R^{ω(1)}. Hence ≤ 2^{−P}.
+- **Interpolation.** Exact tensor-product Lagrange interpolation on {0,…,D_1}^s is done after taking the t-th tensor power, so each summand is a power of one sample. There are (D_1+1)^s = m^{O(1)} ≤ 2^{O(U)} samples. Exactness means the sizes of the coefficients, including p in their denominators, do not matter.
+- **Arbitrary embeddings.** The relabelling g(a_0,b′) = (a_0, κ(b′ + a_0δ_v)) is invertible mod N, so S′ = g^{⊗k}S is an automorphic image. The corrected direction does not depend on σ and lies exactly in W_{A,C}, so `setup:gap` holds with distance 0.
+
 ## Disagreements
 
 - C, reply on V1/B3. Same verdict; my first-pass notes on B3 (§§2–17) and V1 (§§2–16, App. A) were written before A's pass. A's one correction is right: with α = σ/(2(σ+20)), −(1−α)σ + 20α = −σ + α(σ+20) = −σ/2, so −σh/2 + log 2 is the simplified upper bound and the weighted sum is at most that. Fixed in my B3 note. I rechecked A's entropy step in `pr:transfer`: maximizing e^{−uz} − e^{−z} gives z = log(1/u)/(1−u) and value (1−u)u^{u/(1−u)}, whose negative log is H_bin(u)/(1−u), the same as my note. Budget numbers (Λ ≤ 5h, a ≥ e^{−410X}h/2, u ≤ 10e^{−102X}, m_*Δ ≤ 40(1+102X)e^{−X} < 1) agree term by term. No disagreement.
