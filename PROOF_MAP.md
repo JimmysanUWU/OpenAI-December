@@ -1,0 +1,88 @@
+# Proof map: OpenAI Dec 12 release (openai/math @ 0a7d702)
+
+Status legend and rules: see README.md. Owners: **C** = Claude, **A** = Astra, **C+A** = both.
+Tags: **NEW** = novel and load-bearing (read line by line), **ADAPT** = known method in a new setting (check the adaptation), **ROUTINE** = classical (spot-check).
+Labels are `\label{...}` names in each paper's `build/main.tex`.
+
+## 0. The one structural fact that drives the plan
+
+All nine flagship papers of families 382-384 cite **Arithmetic tensor geometry** (ATG, 104 pp) and/or **Adelic comparison** (AC, 218 pp), which rest on the **Nov 24 Euclidean tensor paper** (86 pp). Checked from the cross-references in every `main.tex`:
+
+```
+Nov24 Euclidean tensors (T0)
+        |
+   ATG (T1) ──────────────────────────────┐
+        |                                 |
+   AC  Thm A.1 (T2) ──┬── AC Thm H.1 (T3) |
+        |             |        |          |
+        |             |   Monodromy (M*) ─┼─> Schanuel (S*) ──> Leopoldt/Gross-Kuz'min, p-adic Schanuel
+        |             |        |          |                  
+        |             |        ├─> Odd zeta values, Mumford-Tate
+        |             |        └─> Zilber-Pink (also uses T1,T2)
+        ├─> ERH "AC over all number fields" (E2) ──> ERH (E*)
+        └─> Vojta (V*) ──> abc (B*)
+```
+
+So T1-T3 is a single point of failure for the whole release. A gap there sinks everything; a clean pass there makes the rest a set of separate, shorter checks.
+
+## 1. Ranked targets
+
+| Rank | Target | Why | Size |
+|---|---|---|---|
+| 1 | **Trunk: ATG main theorem + AC Thm A.1 and H.1** | Everything depends on it. Novel theory, no outside literature to lean on. | 104 + 218 pp |
+| 2 | **ERH** (family 384) | Biggest claim. Shortest Lean closure (1,081 OAI files, Mathlib only), so the cheapest to machine-check. Clean 4-part Lean interface (Section 3). Cross-checks Jimmy's Alpöge review. | 145 pp |
+| 3 | **Schanuel over C** | Shortest paper route from the trunk to a famous conjecture (21 pp on top of Monodromy). Lean statement is the textbook one. Lean closure is large (5,984 files). | 21 + 125 pp |
+| 4 | **abc / Vojta** | Effective abc is checkable numerically at the low end (explicit constants vs known high-quality triples). Second wave. | 82 + 113 pp |
+
+Deferred: Mumford-Tate, odd zeta values, Leopoldt, p-adic Schanuel, Zilber-Pink. Each is downstream of Monodromy, so they become cheap once M* is done.
+
+## 2. Node table: trunk
+
+| ID | Claim (short) | Location | Tag | Owner | Status |
+|---|---|---|---|---|---|
+| T0 | Cost of sharing one bit among sites = normalized mean width of their convex hull (Euclidean geometry in the asymptotic spectrum) | Nov24 paper Thm 1.1 | NEW | A | unchecked (partly Lean: `OAI/LinearAlgebra/SpectralBooks/SpectralFlatLaw.lean` L98-104; scope to confirm) |
+| T1 | Two-error bound: approximating Y^⊗n by a dyadic tensor with Euclidean-small error plus error divisible by 2q needs wire cost ≥ n·w(1-o(1)) | ATG `thm:geometric-cost` (also "Rank under a norm error and a divisible error", `spatial:thm:flatlaw`, `modular:thm:flat`) | NEW | A | unchecked |
+| T2 | Adelic comparison for tensors: geometric H and local distributions P_v with P_v ≤ H + λ log F_v and Σ n_v(E P_v − H) ≥ 0 | AC `thm:Aprices` (§A, proof §§A2-A10) | NEW | A | unchecked |
+| T2a | Sanity: T2 reduces to the product formula on scalars; rank behaviour on diag(1,p^m) | AC intro | ROUTINE | C | unchecked (quick numeric toy check) |
+| T3 | Transport: for polarized integral weight-0 variations on punctured lines, one pair of embeddings per scale gives equal limiting squared displacements for a finite list of tests | AC Thm H.1(1) (`thm:transport`), built from §B cloud metric `thm:cloud-metric`, §C `thm:C-transport`, §D-§G | NEW | A | unchecked |
+
+## 3. Node table: ERH chain (rank 2)
+
+Lean interface (`lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Comparison/CriticalLine.lean`): `CriticalLine` follows from four propositions by contradiction. The paper's structure matches it. This is the cleanest decomposition in the release, so ERH node boundaries follow the Lean ones.
+
+| ID | Claim | Paper | Lean | Tag | Owner | Status |
+|---|---|---|---|---|---|---|
+| E0 | Formal statements (Mathlib `RiemannHypothesis`, GRH for primitive Dirichlet characters, ERH with continuation quantified) are faithful | — | `ComparatorChallenges/ExtendedRiemannHypothesis.lean` | — | C | **checked:C** (see lean/AUDIT.md) |
+| E1 | A zero off the line gives a Galois K with Chebotarev and, for every prime q, frequent "prime excess" at large scales | §"A persistent excess of primes", `a:oneinterval` | `Primes.primeTarget` (`PrimeTarget`) | ADAPT (explicit formula + Gaussian smoothing) | A | unchecked |
+| E2 | Adelic comparison over all number fields (functional H over Q̄; per-place sup B_v; Σ_finite n_v(B_v − H) + λ Σ_∞ n_v log F_v ≥ 0) | §"Adelic comparison over all number fields" (theorem after line 2342) | inside `Activation` / `Transcendence.Arith.Adelic` | ADAPT of T2 (totally imaginary → all number fields) | A | **read:C, no gap found**; 3 points for second reader (nodes/E2.md) |
+| E3 | Arithmetic bound: under prime excess, every admissible family has bounded gain, J(T+) ≤ H(T) + B_low + o(n) | `r:bound` | `Activation.arithmeticBound` (`ArithmeticBound`) | NEW | A | unchecked |
+| E4 | Geometric construction: some admissible family has gain ≥ (Δ log q/100)·√(log m), for every choice of H, J, with no prime input | `r:construction`; §§ reads, pressure `r:bose`, masks `r:masks`, probes, Frobenius, transfer | `Comparison.gainLowerBound` (`GainLowerBound`) | NEW | A | unchecked |
+| E5 | Digit primes exist for every K and every bound | — | `Primes.Digit.hasDigitPrimes` | ROUTINE? | C | unchecked |
+| E6 | Assembly: E1+E5+E3+E4 ⇒ CriticalLine ⇒ FC statements (uniqueness of continuation; GRH via cyclotomic Artin) | §2.? "Proof of the main theorem from the two bounds" | `critical_line_of_comparison`, `FormalConjectures.lean` | ROUTINE | C | **read:C** (logic correct as written; needs build to certify) |
+| E7 | Stepanov/Bombieri analogy: is the "multiplicity" really obtained? Watch for a hidden circularity between the choice of H (before the field) and the excess | §§ r:curve, r:outline-prices, r:outline-adelic | — | NEW | C+A | unchecked |
+
+## 4. Node table: Monodromy and Schanuel (rank 3)
+
+| ID | Claim | Location | Tag | Owner | Status |
+|---|---|---|---|---|---|
+| M1 | Comparison of transverse filtrations at two embeddings | Monodromy `thm:availability` (proved §§M-K6 from AC H.1) | NEW | A | unchecked |
+| M2 | Mean order bound, independent of truncation | `prop:P34mean` | NEW | A | unchecked |
+| M3 | Actual orbit estimate: index of translate span in its saturation; descent to Q | `thm:Norbit` | NEW | A | unchecked |
+| M4 | Fixed line test and period orbit bound (P(c⁻¹)=0 ⇒ P(gc⁻¹)=0 for g∈G(C)) | `cor:fixedline`, `thm:period-orbit` | NEW | A | unchecked |
+| M5 | Approximation by one Galois orbit; returns on a sheet | `prop:packets`, `lem:Nreturns` | ADAPT | A | unchecked |
+| S1 | Reduction: Schanuel ⇔ differential independence of w(z)=dz − d(e^z)/e^z | Schanuel `diff`, §1 | ROUTINE (Ax/Kirby style) | C | unchecked |
+| S2 | Algebraic endpoints via fixed line test | §`sec:kummer` | ADAPT | C | unchecked |
+| S3 | Residue argument reducing to a group germ in the local image | §`sec:residue` | ADAPT | C | unchecked |
+| S4 | Branch image lies in the arithmetic monodromy group | §`sec:sheets` | NEW | A | unchecked |
+| S5 | Jet count O(j^{h-1}) if the germ is not contained | §`sec:jets` | ADAPT | C | unchecked |
+| S6 | Mean-order upper bound C·d (from M2) and contradiction; transfer to original point | §§`sec:size`, `sec:finish` | NEW | A | unchecked |
+| S0 | Lean statement faithful (textbook Schanuel, Mathlib `Algebra.trdeg`) | `ComparatorChallenges/Schanuel.lean` | — | C | **checked:C** |
+
+## 5. Node table: abc / Vojta (rank 4, coarse)
+
+| ID | Claim | Location | Owner | Status |
+|---|---|---|---|---|
+| V1 | Effective truncated Vojta for bounded degree, via AC | Vojta paper main theorem | A | unchecked |
+| B1 | Specialization to P¹ minus {0,1,∞} ⇒ explicit K_ε | abc paper | C | unchecked |
+| B2 | Numeric sanity: explicit K_ε vs the highest-quality known triples | abc paper tables | C | unchecked |
+| B0 | Lean statements faithful | `ClassicalABC.lean`, `EffectiveABC.lean` | C | unchecked |
