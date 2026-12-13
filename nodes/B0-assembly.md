@@ -70,7 +70,7 @@ An `Example` is the paper's loose probe data (released `ABC.LooseProbeData`) wit
 
 *Amplification.* Suppose real(V_ℓ) < real(U) − c for every ℓ. Take n = ⌊fee/c⌋ + 1, so fee < nc. Tensor powers keep everything: val(L^n, U^{⊗n}) = n·val(L, U) (released `val_tpow`), ℓ | U^{⊗n} − V_ℓ^{⊗n} (a difference of products congruent factor by factor), the place bounds scale to 4nA, and the size condition holds with nA (16 + 8n log|X| ≤ n(16 + 8 log|X|) ≤ nA). The prime count is exactly what the hypothesis supplies for 10nA. So `coarse` gives n·real(U) ≤ n(real(U) − c) + fee, that is nc ≤ fee, a contradiction. ∎
 
-The Lean comment calls this a specialization of an unreleased `lem:price-transfer`. The proof above is complete without it. The count hypothesis in use is (1 + 600(w+1)m_*)·10·T·H ≤ #primes, which holds with enormous room: its logarithm is about 100k^6s^200, against log #primes ≥ 99 log H = 99000 log X (check 14).
+The fee does not grow with n: the power is taken in the layout `L.pow n`, whose support lies inside that of L (`Layout.supp_pow`), so the width of the sites is unchanged (HUNT, round 9, price transfer trap). The Lean comment calls this a specialization of an unreleased `lem:price-transfer`. The proof above is complete without it. The count hypothesis in use is (1 + 600(w+1)m_*)·10·T·H ≤ #primes, which holds with enormous room: its logarithm is about 100k^6s^200, against log #primes ≥ 99 log H = 99000 log X (check 14).
 
 ## 5. Simultaneous transport by folding (Fold/)
 

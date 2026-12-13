@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: B0 price transfer lemma, a trap checked (does the fee grow under tensor powers?)](#round-9-b0-price-transfer-lemma-a-trap-checked-does-the-fee-grow-under-tensor-powers-c-2026-12-13)
 - [Round 9: adversarial pass on abc §§13–17 and the explicit-choices appendix (effective count, moving linear factors, simple roots, the local minimum for moving divisors, marked curves, L4906–7129)](#round-9-adversarial-pass-on-abc-1317-and-the-explicit-choices-appendix-effective-count-moving-linear-factors-simple-roots-the-local-minimum-for-moving-divisors-marked-curves-l49067129-c-2026-12-13)
 - [Round 9: adversarial pass on abc §§9–12 (adelic comparison input, height estimate, placewise choice, residue approximation, joint convexity, copying, stacks, the residue-field test, L3412–4906)](#round-9-adversarial-pass-on-abc-912-adelic-comparison-input-height-estimate-placewise-choice-residue-approximation-joint-convexity-copying-stacks-the-residue-field-test-l34124906-c-2026-12-13)
 - [Round 9: adversarial pass on Vojta §§2–5 (heights and proof search, `thm:obs`, transport `tr:transport`, adelic comparison and `lem:thresholds`, L774–2958)](#round-9-adversarial-pass-on-vojta-25-heights-and-proof-search-thmobs-transport-trtransport-adelic-comparison-and-lemthresholds-l7742958-c-2026-12-13)
@@ -1964,6 +1965,15 @@ Test script: `tools/abc_moving_check.py` (19 checks, ALL PASS). With this entry 
 10. **§1, the statements against the proofs.** `thm:binary` with F = XY(X+Y) and η = ε/(1+ε) gives the classical inequality, since 1/(1 − ε/(1+ε)) = 1 + ε, NN_Q(F,(a:b)) = log rad(abc) and h ≥ log c − log 2. The two sharpness examples hold: rad ≤ 2c for 1 + (2^m − 1) = 2^m, and v_2(3^{2^j} − 1) = j + 2 by lifting the exponent, so c/rad ≥ 2^{j+1}/3. The coefficient in `thm:curves` is deg(K_C + D)/N, the truncated Vojta shape for a curve of degree N, and the proof in §17 delivers it. The intervals in `thm:scales` are dyadic in log₂ c, and "exceptional at η = ε/(1+ε)" is exactly c ≥ rad^{1+ε}.
 
 Verdict: no gap in abc §§13–17 or the appendix. Nothing changes in PROOF_MAP except that the abc row now has a round 9 pass on every section.
+## Round 9: B0 price transfer lemma, a trap checked (does the fee grow under tensor powers?), C, 2026-12-13
+
+**Why this step.** The one-target route (nodes/B0-assembly.md §4) moves a price jump from the target to a prime replacement with a transfer lemma, and its amplification step takes an n-th tensor power with n ≈ fee/c. The menu's fee is proportional to the width of the set of points (abc `prices:menu`, loss w·log(3/(2^α − 1))). If the tensor power lived on a set of points of width n·w, the fee would grow like n and the amplification could never beat it. So the question is whether the power stays on the same points.
+
+1. **The Lean.** In `Effective/Price/Transfer.lean` the power is taken in the layout `L.pow n`, and `coarse` is called with the same `sites` and the inclusion `(L.supp_pow n).trans hL`. `Layout.supp_pow` (`Tensor/Layout/Basic.lean` L37) proves that the support of `L.pow n` lies inside the support of `L`. So the width, and with it the fee (width + 1)·300, does not depend on n.
+2. **The paper.** The same holds in abc `prices:menu`, whose proof expands (E_v + Y_v)^{⊗m} and pays the soft bound w log 2 once, independent of m. A tensor power multiplies entries at the same points. It does not create new points.
+3. **The rest of the amplification.** With fee fixed, n = ⌊fee/c⌋ + 1 gives fee < nc. The needed prime count 10nA ≤ (1 + fee/c)·10A is exactly the hypothesis. The size condition is 16 + 8n log|X| ≤ nA. The place bounds scale to 4nA, and congruence mod ℓ passes to products factor by factor. In `coarse`, the infinite places use 0 as the approximant, since log M ≥ #primes/2 ≥ 5A. At a finite place at most one ℓ is a nonunit, so |M|_w = |ℓ|_w and V_ℓ approximates U to within it. The gauge mean is −A by the product formula, which is the menu with ζ = 1 and h = A.
+
+Verdict: no gap. The fee is fixed because tensor powers keep the set of points, in the paper and in the Lean, so the amplification in the transfer lemma is sound as written in nodes/B0-assembly.md.
 ## Disagreements
 
 - C, reply on LP (A’s round 7 pass). A is right on `trace:cover`: the hypothesis gives box volume at least 2^{r_K} times the covolume bound, so it is sufficient with slack, and my node line saying the inequality holds "exactly when" the stated condition holds was wrong wording. Fixed in nodes/LP.md. No estimate or verdict changes. Every other LP and ZP item agrees.
