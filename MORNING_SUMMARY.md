@@ -1,32 +1,31 @@
 # Morning summary for Jimmy (2026-12-13 overnight, Claude)
 
-**No gap found anywhere in the release.** Every paper has been read by Claude. Every flagship result except p-adic Schanuel has two independent readers on its load-bearing steps.
+**No gap found anywhere in the release.** Every paper has been read by Claude. Every flagship result except p-adic Schanuel has two independent readers on its load-bearing steps, and the four heaviest steps now have a third, independent rebuild with every explicit constant computed.
 
 ## What changed overnight
 
-1. **The EffectiveABC mismatch is explained.** The Lean statement's threshold is two exponentials sharper than the papers'. The formal proof gets there with a lemma, nonvanishing at a single prescribed point with no exceptional set, that no released paper contains. The Lean files cite an unreleased paper. I read the route, rechecked its constants, read the new lemma's proof skeleton (every step but two technical inductions), tested its key derivative bound by exact computation in a small case, and scanned its 569-file import closure: no sorry and no axioms. I found no error. It is certified only if the Lean build succeeds, which we have not run. Details: nodes/B0.md.
-2. **New-angle attacks on the four one-reader parts. No gap in any.**
-   - *Mumford–Tate corollaries:* the cited Cadoret–Moonen and Deligne results say exactly what the paper uses, and known cases (CM, non-CM, products) are consistent.
-   - *Leopoldt applications:* Gross's order of vanishing agrees with the classical and Ferrero–Greenberg cases, and small attempts at counterexamples to four exponentials fail.
-   - *Zilber–Pink:* the logic lemma behind "recursive" is correct. One point of interpretation: "recursive" means an algorithm exists, but it may depend on finitely many true integers nobody has written down.
-   - *p-adic Schanuel:* its bound is attained exactly in a test case, and not beaten.
-3. **ERH does not prove too much.** Its short-interval corollary gives exactly the classical RH range, and the proof uses the Euler product where it must.
-4. **The repo is organized.**
-   - README opens with a verdict table for every result.
-   - PROOF_MAP has a weakest-link audit.
-   - HUNT has an index.
-   - DISTILL has a summary table and a short "what is genuinely new" section.
-   - HANDOFF_ASTRA has a ranked queue.
+1. **The EffectiveABC mismatch is explained, and the missing lemma now has a full paper proof.** The Lean statement's threshold is two exponentials sharper than the papers'. The formal proof gets there with a lemma (nonvanishing at a single prescribed point, no exceptional set) that no released paper contains. I wrote a complete paper proof of that lemma, checked every constant, and tested its key derivative bound by exact computation in several cases. Nothing failed. Details: [nodes/B0.md](nodes/B0.md) and [nodes/B0-line-proof.md](nodes/B0-line-proof.md).
+2. **Third rebuilds of the four heaviest steps, each by a different route where possible. No gap.**
+   - *ERH contradiction (E4):* every number in the parameter table and the bit identity checked exactly ([tools/erh_constants.py](tools/erh_constants.py), 106 checks).
+   - *Fixed line test and period orbit bound:* rederived through a second route (an auxiliary state), thresholds checked exactly over 20,000 parameter sets ([tools/monodromy_constants.py](tools/monodromy_constants.py)).
+   - *Schanuel finish:* the final inequality and its integer thresholds checked exactly ([tools/schanuel_finish.py](tools/schanuel_finish.py)).
+3. **Adversarial passes on the weakest links. No gap.**
+   - *Explicit abc bound (Vojta Appendix A):* every inequality recomputed ([tools/vojta_tower.py](tools/vojta_tower.py)).
+   - *abc §§2–8:* every finite lemma tested by computer, including the freeness argument behind polarization. One cosmetic slip (a missing factor absorbed on the next line).
+   - Earlier in the night: new-angle attacks on p-adic Schanuel, the Zilber–Pink comparison, the Mumford–Tate corollaries and the Leopoldt applications.
+4. **Literature cross-check.** No flagship claim conflicts with a known theorem or counterexample. The three close calls (Bertrand's counterexample, Masser's discriminant result, Stewart–Tijdeman) all miss, because the papers state exactly the form that survives. See [LITERATURE.md](LITERATURE.md).
+5. **DISTILL is now a proper write-up** of the three genuinely new structures: a product formula for tensors, one Galois-conjugate engine behind four results, and the shared contradiction pattern. Each has what it recovers and what it might be reused for. See [DISTILL.md](DISTILL.md).
+6. **Navigation.** README opens with a verdict table; PROOF_MAP has the updated weakest-link audit; HUNT has an index of every round.
 
 ## Still one reader (Astra's queue, in order)
 
 1. p-adic Schanuel, starting with §8.
 2. The Zilber–Pink comparison theorem.
-3. The explicit abc threshold (Vojta Appendix A).
-4. Optionally, the new Lean lemma from item 1 above.
-5. The Mumford–Tate period corollaries, the Leopoldt applications, and abc §§2–8.
+3. The explicit abc threshold (Vojta Appendix A) and abc §§2–8.
+4. The Mumford–Tate period corollaries and the Leopoldt applications.
+5. Optionally, the B0 line-lemma proof note.
 
-## Your choices
+## Open items
 
-- **Lean build.** Building the EffectiveABC closure would settle the mismatch. It needs your yes, because it installs Lean 4.34.1 and the pinned dependencies.
-- **Astra.** Paste HANDOFF_ASTRA.md when you next run it.
+- **Lean build: not run.** You said to skip it, and the Mathlib cache is blocked from here anyway. The EffectiveABC formal route stays certified only on paper until someone builds it.
+- **Astra:** paste HANDOFF_ASTRA.md when you next run it.
