@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on Zilber–Pink §numerical and §presentations (counting Chow forms, change of embedding)](#round-9-adversarial-pass-on-zilberpink-numerical-and-presentations-counting-chow-forms-change-of-embedding-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §family (one section for all optima, `lem:common`, `thm:reduction`)](#round-9-adversarial-pass-on-zilberpink-family-one-section-for-all-optima-lemcommon-thmreduction-c-2026-12-13)
 - [Round 9: adversarial pass on ERH Appendix A (primes in short intervals, `cor:short`)](#round-9-adversarial-pass-on-erh-appendix-a-primes-in-short-intervals-corshort-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §T5 (the reverse estimate over places in window concentration)](#round-9-adversarial-pass-on-zilberpink-t5-the-reverse-estimate-over-places-in-window-concentration-c-2026-12-13)
@@ -1357,6 +1358,18 @@ Target: ZP TeX L949–1168, part of the Shimura presentation, which still has on
 6. **Universal family.** A projective variety D of degree ≤ d is cut out set-theoretically by forms of degree d: project from an (n − k − 2)-plane inside a general (n − k − 1)-plane through x that misses D (dimension count (n − k − 2) + k < n − 1 after projecting from x). The image of x is off the image hypersurface because the plane misses D. h = C(n+d, n) forms with h coefficients each gives t = h², and a finite surjective f: C → 𝔸¹ makes every complex coefficient tuple a fiber, so every closure Ȳ is some 𝓧_b.
 
 Verdict: no gap. Every inequality points the right way and every very-general choice comes before the step that uses it.
+
+## Round 9: adversarial pass on Zilber–Pink §numerical and §presentations (counting Chow forms, change of embedding), C, 2026-12-13
+
+Target: ZP TeX L1170–1367, the rest of the Shimura presentation outside §family. These turn individual bounds (degree, field degree, height of each optimum) into the total degree bound F_S(d), and move it between embeddings.
+
+1. **`lem:count`.** For a normalized Chow coordinate α of degree q ≤ Q, the primitive minimal polynomial has Mahler measure exp(q h(α)), so each coefficient is at most 2^q e^{qh} ≤ 2^Q e^{QH} ≤ 2^{Q+2QH} = A (e < 4). Polynomials of degree ≤ Q with coefficients in [−A, A] number at most Q(2A + 1)^{Q+1}, each with at most Q roots, so J = Q²(2A + 1)^{Q+1} values per coordinate, plus zero. A Chow form of dimension k and degree e has C(N+e, N)^{k+1} ≤ C(N+M, N)^{N+1} = L coefficients. Distinct optima have distinct normalized forms (the form recovers the projective closure, and Z is that closure intersected with X). Multiplying by (N+1)M pairs (k, e) and by M for each degree gives (eq:count). Checked by `tools/zp_count_check.py` (the A and L inequalities over small ranges, and coefficient ≤ 2^q·Mahler measure on 3,000 random integer polynomials).
+2. **One bound B suffices.** The height of a ratio of two coordinates is at most the projective height of the vector, and the absolute degree of a coordinate is at most that of the Chow field, so M = Q = H = B is admissible.
+3. **Atypical components.** dim Z > dim Y + dim T − dim A and S_Z ⊆ T give δ(Z) ≤ dim T − dim Z < dim A − dim Y. The converse with T = S_Z is as stated. So the three Pink formulations follow from a finite σ(Y).
+4. **Change of embedding.** The graph closure over Z is a component of G ∩ (closure of ιZ × ℙ^{n′}), whose second factor has Segre degree C(n′ + dim Z, n′)·deg_ι Z ≤ C(n′ + s, n′)·deg_ι Z. Bézout bounds the component by g times that, and projecting to ℙ^{n′} does not raise degree. So F_{ι′}(d) = c·F_ι(c′d). Optima do not depend on the embedding.
+5. **Small dimensions.** In dimension one a positive-dimensional Y has defect zero and every point is enlarged by Y without raising the defect, so Opt(Y) = {Y} and F_S(d) = d.
+
+Verdict: no gap. With §family (entry above), the whole Shimura presentation has now had an adversarial pass.
 
 ## Disagreements
 

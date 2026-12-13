@@ -135,3 +135,4 @@ At `lem:point-tests` a nonzero value of size below every standard threshold give
 - 2026-12-13 Round 9 (C): adversarial pass on §M1, `prop:orbit` and `lem:orbit-density` (minimality, the Smith normal form count and the 2^{nj} bound tested by brute force in `tools/zp_orbit_snf.py`, the depth-l rescaling, the order of choices). No gap. [HUNT entry](../HUNT.md#round-9-adversarial-pass-on-zilberpink-m1-orbit-estimate-and-the-invariant-subspace-test-c-2026-12-13)
 - Round 9 (C): adversarial pass on the §T5 reverse estimate over places (bridge direction, weights, Poisson step, aliases). No gap. See HUNT.md.
 - Round 9 (C): adversarial pass on §family (`lem:common`, `thm:reduction`): inequality directions and order of very-general choices. No gap. See HUNT.md.
+- Round 9 (C): adversarial pass on §numerical (`lem:count`) and §presentations, with `tools/zp_count_check.py`. No gap.
