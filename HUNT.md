@@ -8,7 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
-- [Round 9: adversarial pass on p-adic Schanuel §7 archimedean imports from AC §§A–B](#round-9-adversarial-pass-on-p-adic-schanuel-7-archimedean-imports-from-ac-ab-c-2026-12-13)
+- [Round 9: adversarial pass on p-adic Schanuel §7 archimedean imports from AC §§A, B and D](#round-9-adversarial-pass-on-p-adic-schanuel-7-archimedean-imports-from-ac-a-b-and-d-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel radix transversality against AC Lemma G.8](#round-9-adversarial-pass-on-p-adic-schanuel-radix-transversality-against-ac-lemma-g8-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel flags at two scales (seeds:flags)](#round-9-adversarial-pass-on-p-adic-schanuel-flags-at-two-scales-seedsflags-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel appendices (base-five labels, parameters)](#round-9-adversarial-pass-on-p-adic-schanuel-appendices-base-five-labels-parameters-c-2026-12-13)
@@ -1726,7 +1726,7 @@ Target: PS TeX L12509–12530 and L12735–12816 (Appendix radix, "Transversalit
 
 Verdict: no gap. The only real change from AC is the parameter map P, and it keeps every property the AC proof uses.
 
-## Round 9: adversarial pass on p-adic Schanuel §7 archimedean imports from AC §§A–B, C, 2026-12-13
+## Round 9: adversarial pass on p-adic Schanuel §7 archimedean imports from AC §§A, B and D, C, 2026-12-13
 
 Target: every citation of AC in PS §7 (TeX L4056–5958, 33 lines), read against the cited AC statements, with the conventions compared one by one. This was the first item in HANDOFF_ASTRA where my checks were thinnest.
 
@@ -1736,6 +1736,8 @@ Target: every citation of AC in PS §7 (TeX L4056–5958, 33 lines), read agains
 4. **Template statement.** PS `prop:cloud-templates` parts 1–3 are AC Thm B.13 parts 1–4 (PS merges 1 and 2; PS part 3 is AC part 4, GHZ control of permutations and of unitaries on a wire Q(u) with u in the interval). Same quantifiers: n (PS j) fixed, bases and label field allowed to vary with B, bounded temperature sequences with limits. AC fixes the field through the B limit; PS fixes k and n_* and works over the field exhaustion only after the cloud limit. Correct.
 5. **Metric statement.** The archimedean half of PS `prop:cloud-metric` is AC Lemma B.5 (metric and W₂ continuity), Thm B.7 (CAT(0) and geodesics), Lemma B.10 (complementary rows) and Thm B.12 (center, additivity on products, factors of centered points adding in square), all with the same rescaling. The PS statement asserts nothing beyond those. Correct.
 6. **Width and local term.** PS's direct sum value w log Σ exp(b_i/w) with w = W(S) + γ_v at infinity matches AC §§A1–A2 (half perimeter width plus λ/2), and the one-hub width h + λ(t − b)/2 + o_h(1) in the PS figure is half the perimeter of the thin triangle. Correct.
+
+7. **AC §D imports (added after the first six items).** PS uses AC §D1 (auxiliary registers, replicas, refolding, spectators, the swap test Lemma `lem:Dswap`), §D3 (entropy as speed times Busemann function), §D5 (split projection) and §D4 (finite permutation argument). Read against AC TeX L7500–7668 and L8080–8130: the swap test uses only barycenters of disjoint placements (distance 1/√m), orbit barycenters as metric projections onto fixed sets, and contraction; the split projection proof uses permutations of replica blocks beyond a cutoff, refolding with the fixed factor √2, and the projection inequality. AC uses disk interpolation and energies (§§C4–C9) only for its energy assertions, which PS does not claim at p. Label permutations act isometrically at p because P_v is invariant under permuting tensor factors at a point. So "the metric parts of AC §§D1–D2 and D5" is an accurate description and they hold at p. Correct.
 
 Verdict: no gap. The archimedean side of PS §7 is AC §§A–B with B replaced by n_*B; no hypothesis is dropped and no constant changes. The p-adic side was passed earlier in round 9.
 
