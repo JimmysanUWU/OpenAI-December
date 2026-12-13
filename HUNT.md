@@ -326,3 +326,18 @@ Written before reading any of Astra's notes on these sections.
   - Saturation gives the left side T(ℓ(b) + ℓ(c) − 2ℓ(a)). (D7)'s chord bound and the modular law give the right side ≤ T(ℓ(b) + ℓ(c) − 2ℓ(b∧c)). Checked.
   - Band margin: 2^p ≤ k⁴ = e^{4r} gives p ≤ 4r/log2 < ⌈5r/log2⌉, which is what Lemma smithsqueeze (L9915) needs. Checked.
   - Final squeeze: restricted defects can only drop, but T times their sum must still cover the preserved left side, so both are preserved. Checked.
+
+**AC A8 counting step (product inequality, Lemma Alabels with the Forney–Trott cut count, simultaneous selection, direct sum rule), rebuilt.** No gap.
+- Product inequality: splitting short decompositions at H/m < H(T) − 2δ gives the two displayed bounds and contradicts Lemma Aheight. Checked.
+- Norm multiplier:
+  - Each internal port lies in exactly one check. Random characters kill cross terms between internal assignments. Averaging flips then gives, per check, Σ_ext Pr_σ[even] = 2^{|S_a| − b_a}·½ = 2^{|S_a| − 1 − b_a}. I computed this from scratch.
+  - Interior checks (b_a = |S_a|) give −1 each, about M per label. Boundary checks are o_R(M) and each is at most |S| − 1. So log₂ = −Mk + o_R(M) per power, which is −½Mkλlog2 in λ log F. Checked.
+- Cut count:
+  - Sweep for g: each check outputs on its port of the kind maximizing ⟨x,g⟩. That port is the highest port of its copy, and every other copy in the check has a strictly higher top, so processing by decreasing height is well founded. The free coordinates are exactly the incoming external bits.
+  - Forney–Trott: log₂ rank = dim P_high + dim P_low − dim C ≥ I_high(g) + I_low(−g) − I_total(−g) = I_high(g) − I_high(−g).
+  - Inputs to high checks number Σ(|S_a| − 1) in both sweeps. In the difference of internal inputs, a copy wholly on one side cancels, and a straddling copy contributes exactly 1, because it exempts its top port (high side) in one sweep and its bottom port (low side) in the other.
+  - Integrating gives √(π/2)·E(max − min)·log2 = W(S)log2 per copy. Checked.
+  - Only the lower bound H(U) ≥ M·H(T) is used in the final inequality. So even the "reverse inequality from the local check construction" is not load-bearing.
+- Final step: Σn_v(p_v(U) − H(U)) ≥ 0, with the gain at the infinite places weighted by Σ_{v|∞} n_v = 1, divided by M, gives ½kλlog2 − o_R(1). Checked.
+- Selection: closed constraints on compact measure spaces, finite subfamilies via product tensors and Lemma Aenvelope, then separation. For a binary label alone, the upper bounds are 0 at finite places (0/1 entries) and λ·½log2 at infinity (Frobenius norm √2). They sum to exactly the lower bound ½λlog2, which forces equality. Checked.
+- Direct sum: there are polynomially many types and the multinomial entropy gives the soft sum. Checked.
