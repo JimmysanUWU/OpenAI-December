@@ -47,7 +47,9 @@ Read the non-zero rows: `opaque` is used to stop definitional unfolding of huge 
 `Main.lean`: `dedekindZeta_criticalLine := critical_line_of_comparison primeTarget hasDigitPrimes arithmeticBound gainLowerBound`.
 `Comparison/CriticalLine.lean`: by contradiction, a failure of `CriticalLine` gives (via `PrimeTarget`) a Galois field with frequent prime excess; `ArithmeticBound` gives some cold prices H, J with bounded gain under excess; `GainLowerBound` gives unbounded gain for **every** H, J. The assembly logic is correct as written. These four propositions are the nodes E1, E5, E3, E4 in PROOF_MAP.md.
 
-## 4. Build and Comparator runs (2026-12-13: blocked on network)
+## 4. Build and Comparator runs: not done (Jimmy chose on 2026-12-13 to skip the Lean build)
+
+Lean side status: **statements read and closures scanned, not built.**
 - Lean 4.34.1 installed from the GitHub release (release.lean-lang.org is blocked here).
 - Mathlib-only Lake project for the ERH closure set up at `/home/user/build/erh` (1,081 OAI files plus the challenge file; their `lakefile.lean` is not run). `lake update` fetched Mathlib `d13f23b` and its deps.
 - **Blocker:** the Mathlib binary cache host `cache.mathlib.org` is blocked by this environment's network settings. 39 ERH files import all of Mathlib, so without the cache Mathlib (~7,500 files) must be compiled from source, roughly 12+ hours on 4 cores.
@@ -56,3 +58,6 @@ Needs: elan + Lean v4.34.1, `lake exe cache get` for Mathlib, then building the 
 Cost estimate on this 4-core machine: ERH closure (1,081 files) a few hours; Schanuel (5,984 files) likely over half a day.
 Option that avoids running their lakefile: a fresh Lake project that requires only Mathlib at the pinned commit, with the closure's files copied in. Both closures import nothing but Mathlib, so this should build the same modules.
 Waiting on Jimmy's go-ahead to install the toolchain and the pinned dependencies.
+
+### Build plan (2026-12-13)
+Cloud build not possible (Mathlib cache host blocked). Jimmy runs it locally: repo folder `erh-build/` in JimmysanUWU/OpenAI-December (commit d7654fb), with BUILD.md. Pass = Comparator prints "Your solution is okay!" and exits 0. Superseded: Jimmy decided to skip the build. The folder stays in the repo, unused.

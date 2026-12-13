@@ -1,5 +1,7 @@
 # Proof map: OpenAI Dec 12 release (openai/math @ 0a7d702)
 
+> **Lean status (2026-12-13, Jimmy's decision):** statements read and closures scanned, not built. No build or Comparator run is planned; `erh-build/` stays in the repo for anyone who wants to run it. All effort is on the paper side.
+
 Status legend and rules: see README.md. Owners: **C** = Claude, **A** = Astra, **C+A** = both.
 Tags: **NEW** = novel and load-bearing (read line by line), **ADAPT** = known method in a new setting (check the adaptation), **ROUTINE** = classical (spot-check).
 Labels are `\label{...}` names in each paper's `build/main.tex`.
@@ -42,7 +44,8 @@ Deferred: Mumford-Tate, odd zeta values, Leopoldt, p-adic Schanuel, Zilber-Pink.
 |---|---|---|---|---|---|
 | T0 | Cost of sharing one bit among sites = normalized mean width of their convex hull (Euclidean geometry in the asymptotic spectrum) | Nov24 paper Thm 1.1 | NEW | A | unchecked (partly Lean: `OAI/LinearAlgebra/SpectralBooks/SpectralFlatLaw.lean` L98-104; scope to confirm) |
 | T1 | Two-error bound: approximating Y^⊗n by a dyadic tensor with Euclidean-small error plus error divisible by 2q needs wire cost ≥ n·w(1-o(1)) | ATG `thm:geometric-cost` (also "Rank under a norm error and a divisible error", `spatial:thm:flatlaw`, `modular:thm:flat`) | NEW | A | unchecked |
-| T2 | Adelic comparison for tensors: geometric H and local distributions P_v with P_v ≤ H + λ log F_v and Σ n_v(E P_v − H) ≥ 0 | AC `thm:Aprices` (§A, proof §§A2-A10) | NEW | A | unchecked |
+| T2 | Adelic comparison for tensors: geometric H and local distributions P_v with P_v ≤ H + λ log F_v and Σ n_v(E P_v − H) ≥ 0 | AC `thm:Aprices` (§A, proof §§A2-A10) | NEW | A | **read:C, no gap found**; 6 points for second reader (nodes/T2.md) |
+| T1b | Gaussian cut formula for abelian codes (value of any ordinary spectral system on a code tensor = Gaussian integral of log cut ranks); used by T2 Lemma A.11 | ATG App. A Thm A.1 | NEW | C | unchecked (interface with T2 checked: hypotheses and normalizations match) |
 | T2a | Sanity: T2 reduces to the product formula on scalars; rank behaviour on diag(1,p^m) | AC intro | ROUTINE | C | unchecked (quick numeric toy check) |
 | T3 | Transport: for polarized integral weight-0 variations on punctured lines, one pair of embeddings per scale gives equal limiting squared displacements for a finite list of tests | AC Thm H.1(1) (`thm:transport`), built from §B cloud metric `thm:cloud-metric`, §C `thm:C-transport`, §D-§G | NEW | A | unchecked |
 
@@ -58,7 +61,7 @@ Lean interface (`lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Comparison/Crit
 | E3 | Arithmetic bound: under prime excess, every admissible family has bounded gain, J(T+) ≤ H(T) + B_low + o(n) | `r:bound` | `Activation.arithmeticBound` (`ArithmeticBound`) | NEW | A | unchecked |
 | E4 | Geometric construction: some admissible family has gain ≥ (Δ log q/100)·√(log m), for every choice of H, J, with no prime input | `r:construction`; §§ reads, pressure `r:bose`, masks `r:masks`, probes, Frobenius, transfer | `Comparison.gainLowerBound` (`GainLowerBound`) | NEW | A | unchecked |
 | E5 | Digit primes exist for every K and every bound | — | `Primes.Digit.hasDigitPrimes` | ROUTINE? | C | unchecked |
-| E6 | Assembly: E1+E5+E3+E4 ⇒ CriticalLine ⇒ FC statements (uniqueness of continuation; GRH via cyclotomic Artin) | §2.? "Proof of the main theorem from the two bounds" | `critical_line_of_comparison`, `FormalConjectures.lean` | ROUTINE | C | **read:C** (logic correct as written; needs build to certify) |
+| E6 | Assembly: E1+E5+E3+E4 ⇒ CriticalLine ⇒ FC statements (uniqueness of continuation; GRH via cyclotomic Artin) | §2.? "Proof of the main theorem from the two bounds" | `critical_line_of_comparison`, `FormalConjectures.lean` | ROUTINE | C | **read:C** (logic correct as written; Lean side: statements read and closures scanned, not built) |
 | E7 | Stepanov/Bombieri analogy: is the "multiplicity" really obtained? Watch for a hidden circularity between the choice of H (before the field) and the excess | §§ r:curve, r:outline-prices, r:outline-adelic | — | NEW | C+A | unchecked |
 
 ## 4. Node table: Monodromy and Schanuel (rank 3)
