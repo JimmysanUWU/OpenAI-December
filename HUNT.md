@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: the Lean saturation and recovery files of `Line/` read line by line against the paper proof](#round-9-the-lean-saturation-and-recovery-files-of-line-read-line-by-line-against-the-paper-proof-c-2026-12-13)
 - [Round 9: adversarial pass on the Zilber–Pink rank argument's scales (`sec:parameters`, `sec:J1`, fine returns, window concentration)](#round-9-adversarial-pass-on-the-zilberpink-rank-arguments-scales-secparameters-secj1-fine-returns-window-concentration-c-2026-12-13)
 - [Round 9: the one-target assembly of the Lean effective abc route (`Effective/Criterion`, `Assembly`, `Price/`, `Fold/`)](#round-9-the-one-target-assembly-of-the-lean-effective-abc-route-effectivecriterion-assembly-price-fold-c-2026-12-13)
 - [Round 9: adversarial pass on the Leopoldt paper's Part III applications (four exponentials, Gross's order and leading term)](#round-9-adversarial-pass-on-the-leopoldt-papers-part-iii-applications-four-exponentials-grosss-order-and-leading-term-c-2026-12-13)
@@ -1231,6 +1232,17 @@ Coordinator item 5: the ZP comparison theorem's core still has one reader, so I 
 - **Test.** `tools/zp_exponents.py` draws 200,000 admissible parameter sets in the paper's order and checks all thirteen inequalities: no failure. It also reports how large log k must be for the J6 constant (log k ≥ log(2C²)/(10λ)), which is harmless since k → ∞ with u at fixed λ.
 
 Verdict: no gap. The one tight spot (21λ < ε) is stated exactly as needed.
+
+## Round 9: the Lean saturation and recovery files of `Line/` read line by line against the paper proof, C, 2026-12-13
+
+B0.md listed these as the part of the formal route not read line by line. Now read, against [B0-line-proof.md](nodes/B0-line-proof.md) §6:
+
+- `Saturation.lean`: the inductive `Sat` is exactly (S) of the note (closure under δ and under u·z = b·x + c·y with lower u, b, c and v⁺(b), v⁺(c) ≤ v⁺(u)). `plus` is (S1), `on_word` is (S2), `lower` follows from (S2) with one-letter words. `eliminate` is (S3): I recomputed the tangent case, (Lh)·G − δa·T(h) = a·((Lh)δf − δa·h) = a·(T(δh) − δT(h)), so the correction is a legal `combine` with u = a, b = Lh, c = −δa; and the `combine` case, u·T(z) = b·T(x) + c·T(y), using that lowers pass through words.
+- `ValuationInduction.lean`: `Sat.bound` is (S4) with the same induction on the word set, the same top word, the same doubling of degree (stability asked at 2^{|T|}d), and the same three estimates (v(z) ≤ v(a) + v(f) + c, v(Lh) ≤ v⁺(a) ≤ v(a) + c, ultrametric split of a·h). `word_bound` is (W) via δ^p = level-k tangent. `advance` is (Adv): top nonzero word for the 0 part, a terminal norm-preserving word plus `recover` for the μ_k part.
+- `GaussDerivation.lean`: `μ_tangent` and `μ_free` are (tangent) and (free), tested on variables by `mvGauss_derivation_le`. `μ_recover` is (recover): degree < p^{k+1} forces slots ≤ k; a Gauss-maximal monomial must contain some slot (i, k) or the level-k and level-s radii agree on it; its exponent is < p, so the partial derivative keeps the coefficient up to the unit m(i,k) ∈ K^×, at radius 0.
+- `ValuationBounds.lean`: the `Data` interface lists exactly the six properties the note uses, and `Estimate` is Proposition E with ∀ᶠ p after σ, s, M, L, k.
+
+Verdict: no mismatch. Every file of `Line/` has now been compared with the paper proof.
 
 ## Disagreements
 
