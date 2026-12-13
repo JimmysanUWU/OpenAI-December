@@ -16,7 +16,9 @@ A pass certifies the formal statement, modulo: the Lean kernel, the fidelity of 
 | same, `generalized_riemann_hypothesis` | **Faithful** | Primitive χ, Mathlib `DirichletCharacter.LFunction`; trivial-zero sets correct for q=1, odd, and even nontrivial primitive χ (s=0 is correctly excluded only for even χ≠1). Formal Conjectures wording. |
 | same, `extended_riemann_hypothesis` | **Faithful, with a note** | Quantifies over every `Z` holomorphic on ℂ∖{1} agreeing with Mathlib's `dedekindZeta` on Re s>1. Such Z is unique (identity theorem), so this is ERH. On its own it would be vacuous if no continuation existed, but the solution proves existence anyway: `CriticalLine` (in `ExtendedRiemannHypothesis/Rational.lean`) asserts an entire g with g(1)≠0 and g = (s−1)ζ_K on Re s>1. |
 
-To do: `ClassicalABC`, `EffectiveABC`, `HoffmanBasis`, `PadicSchanuel`, `TruncatedVojta`.
+| `ClassicalABC.lean` (3 theorems) | **Faithful** | Formal Conjectures wording: finiteness of exceptions, c < K·rad^(1+ε), finiteness above quality 1+ε. Coprimality as pairwise on the set {a,b,c}. |
+
+To do: `EffectiveABC`, `HoffmanBasis`, `PadicSchanuel`, `TruncatedVojta`.
 
 ## 2. Static scan of the proof closures (done)
 
@@ -45,7 +47,11 @@ Read the non-zero rows: `opaque` is used to stop definitional unfolding of huge 
 `Main.lean`: `dedekindZeta_criticalLine := critical_line_of_comparison primeTarget hasDigitPrimes arithmeticBound gainLowerBound`.
 `Comparison/CriticalLine.lean`: by contradiction, a failure of `CriticalLine` gives (via `PrimeTarget`) a Galois field with frequent prime excess; `ArithmeticBound` gives some cold prices H, J with bounded gain under excess; `GainLowerBound` gives unbounded gain for **every** H, J. The assembly logic is correct as written. These four propositions are the nodes E1, E5, E3, E4 in PROOF_MAP.md.
 
-## 4. Build and Comparator runs (not started)
+## 4. Build and Comparator runs (2026-12-13: blocked on network)
+- Lean 4.34.1 installed from the GitHub release (release.lean-lang.org is blocked here).
+- Mathlib-only Lake project for the ERH closure set up at `/home/user/build/erh` (1,081 OAI files plus the challenge file; their `lakefile.lean` is not run). `lake update` fetched Mathlib `d13f23b` and its deps.
+- **Blocker:** the Mathlib binary cache host `cache.mathlib.org` is blocked by this environment's network settings. 39 ERH files import all of Mathlib, so without the cache Mathlib (~7,500 files) must be compiled from source, roughly 12+ hours on 4 cores.
+
 Needs: elan + Lean v4.34.1, `lake exe cache get` for Mathlib, then building the closure modules, then `comparator`, `landrun`, `lean4export`. Note that `lakefile.lean` runs code at configuration time (`run_cmd` that clones 11 pinned `lana-agents/*` packages and applies patches from `lean/patches/`). Those packages are not in either closure but lake will still fetch them on `lake update`.
 Cost estimate on this 4-core machine: ERH closure (1,081 files) a few hours; Schanuel (5,984 files) likely over half a day.
 Option that avoids running their lakefile: a fresh Lake project that requires only Mathlib at the pinned commit, with the closure's files copied in. Both closures import nothing but Mathlib, so this should build the same modules.
