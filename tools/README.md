@@ -37,6 +37,10 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `erh_constants.py` | ERH E4 parameter table and bit identity (106 checks) | ALL PASS |
 | `monodromy_constants.py` | fixed line test, mean order bound, period orbit bound | ALL PASS |
 | `schanuel_finish.py` | Schanuel `sec:finish` and Prop mean | ALL PASS |
+| `ac_e_check.py` | Adelic comparison §§E7–E9: integer entropy bound with C = log(π coth π − 1), rounding error per coordinate under rotation, fine-label probability, barycenter = projection, Smith squeeze exponents, shear split, invariant-mean shift | ALL PASS |
+| `ac_f2_check.py` | Adelic comparison §§F1–F3: sl₂ string and Casimir, mean highest weight O(√B), damped shear, logistic E(Z)₊ = log 2, extra-basis gain, choice of h and the Lyapunov interpolation, shear commutator, span of unitary conjugates, rotated-basis shears, trimming | ALL PASS |
+| `ac_f56_check.py` | Adelic comparison §§F5–F6: ghost frequency list and Fourier translation, entropy of a sum, midpoint identity, annulus and Azuma bounds of the exit estimate (plus a small-k simulation), knot entropy, truncation error | ALL PASS |
+| `ac_f9_theta_check.py` | Adelic comparison §F9 theta matrix: DLMF conventions, the addition identity, Jacobi product of S, q-orders, translation laws of S, R and G, eta identities, modular multipliers under τ+1 and −1/τ | ALL PASS |
 
 ## p-adic Schanuel (PS)
 
