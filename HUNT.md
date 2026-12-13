@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on Zilber–Pink §§J2, J4–J6 (the jet filtration, integer cuts, Kummer multiplication, the Clifford layers)](#round-9-adversarial-pass-on-zilberpink-j2-j4j6-the-jet-filtration-integer-cuts-kummer-multiplication-the-clifford-layers-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §logic (scales, standard data, low calculus, the gap lemma, reduction of the comparison theorem to rank)](#round-9-adversarial-pass-on-zilberpink-logic-scales-standard-data-low-calculus-the-gap-lemma-reduction-of-the-comparison-theorem-to-rank-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §P (monodromy on level, the three realizations, the finite record, arithmetic realizations of the canonical variation)](#round-9-adversarial-pass-on-zilberpink-p-monodromy-on-level-the-three-realizations-the-finite-record-arithmetic-realizations-of-the-canonical-variation-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §P2 (bounded tensor detection, orbit dimensions)](#round-9-adversarial-pass-on-zilberpink-p2-bounded-tensor-detection-orbit-dimensions-c-2026-12-13)
@@ -1493,6 +1494,19 @@ Target: ZP TeX L2224–2942 (§§P1, P4–P7 and `lem:period-rank`; `lem:proof-s
 The two substantial inputs of `thm:period` are (i), proved in §M (round 9 passes on §§M1 to M5), and the rank lower bound, proved in §J (round 9 passes on §§J1 and J3; §§J2, J4 to J6 rebuilt line by line in round 6).
 
 Verdict: no gap.
+
+## Round 9: adversarial pass on Zilber–Pink §§J2, J4–J6 (the jet filtration, integer cuts, Kummer multiplication, the Clifford layers), C, 2026-12-13
+
+Target: ZP TeX L11907–12057 and L12253–12733. This is the construction behind `lem:circuit`, which §J3 (already given a round 9 pass) uses for the final rank contradiction.
+
+1. **Parameter budget (§J1).** With b ≤ k^λ, `eq:fine-return` gives H = h(b) + k^λ ≤ h(b) + u^ε ≤ k^(λ+1−ε)δ, and this is at most k^(1−20λ)δ exactly when 21λ ≤ ε, which is one of the stated conditions; k^λ ≤ u^ε uses κλ < ε. The condition 30λ < 1 − g/κ forces λ < 1/30, so the lower end 1 − 2λ of β_* exceeds both 7/10 and (1 + α)/2 = 1 − 4λ, and the active length is at least λ. All consistent.
+2. **Integer cuts (`lem:integer-cuts`).** A conjugate P^σ of the irreducible equation that vanished on the projected hypersurface would be divisible by P, hence associate, so the distinct conjugates are nonzero on the sheet by low genericity. Their product has rational coefficients, subpower degree and height, and its z-derivative is a nonzero multiple of P_z. Each cut involves t and one dependent coordinate, so the Jacobian in the dependent coordinates is diagonal; the cuts define a smooth germ of dimension dim Y containing the germ of Y, hence equal to it. Correct.
+3. **Jet rings (§J5).** Since the cuts generate the germ ideal, a germ vanishes to order j on Y exactly when its class in R_j lies in (P_l)R_j, and J = ℚ[T]_{<n} surjects onto R_j for j ≤ n. The adaptation lemma (`lem:jet-adaptation`) lifts each quotient step by subtracting the controlled solution in U; the triangular form bounds the inverse. Correct.
+4. **Kummer multiplication.** The relation vector gives the horizontal germ s = log(y/μ(T)) with s = 0 at the center, (T − T(b), s) are coordinates because ∂_y s = 1/y, and monomial multiples of s span the ideal (s) in the jet ring. So the projected step asks that f′ − yf vanish modulo (s), that is f′ − μf = 0 in R_j, as claimed. Depth: |log|μ(T(b))|| ≤ k^(g/κ+λ+o(1)) + k^λ, which is controlled because g/κ + λ < 1 − 3λ follows from g/κ < 1 − 30λ. Correct.
+5. **The Clifford layers (`lem:jet-clifford`).** I checked the identity. With L_i wedge and R_i contraction, R_iL_{i′} + L_{i′}R_i = δ_{ii′}; the diagonal 𝒟 with 𝒟_SS = ∏_{i∈S} μ_i satisfies 𝒟L_i𝒟⁻¹ = μ_iL_i because 𝒟 e_{S∪i} / 𝒟 e_S = μ_i. Summing, R𝒟L𝒟⁻¹ + 𝒟L𝒟⁻¹R = Σ_i ε_{li}μ_i I = P_l I. L and R are integer matrices of norm at most r. N = 2^r can be huge, but the distinct diagonal entries are exponent vectors of subpower size in a standard number of coordinates, so there are only k^(o(1)) of them, and only distinct powers cost calls. Correct.
+6. **Heights and trimming (proof of `lem:circuit`).** Each call has height O(k^λ H) and there are O(k^λ) distinct calls, so the total O(k^(2λ)H) = O(δk^(1−18λ)) fits within (δ/2)k^(1−8λ). Markov on the mean of |log|ιz|| (at most 2h(z)) over embeddings, divided by the packet mass, loses a fraction O(k^λ H/(δk^(1−4λ))) = O(k^(−15λ)) of each packet, for a bounded number of minors. Cofactor inversion then costs O(k^(1−4λ)) in log norm, inside the controlled bound k^(1−3λ+o(1)). Forward substitution through boundedly many layers leaves exactly N orthogonal copies of the single-copy system, so no inverse estimate depends on N. Correct.
+
+Verdict: no gap. With this entry every part of §J has had a round 9 pass.
 
 ## Disagreements
 
