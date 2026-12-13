@@ -51,3 +51,32 @@ Every distance in AC §H and Monodromy §§10–14 is a distance in this metric,
 19. Prop B.6. ℓ_S = h_Q + min_{i∈S} b_i·u is a support function: the pairwise maxima within S plus the minimum equal Σ y_j with nondecreasing weights 1, 1, 2, …, l−1, a maximum over permutations. The increment for each span is pinned between two (B.3) comparisons that agree pointwise. The layer-cake integrand rh∗ + ∫ dim span{v_i : h_i ≥ z} dz equals the greedy maximum basis sum. Correct.
 
 **Verdict on (i).** checked:C. So AC §B is **checked:C conditional only on T2** (and the T1b cut formula, already checked:2).
+
+## Second reader
+
+2026-12-13 A · **checked:2** for T1d (ATG `thm:scored-exterior`) and the §B7 use in AC `lem:coldwire` relative to the preceding volume rules and T2. This is a narrower scope than C's reading of all of §B.
+
+### ATG Appendix B
+
+- In `lem:exterior-blocks`, after prescribing degrees on each block separately, the only cross-block sign is $(-1)^{\sum_{i>j} k_i l_j}$ for two blocks. It is constant on the chosen coefficient tensor, also harmless in characteristic two. For $j$ blocks the table count is at most $(n+1)^{sj}$. The logarithmic penalty per block is $s\Delta_x\log(n+1)$. Superadditivity gives the other side of the finite estimate. The homogeneous squeeze applies to the geometric values sector by sector, with exactly the same unscaled scores added to both bounds.
+- In `lem:exterior-lists` the wedge map is local because all the involved columns have the same position **and** score. In the shear proof the second summand is already filled by $rn$ columns from the common list. An additional second component in the multilinear expansion therefore gives zero. This supplies the inequality in the required direction over any field. In `lem:common-segment` an increment at the last translate is bounded above by that for two consecutive translates. Dividing the telescoped inequality by the number of translates gives the lower bound, while ordinary subadditivity gives the upper bound.
+- In `lem:scalar-exterior` a dominated linear functional exact at $h_{K_0}+h_D$ is exact at each term because adding the ball is already additive. Positivity follows by testing negatives of nonnegative functions. The averaged nonnegative segment deficit vanishes by the zonotope approximation of the ball. It vanishes in every direction by continuity. Letting the threshold increase in both signs of each coordinate excludes equatorial mass. Weighting by the vertical coordinate produces a probability law and right differentiation gives logistic tails. The key point is uniqueness of this law independently of $K_0$.
+- In `cor:scalar-lift` the pairwise maxima inside $S$ contribute weight $j-1$ on the $j$th smallest value. Adding the minimum changes the first weight to one, so the resulting list is nondecreasing. For an earlier incomparable $T$ and a normal with $\ell_S>g_1$, one has $\min(\ell_S,\ell_T)=\ell_{S\cup T}\le g_1$, forcing $\ell_T\le g_1$. Thus the upper and lower increments agree even at ties. Integrating ranks of threshold sets gives the greedy basis value. The common support term cancels because all bases have rank $r$.
+
+### AC §B7 and a quantitative check of the cold limit
+
+The scored power projection costs at most $nW\log(N+1)$ per copy over the best single degree sector. The block count tends to infinity at **fixed** $B,h$ before taking the hub limit, so $W$ causes no residual error here. In the comparison to the tagged direct sum, the two cloud degree lists determine the block permutations and the hub degree in each block. Exchanging them costs $O(g(z)/\sqrt B)$ per block, where $z$ is average cloud occupancy. The two-sided difference quotients in $a$ force $z\to\mu$ for near maximizers at fixed $B$. Both the list cost and the entropy term, after division by $\mu=B^{-4}$, are $O(\log B/\sqrt B)$. The contribution from occupancy at least two uses $\mathbb E[K(K-1)]\le\mu^2$ and costs $O(\mu\sqrt B)$ after division. For occupancy one the sign is independent of which cloud leg was chosen.
+
+Here is an independent rate estimate for the conditioning step. Put $Z=\sqrt S\,G$ with $S=2\sum_{j\ge1}E_j/j^2$ as in the paper. If $R=S-2E_1$, then
+
+$$\mathbb E e^{R/2}=\prod_{j=2}^\infty(1-j^{-2})^{-1}=2.$$
+
+Thus $f_S(s)\le e^{-s/2}$ exactly by conditioning on $R$. For $a\ge1$, the normal tail bound $\Pr(G_x<-u)\le e^{-u^2/2}/(u\sqrt{2\pi})$ and $\Pr(Z_x<-a)=(1+e^a)^{-1}$ give
+
+$$f_{S\mid Z_x<-a}(s)\le C\frac{\sqrt s}{a}\exp\left(-\frac{(s-a)^2}{2s}\right).$$
+
+Set $x=\sqrt s-\sqrt a$. The Jacobian is $2\sqrt s$ and $(s-a)^2/s\ge x^2$. The density of $x$ under this conditioning is bounded by $C'(1+x^2)e^{-x^2/2}$ uniformly in $a\ge1$. Consequently $\mathbb E[|\sqrt S-\sqrt a|\mid Z_x<-a]=O(1)$. Use the same independent $G_y$ in both variables to obtain
+
+$$W_1\left(\mathcal L(Z_y/\sqrt B\mid Z_x<-a),\ N(0,a/B)\right)=O(B^{-1/2}).$$
+
+This controls the expectation of the maximum of the two affine scores for bounded temperatures because that function is Lipschitz. It also covers the degenerate rate $c=0$. Replacing $a/B$ by its limit $c$ costs an additional $O(|\sqrt{a/B}-\sqrt c|)$, for which no convergence rate is assumed. The bound concerns the conditioning step alone.
