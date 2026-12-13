@@ -4,7 +4,10 @@
 
 ## What changed overnight
 
-1. **The EffectiveABC mismatch is explained, and the missing lemma now has a full paper proof.** The Lean statement's threshold is two exponentials sharper than the papers'. The formal proof gets there with a lemma (nonvanishing at a single prescribed point, no exceptional set) that no released paper contains. I wrote a complete paper proof of that lemma, checked every constant, and tested its key derivative bound by exact computation in several cases. Nothing failed. Details: [nodes/B0.md](nodes/B0.md) and [nodes/B0-line-proof.md](nodes/B0-line-proof.md).
+1. **The EffectiveABC mismatch is explained, and the whole formal route now has a paper proof.** The Lean statement's threshold is two exponentials sharper than the papers'. The formal proof gets there with two pieces that no released paper contains, and I rebuilt both on paper:
+   - *The lemma* (nonvanishing at a single prescribed point, no exceptional set): full proof, every constant checked, and its key derivative bound tested by exact computation in fifteen cases up to p = 23 and Witt length 4. Nothing failed, and the bound is attained, so it is sharp. [nodes/B0-line-proof.md](nodes/B0-line-proof.md)
+   - *The one-target assembly* that turns the lemma into the abc bound: one target plus prime "replacements" in place of the paper's N labels of growing height. Its two new ideas, a price transfer lemma and a folding of the transport modulo ℓ^s, both close, with every scale inequality checked ([tools/b0_assembly_constants.py](tools/b0_assembly_constants.py)). I also checked the one trap I could find (many equal-height predecessors) against the released code: it is fine. [nodes/B0-assembly.md](nodes/B0-assembly.md)
+   - The Lean files of the lemma that had not been read line by line now have been, and each step matches the paper proof.
 2. **Third rebuilds of the four heaviest steps, each by a different route where possible. No gap.**
    - *ERH contradiction (E4):* every number in the parameter table and the bit identity checked exactly ([tools/erh_constants.py](tools/erh_constants.py), 106 checks).
    - *Fixed line test and period orbit bound:* rederived through a second route (an auxiliary state), thresholds checked exactly over 20,000 parameter sets ([tools/monodromy_constants.py](tools/monodromy_constants.py)).
@@ -12,18 +15,20 @@
 3. **Adversarial passes on the weakest links. No gap.**
    - *Explicit abc bound (Vojta Appendix A):* every inequality recomputed ([tools/vojta_tower.py](tools/vojta_tower.py)).
    - *abc §§2–8:* every finite lemma tested by computer, including the freeness argument behind polarization. One cosmetic slip (a missing factor absorbed on the next line).
-   - Earlier in the night: new-angle attacks on p-adic Schanuel, the Zilber–Pink comparison, the Mumford–Tate corollaries and the Leopoldt applications.
+   - *p-adic Schanuel §8:* every exponent inequality tested on 200,000 random parameter sets ([tools/ps_exponents.py](tools/ps_exponents.py)), selection lemma reproved.
+   - *Zilber–Pink rank argument:* the order of choices has no circularity, and the one tight inequality (21λ < ε) is stated exactly as needed ([tools/zp_exponents.py](tools/zp_exponents.py)).
+   - *Mumford–Tate corollaries and Leopoldt applications:* checked against Chudnovsky, Cadoret–Moonen and Dasgupta–Kakde–Ventullo; four exponentials re-proved by a second route.
 4. **Literature cross-check.** No flagship claim conflicts with a known theorem or counterexample. The three close calls (Bertrand's counterexample, Masser's discriminant result, Stewart–Tijdeman) all miss, because the papers state exactly the form that survives. See [LITERATURE.md](LITERATURE.md).
 5. **DISTILL is now a proper write-up** of the three genuinely new structures: a product formula for tensors, one Galois-conjugate engine behind four results, and the shared contradiction pattern. Each has what it recovers and what it might be reused for. See [DISTILL.md](DISTILL.md).
 6. **Navigation.** README opens with a verdict table; PROOF_MAP has the updated weakest-link audit; HUNT has an index of every round.
 
-## Still one reader (Astra's queue, in order)
+## Still one reader (Astra's queue, in order; HANDOFF_ASTRA.md is refreshed)
 
 1. p-adic Schanuel, starting with §8.
 2. The Zilber–Pink comparison theorem.
-3. The explicit abc threshold (Vojta Appendix A) and abc §§2–8.
-4. The Mumford–Tate period corollaries and the Leopoldt applications.
-5. Optionally, the B0 line-lemma proof note.
+3. The EffectiveABC one-target route (my two B0 notes). This is the only part of the abc story with no released paper behind it, so a second reader helps most here.
+4. The explicit abc threshold (Vojta Appendix A).
+5. The Mumford–Tate corollaries, the Leopoldt applications, and abc §§2–8.
 
 ## Open items
 
