@@ -64,4 +64,38 @@
 - Lemmas lengths-linear, lengths-columns; Prop lengths-specialize (p-adic distances ≤ archimedean, opposite Busemann sum gives m_p(S) ≥ m_∞(S)); Cor lengths-output. Correct.
 - Reliance on Adelic §§B, D (geometric functional, translation invariance, sum inequality) accepted as cited, consistent with the trunk node statements.
 
-Next: §8 comparison (5958), seeds (7886), frames (9535), arc (10230), ordinary (11114), radix (12203), scales (12991); then Lean `PadicSchanuel.lean`.
+**§8 comparison (5958–7886).**
+- Three log volumes per increment (comparison-switch); target E_∞ existence and O(R_*) bound via the pivot sector (log multiplicity l log q) and the movement bound; cutoff (comparison-cutoff). Correct.
+- Upper bound (comparison-upper): single-coefficient excess, summation via the Adelic A9 sum inequality with κ independent of l, geometric tail with a third of the radial decay. Arc variant with fixed pole depth T_*. Correct.
+- Lemma recovery-max (interpolation on (l²+1)^b nodes; generic phase attains the supremum via ultrafilter product grids). Checked. Measurability via countable dense algebraic units. Correct.
+- Puiseux sheet averaging T^{(D)} and comparison of the two maxima (recovery-sheets); archimedean mean via subharmonicity and Poisson kernel lower bound (e−1)/(e+1) per variable on radii ratio e. Rederived. Correct.
+- Common product of wires: midpoint table (u,2u),(0,3u) is the average of the endpoint rows, checked; slot dilution gives squared error d²/m, checked. Geodesic by finite joins/meets: max_x min{ux, ξ−(1−u)x} = uξ at x = ξ, checked. Pivoting before evaluation, sign argument on the arc (only the stacked term one-sided). Correct.
+- Lemma limits-phase (weak-* limits of cylinder probabilities, null-set argument, infinitely many ones with mass ≥ c): proof checked. Prop limits-selection (Markov twice, list growth K_m, one ultrafilter): correct. Prop limits-realization: Markov plus row-success set nonempty, closedness at the ultralimit phase, support via slot permutations. Correct.
+
+**§9 seeds (7886–9535).**
+- Prop seeds:flags: three-factor split [A,I_s]×[A,I_a∧K_s]×[A,K_a]; excluded exponents countable (monotone length function). The C² example size 2J + 2 − w rederived. Correct.
+- Prop seeds:tate: Legendre family y² = x(x−1)(x+w); automorphism (x,y)→(−x,iy) at w = 1 has char poly T²+1 (checked); two Picard–Lefschetz transvections of intersection ±1 give Zariski density. Characters ξ/ψ = χ, ξψ = χ^{−1} so ξ² = 1, ψ² = χ^{−2}; top line χ^{−h}, bottom χ^{h}, matching e_j(ζ^χ) = χ^{−j}e_j(ζ). Checked. p-adic size of binom(q,l), q ∈ e^{−1}Z: O(l(1+log k)). Correct.
+- Polylog extension: derivative of the Taylor polynomial telescopes to f^{(r)}(ℓ)(Z−ℓ)^{r−1}/(r−1)!, f_r^{(r)} = m/(1−m), so dT_{<r} is a dlog(1−m) form (checked). Branch change increment −(ℓ−b)^{r−1}/(r−1)! (checked by differentiating). Covariance S_χG_{m,b}S_χ^{−1} = G^χ_{m,χb} rederived; transition rule composition checked.
+- Lemma energy-holes: cutoff integrals and the exponent bookkeeping (E ≥ 2q+1, B_0 = 200) checked. Mode choice λD_* ≍ R_*k^{−9} gives k^{−11} and k^{−5} (checked). det T_ab formula rederived from the block-triangular U_a. Signed-swap tail argument and 4I_0 = d² normalisation checked. Correct.
+
+**§10 frames (9535–10230).**
+- Frames z^{[G]} via eigenprojectors; equivariance under root and generator changes. Correct.
+- Lemma frames-coeff (cyclic differences and denominators): rederived. d = 0 case ≥ −2ν_q h/N; recursion via R = H(ζv)/H and D = vH'/H; losses 3ν_q h/N at multiples of N, 2ν_q h/N at q-power-order roots (v_q(1−ζ^i) = q^e/φ(q^ν), at most h/(Mq^e) indices). Total 5d+2. Correct.
+- Shear characters polynomial in b of degree ≤ r−1 mod 1 (integral M_k after the lattice condition), so Δ^{d+1}α ≡ 0. Correct.
+- Lemma frames-admissible: Common 1 slope exponent α − 1 + 10a_+ + C'ε rederived from a − s ≤ 4a_+ − 1. Correct.
+- Prop frames-extension: deep start perturbation below exp(−C_0k); exactness via |d(TS,R) − d(S,R)| ≤ d(TR,R) and Cor lengths-output. Correct.
+
+**§11 arc (10230–11114).**
+- Lemma arc:interpolation: norm-one primitive via exp of a trace-zero generator; constant term (−p)^{m_0}; T^{Rm_0} ∈ pA; bounded digits; analytic jets. Checked.
+- Prop arc:division: remainder B bounded by C|f(x)|_p via the jet isomorphism; P^{−1} loses at most (i+1)v_p(P(0)); superlinear precision. Correct. Cor arc:edits tail. Correct.
+- Lemma digit:finite: coefficient recursion H_n = P_n + Σ_{d|n,d>1} P_{n/d}(B^d)/d^r; ℓ-integrality via ℓ^{−r}H_{n/ℓ}(B^ℓ) and the Euler-derivative identity with x = b_0^{ℓ−1} − 1; valuation h + m − v_ℓ(m!) ≥ r using ℓ > r+1 (rederived: ≥ ℓ − 1). Example 1 + 3B² − B³ checked. Remark on necessity checked. Correct.
+- Prop digit:coding exponents: l = O(ik^{5a_+} + ijk^{a_−/3}); tail exp(−K_0k^s/3) with 4a_+ + s ≥ 1 + a_+. Correct.
+- Prop clocks:coding: splitting Λ_d by v_q(l); determinant leading term t^{E_q} with coefficient (−1)^m by rearrangement; Cramer columns of order ≥ E_q (checked); range induction A_{i+1} = mA_i, delays e_i; CRT sizes. Correct. Corrected logarithm L_d agrees with Λ_d to order R+1 on ξ = 1 − t^d. Correct.
+
+**§12 ordinary, guards, assembly (11114–12203).**
+- Lemma ordinary:jets, simultaneous-frame criterion, Lemma ordinary:rank (loss w Σ r_i; Markov exception probability k^{−10a_+ + o(1)}). Correct.
+- Lemma ordinary:cap (recovery above step R by subtracting the low part and dividing by A). Correct.
+- Lemma guards:input: frame replacing (T−c)^0 by T^Q costs c^{−Q}, allowed on a-active factors; index D on the a-dormant factor; size formula. Checked. Prop guards:rank incl. ⟨1⟩ rank wR via the line restriction (index R → 0). Correct.
+- Lemma guards:graph and proof of Thm realization (single list of tests, Common 1 vs Common 2 split, reading identification). Correct as an assembly of the above.
+
+Next: Appendix radix (12203), Appendix scales (12991); then Lean `PadicSchanuel.lean`.
