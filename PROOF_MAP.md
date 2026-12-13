@@ -76,9 +76,9 @@ Lean interface (`lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Comparison/Crit
 | M3 | Actual orbit estimate: index of translate span in its saturation; descent to Q | `thm:Norbit` | NEW | A | unchecked |
 | M4 | Fixed line test and period orbit bound (P(c⁻¹)=0 ⇒ P(gc⁻¹)=0 for g∈G(C)) | `cor:fixedline`, `thm:period-orbit` | NEW | A | unchecked |
 | M5 | Approximation by one Galois orbit; returns on a sheet | `prop:packets`, `lem:Nreturns` | ADAPT | A | unchecked |
-| S1 | Reduction: Schanuel ⇔ differential independence of w(z)=dz − d(e^z)/e^z | Schanuel `diff`, §1 | ROUTINE (Ax/Kirby style) | C | unchecked |
-| S2 | Algebraic endpoints via fixed line test | §`sec:kummer` | ADAPT | C | unchecked |
-| S3 | Residue argument reducing to a group germ in the local image | §`sec:residue` | ADAPT | C | unchecked |
+| S1 | Reduction: Schanuel ⇔ differential independence of w(z)=dz − d(e^z)/e^z | Schanuel `diff`, §1 | ROUTINE (Ax/Kirby style) | C | **checked:C**, no gap (nodes/S1.md) |
+| S2 | Algebraic endpoints via fixed line test | §`sec:kummer` | ADAPT | C | **checked:C**, no gap; rests entirely on [19] Cor 7.2 (M4) and [19] §8.1 (nodes/S2.md) |
+| S3 | Residue argument reducing to a group germ in the local image | §`sec:residue` | ADAPT | C | **checked:C**, no gap; conditional on Prop 2.1 (S4, S6) and Prop 3.2 (S2) (nodes/S3.md) |
 | S4 | Branch image lies in the arithmetic monodromy group | §`sec:sheets` | NEW | A | unchecked |
 | S5 | Jet count O(j^{h-1}) if the germ is not contained | §`sec:jets` | ADAPT | C | unchecked |
 | S6 | Mean-order upper bound C·d (from M2) and contradiction; transfer to original point | §§`sec:size`, `sec:finish` | NEW | A | unchecked |
