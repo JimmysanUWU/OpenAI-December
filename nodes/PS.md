@@ -127,3 +127,4 @@ Next: Effective Zilber–Pink paper (node ZP).
 - 2026-12-13 Round 9 (C): adversarial pass on §7 (bridge, determinant and direct sum rules at p, complementary rows, templates, shears and grading, specialization), with tools/ps_cloud_check.py: no gap. See HUNT.
 - 2026-12-13 Round 9 (C): adversarial pass on §§9–10 (seeds, frames, exactness after specialization), with tools/ps_frames_check.py: no gap. See HUNT.
 - 2026-12-13 Round 9 (C): adversarial pass on §11 (arc, digits, clocks), with tools/ps_arc_check.py, tools/ps_digit_check.py, tools/ps_clocks_check.py: no gap. See HUNT.
+- 2026-12-13 Round 9 (C): adversarial pass on §12 (ordinary ranks, cap, guard, assembly), by hand: no gap. See HUNT.
