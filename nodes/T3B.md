@@ -3,7 +3,7 @@
 - **Paper** — Adelic comparison for tensors and Hodge filtrations (AC), §B1–B5: Definition B.1, Lemma B.2, Definition B.3, Prop B.4 (presentation calculus), Lemmas B.5, B.6, Thm B.7 (cloud metric, CAT(0)), Lemma B.8, Prop B.9, Lemma B.10, Prop B.11, Thm B.12.
 - **Tag** — NEW
 - **Owner** — C (second line on an input that [T3](T3.md) lists as open; A owns T3).
-- **Status** — **reading:C**.
+- **Status** — **checked:C** for §B1–B10, conditional on ATG Thm B.1 and T2.
 
 ## Why this node matters
 
@@ -31,3 +31,14 @@ Every distance in AC §H and Monodromy §§10–14 is a distance in this metric,
 11. **Thm B.12 (tensor product metric).** Additivity of b on concatenation: with x_i = A_i ⊗ C^{⊗n}, y_j = A_j ⊗ C′^{⊗n}, the mixed combination d(x₁,y₃)² + d(x₂,y₂)² − d(x₁,y₂)² − d(x₂,y₃)² equals a bounded A-term plus 2n(b₁₃ − b₁₂ − b₂₃) (b₂₂ = 0); Reshetnyak's bound 2d(A₁,A₂)d(A₂,A₃) in both orientations (telescoping infimum of qa²/p + pb²/q over rationals is 2ab) forces b₁₃ = b₁₂ + b₂₃. Positivity by n|m_i| copies. Vanishing of the center offset for |det g| = 1: displacement² O(n) against offset² of order n². Correct.
 
 **Verdict so far.** No gap in §B1–B5. Next: Thm B.13 (templates) and §B6–B10 (wire law, masks, comparison with local functionals, thermal = cold).
+
+2026-12-13 C. Thm B.13 and §B6–B10 read (extract lines 2117–2770). Scope of T3B widened to all of §B.
+
+12. **Lemma B.14 (cold wire law).** Checked: a = log((1−p)/p) = log d + 4 log B + o(1), so a/B → c. Logistic projection as a Gaussian scale mixture Z = √S·G with S = 2Σ E_j/j²: E e^{−u²S/2} = Π(1 + u²/j²)^{−1} = πu/sinh(πu), the logistic characteristic function. Conditional density of S given Z_x < −a is ≲ exp(−s/2 − a²/(2s) + a) = exp(−(s−a)²/(2s)), so S/a → 1 and Z_y/√B → N(0,c). Error terms: Σ_{k≥2} p_k|v_k| ≤ C√B·µ² so the k ≥ 2 sectors cost O(√B µ) = O(B^{−7/2}) after dividing by µ; entropy and block-tag errors O(g(µ)/(µ√B)) = O(log B/√B), with g the geometric-law entropy. Correct.
+13. **Lemma B.15 (mask volume).** Average log rank n + j(u)/2 against the collapsed n/2, with ∫ j(u) du = Σ(M − t_i) + Σ(M + b_i), gives (log d/√B)(2Mn + (Σb_i − Σt_i)/2). Per coordinate the explicit construction costs 2M + (b − t)/2 in both cases t ≥ b and t < b. Consistent.
+14. **Quadratic form (§B8).** Aligned diagonal speed c, Walsh antisymmetry, and the four-line apartment (one form across both pairings) force the mixed coefficient to vanish, giving (c/2)Σ(db² + dt²). Correct.
+15. **Lemma B.16 and §B10.** The bridge choice g = λ√(log D) gives deficit O(√(log D/B)) = O(√n) on n registers, not o(1); §B10 handles this correctly: along the segment of n steps the cold length is nγ√(c/2), and since d_th/n ≤ γ√(c/2) with E(d_th/n)² → γ²c/2, the expected total deficit is o(n). Subsegment deficits sum to at most the endpoint deficit, and each of the n steps has the same deficit law (stationarity and vertical translation), so each step has zero deficit almost surely. The wall argument via Lemma B.8 (one isometric transverse segment through a single tie makes a small ball isometric) is sound.
+
+**External inputs of §B not checked here.** (i) ATG App. B Thm B.1 (scored exterior powers, with the finite-length error 0 ≤ NF − M_N ≤ nW log(N+1)): used in §B7 and not tracked in PROOF_MAP. (ii) ATG Thm A.1 (Gaussian cut formula): T1b, checked:2. (iii) §A1 and §A10 (bridge inequality): T2, checked:A. (iv) Bridson–Haefliger II.1.9, Reshetnyak, Andrews–Mallows, Birkhoff two-chain distributivity: standard.
+
+**Verdict.** **checked:C** for AC §B (Thms B.7, B.12, B.13), conditional on ATG Thm B.1 and T2. No gap found.
