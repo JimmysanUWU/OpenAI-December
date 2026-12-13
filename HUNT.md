@@ -341,3 +341,34 @@ Written before reading any of Astra's notes on these sections.
 - Final step: Σn_v(p_v(U) − H(U)) ≥ 0, with the gain at the infinite places weighted by Σ_{v|∞} n_v = 1, divided by M, gives ½kλlog2 − o_R(1). Checked.
 - Selection: closed constraints on compact measure spaces, finite subfamilies via product tensors and Lemma Aenvelope, then separation. For a binary label alone, the upper bounds are 0 at finite places (0/1 entries) and λ·½log2 at infinity (Frobenius norm √2). They sum to exactly the lower bound ½λlog2, which forces equality. Checked.
 - Direct sum: there are polynomially many types and the multinomial entropy gives the soft sum. Checked.
+
+**AC §E in full (E1–E9: pad, canonical restriction, localization, Reynolds markers, linear action, slicing, tail estimates, defects, Maxwell construction, macroscopic order, transport energy on bands), rebuilt.** No gap.
+- E1:
+  - The step p_j has length −mTj log2, one hot-minus-cold digit gap T log2 per wire per position. Checked.
+  - Cap counterexample: replacing digit j by c_v moves the length by (v − u)log2 with the tails unchanged, so the caps really are needed.
+- E2:
+  - Adding one unit at position −1 toggles B exactly when A = 1. The two independent read bits sit at squared distance T²log2 + T²log2 = 2T²log2. Checked.
+  - Reynolds convergence: a carry from a new low digit reaches position −R with probability 2^{R−n}, and a high-digit carry boundary has probability O(2^{−n}). The conditional entropy is ≤ H_bin(p) + p·O(n), so it is exponential for n ≥ C(R + 1). Checked.
+- E3:
+  - Valiant–Brebner load: E e^N ≤ Π(1 + p_i(e − 1)) ≤ exp(e − 1). A union bound over 2^b vertices and 2b steps gives a load of O(b + 1), so O((b + 1)²) paths meet each vertex and polynomially many colours suffice.
+  - Expected load at a fixed step and vertex: ≤ 2^{−i}·2^i = 1, because the endpoints are distinct. Checked.
+  - Address and buffer split: the carry into the address is 1{z' < a}, and at most one buffer cell straddles a, so the exceptional probability is ≤ 2^{−p}. Checked.
+  - (E1) sign: the shift up one position takes p to p₁, so the length changes by −T log2 for det 2. A continuous homomorphism GL_m(R) → R that is trivial on |det| = 1 is c·log|det|. Checked.
+- E4: comparator section independence via Lemma padflag. Slicing carries are covered by Lemma rareperm. Followed.
+- E5: the one-sided tail tests followed, including why low tails need the toggle test (a translation of low digits can omit a carry).
+- E6:
+  - (E3): rotating (e^t, −e^v) to (√(e^{2t} + e^{2v}), 0) gives the lower output g_{log√(·)}a, and (E1) gives D = mT log(√(e^{2t} + e^{2v})/e^t). Checked.
+  - The shear bound mT²log(1 + |z|²) = 2T·D(a, g_{log|z|}a) with t = 0. Checked.
+  - Dilation: the shear 2sinh t has singular values e^{±t} (σ₁² + σ₂² = 2cosh2t). This gives d(a, g_t a) ≤ T√m·√(½log(1 + 4sinh²t)), which is O(|t|) when small and O(√|t|) when large. Checked.
+  - Determinant invariance of D_s: the constant change c satisfies D + nc ≥ 0 for all n ∈ Z, so c = 0. Checked.
+- E7:
+  - H(Z) ≤ H_bin(q) + q(C + log(1 + A/q)) from the cross entropy against ∝ (1 + j²)^{−1} and Jensen, using E[Z² | Z ≠ 0] ≤ A/q. Checked.
+  - Coarse labels: the orthogonal error has mean square ≤ 1 per coordinate. Chebyshev at 2^{i/2} gives O(2^{−i}), and boundary proximity gives O(2^{−i/2}). Checked.
+  - Fine labels: threshold 2^{−R−(R+i)/2} against an error RMS of 2^{−2R−i} gives Chebyshev 2^{−R−i} and boundary 2^{−(R+i)/2}. Re-sending O(R) bits costs R·2^{−(R+i)/2} ≤ Ce^{−ci} uniformly in R. Checked.
+  - Maxwell by refolding: the displacement/√j is independent of the insertion position and tends to 0, so it is 0. Checked.
+- E8:
+  - The Maxwell self-defect is mT(log2)/2 before division by r, so these states are objects.
+  - Triangular changes: z = (A + 1) + (z − A − 1), with both summands bounded with bounded inverse. Checked.
+- E9:
+  - Invariant mean: multiplying by a chosen scalar shifts one exponent, changing the average by ≤ 2‖f‖/N. Checked.
+  - The lower-semicontinuity chain J(ρ_I f) ≤ liminf J(f_n) and the cusp truncation by 0 ≤ J ≤ 2E followed.
