@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: proves-too-much test for the full p-adic Schanuel theorem](#round-9-proves-too-much-test-for-the-full-p-adic-schanuel-theorem-c-2026-12-13)
 - [Round 9: adversarial self-review of the B0 paper proofs (line lemma and one-target assembly)](#round-9-adversarial-self-review-of-the-b0-paper-proofs-line-lemma-and-one-target-assembly-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel §7 archimedean imports from AC §§A, B and D](#round-9-adversarial-pass-on-p-adic-schanuel-7-archimedean-imports-from-ac-a-b-and-d-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel radix transversality against AC Lemma G.8](#round-9-adversarial-pass-on-p-adic-schanuel-radix-transversality-against-ac-lemma-g8-c-2026-12-13)
@@ -1754,6 +1755,17 @@ Target: my own notes nodes/B0-line-proof.md and nodes/B0-assembly.md, the only p
 6. **Exhaustion and the jump transfer (assembly §4).** The chain over positions 1 to N − 1 raises cost by more than (N − 1)/(2m_*), outside the window 3nS^120. rep(ℓ) agrees with e before i; the stacks are direct sums, so the congruence mod ℓ is blockwise; cost(i+1, rep) ≥ cost(i+1, f) − 1/(2m_*) > cost(i, e) + 1/(2m_*). Correct.
 
 Verdict: no gap. One textual slip in my own note (item 2), corrected; no verdict or constant changes.
+
+## Round 9: proves-too-much test for the full p-adic Schanuel theorem, C, 2026-12-13
+
+PS was the only flagship without a written proves-too-much test in HUNT (LITERATURE §8 has the consistency check). The question: does the argument use exactly the features of the p-adic exponential that a false variant would lack?
+
+1. **Arbitrary power series.** For f(x) = x² (or any series with algebraic coefficients sending algebraic points to algebraic points) and algebraic z ≠ 0, trdeg Q(z, f(z)) = 0 < 1 = r(z). So a proof that used only analyticity, growth and arithmetic of coefficients would prove something false. PS uses the exponential's own structure at three named places: the forms ω = dE/E − du are additive only by the addition law (TeX L790), the rank reduction runs through subtori T_L cut out by integral relations (L381–383, again the addition law), and the contact hypersurface of §4 is Φ_b = log(y/y(b)) − (z − z(b)) (L1755), which vanishes on the graph of E and not on the graph of a general series. Passes.
+2. **The logarithm on the larger disk.** log_p(1 + t) on |t|_p < 1 has the zeros ζ − 1 for every p-power root of unity ζ (the paper's own example, L368–371). With z = ζ − 1 one gets trdeg Q(z, log_p(1+z)) = 0 < 1, so the analogue of the theorem for the logarithm on that disk is false. PS works only on D_p = {v_p > 1/(p−1)}, and the finiteness theorem uses this at the exact point where the logarithm example lives: it passes to the affinoid Y^p = E(pZ) on the closed disk and recovers the original graph by the strict inequalities, where p-th powers are injective (L388–399). Passes.
+3. **Known special cases.** One variable over Q_p is Mahler's theorem (cited at L268); Nesterenko's bound n/2 for a rational basis of a number field (L270) is weaker than the claim, consistent. The weak form (all E(z_i) algebraic) is taken from the Leopoldt paper's Theorem 1.1, itself two-reader for its main theorems. Nothing known contradicts the full statement (LITERATURE §8).
+4. **Universal derivations.** The paper notes (L274–281) that E′ = E imposes no chain rule on a field derivation; the theorem's derivation form measures exactly that failure, and the upper bound dim ≤ r(z) is formal. So the strong form adds no content beyond trdeg ≥ r(z) plus Theorem `rank:formula`, which was checked in rounds 6 and 9. Passes.
+
+Verdict: the argument depends on the addition law and the disk restriction where it must, and on nothing a false variant shares. No sign of proving too much.
 
 ## Disagreements
 
