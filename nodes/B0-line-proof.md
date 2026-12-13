@@ -65,7 +65,7 @@ Choose j attaining the maximum. Then v(X_j^{p^(s−1−j)}) = Pt, and D gives v(
 1. Let μ be the Gauss norm of τf with log radius −p^j b on every increment variable of slot j, where b := (T+1)t. That is, μ(f) = max_m [v(∂^m f) − wt(m)·b].
 2. Proposition E with M = T+1, L = T and k = s−1 gives 0 ≤ μ(f) + Pt.
 3. Let m attain the maximum. Then 0 ≤ v(∂^m f) − wt(m)(T+1)t + Pt.
-4. Since ∂^m f has weight ≤ TP − wt(m) and v ≤ weight·t on R, we get v(∂^m f) ≤ (TP − wt m)t. Hence 0 ≤ (T+1)(P − wt m)t, so wt(m) ≤ P.
+4. Since ∂^m f has weight ≤ TP and v ≤ weight·t on R, we get v(∂^m f) ≤ TP·t. Hence 0 ≤ (T+1)(P − wt m)t, so wt(m) ≤ P. (Round 9 self-review: an earlier version wrote the sharper weight bound TP − wt(m) here but the conclusion of the weaker one; with the sharper bound one gets 0 ≤ (T+1)P − (T+2)wt(m), so wt(m) ≤ P either way. The Lean `weight_bound` uses TP·t.)
 5. Dropping the negative term gives v(∂^m f) ≥ −Pt. ∎ (`DerivativeEstimate.lean`.)
 
 ## 6. Proposition E: the valued zero estimate
@@ -89,7 +89,7 @@ For the step j → k = j+1, write v := μ_s and v⁺ := μ_j, so D_{i,j} is free
 
 Assume p > L and p ≥ (M+1)B. Then (M+1)p^j ≤ ⌊p^k/B⌋.
 
-*(F) Frobenius extraction* (`FrobeniusExtraction.lean`, `FrobeniusComparison.lean`). Let f be a lower of weight ≤ p·d. Then there is y of weight ≤ d with:
+*(F) Frobenius extraction* (`FrobeniusExtraction.lean`, `FrobeniusComparison.lean`). Let f be a lower of weight ≤ p·d. Then there is y of weight ≤ d with the two bounds below. The first holds for **any one chosen** log valuation w with w(X_{i,j}) ≤ p^j t, possibly with a kernel (Lean `Root.greedy`: w(f) ≤ w(y^p) + r p^k t); here w = v⁺, and Step 6 uses it with w = the point semivaluation. The second is a cost bound in a second valuation along the same operations (`Reach`):
 - v⁺(f) ≤ p·v⁺(y) + r p^k t, and
 - p·v(y) ≤ v(f) + r p^k(t + Mt).
 
@@ -137,7 +137,7 @@ Combining: max(0, μ_k f) ≤ μ_s f + B⌊p^k/B⌋t ≤ μ_s f + p^k t. The ind
   With r = P: q ∈ forms(T'P; (T'+2)P; P).
 - **Generators (Step 2).** Seed stability (abc `wit:stability`, Lean `loss_pull_extract`) says ∂^m costs loss wt(m) ≤ P, giving loss 2P. Multiplying by anything keeps Loss. Weight: wt(m) + P + (T'P − wt m) = (T'+1)P.
 - **Products and padding (Step 4).** Loss is additive. A product of ℓ ≥ p^n generators, using only the first p^n of them, has nominal p^n(T'+2)P and loss p^n·2P. Its weight is ℓ(T'+1)P ≤ p^n(T'+2)P = b. Pad with Y^{b − weight} (a base monomial). Then Y^b·h ∈ span_Base(V) and it is nonzero.
-- **Degree restoration (Step 6).** This is (F) at level s with the valuation "is g(x, y) ≠ 0" (trivial valuation composed with evaluation, t = 0), so nonvanishing is kept.
+- **Degree restoration (Step 6).** This is (F) at level s (every element is a lower, since no slot s exists) with the chosen valuation "is g(x, y) ≠ 0" (trivial valuation composed with evaluation, a semivaluation with kernel, t = 0). Its first bound w(g) ≤ w(y^p) says g(x, y) ≠ 0 forces y(x, y) ≠ 0: at each step (n+1)D^n g = D^{n+1}(gX) − D^{n+1}(g)·X with n+1 < p a unit, so one of the two terms is nonzero at the point. Nonvanishing is kept.
   1. One step takes a Frobenius root at cost 2p^s = 2pP. Loss.of_frobenius holds because the initial form of g^p is in(g)^p.
   2. The invariant: p·L + 4P + 2pP ≤ p(L + 4P) ⟺ p ≥ 2. So a loss of the form p^n·2P + 4P descends to 2P + 4P = 6P.
 - **End (TargetGood).** end_loss needs 2s·L ≤ εD. With L = 6P and D = TP this is 12s ≤ εT. That follows from T ≥ s⁶ ≥ s² and ε ≥ 40/log s ≥ 40/s, since 40s ≥ 12s. It also gives the two DirGood conditions:

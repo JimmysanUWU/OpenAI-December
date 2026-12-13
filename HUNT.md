@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial self-review of the B0 paper proofs (line lemma and one-target assembly)](#round-9-adversarial-self-review-of-the-b0-paper-proofs-line-lemma-and-one-target-assembly-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel §7 archimedean imports from AC §§A, B and D](#round-9-adversarial-pass-on-p-adic-schanuel-7-archimedean-imports-from-ac-a-b-and-d-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel radix transversality against AC Lemma G.8](#round-9-adversarial-pass-on-p-adic-schanuel-radix-transversality-against-ac-lemma-g8-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel flags at two scales (seeds:flags)](#round-9-adversarial-pass-on-p-adic-schanuel-flags-at-two-scales-seedsflags-c-2026-12-13)
@@ -1740,6 +1741,19 @@ Target: every citation of AC in PS §7 (TeX L4056–5958, 33 lines), read agains
 7. **AC §D imports (added after the first six items).** PS uses AC §D1 (auxiliary registers, replicas, refolding, spectators, the swap test Lemma `lem:Dswap`), §D3 (entropy as speed times Busemann function), §D5 (split projection) and §D4 (finite permutation argument). Read against AC TeX L7500–7668 and L8080–8130: the swap test uses only barycenters of disjoint placements (distance 1/√m), orbit barycenters as metric projections onto fixed sets, and contraction; the split projection proof uses permutations of replica blocks beyond a cutoff, refolding with the fixed factor √2, and the projection inequality. AC uses disk interpolation and energies (§§C4–C9) only for its energy assertions, which PS does not claim at p. Label permutations act isometrically at p because P_v is invariant under permuting tensor factors at a point. So "the metric parts of AC §§D1–D2 and D5" is an accurate description and they hold at p. Correct.
 
 Verdict: no gap. The archimedean side of PS §7 is AC §§A–B with B replaced by n_*B; no hypothesis is dropped and no constant changes. The p-adic side was passed earlier in round 9.
+
+## Round 9: adversarial self-review of the B0 paper proofs (line lemma and one-target assembly), C, 2026-12-13
+
+Target: my own notes nodes/B0-line-proof.md and nodes/B0-assembly.md, the only paper proofs of the Lean EffectiveABC route. Both had one reader (me), so this pass reread them as if someone else had written them, against the Lean sources (`Line/DerivativeEstimate.lean`, `Line/FrobeniusExtraction.lean`, `Line/DegreeRestoration.lean`).
+
+1. **Lemma V (valuative criterion).** The Chevalley step is right in the log-absolute-value convention (v(x+y) ≤ max): a valuation ring dominating the localization at a prime containing G gives v ≤ 0 on B[G], v < 0 on G and v = 0 on B∖{0}. Packing: h·(word of length a) expands into words of length in [a+1, a+d], so h^{a+1} lies in the span of lengths [a+1, a+1+d]; with a = p^n ≥ Sd the window is [p^n, (S+1)p^n/S]. Correct.
+2. **Derivative bound from E: a slip in my note, conclusion unchanged.** Step 4 stated the sharper weight bound TP − wt(m) for ∂^m f but then wrote the inequality that comes from the weaker bound TP. Recomputed both: with TP one gets (T+1)(P − wt m) ≥ 0, with TP − wt(m) one gets (T+1)P − (T+2)wt(m) ≥ 0; either gives wt(m) ≤ P. The Lean `weight_bound` uses TP·t. Note corrected.
+3. **Frobenius extraction and degree restoration.** My (F) was stated with v⁺ as the valuation kept, but Step 6 applies it to the point semivaluation (trivial valuation after evaluation at (x, y)). Checked against `Root.greedy`: the kept bound w(f) ≤ w(y^p) + |σ|p^k t holds for any one chosen log valuation, kernel allowed, because each step uses only (n+1)D^n g = D^{n+1}(gX) − D^{n+1}(g)X with n + 1 < p a unit, D X = 1 and D² X = 0 (the carry at slot j involves only lower slots). At level s every element is a lower. So nonvanishing at (x, y) is kept. My note now says this explicitly.
+4. **Amplification in E.** Multiplicativity of the Gauss norms μ_n (they extend a valuation through the ring map τ) gives v(x^H) = H·v(x); the chain gives max(0, v⁺x^H) ≤ v(x^H) + (1 + r(2+M))p^k t = A p^k t, and A p^k/H = p^k/(2B) ≤ ⌊p^k/B⌋. The word bound applies (S4) once per letter with δ = D_{i′,j} for that letter's own i′. Correct.
+5. **Transfer lemma (assembly §4).** Infinite place: log M ≥ (#primes)·log 2 ≥ 5A, so exp(4A) ≤ M e^{−A}. Finite places: distinct primes, at most one nonunit. Amplification: the fee 300(w+1) depends on the site width, which tensor powers keep, and n ≤ 300(w+1)/c + 1 makes 10nA exactly the supplied count. Correct.
+6. **Exhaustion and the jump transfer (assembly §4).** The chain over positions 1 to N − 1 raises cost by more than (N − 1)/(2m_*), outside the window 3nS^120. rep(ℓ) agrees with e before i; the stacks are direct sums, so the congruence mod ℓ is blockwise; cost(i+1, rep) ≥ cost(i+1, f) − 1/(2m_*) > cost(i, e) + 1/(2m_*). Correct.
+
+Verdict: no gap. One textual slip in my own note (item 2), corrected; no verdict or constant changes.
 
 ## Disagreements
 
