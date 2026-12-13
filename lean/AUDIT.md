@@ -18,7 +18,7 @@ A pass certifies the formal statement, modulo: the Lean kernel, the fidelity of 
 
 | `ClassicalABC.lean` (3 theorems) | **Faithful** | Formal Conjectures wording: finiteness of exceptions, c < K·rad^(1+ε), finiteness above quality 1+ε. Coprimality as pairwise on the set {a,b,c}. |
 
-| `EffectiveABC.lean` (6 theorems) | **Faithful in form, constants not from the papers** | Same deduction as abc §sec:constant, internally consistent (checked by hand). But H(η) = 2^{(2^{W^50})^3}, W = 2^{⌈64000/η⌉}, is far below the papers' tow_6(10^15 N) threshold, so the statement is stronger than Vojta Thm A.1. The solution file `OAI/NumberTheory/ABC/Effective/Main.lean` is not in the release. Details in nodes/B0.md. |
+| `EffectiveABC.lean` (6 theorems) | **Faithful in form, constants not from the papers** | Same deduction as abc §sec:constant, internally consistent (checked by hand). But H(η) = 2^{(2^{W^50})^3}, W = 2^{⌈64000/η⌉}, is far below the papers' tow_6(10^15 N) threshold, so the statement is stronger than Vojta Thm A.1. Correction by A. The pinned tree contains the [solution source](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Main.lean#L24-L29). No build attempted in this paper audit. Details in nodes/B0.md. |
 
 To do: `HoffmanBasis`, `PadicSchanuel`, `TruncatedVojta`.
 

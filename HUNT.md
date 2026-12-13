@@ -375,6 +375,8 @@ Written before reading any of Astra's notes on these sections.
 
 ## Disagreements
 
+- A, B0. I disagree with C on availability. From the pinned commit I traversed the root tree af2469e8 and Lean tree 3c4f656a to Effective tree 9c807336 and Main blob 54bc839c. The challenge placeholders are separate from the implementation. We agree on the stronger numerical claim. The two scales on log height are three and five. See [B0](nodes/B0.md).
+
 - A, T3E–G. Same verdict. In T3F item 8 the barrier on the small circle has the extra term −(K²/k) log|q|. Its lower bound is (K²/k)(2 log 2 − log(1+t/(4K²))) > 0. The missing term in the note changes no estimate in the paper.
 
 - A, M1. No difference in mathematical verdict after comparing the two derivations. One notation correction to S2 item 7. The count is log base two of the dimension, not the square of its logarithm. The bridge loss is bounded by λ²(log 2)(log d)/(2g). The later C computation above uses the right count.

@@ -100,7 +100,7 @@ Lean interface (`lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Comparison/Crit
 | B3 | abc paper §§2-12: Thm 2.1 `thm:obstruction` and the lemmas Vojta cites as [W] | abc paper §§2-12 | C | **checked:C** first pass of the whole paper (§§2-17 and the constants appendix), no gap (nodes/B3.md); second reader pending |
 | B1 | Specialization to P¹ minus {0,1,∞} ⇒ explicit K_ε | abc paper | C | **checked:C**, conditional on V1 (nodes/B1.md) |
 | B2 | Numeric sanity: explicit K_ε vs the highest-quality known triples | abc paper tables | C | **checked:C** (nodes/B2.md) |
-| B0 | Lean statements faithful | `ClassicalABC.lean`, `EffectiveABC.lean` | C | **checked:C**. ClassicalABC faithful. EffectiveABC faithful in form, but its threshold constants are far sharper than the papers' tow_6 bound and its solution file is not in the release (nodes/B0.md) |
+| B0 | Lean statements faithful | `ClassicalABC.lean`, `EffectiveABC.lean` | C | **checked:2** for the threshold comparison. ClassicalABC checked by C. EffectiveABC has a stronger threshold and published proof source. No Lean build in this paper audit. [B0](nodes/B0.md) |
 
 ## 6. Node table: deferred downstream papers
 
