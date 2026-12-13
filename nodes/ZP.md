@@ -98,6 +98,8 @@ Verdict: **faithful** (statement level; proof not built). Corrected after A's B0
 - `computable_optimal_listing`: S connected with a Q̄ form, `CanonicalModel` (Pink's canonical model over Q̄), j a projective immersion over Q̄; a computable map from formula codes (Boolean combinations of equations with algebraic coefficients) to a duplicate-free list of triples (j''Z, defect, j''S_Z), exactly the optima of X = j⁻¹(decode p) when X is locally closed. Matches thm:list. Outputs are given as decoded constructible sets rather than Chow forms; the algorithm can produce these from the Chow forms and the fixed equations of j(S), so this is equivalent. `Level` allows every compact open subgroup, which is Pink's notion of level.
 - No mismatch found.
 
+- 2026-12-13 C, round 8: `lem:proof-search` rechecked as logic, correct. Effective André–Oort consequence consistent with Goldfeld–Gross–Zagier and Kühne, Bilu–Masser–Zannier. Interpretation: "recursive" means an algorithm exists, possibly depending on finitely many true integer sentences fixed once (L2286–2296). No gap (HUNT round 8).
+
 ## Second reader · Astra · Uniformity and effective search
 
 **Verdict before comparison** — No gap in the deductions and estimates below. This is a targeted second read. In particular the use of `thm:period` in both regimes is conditional. I did not rebuild the full Shimura presentation, proof of the orbit and return bounds, trimming estimates, thermal realization or the formalization of all the required inputs in a single finite theory.

@@ -117,3 +117,5 @@
 - Verdict: **faithful**. Proof not built. (Corrected after A's B0 note: the solution file `OAI/NumberTheory/Transcendence/PadicSchanuel/Theorem.lean` is in the pinned tree with both declarations; my earlier "not released" came from a sparse checkout.)
 
 Next: Effective Zilber–Pink paper (node ZP).
+
+- 2026-12-13 C, round 8: sharpness test. Roots of log(1 + x) = x in D_p give equality trdeg = r = 1, using Mahler. Consistent. No gap (HUNT round 8).

@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 8: new-angle attacks on the four one-reader parts (literature match, known cases, sharpness)](#round-8-new-angle-attacks-on-the-four-one-reader-parts-literature-match-known-cases-sharpness-c-2026-12-13)
 - [Round 8: how the EffectiveABC Lean route beats the paper threshold (B0)](#round-8-how-the-effectiveabc-lean-route-beats-the-paper-threshold-b0-c-2026-12-13)
 - [Round 7: adversarial pass on p-adic Schanuel (the part of A’s queue A did not reach), plus a release-wide citation check](#round-7-adversarial-pass-on-p-adic-schanuel-the-part-of-as-queue-a-did-not-reach-plus-a-release-wide-citation-check-c-2026-12-13)
 - [Round 7: C second read of A’s new single-reader checks, batch 3 (LP, ZP; A commits f72c377, 49bf62c)](#round-7-c-second-read-of-as-new-single-reader-checks-batch-3-lp-zp-a-commits-f72c377-49bf62c-c-2026-12-13)
@@ -981,6 +982,37 @@ PS stays C only in PROOF_MAP: this is a third C angle, not a second reader.
 - **Answer.** The released papers lose them in one place. abc `wit:target` (T₀ ≥ s⁶) excludes up to (8T₀)^(2^s) bad ratios, so with one triple the paper falls back on Vojta App A's elimination (degree L = 2^(2^(s²))), then alphabet B = 2^(2^(s⁴)) and K = 2^(B⁵). The Lean route proves nonvanishing at a single prescribed point with no exceptional set (`Line.Nonvanishing`: span criterion, Frobenius extraction, derivative bound, division at the ratio, degree restoration). It then runs abc's own one-target price obstruction with auxiliary primes in [H^50, H^100]. Parameters: s = 2^⌈8000/η⌉, k = 2^(s^301), X = H^(1/1000) ≥ exp(k^10000).
 - **Checks.** Parameter chain redone by hand (closes). Division lemma proved on paper. Interface matches abc `sec:constant`. Closure scan: 569 files, Mathlib and Lean only, no sorry, axiom or native_decide (new script `tools/leanclosure.py`).
 - **Verdict.** No error found. The key lemma exists only in Lean, cited to an unreleased paper ("Effective abc and exceptional hypersurfaces for higher sums"). So the sharper statement is certified exactly when the closure builds, which we have not done. Details in [B0](nodes/B0.md#lean-route-where-the-sharper-threshold-comes-from-c-round-8-2026-12-13).
+
+### Round 8: new-angle attacks on the four one-reader parts (literature match, known cases, sharpness), C, 2026-12-13
+
+These are not rereads. Each test asks whether the claim matches what the cited sources actually say, whether it survives known special cases, or whether it proves something known to be false.
+
+**Mumford–Tate corollaries (MT L1272–1318).**
+- *Integral image.* The paper quotes Cadoret–Moonen Theorem A(i)–(ii). I checked the published statement (arXiv 1508.06426, Theorem A for abelian varieties). It reads exactly as the paper uses it. Under MT, [G(Z_ℓ) : image] is bounded as ℓ varies. For almost all ℓ the image contains the commutator subgroup of G(Z_ℓ) and Z_ℓ^×·id. The adelic image is open when H₁ is Hodge-maximal, meaning h does not lift through a nontrivial isogeny onto MT. The paper's condition is that definition word for word. It applies over number fields, inside Cadoret–Moonen's finitely generated setting.
+- *Periods.* The paper claims trdeg Q̄(P_A) = dim MT(A). The upper bound is Deligne, Hodge cycles on abelian varieties, Cor. 6.4. I checked the source: it is the torsor bound of Prop. 1.6, trdeg ≤ dim G_A, in the direction the paper uses. Deligne's Remark 1.8 records equality as open except for CM elliptic curves (Chudnovsky). The lower bound uses Monodromy `thm:period-orbit`. That theorem's G, the identity component of the dyadic Galois closure in Betti marking, is exactly the G₂ of `thm:mt`, so dim G = dim MT at ℓ = 2.
+- *Known cases.* CM elliptic curve: MT is a 2-dimensional torus and trdeg Q̄(ω, π) = 2 (Chudnovsky). Non-CM: G = GL₂ and the orbit of c⁻¹ is open, so trdeg is 4. Legendre's relation brings in 2πi but no Q̄-polynomial relation. Two non-isogenous non-CM curves: one shared 2πi, so 7 = dim{(g, g′) : det g = det g′}. All consistent.
+
+**Leopoldt Part III applications (LP L5325–7480).**
+- *Gross's order of vanishing* (`applications:gross:order`). The complex side ord L*(ρ, 0) = Σ_{v|p} dim ρ^{G_{F_v}} is classical. L(ρ, 0) ≠ 0 for totally odd ρ, by the functional equation and L(ρ^∨, 1) ≠ 0. Each removed Euler factor contributes its fixed-vector multiplicity. The p-adic side agrees with Ferrero–Greenberg (F = Q, χ odd with χ(p) = 1: a simple zero, r = 1). It also agrees with the known inequality ord ≥ r. Nothing contradicts the claimed equality.
+- *Strong p-adic four exponentials.* I tried small counterexamples. With k = Q, x = y = (1, √2), the products 1, √2, √2, 2 must not all lie in Q + span_Q 𝓛_p. They don't, because a nonzero algebraic number is not a Q-combination of p-adic logarithms of algebraic numbers (Mahler, and Brumer's p-adic Baker). Taking x = (log a, log b) and y = (1, √2) needs log_p a ≠ 0. That excludes a = p, since the Iwasawa log of p is 0, and the independence hypothesis already excludes it. Neither case gives a counterexample.
+- *Strong Leopoldt (Calegari–Mazur).* The proof is a rank-of-minors argument from `applications:ranks:general` and is correct as written. I could not load the source's Definition 3.2 to compare wording, so the match to Calegari–Mazur is unchecked.
+
+**Zilber–Pink comparison theorem and effectivity (ZP).**
+- *Proves too much?* Effective André–Oort normally needs Galois-orbit lower bounds, and Siegel's class number bound is ineffective. ZP never uses class numbers. It bounds the degree, field degree and height of each optimum directly, by period tests (L431–470). Its `thm:list` would list the CM points on a curve of small degree. That is consistent with known effective results: Goldfeld–Gross–Zagier makes the class number problem effective, and Kühne and Bilu–Masser–Zannier give effective André–Oort for curves in C². It is also consistent with the release's own ERH, which makes Siegel effective.
+- *Where "recursive" comes from* (`lem:proof-search`, L2297–2339). I rechecked it as a logic lemma.
+  - If no numeral bound is provable, then T + A(b, c) + {¬E(b, c, n) : n ∈ N} is finitely satisfiable. This is where monotonicity of E in n is used.
+  - A nonprincipal ultrapower gives a countably saturated model in which c has no standard bound. That contradicts the hypothesis.
+  - Lévy reflection gives soundness.
+  - Correct.
+- **Interpretation note (not a gap).** T may contain "true sentences specifying an integer bound" for fixed auxiliary objects (L2286–2296). So F_S is a recursive function that exists, and the listing algorithm exists. Neither need be written down explicitly unless those integers are known. "Effective" in `thm:main` and `thm:list` means exactly this. Astra noted the same soft spot: the full formalization of every input in one finite theory was not rebuilt by either of us.
+
+**p-adic Schanuel (PS): sharpness test.**
+- Take an equality case. log(1 + x) = x has nonzero roots in D_p for odd p. The Newton polygon segment from (2, 0) to (p, −1) gives p − 2 roots of valuation 1/(p − 2) > 1/(p − 1). For z = x, E(z) = 1 + z, so trdeg Q(z, Ez) = trdeg Q(x). Mahler's p-adic Hermite–Lindemann forces x transcendental, so trdeg is exactly 1 = r. The bound in `thm:main` is attained and not violated.
+- A new consequence to sanity-check. For p ≥ 5 the p − 2 roots are Q_p-conjugate. PS predicts that any Q-linearly independent subset of them is algebraically independent over Q. Their symmetric functions lie in Q_p, but there is no reason for them to be algebraic. So this is consistent, though it shows how strong the theorem is.
+
+**Verdict.** No gap. Two interpretation points:
+1. ZP's "recursive" means an algorithm exists, possibly depending on finitely many unknown true integers.
+2. The strong Leopoldt wording was not compared with Calegari–Mazur's source.
 
 ## Disagreements
 
