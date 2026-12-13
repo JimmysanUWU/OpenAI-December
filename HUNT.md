@@ -803,6 +803,27 @@ On trust: the cited [Adelic] §§D3–D7 calculus and [Estimates] §§5.1, 10.2a
 
 Still to rebuild in the second pass: §8 comparison (L5958–7886), §9 seeds (L7886–9535), §10 frames (L9535–10230), Appendix A.
 
+### Round 6 continued: PS second C pass, part 3: comparison of solution lengths at two places (§8, L5958–7886), C, 2026-12-13
+
+Line by line, every estimate redone. No gap.
+
+1. Matched radii: with β = Aλ and radii exp(−S_j/A) the radial term is −λS·I at every parameter, so all embeddings share the target E_∞. For λ_p = k^aλ the matched radius of t is exp(−c_*), and T_* > c_* puts t_* inside the open disk. Guard term: D_i k^a/(k^a H_k) = D_i/H_k, small for D_2 = [E_0:Q] with H_k = k^{o(1)} but not for D_1, which is exactly why Common 2 needs independence. Checked.
+2. Upper bound on the target: moving legs to (R_*, 0) costs (R_* + O((λk)²/R_*))(log d + O(1)) per copy, and with λ² log d = O(r_*) the error term is O(k²r_*/R_*) = O(R_*); rank d_*^l leaves −R_* log q + O(R_*). Pivot sector gives the matching lower bound, so E_h is nonincreasing and bounded, and the cutoff λΣS_j|I_j|/l = O(R_*) follows. Recomputed.
+3. Excess (comparison-excess): with τ_j = −log|Z_j| − S_j/A, inside the cutoff βh_j|I_j|/l ≤ (Ah_j/S_j)·C_0R_* and βh_jm_j ≤ (Ah_j/S_j)λS_jm_j, so the excess is O(R_*(η_v + e^{−k})); goodness Ah_j/S_j < 1/2 leaves a third of the radial decay outside. Non-good mass ≤ 2Σn_vη_v = 2Aδ. Arc: h_t(I_t + lm_t) − (T_* − c_*)I_t ≤ (T_* − c_*)lm_t since h_t ≤ T_* − c_* and I_t + lm_t ≥ 0, costing λ_p(T_* − c_*)m_t = o(R_*) by (comparison-arc). Checked.
+4. Bridge step: width g_br = A√r_*, error β² log d/g_br = Aλ² log d/√r_* = O(A√r_*), which is O(A/k) after division by R_* = k√r_*; μ_l/l ≤ E_h − E_{h′} + O(g_br). Checked.
+5. `lem:recovery-max`: truncation at degree l² costs −cl² + O(l); Fourier nodes at infinity and Lagrange nodes of distinct residues at p (basis integral because node differences are units); grid size (l² + 1)^b gives the O(log(l + 1)) error; the generic-phase argument (product grid inside the ultrafilter sets) shows the iterated limit attains M(F). Checked.
+6. Sheet averaging: T^{(D)} = ⊗_ζ T(ζz) averages V_h over Γ; balanced pivot counts give multiplicity (l!/∏n_i!)^D with log multiplicity /(Dl) → log q; pole vector Dm; comparison of maxima via the auxiliary A = 1 matched calculation at p gives E_∞^{(D)}/D ≥ E_∞ − O(R_*(k^{−1} + δ)). Checked.
+7. Archimedean mean: Poisson kernel on radii ratio e^{−1} is bounded below by (1 − e^{−1})/(1 + e^{−1}) = (e − 1)/(e + 1); applying superharmonicity of L − W − λΣm_j log|Z_j| one variable at a time gives γ^b E_{T_0}(L − W) ≤ L − sup_{T_1} W + λΣm_j. Positive part from the pointwise upper bound turns the signed estimate into an absolute one. Checked.
+8. Common wires: midpoint table (0,4u),(2u,0) → (u,2u) and (0,4u),(0,2u) → (0,3u) gives R(0,u) ⊗ R(3u,2u), each of width u. Slot dilution: placement j at fraction 1/j leaves each slot at fraction 1/m, total squared error d(O,F)²/m (and d(F,O)/√q in the realization proof). Checked.
+9. Clipping and mesh: max_x min{ux, ξ − (1 − u)x} = uξ at x = ξ; chain increments split the threshold as s/j; clipping is nonexpansive with convex fixed set. Pivoting: the scalar minor is chosen before evaluation, the remaining blocks are rational multiples of V_{b_i}^{−1}V_b, and the determinant changes are o(R_*) by (comparison-det). Checked.
+10. Signs in the arc case: only the stacked switch term uses the one-sided bound; the single-operand terms lose their final gate by a row change and become Common 1 seed rows. Convex order: E(ξ − s)_+ + s → Eξ as s → −∞ and reversing operands negates the mean, so the means agree; tail transfer ‖(|ξ_AE| − u)_+‖_2 ≤ ‖(|ξ_AC| − u)_+‖_2 + d_raw(C,E) by Minkowski. Checked.
+11. `lem:limits-phase`: weak-* limits of cylinder probabilities; vanishing on {f_{B,D} = 0 for B ≥ N} by testing the indicator; mass ≥ c for infinitely many ones by continuity from above; a ν_ϑ-typical string has all prefixes of positive mass (countably many null cylinders), so each prefix is realized at arbitrarily large B. Checked.
+12. `prop:limits-selection` and `prop:limits-realization`: failure bounds b/τ with b_∞ ≪ k^{−1} + δ and b_p ≪ k^{a−1} + k^aδ, Common 2 bound [E_0:Q]b_p/τ + o(1), second Markov step for the private angle, list growth with τ_k = 1/m; quotient readings via least representatives with at most 2^m borrow patterns and error 2U√(m log 2/r_*); slot-permutation argument for support (distance between slots ≤ twice the approximation error). Checked.
+
+On trust: cited [Estimates] §§10.2d, 11, 13, 14 and [Adelic] §§A2, A9, B3, B5, B10, H2, H4c, H9, H10a and Thm A.1 (all rebuilt by C in earlier rounds).
+
+Still to rebuild in the second pass: §9 seeds (L7886–9535), §10 frames (L9535–10230), Appendix A.
+
 ## Disagreements
 
 - C, V1 §§3–5 (A’s sections, rebuilt by C before rereading A’s notes). Same verdict as A, no difference. Where we computed the same quantity (the entropy optimum in `pr:transfer`, Λ ≤ 5h, u ≤ 10e^{−102X}, m_*Δ < 1, the detour bounds against e_gap) the numbers agree.
