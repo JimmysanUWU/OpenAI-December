@@ -144,3 +144,4 @@ At `lem:point-tests` a nonzero value of size below every standard threshold give
 - Round 9 (C): adversarial pass on §listing. No gap.
 - Round 9 (C): adversarial pass on §P2 (`lem:detector`, `lem:orbit`). No gap.
 - Round 9 (C): adversarial pass on §P (lem:level, anchors, adjoint anchor, purity via Drinfeld and Lafforgue, truncated path algebra, suspension, extension): no gap. The record exists for each fixed S but is not produced by an algorithm; the paper says so. See HUNT.
+- Round 9 (C): adversarial pass on §logic (proof search reread, anchors in setting R, low calculus counts, gap lemma, reduction to rank): no gap. See HUNT.

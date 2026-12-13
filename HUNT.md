@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on Zilber–Pink §logic (scales, standard data, low calculus, the gap lemma, reduction of the comparison theorem to rank)](#round-9-adversarial-pass-on-zilberpink-logic-scales-standard-data-low-calculus-the-gap-lemma-reduction-of-the-comparison-theorem-to-rank-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §P (monodromy on level, the three realizations, the finite record, arithmetic realizations of the canonical variation)](#round-9-adversarial-pass-on-zilberpink-p-monodromy-on-level-the-three-realizations-the-finite-record-arithmetic-realizations-of-the-canonical-variation-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §P2 (bounded tensor detection, orbit dimensions)](#round-9-adversarial-pass-on-zilberpink-p2-bounded-tensor-detection-orbit-dimensions-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §listing (computing the optima and special closures, `prop:listing`)](#round-9-adversarial-pass-on-zilberpink-listing-computing-the-optima-and-special-closures-proplisting-c-2026-12-13)
@@ -1449,7 +1450,7 @@ Target: ZP TeX L12733–12990, the algorithm behind `thm:list`.
 5. **Optimality test.** A non-optimal candidate has an enlargement of maximal dimension among those of defect ≤ δ(A), which is optimal and so on the list; an optimal candidate has no such enlargement. So discarding exactly reproduces Opt(X), against all complex enlargements.
 6. **Special closure.** A closed irreducible Y ⊇ A with dim Y = a(Y) = a(A) is special (Y = S_Y), contains S_A, and has the same dimension, so Y = S_A.
 
-Verdict: no gap. Round 9 adversarial passes on ZP now cover §§geometry, family, numerical, presentations, individual, the scales of the rank argument, T5, B, M1 to M5, J1, J3 and listing. Not yet given one: §P apart from §P2 and §P3 (later entries), §logic (finite-precision setting) and the core §§G, F, L, T1–T4, T6, J2, J4–J6, all rebuilt line by line in round 6.
+Verdict: no gap. Round 9 adversarial passes on ZP now cover §§geometry, family, numerical, presentations, individual, the scales of the rank argument, T5, B, M1 to M5, J1, J3 and listing. Not yet given one at the time of this entry: §P apart from §P2, §logic and the core §§G, F, L, T1–T4, T6, J2, J4–J6, all rebuilt line by line in round 6.
 
 ## Round 9: adversarial pass on Zilber–Pink §P2 (bounded tensor detection, orbit dimensions), C, 2026-12-13
 
@@ -1478,6 +1479,20 @@ Target: ZP TeX L1602–2222 (`lem:level`, `def:triple`, `def:anchor`, `lem:ancho
 One point worth recording, which the paper states itself: the record is a promise on the input (§record: "Validity is a promise on the input"), and the existence proof in `prop:canonical-record` ends "The construction does not give an algorithm to recover one from arbitrary equations for S." So `thm:list` gives, for each fixed S, an algorithm that takes a record as fixed input, and the record is known to exist but is not produced by a procedure. This matches nodes/ZP.md and our summary; it is not a gap, just the exact sense of "effective" here.
 
 Verdict: no gap. With this entry every part of §P (the canonical periods section) has had a round 9 pass.
+
+## Round 9: adversarial pass on Zilber–Pink §logic (scales, standard data, low calculus, the gap lemma, reduction of the comparison theorem to rank), C, 2026-12-13
+
+Target: ZP TeX L2224–2942 (§§P1, P4–P7 and `lem:period-rank`; `lem:proof-search` was checked in round 8 and reread here). This is the setting in which the period comparison is stated, and the step that turns approximate equations into exact ones.
+
+1. **Proof search (`lem:proof-search`).** Reread. If no proof of the bound exists for any numeral, T plus A(b̄, c) plus all ¬E(b̄, c, n̄) is finitely satisfiable because E is increasing in n, and a countably saturated extension of a model then contradicts the hypothesis. Soundness is by reflection. The procedure halts on valid inputs only, which is what the lemma claims. Correct.
+2. **Anchors in setting R (§P4).** The ℤ₂-span M of the geometric orbit of the anchor vector is Galois stable because Galois fixes the vector and normalizes geometric monodromy. Words of length at most the rank already span (the spans grow strictly until they stop), so an invertible minor of standard valuation gives 2^a M ⊂ L ⊂ 2^(−b) M with a, b standard. Galois then permutes a finite set of standard size, so a field extension of standard degree preserves L. Correct.
+3. **Low calculus (`lem:low-calculus`).** I redid the three key counts. The pattern count: the products of f_i over realizable patterns are independent because the evaluation matrix is triangular when patterns are ordered by size, so there are at most C(Σ deg f_i + n, n). The gcd test: with b above every degree, gcd(G, F^b) keeps exactly the roots of G where F vanishes, with full multiplicity. Taylor coefficients: degree grows linearly in the order and the logarithmic height by a polynomial factor, and j! adds j log j, so low order stays low. All correct.
+4. **The gap lemma (`lem:gap`).** I redid each step. If no root of P(t, Z) were negligibly close to z, the product formula over a low number of factors would make P(t, z) a unit; Δ absorbs multiplication by low degrees. For gap at the new tuple, a nonzero low F has a minimal equation over k(t) with nonzero constant term b₀(t), which holds exactly on the locus, and b₀(t) is a unit because t has no low equation. For the real representative, the locus is conjugation invariant, so the conjugate of a dependent coordinate is a root of the same equation, and a unit derivative with moderate higher Taylor coefficients separates negligibly close roots. The example z = 1 + exp(−u^r) with r > g correctly separates the residue locus {1} from the exact locus 𝔸¹. Correct.
+5. **Reduction to rank (`lem:period-rank`).** Ω = Φ⁻¹dΦ = σ⁻¹∇σ follows from ∇c = 0. At a gap representative q, ρ(τ)v − s_v(y) = ρ(c(y))(ρ(Φ(q)) − 1)v is negligible, is a low rational function at q, and so vanishes by gap; low genericity spreads this over Y, giving Φ in M_X near q. Rank minors are low, so rank is locally constant and a nonvanishing minor has moderate inverse. Newton's method on log Φ along a slice, with log of M_X near 1 landing in Lie(M_X) because it kills the detecting vectors, gives q′ on the graph with ‖q′ − q‖ ≤ C‖Φ(q) − 1‖, and q′ keeps gap because it lies on Y with the same residue. Correct.
+
+The two substantial inputs of `thm:period` are (i), proved in §M (round 9 passes on §§M1 to M5), and the rank lower bound, proved in §J (round 9 passes on §§J1 and J3; §§J2, J4 to J6 rebuilt line by line in round 6).
+
+Verdict: no gap.
 
 ## Disagreements
 
