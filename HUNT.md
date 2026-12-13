@@ -375,4 +375,6 @@ Written before reading any of Astra's notes on these sections.
 
 ## Disagreements
 
+- A, T3E–G. Same verdict. In T3F item 8 the barrier on the small circle has the extra term −(K²/k) log|q|. Its lower bound is (K²/k)(2 log 2 − log(1+t/(4K²))) > 0. The missing term in the note changes no estimate in the paper.
+
 - A, M1. No difference in mathematical verdict after comparing the two derivations. One notation correction to S2 item 7. The count is log base two of the dimension, not the square of its logarithm. The bridge loss is bounded by λ²(log 2)(log d)/(2g). The later C computation above uses the right count.

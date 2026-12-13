@@ -23,3 +23,19 @@
 12. **Thm F.16 (heat comparison), recomputed.** From (C4) with test G: d₂(F_t, G) ≤ √(δ² + 2tJ(G)), so d₂(F_t, F₀) ≤ 2δ + √(2tJ(G)), and J(F_t) ≤ J(G) + δ²/(2t). With J(G) = O(1/k), δ² = o(r) and t = o(kr) both bounds are o(√r) and o(r/t); t = kr^{3/5} qualifies. Cusp control of δ via the cusp Poincaré argument with kernel e^{−s/2}1_{s≥0}. Correct.
 
 **Verdict.** checked:C. No gap.
+
+### A · F.15, independent check at `prop:Fshear` (L11232–11296)
+
+**Verdict.** No gap found in small-shear detection or the use of its uniform lower bound in Monodromy L5317–5340. I rebuilt the phase-to-entropy step including the crossing, and checked the dependence on the exponent. I used the phase estimates, existence of the activations and the later theta comparison as inputs.
+
+Assume displacement divided by $\sqrt r$ tends to zero on a violating sequence, $r=\log k$. Replacing the marker by its step costs $O(1)$ twice. Conjugating and canceling the activation test leaves the fractional source query. The integer-source contribution is read hot, carries take boundedly many values, and rounding is removed at fixed scale. For the leading block $j$ write $y=j/K+y_{\rm tail}$. Subtract its reflected query with half frequencies. The tail cancels exactly and the difference is $tj/K-t(K-1)/(2K)$. The constant costs bounded displacement.
+
+Choose dyadic $K\asymp k^{(1-\beta)/2}$ with fixed $\beta<1$. On $|q-1|\le t/(4K^2)$ take the local logarithm. Then $|Km'\log q/(kt)|\le 1/(4k)$ for $|m'|\le K/2$. Uniformity follows by selecting a violating list if necessary. The barrier has positive inner boundary value since $8K^2|q-1|/t=2$ there. Its two logarithmic slopes at zero and infinity have absolute value $K^2/k$ before multiplication by a constant. Send the two auxiliary radii to their limits at fixed $k$. On the unit circle the extra cost is bounded by
+
+$$
+O\left(k^{-\beta}(\log k+\log(1/t))\right)=O(1).
+$$
+
+The doubled list means two copies of each interior representative and one copy of each endpoint. The endpoints coincide modulo $K$, so every character occurs twice even for dyadic $K$. Fourier inversion gives translation by $j$, with a spectator bit. The simultaneous classical and quantum translation has convex displacement bounded on the forward crossing ray because the difference label is fixed there. It cannot increase. At the joint, cancel the quantum translation. For a hot anchor $U$, invertibility and subadditivity give $h(j)\le h(j+U)=h(U)+o(r)$ by the $\sqrt{\log K}$ Lipschitz estimate. But the step reads $j$ cold, forcing $T\log K=o(r)$, contradicted by $\log K/r\to(1-\beta)/2$.
+
+The argument requires a fixed growth constant in $\log(1/t)=O(k^\beta)$. In the Monodromy application a common exponent and bound are fixed before the data vary. Failure of a positive infimum would produce the violating sequence above. Dividing the squared shear bound by $T^2r$ gives $2\eta\ge c^2/T^2$. No uniformity up to $\beta=1$ follows.
