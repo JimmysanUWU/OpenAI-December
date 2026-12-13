@@ -264,3 +264,22 @@ Verdicts below are written before reading any of Astra's notes on these sections
   - Lower step (D8): comparator on (a, b + h) and (b, b), then (D2) gives d(a,b)² ≥ d(z,b)² + 2hD(a − h, b), with D(a − h, b) = ℓ(z) − ℓ(b) = D(z,b).
   - Telescoping z_i = (a − ih) ∨ b reaches b at i = n because a − T ≤ c_l ≤ b. Left and right Riemann sums of the monotone integrand squeeze 2∫₀^T D(a − s, b)ds. The reduction through the join uses (j − s) ∨ a = (b − s) ∨ a. The bound ≤ T[D(a,b) + D(b,a)] is the chord bound for the convex function s ↦ D(a − s, b). Anchor check L(s − t)² recovered.
 - Interval lemma (D.13) and purity (D.15): (a − s) ∨ c₀ ≤ a ∧ c_{1−s} with both lengths (1 − s)ℓ(a), so equal. D(c_t, a) = D(a, c_t) + tL − ℓ(a). Part 4: the length deficit of (a − s) ∨ m from a is s(ℓ(a) − ℓ(m)) by saturation, which tends to 0. Checked.
+
+**AC §G cited results (Hodge grid G.9, finite resolution G.11, horizontal Schwarz, VHS field G.12), rebuilt.** No gap. Lemma G.10 (rank-two transport) is proved in AC §H5, which I rebuilt in round 2.
+- Hodge grid (G.9): on each unit diamond the two weight-one vertices are at squared distance 2T², each side is ≤ T² by (D7), and d(a,b)² = d(a,m)² + d(b,m)² forces both to equal T² (saturated). Pasting w₂₀ ∧ w₀₁ = (w₂₀ ∧ w₁₁) ∧ w₀₁ = w₁₀ ∧ w₀₁ = w₀₀ checked.
+- Finite resolution (G.11): on a band of radius R ≥ 2 the weight-zero and weight-two profiles give lengths 2TR and 2T(R + 1), so each two-step path gains 2T. Restriction cannot increase either step's gain (grading only lowers length differences), so each edge keeps exactly T. Downward induction takes ≤ 2N steps at 6 units per end each, so R = 2 + 12N suffices. Checked.
+- Horizontal Schwarz:
+  - ⟨[[R,R*],R],R⟩ = tr([R,R*](RR* − R*R)) = ‖[R,R*]‖² by cyclicity. ‖[R,R*]‖² ≥ c_d‖R‖⁴ by compactness on the unit sphere of strictly index-lowering matrices (a normal nilpotent matrix is 0).
+  - ρ_a = 2a/(a² − |z|²) has ∂∂̄ log ρ_a² = ρ_a²/2 (curvature −1), u/ρ_a² → 0 at |z| = a, so at an interior maximum c_d u ≤ ρ_a²/2. Checked.
+- VHS field (G.12): phase averaging removes cross terms because distinct index-lowering entries have distinct characters even up to inversion. Each entry contributes |a|²H(W_{i−1,j+1}, W_{ij}); Σ|a|² is bounded by Schwarz, so the density is o(r/k). Lipschitz bound exp(C₀k) from the grid orbit speeds. Checked.
+
+**AC Prop H-ideal (ideal lower bounds), rebuilt.** No gap.
+- First assertion: given the old external labels, the new upper-digit reading of e + Mm has entropy ≥ (full log) − log|ker M| − (lower digits)·log 2 = (upper nats) − O(1) per position, since m is uniform and independent. The two conditional entropies are equal because the readings have the same law. In (H3) the entropies are per position and divided by r, so the O(1) loss vanishes, giving 2a². Checked. Dual hot-baseline version followed.
+- Second assertion: the chain through the swap lemma and (H5) twice, with P preserved up to bounded carries, followed; it matches the H10c use I checked in round 2.
+
+**AC Prop volume-concentration (H15), rebuilt.** No gap.
+- Pivot sector: the multinomial count p!/∏αᵢ! has (1/p)log → log q, so with products of wires (ph log d) the direct sum recovers ph log d_*, giving E_{h,p} ≥ −CR. With (H16) this gives |E_h| ≤ CR and λ|j|/p ≤ CR/S.
+- (H18): Frobenius ≤ d_*^{p/2}·operator norm gives P_v − H_h ≤ (λp/2)log d_* + λp b_v + λa'_v(j + pm). In the range (H17), λa'_v j/p ≤ a'_v CR/S, and λm a'_v = O(√r)a'_v ≤ C a'_v R/S because S = O(k). Checked.
+- Bridge loss O(λ² log d/g) = O(√r) from (H14) with g = √r. Checked.
+- Poisson step: the minimum of the Poisson kernel between radii differing by a factor e is (e − 1)/(e + 1) = γ, and the pole correction λm log|t| costs exactly λm = O(√r). Checked.
+- Final bound: divide by packet mass ≫ δ and by R₀ ≍ k√r. √r term gives 1/(δk), the a'_v term gives (1 + h_b + log k + A)/(δS) by (H10). Both are o(1) by (H1) and S = O(k) (which also forces δk → ∞). Discarded places (a'_v ≥ S/2) have weight ≤ 2Σn_v a'_v/S = o(δ). The b_v term is fixed at each k and multiplied by λ → 0. Checked.
