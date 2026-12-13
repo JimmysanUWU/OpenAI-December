@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on Vojta Appendix A (`thm:tower`, explicit tow₆ abc bound), every inequality recomputed](#round-9-adversarial-pass-on-vojta-appendix-a-thmtower-explicit-tow₆-abc-bound-every-inequality-recomputed-c-2026-12-13)
 - [Round 9: literature cross-check of every flagship claim](#round-9-literature-cross-check-of-every-flagship-claim-c-2026-12-13)
 - [Round 9: third rebuild of Schanuel's final contradiction (`sec:finish`, Prop `mean`), with the constants computed](#round-9-third-rebuild-of-schanuels-final-contradiction-secfinish-prop-mean-with-the-constants-computed-c-2026-12-13)
 - [Round 9: third rebuild of the fixed line test and the period orbit bound (Monodromy `cor:fixedline`, `thm:period-orbit`), two routes compared](#round-9-third-rebuild-of-the-fixed-line-test-and-the-period-orbit-bound-monodromy-corfixedline-thmperiod-orbit-two-routes-compared-c-2026-12-13)
@@ -1099,6 +1100,28 @@ Written up as its own note: [nodes/B0-line-proof.md](nodes/B0-line-proof.md). Ev
 ## Round 9: literature cross-check of every flagship claim, C, 2026-12-13
 
 Full note: [LITERATURE.md](LITERATURE.md). For each flagship claim I listed the published theorems and conjectures it implies and looked for a known counterexample or known sharpness result that would contradict it. None does. The three close calls: Bertrand's Ribet-section counterexample targets Pink's Conj 6.2, not the mixed Shimura Conj 1.3 that ZP proves; Masser's 2002 discriminant result forces exponent above 1 on the discriminant, and the abc corollary carries the factor 1+η there; Stewart–Tijdeman forces η > 0, which the theorem keeps. Granville–Stark (uniform abc rules out Siegel zeros) does not apply since the constant depends on the degree bound. Schanuel's `real` axiomatization matches Berarducci–Gallinaro (arXiv 2603.08365). Verdict: no inconsistency with the literature. Suggestion only: ZP could cite Bertrand.
+
+## Round 9: adversarial pass on Vojta Appendix A (`thm:tower`, explicit tow₆ abc bound), every inequality recomputed, C, 2026-12-13
+
+**Why this step.** PROOF_MAP's weakest-link audit rates it Medium: the step that turns one integer triple into a contradiction with `thm:obs` has one reader (C). This pass rechecks every explicit inequality in App A (Vojta L7888–8225) independently of my round 6 notes, and tests the finite combinatorial lemmas by computer (`tools/vojta_tower.py`, ALL PASS).
+
+**Scales (`tower:scales` L7926).** s = 2^(10¹⁰N), A = s⁶, L = 2^(2^(s²)), B = 2^(2^(s⁴)), K = 2^(B⁵), Q = K², n = K²⁰, X = nB. Checked: s⁴+3 < T₁; B⁶ ≤ 2^(2^(s⁴+3)) since 6 ≤ 8; X³ = B³K⁶⁰ < 2^(B⁶) since 3b + 60·2^(5b) < 2^(6b) for b = log₂B ≥ 7; X³ ≤ T₄ − 1 gives 2^(X³) ≤ T₅/2 < T₅ ln 2 = log T₆. K > L¹⁰⁰⁰ because 2^(s⁴) ≫ s² + 10. 2s(D_max + 2) < L since log₂log₂D_max = 2s + log₂(2 + 6·10¹⁰N) < s². Translation loss (2E+s)(4s+1) < εA = s⁶/(1000N). All fine.
+
+**Gain (`tower:gain`).** 1/(1+η) ≤ 1 − 1/N with N = 1 + ⌈1/η⌉ (exact check over 2000 rational η). Grouping j = max(1, ⌊v/E⌋), e = ⌊v/j⌋: checked by brute force for E ∈ {3, 7, 10, 50, 1000} and all v < 40E that 1 ≤ e ≤ 2E, je ≤ v, and the cost (v−1) − j(e−1) is 0 when j = 1 and ≤ 2v/E otherwise, so ≤ 6E groups and the 6/E grouping charge are right. Scaling by μ ≤ e^(H/E) charges 2/E. Proportional reduction 9εA and rounding 3 (since Σ e_ν w ≤ 3 bounds Σ w). Margin 1/N − 8/E − 12ε − 3/A ≥ 1/(2N) holds exactly (it is 1/N − 1/(50N) − 3/A).
+
+**One scalar for all base equations.** The rational root argument is right: a nonzero homogeneous integer form vanishing at coprime (a₀, b₀) has a dehomogenized polynomial with leading coefficient divisible by b₀ and constant term (after removing powers of z) divisible by a₀, so some coefficient is ≥ max(a₀, b₀) ≥ e^H/2 (brute-forced on 2000 random small cases). Each excluded polynomial kills ≤ L scalars; total L(3e^(4cH))^(L²) < e^(H/E)/2 needs 4L⁻⁸ < 1/(2E) and H ≫ L², both true. l = C(L+2, 2) ≤ L² holds for L ≥ 4 (fails at L = 3, irrelevant here). MH ≤ log t ≤ MH + 1 since KM e^(−H/K) < 1. Tested values ≤ l·e^((2L+4c)H) < t since log t ≥ L²H. Lattice: l^l < e^(2cH), so w_v ≤ M + 1/H − 2c ≤ M − c.
+
+**Bézout and digits.** The successive two-integer Bézout bound (2Y)^m for m integers ≤ Y with gcd 1 was tested on 3000 random tuples (identity and size). Label dimension 1 + KL²¹ ≤ K² since K > L¹⁰⁰⁰. Σ b_ν ≤ 12E²A < L.
+
+**Degree bookkeeping.** deg(A_α f_α) ≤ (K(D₀−1) + L³)P ≤ K(D₀−δ)P needs L³ ≤ K(1−δ); deg(dV) ≤ (K(D₀−c) + 2L + 2)P ≤ K(D₀−δ)P needs 2L+2 ≤ K(c−δ) = K(L⁻¹⁰ − L⁻²⁰); high representative (KD₀ + 2L + 2KL²⁰)P < CKP with C = L¹⁰⁰. All true; checked with stand-in magnitudes respecting N ≪ E ≪ A < L ≪ K.
+
+**Obstruction thresholds.** γ⁻¹ = 4·10⁴(L¹⁰⁰+4) ≤ L¹¹⁰; a⁻¹ = 4ρ⁻¹γ⁻¹ ≤ 4L³¹⁰; β⁻¹ = 4s²a⁻¹ ≤ L³²⁰; C_dim = (8s²/a)^(W₀) ≤ L^(321s³) ≤ L^(s⁵); B > M_thr¹⁰⁰⁰ iff 2^(s⁴) > 1000s¹⁰2^(s²). Amplification 2ρC = 2L⁻¹⁰⁰ < δ/2 = L⁻²⁰/2. Final saving δ/2 − 3ρD₀ − 2/K ≥ (C+1)ζ: left side ≈ L⁻²⁰/2, right side ≈ L⁻¹⁰⁰. log r ≤ H_obs and log(r/d) ≤ log 2 + 4K²log K < K²⁰ = n. Q² = K⁴ divides n = K²⁰.
+
+**Helpers.** The log-interval [e^(−400X)H_obs, e^(−399X)H_obs] has length (e−1)e^(−400X)H_obs > (e^(1000X)+2) log 2 because H_obs > 2^(X²); Bertrand gives ≥ e^(1000X) primes; at most 3H/(e^(−400X)H_obs) ≤ 3e^(400X) divide some g_ν; ⌈e^(901X)⌉ remain and lie in [e^(900X), e^(999X)]. Label size K²⁰ log ℓ ≤ e^(−390X)H_obs and probe size K³⁰T log ℓ ≤ e^(−150X)TH_obs since K²⁰ < e^(9X), K³⁰ < e^(249X). e^(−10X) < ρ/4. Order of choices: helpers are integer data fixed before the auxiliary prime p, which is then taken arbitrarily large; correct.
+
+**Proves-too-much test.** The only place the hypothesis c₀ > rad^(1+η) enters is the gain 1/N; with η → 0 the threshold tow₆(10¹⁵N) grows, and nothing in App A survives N = ∞. Triples just below the cutoff (rad^(1+η) ≥ c₀) leave no gain, so the argument does not rule them out. Correct shape.
+
+**Verdict.** No gap. Every explicit inequality in App A holds, most with enormous room; the only tight one is the gain margin, which holds exactly. Still one reader for App A (C, now twice).
 
 ## Disagreements
 
