@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on the Leopoldt paper's Part III applications (four exponentials, Gross's order and leading term)](#round-9-adversarial-pass-on-the-leopoldt-papers-part-iii-applications-four-exponentials-grosss-order-and-leading-term-c-2026-12-13)
 - [Round 9: adversarial pass on the Mumford–Tate reduction and corollaries (`sec:descent`, `sec:one`)](#round-9-adversarial-pass-on-the-mumfordtate-reduction-and-corollaries-secdescent-secone-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel §8 (comparison of solution lengths), exponent bookkeeping tested, selection lemma reproved](#round-9-adversarial-pass-on-p-adic-schanuel-8-comparison-of-solution-lengths-exponent-bookkeeping-tested-selection-lemma-reproved-c-2026-12-13)
 - [Round 9: adversarial pass on abc §§3–4 and §§7–8 (Witt vanishing, integral probes, transport, assembly), constants recomputed](#round-9-adversarial-pass-on-abc-34-and-78-witt-vanishing-integral-probes-transport-assembly-constants-recomputed-c-2026-12-13)
@@ -1194,6 +1195,18 @@ Target: the MT corollaries (one reader in the weakest-link audit) and the short 
 **Integral corollaries.** Checked Cadoret–Moonen Theorem A against the paper's paraphrase: same hypothesis, same two conclusions, and the Hodge-maximal condition is stated correctly (LITERATURE.md §4).
 
 Verdict: no gap. The MT corollaries now have a literature check on top of C's line-by-line read, still one reader.
+
+## Round 9: adversarial pass on the Leopoldt paper's Part III applications (four exponentials, Gross's order and leading term), C, 2026-12-13
+
+Target: LP Part III (L5325 onward), one reader in the weakest-link audit. Different angle from round 6: test each deduction for a hidden hypothesis, and check the external inputs.
+
+**Logarithm normalization (L200–220).** The theorem is stated for Q-independent *logarithms* under log_p p = 0. Checked that no corollary silently switches to independence of the numbers themselves, which would be false (α = p). The prime-logarithm corollary needs Q-independence of {log_p ℓ}, which holds because ±p^Z is the kernel of log_p on Q^×. Correct.
+
+**Four exponentials (L470–500 and L5434–5458), reproved by a second route.** If all four values are algebraic, the entries x_i y_j satisfy det = 0. Expressing them in a Q-basis of their span, the theorem makes the determinant of a 2 × 2 matrix of rational linear forms vanish identically. I did not follow the paper's change-of-basis step; instead I used the classification of linear spaces of 2 × 2 matrices of rank ≤ 1 (over any field, such a space has a common kernel vector or a common cokernel vector). A rational common kernel vector b gives x_i(b₁y₁ + b₂y₂) = 0, a common cokernel vector a gives (a₁x₁ + a₂x₂)y_j = 0, each contradicting one independence hypothesis. Same conclusion as the paper. The convergence condition |x_i y_j|_p < p^{−1/(p−1)} is exactly what makes log_p ∘ exp_p the identity there. Correct.
+
+**Gross's order of vanishing (L5721) and leading term (L6924).** Checked the logic, not just the algebra: (1) L(χ, 0) is algebraic (Siegel–Klingen; for F = Q the Hurwitz value ζ(0, a/f) = 1/2 − a/f) and nonzero; (2) ord ≥ r from Wiles/Snaith and Spiess; (3) the coefficient of s^r is DKV's formula, which holds whether or not the regulator vanishes; (4) the regulator is nonzero by the paper's `thm:regulator-ranks` (local-norm logarithms span the sum-zero hyperplane), which is the only new input. Rechecked the normalization d(V) = (−1)^r Π f_v⁻¹ det(λo⁻¹ | X) and that it cancels against A(χ) = (−1)^r L(χ, 0) Π(1 − χ(v)) Π f_v, so a_p = ι_p(A)R_p. The paper's remark on DKV p. 836 note 1 (the product should run only over v with χ(v) = 1) is right: other places contribute nothing to X.
+
+Verdict: no gap. The external inputs are used within their stated hypotheses (LITERATURE.md §7). Still one reader.
 
 ## Disagreements
 

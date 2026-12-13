@@ -69,6 +69,11 @@ This is a consistency check, not a proof check. It can catch a claim that is fal
 
 **Consistency.** The known cases are recovered. Dasgupta–Kakde–Ventullo's work on the Gross–Stark conjectures for characters is consistent with the claimed Artin-representation formulas. No counterexample known.
 
+**The Part III applications, checked against their inputs (round 9).**
+- *Normalization.* The paper uses the Iwasawa logarithm, log_p p = 0, and states the theorem for logarithms that are Q-linearly independent, not for the numbers α_i. That is the right hypothesis: with independence of the α_i instead, α = p would give a counterexample. The corollary on {log_p ℓ : ℓ ≠ p} is then correct, since on Q^× the kernel of log_p is ±p^Z.
+- *Four exponentials.* Serre (1966) proved the p-adic six exponentials theorem and left the 2 × 2 case open, as the paper says; the Waldschmidt–Masser zero-block theorem stops just short of rank one for 2 × 2. The paper's deduction is correct (HUNT round 9).
+- *Gross's order of vanishing and leading term.* The order ≥ r is Wiles plus Snaith (odd p) and Spiess (Math. Ann. 2014). The leading-term identity [s^r]L_p = L(χ, 0)·Π(1 − χ(v))·det(λo⁻¹) for characters is Dasgupta–Kakde–Ventullo (Annals 188 (2018), [arXiv 1605.08169](https://arxiv.org/abs/1605.08169): "we prove Gross's conjecture"), which allows the regulator to be zero. The paper's new input is only the nonvanishing of that regulator, from its own regulator-rank theorem. So "order exactly r" is equivalent, given DKV, to the regulator nonvanishing that Gross conjectured. The structure matches the known state of the art; nothing is claimed that the literature already contradicts.
+
 ## 8. Full p-adic Schanuel (`thm:main` L239)
 
 **Claim.** For z in the disc D_p^n, trdeg Q(z, Ez) ≥ r(z), and in fact the differentials ω(z_i) = dE(z_i)/E(z_i) − dz_i span a space of dimension exactly r(z).
