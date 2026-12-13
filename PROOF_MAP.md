@@ -36,7 +36,7 @@ So T1-T3 is a single point of failure for the whole release. A gap there sinks e
 | 3 | **Schanuel over C** | Shortest paper route from the trunk to a famous conjecture (21 pp on top of Monodromy). Lean statement is the textbook one. Lean closure is large (5,984 files). | 21 + 125 pp |
 | 4 | **abc / Vojta** | Effective abc is checkable numerically at the low end (explicit constants vs known high-quality triples). Second wave. | 82 + 113 pp |
 
-Deferred: Mumford-Tate, odd zeta values, Leopoldt, p-adic Schanuel, Zilber-Pink. Each is downstream of Monodromy, so they become cheap once M* is done.
+Deferred: Mumford-Tate, odd zeta values, Leopoldt, p-adic Schanuel, Zilber-Pink. Mumford-Tate and odd zeta values are downstream of Monodromy. Leopoldt is not: it imports the trunk directly (ATG Thms 1.1, 5.8, §§16–17; Nov24 Thms 1.1, 5.3), see nodes/LP.md.
 
 ## 2. Node table: trunk
 
@@ -108,3 +108,4 @@ Lean interface (`lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Comparison/Crit
 |---|---|---|---|---|---|
 | MT | Mumford–Tate conjecture for abelian varieties, 1-motives and finitely generated fields | Mumford–Tate paper `thm:mt`, `thm:mixed`, `cor:finitegen` | NEW | C | **checked:C** first pass of the whole paper, no gap; conditional on M3 (and M4 for the period corollary) (nodes/MT.md); second reader pending |
 | ZV | π, ζ(3), ζ(5), … algebraically independent over Q̄; Hoffman basis over Q and Q̄ (Zagier dimensions) | Odd zeta paper `thm:headline`, `thm:hoffman` | ADAPT | C | **checked:C** first pass of the whole paper incl. Appendix A, no gap; conditional on M4 (hence M1, M3). Lean statements (`HoffmanBasis`, `RiemannZetaValues`, `ZagierMZV`) faithful (nodes/ZV.md); second reader pending |
+| LP | Weak p-adic Schanuel for logarithms (Q-independent p-adic logs of algebraic numbers are algebraically independent over Q̄), measure bound, Leopoldt, Gross–Kuz'min; also weak complex Schanuel for logs (`cor:complex`) and applications (Gross order and leading term, strong Leopoldt of Calegari–Mazur, four exponentials) | Leopoldt paper `thm:padic-logarithms`, `thm:polynomial-measure`, `thm:regulator-ranks`, `cor:complex`, §§12–17 | NEW | C | **checked:C** first pass of the whole paper, no gap; depends on trunk T1, T1c, T0 directly, not on Monodromy. Lean statements (`PadicLogarithms`) faithful (nodes/LP.md); second reader pending |
