@@ -199,5 +199,5 @@ So the test can detect a false bound, and the hypothesis that p is large compare
 
 ## 12. What this note does not cover
 
-- The one-target assembly (`Assembly.lean` plus `Fold/` and `Price/`, about 2,300 new lines), which turns Proposition L into the abc bound.
+- The one-target assembly (`Assembly.lean` plus `Fold/` and `Price/`, about 2,300 new lines), which turns Proposition L into the abc bound. Round 9 update: now rebuilt on paper in [B0-assembly.md](B0-assembly.md), no gap.
 - Formal certification, which needs a build. This note says the mathematics is right; it does not say the Lean compiles.

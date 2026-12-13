@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: the one-target assembly of the Lean effective abc route (`Effective/Criterion`, `Assembly`, `Price/`, `Fold/`)](#round-9-the-one-target-assembly-of-the-lean-effective-abc-route-effectivecriterion-assembly-price-fold-c-2026-12-13)
 - [Round 9: adversarial pass on the Leopoldt paper's Part III applications (four exponentials, Gross's order and leading term)](#round-9-adversarial-pass-on-the-leopoldt-papers-part-iii-applications-four-exponentials-grosss-order-and-leading-term-c-2026-12-13)
 - [Round 9: adversarial pass on the Mumford–Tate reduction and corollaries (`sec:descent`, `sec:one`)](#round-9-adversarial-pass-on-the-mumfordtate-reduction-and-corollaries-secdescent-secone-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel §8 (comparison of solution lengths), exponent bookkeeping tested, selection lemma reproved](#round-9-adversarial-pass-on-p-adic-schanuel-8-comparison-of-solution-lengths-exponent-bookkeeping-tested-selection-lemma-reproved-c-2026-12-13)
@@ -1207,6 +1208,17 @@ Target: LP Part III (L5325 onward), one reader in the weakest-link audit. Differ
 **Gross's order of vanishing (L5721) and leading term (L6924).** Checked the logic, not just the algebra: (1) L(χ, 0) is algebraic (Siegel–Klingen; for F = Q the Hurwitz value ζ(0, a/f) = 1/2 − a/f) and nonzero; (2) ord ≥ r from Wiles/Snaith and Spiess; (3) the coefficient of s^r is DKV's formula, which holds whether or not the regulator vanishes; (4) the regulator is nonzero by the paper's `thm:regulator-ranks` (local-norm logarithms span the sum-zero hyperplane), which is the only new input. Rechecked the normalization d(V) = (−1)^r Π f_v⁻¹ det(λo⁻¹ | X) and that it cancels against A(χ) = (−1)^r L(χ, 0) Π(1 − χ(v)) Π f_v, so a_p = ι_p(A)R_p. The paper's remark on DKV p. 836 note 1 (the product should run only over v with χ(v) = 1) is right: other places contribute nothing to X.
 
 Verdict: no gap. The external inputs are used within their stated hypotheses (LITERATURE.md §7). Still one reader.
+
+## Round 9: the one-target assembly of the Lean effective abc route (`Effective/Criterion`, `Assembly`, `Price/`, `Fold/`), C, 2026-12-13
+
+Coordinator item 1 and item 5. This was the last piece of the formal abc route with no paper behind it. Full write-up: [nodes/B0-assembly.md](nodes/B0-assembly.md).
+
+- **Price obstruction.** Rebuilt: an exhaustion over N = exp(1000nB) positions, where at each position the single target wins (`price_jump`) and a new transfer lemma moves all but 1/(2m_*) of the jump to some prime replacement. The transfer lemma is proved by one use of the placewise menu with gauge log|M|_v − A·arch (M the product of the primes; mean −A by the product formula; 0 approximates at infinite places because log M ≥ 5A; V_ℓ approximates at the one finite place where ℓ is a nonunit), then tensor-power amplification with n = ⌊fee/c⌋ + 1 to make the fixed fee 300(w+1) smaller than c. Complete without the unreleased `lem:price-transfer`.
+- **Folding.** Rebuilt: one network serves the target and every replacement, because replacements use the same permutation on masks reduced mod ℓ^s. The pad repair writes x^−1y ≡ 1 mod ℓ^s as a word with parameters divisible by ℓ (roots of step w scale by ℓ^w, w ≤ s, which is why the congruence is mod ℓ^s), and each Hermite letter is ≡ matrix(0) mod ℓ, invertible since m < ℓ. Expansion accounting: j ≤ X^2 steps of word length ≤ X give qX^603 ≤ qX^610 and leakage X^−37.
+- **Constants.** Fifteen scale inequalities reduced to exact integer comparisons; `tools/b0_assembly_constants.py` passes at s = 10^10 and 10^12 (four are immediate by inspection and marked so).
+- **Inputs.** Six released library pieces (box transport, decoder, menu and `val_tpow`, `price_jump`, `Polar.signs`, the rational interface), each matched to its abc paper section.
+
+Verdict: no gap. With B0-line-proof.md, every new piece of the formal abc route now has a paper proof. Still no Lean build.
 
 ## Disagreements
 
