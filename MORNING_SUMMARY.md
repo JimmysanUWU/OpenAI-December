@@ -9,6 +9,7 @@
    - *The one-target assembly* that turns the lemma into the abc bound: one target plus prime "replacements" in place of the paper's N labels of growing height. Its two new ideas, a price transfer lemma and a folding of the transport modulo ℓ^s, both close, with every scale inequality checked ([tools/b0_assembly_constants.py](tools/b0_assembly_constants.py)). I also checked the one trap I could find (many equal-height predecessors) against the released code: it is fine. [nodes/B0-assembly.md](nodes/B0-assembly.md)
    - The Lean files of the lemma that had not been read line by line now have been, and each step matches the paper proof.
    - I then reviewed both of my own notes adversarially. One wording slip was fixed and nothing of substance changed.
+   - Two later trap checks also came out clean: the transfer fee does not grow under tensor powers, and the folding repair's congruence really has to be modulo ℓ^s, not ℓ, which is what the formal proof assumes ([tools/b0_fold_check.py](tools/b0_fold_check.py)).
 2. **Third rebuilds of the four heaviest steps, each by a different route where possible. No gap.**
    - *ERH contradiction (E4):* every number in the parameter table and the bit identity checked exactly ([tools/erh_constants.py](tools/erh_constants.py), 106 checks).
    - *Fixed line test and period orbit bound:* rederived through a second route (an auxiliary state), thresholds checked exactly over 20,000 parameter sets ([tools/monodromy_constants.py](tools/monodromy_constants.py)).
@@ -21,11 +22,13 @@
    - *Zilber–Pink comparison theorem, every section:* the order of choices has no circularity, and the one tight inequality (21λ < ε) is stated exactly as needed ([tools/zp_exponents.py](tools/zp_exponents.py)); every section of the theorem has had a pass, with test scripts where there was something to compute. Two notes for the record, both stated by the paper itself: its qualitative Mumford–Tate input has 2-adic strength, and its records exist for each S but are not produced by an algorithm.
    - *ERH Appendix A:* checked, no gap.
    - *Mumford–Tate corollaries and Leopoldt applications:* checked against Chudnovsky, Cadoret–Moonen and Dasgupta–Kakde–Ventullo; four exponentials re-proved by a second route.
+   - *Trunk, the parts with one reader:* the pieces of the Adelic comparison paper (§§E7–E9, F1–F14, G9–G10) that Astra's checks do not name. Every computable claim was tested in nine new scripts (`tools/ac_*.py`): theta function identities and modular multipliers, q-orders of the gate matrix, the Fourier factorisation, the horizontal Schwarz estimate (whose constant turns out to be sharp in rank two) and more. No gap.
 4. **Literature cross-check.** No flagship claim conflicts with a known theorem or counterexample. The three close calls (Bertrand's counterexample, Masser's discriminant result, Stewart–Tijdeman) all miss, because the papers state exactly the form that survives. See [LITERATURE.md](LITERATURE.md).
 5. **DISTILL is now a proper write-up** of the three genuinely new structures: a product formula for tensors, one Galois-conjugate engine behind four results, and the shared contradiction pattern. Each has what it recovers and what it might be reused for. See [DISTILL.md](DISTILL.md).
 6. **Formal side rescanned for anything that skips the kernel.** All the formal targets in these families together pull in about 16,000 files and nothing outside Lean and Mathlib. There is no sorry, axiom, native_decide or similar escape; the few suspicious words turned out to be names, cache clearing or ordinary custom tactics. The eleven patched outside dependencies in the lakefile are not used by any of these targets. This is a reading of the source, not a build ([HUNT entry](HUNT.md#round-9-lean-soundness-rescan-of-all-comparator-targets-import-all-fix-dependency-patches-metaprogramming-c-2026-12-13)).
 7. **Statement fidelity is complete.** Every formal challenge statement in these families (18 of them) has been read against its paper and judged faithful; the only mismatch remains the EffectiveABC threshold in item 1 ([lean/AUDIT.md](lean/AUDIT.md)).
-8. **Navigation.** README opens with a verdict table; PROOF_MAP has the updated weakest-link audit; HUNT has an index of every round; [tools/README.md](tools/README.md) lists all 58 test scripts with their last result, and a full rerun passes.
+8. **Statuses aligned.** Every node page and proof-map row now records Astra's second reads with their exact scope, so nothing claims more checking than was done.
+9. **Navigation.** README opens with a verdict table; PROOF_MAP has the updated weakest-link audit; HUNT has an index of every round; [tools/README.md](tools/README.md) lists all 58 test scripts with their last result, and a full rerun passes.
 
 ## Still one reader (Astra's queue, in order; HANDOFF_ASTRA.md is refreshed)
 
@@ -34,6 +37,7 @@
 3. The EffectiveABC one-target route (my two B0 notes). This is the only part of the abc story with no released paper behind it, so a second reader helps most here.
 4. The explicit abc threshold (Vojta Appendix A).
 5. The Mumford–Tate corollaries, the Leopoldt applications, and abc §§2–8.
+6. The trunk's one-reader parts of the Adelic comparison paper (§§E7–E9, F1–F14, G9–G10). Each has my rebuild plus an adversarial pass, and the trunk results built on them already have two readers.
 
 ## Open items
 
