@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on Zilber–Pink §family (one section for all optima, `lem:common`, `thm:reduction`)](#round-9-adversarial-pass-on-zilberpink-family-one-section-for-all-optima-lemcommon-thmreduction-c-2026-12-13)
 - [Round 9: adversarial pass on ERH Appendix A (primes in short intervals, `cor:short`)](#round-9-adversarial-pass-on-erh-appendix-a-primes-in-short-intervals-corshort-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §T5 (the reverse estimate over places in window concentration)](#round-9-adversarial-pass-on-zilberpink-t5-the-reverse-estimate-over-places-in-window-concentration-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §M1 (orbit estimate and the invariant-subspace test)](#round-9-adversarial-pass-on-zilberpink-m1-orbit-estimate-and-the-invariant-subspace-test-c-2026-12-13)
@@ -1343,6 +1344,19 @@ Target: ERH TeX L11481–11640, one reader (C, round 6). It is a consequence dra
 7. **Final count.** With w ≥ 0, ∫w = 1 and η = h/x, the normalized sum is at least h/2 once c is large, and each prime contributes at most ‖w‖_∞ log(2x)/δ_C, so the count is ≫ δ_C h/log(2x).
 
 Verdict: no gap, and the corollary agrees with the known consequences of GRH.
+
+## Round 9: adversarial pass on Zilber–Pink §family (one section for all optima, `lem:common`, `thm:reduction`), C, 2026-12-13
+
+Target: ZP TeX L949–1168, part of the Shimura presentation, which still has one reader (C). This is where the uniform bound over all complex subvarieties of degree ≤ d is reduced to one variety X_d over ℚ̄, so a counting slip here would make the main theorem non-uniform. Different angle from round 6: check each inequality's direction and every place where a choice must come before another.
+
+1. **Monotone drop used twice, both ways right.** `lem:gain` says a(A) − a(πA) ≤ a(B) − a(πB) for A ⊆ B. First use: A = {b_{i−1}} × W_i inside B = T_i, forgetting x_i, gives a({b_{i−1}} × W_i) − a(b_{i−1}) ≤ Δ_i(T). Second use: A = {c} × Z_i inside {c} × W_i, projecting to the last factor, gives a({c} × W_i) − a({c} × Z_i) ≥ a(W_i) − a(Z_i). Both match the paper.
+2. **Equality for P.** Δ_i(P) = a({b_{i−1}} × Z_i) − a(b_{i−1}) needs a(b_i) = a(P_i). The points x_{j,Z} are chosen very general once, for all finitely many tuples at once, before the adaptive choice of Z_1, Z_2, …; since b is fixed, the requirement is very generality inside {b} × Z_1 × ⋯ × Z_i, which is a countable condition. So the later adaptive choices do not spoil it.
+3. **Order of choices for T.** The list 𝓛 = Opt(R_m) is fixed before the steps, each Z_i avoids being a component of T_i(b_{i−1}) for every T in 𝓛, and T is built after the steps as a maximal-dimensional enlargement of P with δ(T) ≤ δ(P). Maximality puts T in 𝓛, so the step condition applies to this T. (eq:upper) is exactly δ(T) ≤ δ(P).
+4. **The count.** Telescoping, a(T) − a(P) = a(T₀) − a(P₀) + Σ_i (Δ_i(T) − Δ_i(P)) ≥ Σ_i (1 + dim T_i − dim T_{i−1} − dim Z_i) = m + dim T − dim T₀ − dim P, with dim P = Σ dim Z_i. Since dim T₀ ≤ t = m − 1, this is ≥ 1 + dim T − dim P, against (eq:upper). The fiber inequality dim W_i ≥ dim T_i − dim T_{i−1} applies because b_{i−1} lies in T_{i−1} and T_i is irreducible.
+5. **Degrees.** Projection to a subproduct does not raise degree (H^l J^{k−l}·D ≤ (H+J)^k·D by nonnegative multidegrees), and fixing coordinates is a linear section, so the components of T_i(z) have total degree ≤ deg T. If two T give the same optimum of 𝓧_b, it is counted twice on the right only, so the inequality σ(𝓧_b) ≤ σ(R_m) is safe.
+6. **Universal family.** A projective variety D of degree ≤ d is cut out set-theoretically by forms of degree d: project from an (n − k − 2)-plane inside a general (n − k − 1)-plane through x that misses D (dimension count (n − k − 2) + k < n − 1 after projecting from x). The image of x is off the image hypersurface because the plane misses D. h = C(n+d, n) forms with h coefficients each gives t = h², and a finite surjective f: C → 𝔸¹ makes every complex coefficient tuple a fiber, so every closure Ȳ is some 𝓧_b.
+
+Verdict: no gap. Every inequality points the right way and every very-general choice comes before the step that uses it.
 
 ## Disagreements
 
