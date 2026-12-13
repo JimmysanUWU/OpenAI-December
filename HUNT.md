@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on Vojta §9 (cotangent slopes, `thm:slope`, L4921–5198), with the two cited slope theorems checked at the source](#round-9-adversarial-pass-on-vojta-9-cotangent-slopes-thmslope-l49215198-with-the-two-cited-slope-theorems-checked-at-the-source-c-2026-12-13)
 - [Round 9: adversarial pass on Vojta §8 (rational points and logarithmic Jacobians, L4275–4921)](#round-9-adversarial-pass-on-vojta-8-rational-points-and-logarithmic-jacobians-l42754921-c-2026-12-13)
 - [Round 9: adversarial pass on Vojta §§6–7 (auxiliary polynomial, elimination, gluing, probes, certificate; L2958–4275)](#round-9-adversarial-pass-on-vojta-67-auxiliary-polynomial-elimination-gluing-probes-certificate-l29584275-c-2026-12-13)
 - [Round 9: proves-too-much test for the full p-adic Schanuel theorem](#round-9-proves-too-much-test-for-the-full-p-adic-schanuel-theorem-c-2026-12-13)
@@ -1793,6 +1794,18 @@ Vojta §§8–16 had only C's round 6 rebuild. §8 is where Theorem `thm:product
 6. **Theorem `thm:rat`.** The map π*(K_Y + E) → K_Z + D: pullback is injective of rank a = dim Y at the generic point (separable extension), its relative projection has rank b = dim Z, and choosing b vectors lifting a relative basis plus a − b in the base part gives a nonzero projection to (K_{Z_0} + D_0) ⊗ ∧^{a−b}Ω_{k_0/Q}. z avoids the effective divisor of the map, and D and π*E have equal support. Passes.
 
 Verdict: no gap in Vojta §8.
+
+## Round 9: adversarial pass on Vojta §9 (cotangent slopes, `thm:slope`, L4921–5198), with the two cited slope theorems checked at the source, C, 2026-12-13
+
+Round 6 took Greb–Kebekus–Peternell and Campana–Păun as black boxes. The adversarial question here is whether the class α coming from a point (α·M = st(h_M(b)/H)) is allowed by those theorems, since α is a real class that can lie on the boundary of the movable cone and need not be rational.
+
+1. **α is movable.** It is additive, factors through numerical classes (ample A ± mM forces α·M = 0 for numerically trivial M) and is ≥ 0 on effective divisors because b is generic. This is exactly the definition of a movable class in both cited papers: GKP Definition 2.2 and CP Definition 2.1 both define Mov(X) as the closed cone of classes with α·D ≥ 0 for every effective D. Passes.
+2. **The cited statements allow boundary and irrational classes.** Read at the source (arXiv 1408.4308 and 1508.02456): GKP Proposition 2.23 (maximal slope attained), Corollary 2.27 (Harder–Narasimhan filtration) and Theorem 4.2 (tensor products) are stated for any α ∈ Mov(X), and Theorem 4.2 for "any movable class" on a normal Q-factorial variety, the boundary case being proved by approximation with big rational classes. CP Theorem 1.1 assumes only μ_{α,min}(F) > 0 "for some movable class α" on a smooth projective X. The one restriction in GKP (Proposition 3.9, strict subsheaves, big or rational α only, Remark 3.12) is not used by the Vojta paper. Z is smooth, so both hypotheses hold. Passes.
+3. **The nonnegative part.** If H is the slope ≥ 0 part of the filtration of P = Ω¹(log B_J), then deg G ≤ deg(G ∩ H) ≤ deg H: the image of G in P/H has degree ≤ 0 since μ_max(P/H) < 0, and H/(G ∩ H) has degree ≥ 0 (torsion-free part a quotient of H, torsion effective). If H were zero, deg G < 0 ≤ Σν_j, so the assumed failure forces h = rank H > 0. Passes.
+4. **Foliation.** F_0 = (P/H)^∨ has μ_min > 0; P^∨/F_0 embeds in H^∨, so μ_max ≤ 0; the O-bilinear bracket F_0 ⊗ F_0 → P^∨/F_0 vanishes by tensor additivity of minimum slopes. The saturation in T_Z is involutive with μ_min > 0, so CP gives algebraic leaves; its annihilator is H generically, spanned by dφ_i of h first integrals, descended to Q by constructibility and expansion in a basis of a constant extension. Passes.
+5. **Toroidal comparison.** After weak toroidalization the map g*Ω¹_Y(log E) → Ω¹_{Z′}(log B′) has the integer exponent matrix in toroidal charts; a nonzero integer maximal minor is a unit in characteristic 0, so it is a subbundle and det H lands in g*(K_Y + E) everywhere. At a point of g^{-1}E off ψ^{-1}B_J the pulled-back forms have zero residues (they lie in the image A of ordinary differentials), while the subbundle contains g*d log e with a positive residue, so its determinant line meets ∧^h A only in 0 and u vanishes there. Then N^{(1)}(E, y) ≤ Σ_{j∈J}N^{(1)}(B_j, b) + h_V(b′) + O(1) and h_V(b′) cancels. Passes.
+
+Verdict: no gap in Vojta §9, and the two black boxes apply to the class actually used.
 
 ## Disagreements
 
