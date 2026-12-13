@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on the Mumford–Tate reduction and corollaries (`sec:descent`, `sec:one`)](#round-9-adversarial-pass-on-the-mumfordtate-reduction-and-corollaries-secdescent-secone-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel §8 (comparison of solution lengths), exponent bookkeeping tested, selection lemma reproved](#round-9-adversarial-pass-on-p-adic-schanuel-8-comparison-of-solution-lengths-exponent-bookkeeping-tested-selection-lemma-reproved-c-2026-12-13)
 - [Round 9: adversarial pass on abc §§3–4 and §§7–8 (Witt vanishing, integral probes, transport, assembly), constants recomputed](#round-9-adversarial-pass-on-abc-34-and-78-witt-vanishing-integral-probes-transport-assembly-constants-recomputed-c-2026-12-13)
 - [Round 9: adversarial pass on abc §§5–6 (polarization and robust decoding), key lemmas tested by computer](#round-9-adversarial-pass-on-abc-56-polarization-and-robust-decoding-key-lemmas-tested-by-computer-c-2026-12-13)
@@ -1179,6 +1180,20 @@ Target: PS §8 (TeX L5958–7886), the one-reader step through which the contrad
 **4. Quotient readings (L7660–7690).** The borrow count gives at most 2^m alternatives, so conditional entropy ≤ m log 2 and the change-of-law error 2U√(m log 2 / r_*) tends to 0 at fixed U, m as r_* = log k → ∞. m is bounded for a fixed test. Correct.
 
 Verdict: no gap. PS §8 stays one reader (C, now three passes); still Astra's first item.
+
+## Round 9: adversarial pass on the Mumford–Tate reduction and corollaries (`sec:descent`, `sec:one`), C, 2026-12-13
+
+Target: the MT corollaries (one reader in the weakest-link audit) and the short deduction of `thm:mt` from the normalizer criterion, with a different route in mind: the abstract example the introduction raises itself (Sym³: SL₂ ⊂ Sp₄, both with scalar commutant).
+
+**Reduction (L243–380).** Rebuilt the descent step by a slightly different order. Every operator c_g in the span S preserves Lie(D^der), so R_{Q₂} normalizes D^der; an element of Lie R acts on the semisimple Lie(D^der) by a derivation, which is inner; after subtracting it, the remainder commutes with D^der and with Z(D)° = Z(M_{Q₂})°, so lies in the common commutant and hence in Lie Z. So R_{Q₂} = D. Then the normalizer criterion makes M normalize every factor of D^der, a complement ideal of Lie(D^der) in Lie(M^der) would commute with D, hence lie in the commutant of M, hence be central in a semisimple algebra, hence zero. With equal centers M = D. The Sym³ example is excluded at exactly one place, normality: SL₂ is not normal in Sp₄, and the criterion is what forces it. No gap.
+
+**1-motive reduction (L1320–1420).** Rechecked that ad(e) is invertible on weight-lowering maps (eigenvalues −1, −2) and that (0, [d − h, e]) ∈ L_H gives d − h ∈ U_H. Correct.
+
+**Periods corollary.** Lower bound from Monodromy `thm:period-orbit` (rebuilt three times, round 9) at G = G₂, which equals MT by `thm:mt`; upper bound Deligne. Sanity cases: CM elliptic curve, dim MT = 2, agrees with Chudnovsky's theorem; non-CM, 4; E × E′, 7. No known result disagrees (LITERATURE.md §4).
+
+**Integral corollaries.** Checked Cadoret–Moonen Theorem A against the paper's paraphrase: same hypothesis, same two conclusions, and the Hodge-maximal condition is stated correctly (LITERATURE.md §4).
+
+Verdict: no gap. The MT corollaries now have a literature check on top of C's line-by-line read, still one reader.
 
 ## Disagreements
 
