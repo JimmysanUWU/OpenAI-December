@@ -17,6 +17,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `vojta_aux_check.py` | Vojta §§6–7: barycentric variance, rounding, Minkowski constant, Witt homogeneity and index (with a control), Taylor recentering, amplification, §7 parameter chain | ALL PASS |
 | `vojta_switch_check.py` | Vojta §8: `lem:sw-root` at ∞ and at p (constant sharp), radius bound, affine-chart identities, Arnold relation, Riemann–Hurwitz for Belyi steps | ALL PASS |
 | `vojta_transfer_check.py` | Vojta §12: pure-slot products, weight and energy of the Witt ring laws, substitution lemma (degree, energy, Witt difference with control), the (z+Δ)_1 example and index of x_1, the symbol formula for slot j | ALL PASS |
+| `vojta_canonical_check.py` | Vojta §13: `lem:row-weights` by exact grid enumeration (uniform in p) and the explicit C_a, b-vector facts, the exponential inequality, twist arithmetic | ALL PASS |
 | `derivbound.py`, `db_more.py` | Lean `Line.DerivativeBound`, exact, 16 cases up to p = 23, s = 4 | long; earlier: 0 failures, bound attained; controls with T > p fail |
 | `invderiv_random.py` | the same bound, random, s = 2 | 0 failures in 40 |
 | `invderiv_test.py` | shape test of the same bound | control (T > p) fails as it should |

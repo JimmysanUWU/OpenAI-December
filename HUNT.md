@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on Vojta §13 (`lem:row-weights`, `prop:canonical`, `prop:cq`, L6544–6753)](#round-9-adversarial-pass-on-vojta-13-lemrow-weights-propcanonical-propcq-l65446753-c-2026-12-13)
 - [Round 9: adversarial pass on Vojta §12 (Witt coordinates, weight and energy, `lem:substitution`, `lem:symbols`, L6289–6544)](#round-9-adversarial-pass-on-vojta-12-witt-coordinates-weight-and-energy-lemsubstitution-lemsymbols-l62896544-c-2026-12-13)
 - [Round 9: adversarial pass on Vojta §11 (cotangent determinants, `thm:det`, `thm:proper-det` and the proof of Theorem A, L5816–6289)](#round-9-adversarial-pass-on-vojta-11-cotangent-determinants-thmdet-thmproper-det-and-the-proof-of-theorem-a-l58166289-c-2026-12-13)
 - [Round 9: adversarial pass on Vojta §10 (short logarithmic tangent vectors, `thm:T`, L5198–5816)](#round-9-adversarial-pass-on-vojta-10-short-logarithmic-tangent-vectors-thmt-l51985816-c-2026-12-13)
@@ -1842,6 +1843,18 @@ Test script: `tools/vojta_transfer_check.py` (29 checks, ALL PASS; exact polynom
 7. **Localisation and the Greenberg functor.** W_s(R)_{[f]} ≅ W_s(R_f) is standard ([f] is a unit iff f is, powers of [f] clear denominators slotwise). Theorem `thm:transfer` is only stated here; its proof is Appendices B–C (next).
 
 Verdict: no gap in Vojta §12. Lemma `lem:index` is cited from [W, Lemma 3.4] and was checked at its use sites in round 6; not re-derived here.
+## Round 9: adversarial pass on Vojta §13 (`lem:row-weights`, `prop:canonical`, `prop:cq`, L6544–6753), C, 2026-12-13
+
+Test script: `tools/vojta_canonical_check.py` (9 checks, ALL PASS).
+
+1. **Lemma `lem:row-weights`, the limit.** The map e ↦ (j p^j e_{ij}/(RD)) is a diagonal scaling, so uniform averaging over E is uniform averaging over a rectangular grid in the simplex, with every mesh j p^j/(R T p^m) ≤ m/(RT) independently of p. Riemann sums of continuous functions on the compact simplex then converge uniformly in p; the quantifier order lim sup_T sup_p is the right one. Exact grid enumeration for (n, m) = (1, 2), (2, 1), (2, 2), (1, 3) at p = 3, 5, 7 confirms the mean R H_m/N, and the relative mean error at ν = 0.77 falls below 2% by T = 80 for p = 3, 7, 11 (at ν = 1 the cap is a lattice vertex and the error is exactly 0, a harmless coincidence).
+2. **The moment bound.** With N = nm + 1 and b_ℓ = c_ℓ − H_m/N: Σ b_ℓ = 0, |b_ℓ| ≤ 1 (since H_m/N < 1), Σ b_ℓ² ≤ π²/6, checked for n ≤ 5, m < 40. Dirichlet(1, …, 1) is Y/S for iid Exp(1) with U independent of S. log E e^{vSZ} = Σ(−vb_ℓ − log(1 − vb_ℓ)) (the −vb_ℓ terms sum to 0), and −x − log(1−x) ≤ x² ≤ 2x² on |x| ≤ 1/2. So E e^{±SZ/2} ≤ e^{π²/12}, which gives the explicit C_a = (2a/e)(2e^{π²/12})^{1/a}. Since ‖SZ‖_a = ‖S‖_a‖Z‖_a and ‖S‖_a ≥ N for a ≥ 1, ‖Z‖_a ≤ C_a/N. Monte Carlo and the exact grid averages stay below C_a R/N (worst ratio 0.29), and the exact Dirichlet variance shows the L² distance to ν decaying like 1/H_m.
+3. **Proposition `prop:canonical`, the line quotients.** Level-j slots carry (F^j)^*Ω¹, so a monomial with exponents e_{ij} in a flag-adapted basis has class Σ_i w_i(e) L_i, the energy cap is Σ j p^j u_j ≤ M D_0 with u_j = Σ_i e_{ij}, and L^{D_0} ⊗ O(−D_0E′) = D_0H′ − dd′D_0 ρ^*K_X with ρ^*K_X = Σ L_i. Hence Q_e = D_0H′ + Σ (w_i(e) − dd′D_0) L_i, and the choice M = dd′(nm+1)/H_m makes the limiting mean of w_i/D_0 exactly dd′. T_0 a multiple of the denominator of M makes M D_0 integral.
+4. **Euler characteristic step.** From the long exact sequence of 0 → A → B → C → 0, h^0(B) − h^1(B) ≥ (h^0 − h^1)(A) + (h^0 − h^1)(C) (the connecting map's image cancels and H^1(B) injects modulo it); iterating along the filtration gives the displayed sum. Correct.
+5. **Estimate (canonical-cohomology).** Adding a very ample divisor A changes h^j by at most h^{j−1} + h^j of the restriction of the higher twist to a section, from H^{j−1}(res) → H^j(F) → H^j(F+A) → H^j(res). Induction on dimension gives O((1+l)^a) on an a-dimensional section; finitely many fixed section choices to depth n spread uniformly. The total error O(|z|(1 + D_0 + |z|)^{n−1})/D_0^n is O(1/D_0 + |z|/D_0 + (|z|/D_0)^n) via x(1+x)^{n−1} ≤ 2^{n−1}(x + x^n), checked. The constant is independent of p and m.
+6. **Final choices and Proposition `prop:cq`.** The L^a bound n C_a M/(nm+1) = n C_a dd′/H_m: m fixed first (so the averages of |z|/D_0 and (|z|/D_0)^n are small against (H′)^n/n!), then T_0, then all large primes, so the sections exist at all large p, in particular for infinitely many p ≡ 1 mod 4. Projection formula needs ρ_*O = O on the good fibres (normal X_p, birational proper ρ) and J local freeness (Lemma `lem:symbols`). In `prop:cq`, d > 2/η and ε = d′ give h_K ≤ (2/d) h_H + O(1), and (2/d − η) h_H is bounded above because h_H is bounded below.
+
+Verdict: no gap in Vojta §13.
 ## Disagreements
 
 - C, reply on LP (A’s round 7 pass). A is right on `trace:cover`: the hypothesis gives box volume at least 2^{r_K} times the covolume bound, so it is sufficient with slack, and my node line saying the inequality holds "exactly when" the stated condition holds was wrong wording. Fixed in nodes/LP.md. No estimate or verdict changes. Every other LP and ZP item agrees.
