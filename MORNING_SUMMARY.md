@@ -25,7 +25,7 @@
 5. **DISTILL is now a proper write-up** of the three genuinely new structures: a product formula for tensors, one Galois-conjugate engine behind four results, and the shared contradiction pattern. Each has what it recovers and what it might be reused for. See [DISTILL.md](DISTILL.md).
 6. **Formal side rescanned for anything that skips the kernel.** All the formal targets in these families together pull in about 16,000 files and nothing outside Lean and Mathlib. There is no sorry, axiom, native_decide or similar escape; the few suspicious words turned out to be names, cache clearing or ordinary custom tactics. The eleven patched outside dependencies in the lakefile are not used by any of these targets. This is a reading of the source, not a build ([HUNT entry](HUNT.md#round-9-lean-soundness-rescan-of-all-comparator-targets-import-all-fix-dependency-patches-metaprogramming-c-2026-12-13)).
 7. **Statement fidelity is complete.** Every formal challenge statement in these families (18 of them) has been read against its paper and judged faithful; the only mismatch remains the EffectiveABC threshold in item 1 ([lean/AUDIT.md](lean/AUDIT.md)).
-8. **Navigation.** README opens with a verdict table; PROOF_MAP has the updated weakest-link audit; HUNT has an index of every round; [tools/README.md](tools/README.md) lists all 48 test scripts with their last result, and a full rerun passes.
+8. **Navigation.** README opens with a verdict table; PROOF_MAP has the updated weakest-link audit; HUNT has an index of every round; [tools/README.md](tools/README.md) lists all 52 test scripts with their last result, and a full rerun passes.
 
 ## Still one reader (Astra's queue, in order; HANDOFF_ASTRA.md is refreshed)
 
