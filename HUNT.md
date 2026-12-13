@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: B0 assembly trap check, equal-height predecessors in the price jump](#round-9-b0-assembly-trap-check-equal-height-predecessors-in-the-price-jump-c-2026-12-13)
 - [Round 9: the Lean saturation and recovery files of `Line/` read line by line against the paper proof](#round-9-the-lean-saturation-and-recovery-files-of-line-read-line-by-line-against-the-paper-proof-c-2026-12-13)
 - [Round 9: adversarial pass on the Zilber–Pink rank argument's scales (`sec:parameters`, `sec:J1`, fine returns, window concentration)](#round-9-adversarial-pass-on-the-zilberpink-rank-arguments-scales-secparameters-secj1-fine-returns-window-concentration-c-2026-12-13)
 - [Round 9: the one-target assembly of the Lean effective abc route (`Effective/Criterion`, `Assembly`, `Price/`, `Fold/`)](#round-9-the-one-target-assembly-of-the-lean-effective-abc-route-effectivecriterion-assembly-price-fold-c-2026-12-13)
@@ -1243,6 +1244,10 @@ B0.md listed these as the part of the formal route not read line by line. Now re
 - `ValuationBounds.lean`: the `Data` interface lists exactly the six properties the note uses, and `Estimate` is Proposition E with ∀ᶠ p after σ, s, M, L, k.
 
 Verdict: no mismatch. Every file of `Line/` has now been compared with the paper proof.
+
+## Round 9: B0 assembly trap check, equal-height predecessors in the price jump, C, 2026-12-13
+
+Adversarial follow-up to the one-target assembly note. The paper's assembly has geometrically growing heights; the Lean route puts up to N − 1 replacements of equal height T·X^995 before the target, with N = exp(1000nB) ≫ Λ = 1 + 64 s m_*. If the price jump needed the total height of all predecessors, per-predecessor separation would fail by a factor of about N/Λ. Checked in the released `Cost/Stack.lean` and `Cost/MarkedResult.lean`: the stack is a direct sum indexed by label, so entry bounds take a maximum over labels, and `old_abv` uses only Λ·h_j ≤ h_i for each j. The only "sum" is over the m − 1 tensor copies of U in X_m (abc outline L640–643), which costs ζh_i/4 in total. **No gap**; recorded in [nodes/B0-assembly.md](nodes/B0-assembly.md) §4.
 
 ## Disagreements
 
