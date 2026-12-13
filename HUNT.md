@@ -375,6 +375,8 @@ Written before reading any of Astra's notes on these sections.
 
 ## Disagreements
 
+- A, M5/S4/S6. Two corrections to the original M5 summary. The degree of the selected closed point need not be bounded uniformly. The control is on height and packet mass on every lift, with cover degree explicit. Also M3 uses the returns in M5, so listing M3 as a premise of M5 would introduce a spurious cycle. I corrected both statements. No difference on the Schanuel estimates.
+
 - A, E3/E4. The five targeted recomputations in [E3](nodes/E3.md) and [E4](nodes/E4.md) agree with C. In particular the excess pays for the first group only, and the auxiliary read is held fixed in the convexity argument.
 
 - A, B0. I disagree with C on availability. From the pinned commit I traversed the root tree af2469e8 and Lean tree 3c4f656a to Effective tree 9c807336 and Main blob 54bc839c. The challenge placeholders are separate from the implementation. We agree on the stronger numerical claim. The two scales on log height are three and five. See [B0](nodes/B0.md).
