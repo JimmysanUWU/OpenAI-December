@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on p-adic Schanuel §7 (measuring solution spaces at a finite place)](#round-9-adversarial-pass-on-p-adic-schanuel-7-measuring-solution-spaces-at-a-finite-place-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel §6 (algebraic approximation and Kummer translations)](#round-9-adversarial-pass-on-p-adic-schanuel-6-algebraic-approximation-and-kummer-translations-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel §5 (reduction to simultaneous realization of jets)](#round-9-adversarial-pass-on-p-adic-schanuel-5-reduction-to-simultaneous-realization-of-jets-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel §§2–4 (differential rank, descent, equality, uniform contact)](#round-9-adversarial-pass-on-p-adic-schanuel-24-differential-rank-descent-equality-uniform-contact-c-2026-12-13)
@@ -1611,6 +1612,24 @@ Target: PS TeX L2897–4055. This section builds the algebraic point, its conjug
 7. **Scale.** With k ≍ K^{1−γ/4}, α = 1 − γ/4, c = γ/8, both (1 − γ/4)² > 1 − γ and (1 − γ/4)(1 + γ/8) < 1 hold for every γ in (0,1) (checked exactly), which gives both bounds in (approx:k). Correct.
 8. **Kummer translations.** Products over T equal one because their sheet values lie in the torsion free group E(D_p). The relations r·z = 0 follow from the vanishing test since the p-adic logarithm is isometric there. The complex branch correction uses the inverse of the unimodular completion, whose entries are signed minors of subpower size. πH_{Z_L} contains det(B)Z_L^h by the adjugate, so s_k = b_k + v_L(det B) = o(log k). The marking change satisfies T_{−χv}S_χ = S_χT_{−v} and (MP)(0) = χ^{−D}P(v), checked exactly modulo 3^m. Correct.
 9. **Sampling.** The density bound [F_Y:ℚ]/p₀ ≤ k^{(n+1)ε+o(1)}/(c₀ρ) gives (kummer-density) with C' = n + 1. The densities D_i = 1_{A_i}/p_i have conditional mean one, so the D_i − 1 are orthogonal and ‖(1/M₀)ΣD_i − 1‖₂ ≤ (M₀p₀)^{−1/2} (checked exactly on random filtrations); averaging over the uniform requested sheet gives Haar measure conditioned on E₀ and the factor [E₀:ℚ]. Correct.
+
+Verdict: no gap.
+
+## Round 9: adversarial pass on p-adic Schanuel §7 (measuring solution spaces at a finite place), C, 2026-12-13
+
+Target: PS TeX L4056–5957. This section carries the archimedean cloud calculus of the adelic comparison paper (§§B, D) over to the place p and states the specialization criterion that §§8–9 feed. New test: tools/ps_cloud_check.py.
+
+1. **Bridge with specified places (`lem:cloud-bridge`).** Per match the increase is g log 2 − (θ/2) log 2 at infinity, g log 2 + g log cosh(θ log 2/g) at 2 and at most g log 2 at the other retained places; with about log₂D matches per copy and H(U)/M ≥ H(T) + g log D − μ, the product inequality gives exactly the stated right side, using log cosh x ≤ x²/2 (log₂D · g(θ log 2/g)²/2 = θ² log 2 log D/(2g), checked). The width facts used (two points give their distance, W = √(π/2)·E range = (π/2)·mean range) are right. Correct.
+2. **Determinant and direct sum rules at p.** Elimination with a pivot of maximal absolute value gives value h log Σs_i^{θ/h} and normalized log volume θD^{−1}Σ log s_i. The Laurent interpolation (integral inverse Vandermonde at units with distinct residues) gives convexity in log radius, so the bounded convex correction for a scaled row is constant. Expanding w log Σ(p_iD)^{h/w}e^{v_i/w} with w = h + λ(t − b)/2 gives Σp_iv_i − (λ/2)(t − b)Σp_i log p_i (checked numerically to 5·10⁻⁷). Correct.
+3. **Two bases.** At p the rows of [I | cg] reduce to norms max(1, |c|s_i), so the increment is (1/D)Σ(θ log s_i − s)₊ exactly (checked against the Smith form over ℤ_(p) in 150 cases); at infinity the error is at most (θ/2) log 2 (checked). Correct.
+4. **Complementary rows.** The two sector values 2h log r and 2h log c + f^opp(I^c)/c combine at width 2h to 2h log D + f^opp(I^c)/D, against the initial value h log D + f_Q(I)/D plus the auxiliary tensor's h log D + O(λ log 2m), giving f^opp(I^c) ≤ f_Q(I) + o(D); the block triangular change gives the determinant correction. Correct.
+5. **Centering.** g^{⊗j} with mean zero scaled logarithm moves the origin by O(√j) while the center offset is additive, so the offset is zero. Correct.
+6. **Templates (`prop:cloud-templates`).** At p only the upper bound comes from the cold model; the bridge bounds the mean gap for a balanced switch by O(g + λ_p² log D₀/g + λ_p), so optimizing g gives O_k(√rate). On the Vandermonde segment of cold length jγ√(c/2) the gap is O(√j), so after rescaling by j the expected squared distance over j² tends to cγ²/2 and the expected loss is o(j); the j steps and j − 1 tie windows have equal laws, so each loss is zero. The signal speed 2/R_*² · (log|X|/2) · k² = log|X|/r_* is right. Correct.
+7. **Support, readings and calculus.** The shift formula d(x + s, y)² = d(x, y)² + 2s(ℓ(x) − ℓ(y)) + s²L_X (checked). In the shear bound the ray inequality for the ray from x ⊗ (y − s) uses h_z − h_{γ(0)}, and with h_{y−s}(Y) = h_y(Y) + sL_Y it gives d² ≤ 2(u − l)e_f. In the grading, projection from below and the ray inequality from above give 0 ≤ q_s − q ≤ (m₀ − m_s)/(2s), and the projections p_s are Cauchy since d(p_s, p_t)² ≤ m_s − m_t. Correct.
+8. **Linear systems and columns.** m_Y(T) = m_U(f^{−1}T) − m_U(ker f), the isogeny size count L_A + |V| − L_B = |V|, the graded inequalities, |E| = |D| + |O| and the kernel size |D| − (|P ∨ Z| − |Z|) all follow from the stated rules. Correct.
+9. **Specialization (`prop:lengths-specialize`, `cor:lengths-output`).** The finite time bounds 0 ≤ (d² − t²L)/(2t) − h ≤ d(x, c₀)²/(2t) follow from the CAT(0) inequality and the Lipschitz bound with AM–GM (checked in Euclidean models). Distances at p no larger than at infinity give h_p ≤ h_∞, the two opposite full anchor values then agree and force the parallel set, and m = −h gives m_p ≥ m_∞. The control transfer uses d(y, Gy) ≤ 2d(x, y). In the corollary equal reading distances give m_E(0 ⊕ B) = |O₀| = |O|, so the restriction equals O and the input projection has size |D|. Correct.
+
+The archimedean ingredients are inherited from the adelic comparison paper's §§B and D, which already have two reads; this pass checked the p-adic replacements and the arithmetic around them.
 
 Verdict: no gap.
 
