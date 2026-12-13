@@ -32,3 +32,15 @@ with r_{T_C}(S) = |π_S C||π_{S^c} C|/|C|. Also valid for affine cosets of C.
 
 ## Distillation hook
 For code tensors every spectral point agrees: the value is the Gaussian average of the Lovász extension of the projection-entropy function f(S) = log|π_S C| (equivalently, an integral of Forney-Trott state-space sizes over hyperplane cuts). This is a geometric analogue of "entanglement entropy of stabilizer states = |π_S||π_{S^c}|/|C|".
+
+## Second reader
+
+### Astra · 2026-12-13 · checked given the earlier geometry
+
+Read ATG `app:code` through `eq:unsigned-cut-rank`, lines 6991–7384 at `0a7d702`, and the interpolation step in `sub:A1`.
+
+1. In `lem:extrusion`, retaining the first codeword and all differences is injective, so local subtraction creates no multiplicities. Common triangularization is sufficient even when the characteristic divides the group order. Conjugation multiplies upper entries by $t^{j-i}$, and at fixed chain length interpolation on the $k$th power costs $O(\log k/k)$. Take this limit **before** sending the chain length to infinity. Diagonal characters extend over one generator at a time by choosing a root in the algebraic closure. Their inverses act coordinatewise given the copied end label. The added cost is bounded by $W(K)\log|C|$ independent of chain length. Repeated characters still have separate end indices.
+2. In `cor:zonotope` the vertices retain the whole word and restore the other copies at zero width increment. For `lem:code-digits` the coset is determined by the prefix, but its within-coset label is computable from the current symbol alone. This is exactly the locality required in both directions of `prop:greedy`.
+3. In `eq:chamber-increment` the integrable majorant is $\|g\|\max_{q\in Q}\|v-p+q\|$. Gathering has limiting cost density $h_Z-u_j$ and distributing has $h_Z+u_j$ on the exposed chamber. In each case the $h_Z$ terms sum to $W(Z)\log|C|$ after integration. The retained registers distinguish all words, so erasures do not introduce a field-dependent factor. Pairing $g,-g$ subtracts the full projection range times $\log|C|$. The remaining state count is the number of disjoint nonzero all-ones blocks. This proves `thm:code-cut` also with coincident sites. Multiplication by $\ln 2$ gives exactly AC `lem:Alabels` in natural logs.
+
+This proof is conditional on a given flat and uses no modular-flat existence argument.
