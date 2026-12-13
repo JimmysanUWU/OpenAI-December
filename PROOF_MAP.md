@@ -96,7 +96,7 @@ Lean interface (`lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Comparison/Crit
 
 | ID | Claim | Location | Owner | Status |
 |---|---|---|---|---|
-| V1 | Effective truncated Vojta for bounded degree, via AC | Vojta paper main theorem | A | unchecked |
+| V1 | Effective truncated Vojta for bounded degree, via AC | Vojta paper main theorem | A | Appendix A (explicit tower bound) read:C, no gap (nodes/V1.md); main body unchecked, A pending |
 | B1 | Specialization to P¹ minus {0,1,∞} ⇒ explicit K_ε | abc paper | C | **checked:C**, conditional on V1 (nodes/B1.md) |
 | B2 | Numeric sanity: explicit K_ε vs the highest-quality known triples | abc paper tables | C | **checked:C** (nodes/B2.md) |
 | B0 | Lean statements faithful | `ClassicalABC.lean`, `EffectiveABC.lean` | C | **checked:C**. ClassicalABC faithful. EffectiveABC faithful in form, but its threshold constants are far sharper than the papers' tow_6 bound and its solution file is not in the release (nodes/B0.md) |
