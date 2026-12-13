@@ -432,3 +432,13 @@ Written before reading any of Astra's notes on these sections.
   - The estimate error (n − f)/P has bounded second moment.
   - The congruence {s} + (n + β − f)/P ≡ (S + β − b)/P (mod Z²) follows from Ps + b = a + f. Checked.
 - F14: EVI gives d₂(F_t, F₀) ≤ 2δ + √(2tJ(G)) and J(F_t) ≤ J(G) + δ²/(2t). With J(G) = O(1/k) and t = o(kr), both are o(√r) and o(r/t), and 1/k = o(r/t). The cusp Poincaré inequality via the kernel e^{−s/2}1_{s≥0} followed. Checked.
+
+**Depth statement for round 4 (C).** This round I rebuilt AC G.1–G.8, the A8 counting step (Forney–Trott cut count and norm multiplier), and AC §§E and F in full, before reading A's notes on them. With rounds 1–3, every section of the adelic comparison paper (A–H) has now been rebuilt by me at least once. Nothing found in round 4 is a gap.
+- The theta identities in F9 were checked numerically with my own script, and the cusp column orders were checked against the determinant order on random inputs.
+- Followed but not recomputed:
+  - the alternating part of G.3 (cylinder primitive);
+  - the tail tests of E4–E5;
+  - the U(n) product step of G.6;
+  - the carry offsets in the F4 crossing lemma.
+- Not re-derived, used as cited: Kirchheim, Lang–Schroeder, Strassen/AWZ, Bridson–Haefliger, Sturm, Valiant–Brebner, Forney–Trott, Azuma/Warnke, Mörters–Peres, Cover–Thomas, DLMF theta and eta transformations (spot-checked numerically), Mayer, Griffiths–Schmid, Simpson.
+- Comparison with A: no verdict differs. A's two corrections to my notes (a dropped −log|q| term and a constant factor log 2) are fixed and change no estimate. See Disagreements.
