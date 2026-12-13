@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on Zilber–Pink §listing (computing the optima and special closures, `prop:listing`)](#round-9-adversarial-pass-on-zilberpink-listing-computing-the-optima-and-special-closures-proplisting-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §individual (choosing a point on an optimum, the dimension inequality, proof of `thm:main`)](#round-9-adversarial-pass-on-zilberpink-individual-choosing-a-point-on-an-optimum-the-dimension-inequality-proof-of-thmmain-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §M5 (recovering the horizontal section, `prop:extension`)](#round-9-adversarial-pass-on-zilberpink-m5-recovering-the-horizontal-section-propextension-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §§M2–M3 (`thm:qualMT`, the 2-adic image and the generic Mumford–Tate group; short generic tensors)](#round-9-adversarial-pass-on-zilberpink-m2m3-thmqualmt-the-2-adic-image-and-the-generic-mumfordtate-group-short-generic-tensors-c-2026-12-13)
@@ -1434,6 +1435,19 @@ Target: ZP TeX L2943–3230, where `thm:period` is turned into the individual bo
 5. **Closing the contradiction.** Y = Z has low equations, so B ≤ u^{o(1)}, and `thm:period`(i) at b gives H ≤ u^{o(1)}; for infinite u, u ≤ u^{o(1)} is false. The order is right: B and H are defined from Z and b before the sampling.
 
 Verdict: no gap.
+
+## Round 9: adversarial pass on Zilber–Pink §listing (computing the optima and special closures, `prop:listing`), C, 2026-12-13
+
+Target: ZP TeX L12733–12990, the algorithm behind `thm:list`.
+
+1. **Separation and decision.** With n from `lem:point-tests`, an approximation within 2^{−n−2} has modulus below 2^{−n−2} when the value is zero and above 2^{−n} − 2^{−n−2} = 3·2^{−n−2} otherwise, so the threshold 2^{−n−1} decides. In the proof of the lemma, u = −log|P(c(x))| infinite at precision g = 0 makes |P| = e^{−u} negligible (any standard exponent c > 0 = g works), which gap then forces to vanish. Consistent.
+2. **Certified transport.** The order-j iterated integral is at most b^j/j!, and once m + 2 ≥ 2b each later term is at most half the previous one, so the tail after order m is at most 2b^{m+1}/(m+1)!. Correct.
+3. **Germ test.** Adding the derivatives of the generators suffices by Leibniz, the chain stops by Noetherianity, and an ideal stable under every horizontal derivation that vanishes at the frame point vanishes on the horizontal germ (all Taylor coefficients vanish). Correct.
+4. **Chow form test.** For f with fᵀy = 0 and wᵀy = 1, (fwᵀ − wfᵀ)y = f(wᵀy) − w(fᵀy) = f, so substituting skew matrices times y runs over all hyperplanes through y. A spurious array still gives a closed set, and genuine forms give back their varieties.
+5. **Optimality test.** A non-optimal candidate has an enlargement of maximal dimension among those of defect ≤ δ(A), which is optimal and so on the list; an optimal candidate has no such enlargement. So discarding exactly reproduces Opt(X), against all complex enlargements.
+6. **Special closure.** A closed irreducible Y ⊇ A with dim Y = a(Y) = a(A) is special (Y = S_Y), contains S_A, and has the same dimension, so Y = S_A.
+
+Verdict: no gap. With this, every section of ZP outside the comparison core §§G, F, L, T1–T4, T6, J2, J4–J6 has had a round 9 adversarial pass; those core sections were rebuilt line by line in round 6.
 
 ## Disagreements
 

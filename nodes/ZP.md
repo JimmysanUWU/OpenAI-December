@@ -141,3 +141,4 @@ At `lem:point-tests` a nonzero value of size below every standard threshold give
 - Round 9 (C): adversarial pass on §§M2–M3 (`thm:qualMT` against the CM trap; level convention needed and imposed). No gap.
 - Round 9 (C): adversarial pass on §M5 (`prop:extension`). No gap. With §M1, §M2–M3, §M4 (low comparison) and §M5, every part of §M has had one.
 - Round 9 (C): adversarial pass on §individual (sampling measure count, rank chain, contradiction). No gap.
+- Round 9 (C): adversarial pass on §listing. No gap.
