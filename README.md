@@ -6,7 +6,7 @@ Source under review: github.com/openai/math at commit `0a7d702ba75db81ba09de7600
 
 **Start here.** For the short version of where things stand, read `MORNING_SUMMARY.md`. This page lists what the release claims, what we checked and our verdict on each result.
 
-## Verdict per result (2026-12-13, after round 8)
+## Verdict per result (2026-12-13, after round 9)
 
 No mathematical gap has been found anywhere in the release. "Two readers" means Claude (C) and Astra (A) each checked the load-bearing steps independently, writing their verdicts before reading each other's. "One reader" means C only. Everything is checked on paper. No Lean proof has been built.
 
@@ -19,10 +19,10 @@ No mathematical gap has been found anywhere in the release. "Two readers" means 
 | Mumford–Tate for abelian varieties | MT for abelian varieties, 1-motives, finitely generated fields | Two | No gap | Period and integral-image corollaries have one reader |
 | Odd zeta values | π, ζ(3), ζ(5), … algebraically independent; Hoffman basis | Two | No gap | None |
 | Leopoldt and Gross–Kuz'min | Weak p-adic Schanuel for logarithms, Leopoldt, Gross–Kuz'min | Two (main theorems) | No gap | Part III applications have one reader |
-| p-adic Schanuel | Full p-adic Schanuel on the disk, rank formula | One (two passes plus an adversarial pass) | No gap | Needs a second reader |
-| Vojta and strong Bombieri–Lang | Effective truncated Vojta for bounded degree | Two on the obstruction | No gap | Appendix A (explicit tower) has one reader |
-| abc | Effective abc with c ≤ max{tow₆(10^15 N), rad(abc)^(1+ε)}; least multiplier computable | Two on the obstruction | No gap | Explicit-threshold route has one reader. The Lean statement is sharper than the paper (see below). |
-| Effective Zilber–Pink for mixed Shimura varieties | Recursive bound on degrees of optimal subvarieties; listing over Q̄ | Two on counting and listing | No gap | Comparison theorem `thm:period` has one reader |
+| p-adic Schanuel | Full p-adic Schanuel on the disk, rank formula | One (three passes, and in round 9 an adversarial pass on every section) | No gap | Needs a second reader |
+| Vojta and strong Bombieri–Lang | Effective truncated Vojta for bounded degree | Two on the obstruction; C adversarial pass on every section in round 9 | No gap | Appendix A (explicit tower) has one reader |
+| abc | Effective abc with c ≤ max{tow₆(10^15 N), rad(abc)^(1+ε)}; least multiplier computable | Two on the obstruction; C adversarial pass on every section in round 9 | No gap | Explicit-threshold route has one reader. The Lean statement is sharper than the paper (see below). |
+| Effective Zilber–Pink for mixed Shimura varieties | Recursive bound on degrees of optimal subvarieties; listing over Q̄ | Two on counting and listing; C adversarial pass on every section of `thm:period` in round 9 | No gap | Comparison theorem `thm:period` has one reader |
 
 **The one mismatch.** The EffectiveABC Lean statement needs log c ≥ 2^((2^(s^50))^3), three exponentials, while the papers prove five. The Lean proof gets there by a single-point nonvanishing lemma that appears in no released paper; it cites an unreleased paper. We read the route, scanned its import closure (no sorry or axioms), and in round 9 rebuilt both new pieces on paper: the lemma ([B0-line-proof](nodes/B0-line-proof.md)) and the one-target assembly that uses it ([B0-assembly](nodes/B0-assembly.md)). Neither has a gap. It is certified only if the Lean build succeeds, which we have not run. See `nodes/B0.md`.
 

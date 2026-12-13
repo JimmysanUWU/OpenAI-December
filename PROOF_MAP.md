@@ -6,12 +6,12 @@ Status legend and rules: see README.md. Owners: **C** = Claude, **A** = Astra, *
 Tags: **NEW** = novel and load-bearing (read line by line), **ADAPT** = known method in a new setting (check the adaptation), **ROUTINE** = classical (spot-check).
 Labels are `\label{...}` names in each paper's `build/main.tex`.
 
-## Status at a glance (2026-12-13, after round 8)
+## Status at a glance (2026-12-13, after round 9)
 
 No mathematical gap has been found by either reader anywhere. The one mismatch is formal: the EffectiveABC Lean statement claims a much sharper threshold than the papers prove. Round 8 traced why: the Lean proof uses a single-point nonvanishing lemma that no released paper contains (node B0, ISSUES B0-a).
 
 - **Two independent readers.** Trunk: T0 imports, T1 assembly, T1a, T1b, T1c for d = 2, T1d, T2, T2a, T3 (§H), T3B, T3C, T3D; T3E, T3F, T3G (C throughout, A on named parts). ERH: E1 to E8. Monodromy: M1 to M5 (C also rebuilt §§8–15 line by line). Schanuel: S1 to S6. Mumford–Tate main theorem (MT), odd zeta values (ZV), Leopoldt Part II (LP, A's tested parts), Zilber–Pink counting, sampling, `prop:one`, jets and listing (ZP, A's tested parts), Vojta through `thm:obs` (V1), abc §§9–12 (B3), and the B0 threshold comparison.
-- **One reader (C only).** p-adic Schanuel (PS: two full C passes plus an adversarial pass), the ZP comparison theorem `thm:period` and the Shimura presentation (every section with a round 9 C adversarial pass), the LP Part III applications, the MT period and integral-image corollaries, Vojta Appendix A (the explicit tow₆ threshold) and the rest of the explicit abc route (B1, B2), ERH Appendix A (primes in short intervals), and T1c for d > 2 (not used downstream). Lean statement checks E0 and S0.
+- **One reader (C only).** p-adic Schanuel (PS: three C passes, and an adversarial pass on every section in round 9), the ZP comparison theorem `thm:period` and the Shimura presentation (every section with a round 9 C adversarial pass), the LP Part III applications, the MT period and integral-image corollaries, Vojta Appendix A (the explicit tow₆ threshold) and the rest of the explicit abc route (B1, B2; in round 9 every section of the Vojta and abc papers also had a C adversarial pass), ERH Appendix A (primes in short intervals), and T1c for d > 2 (not used downstream). Lean statement checks E0 and S0.
 - **Open.** No open gap. Cited outside theorems are taken on trust. Lean proofs are not built, by Jimmy's decision.
 
 ## Weakest links (audit, round 8, updated round 9)
