@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on p-adic Schanuel flags at two scales (seeds:flags)](#round-9-adversarial-pass-on-p-adic-schanuel-flags-at-two-scales-seedsflags-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel appendices (base-five labels, parameters)](#round-9-adversarial-pass-on-p-adic-schanuel-appendices-base-five-labels-parameters-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel §12 (proof of the simultaneous realization theorem)](#round-9-adversarial-pass-on-p-adic-schanuel-12-proof-of-the-simultaneous-realization-theorem-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel §11 (power series on the exponential graph)](#round-9-adversarial-pass-on-p-adic-schanuel-11-power-series-on-the-exponential-graph-c-2026-12-13)
@@ -1694,6 +1695,21 @@ Target: PS TeX L12203–12990 (Appendix radix) and L12991–13705 (Appendix scal
 7. **Parameters.** With a₊ = γ/1600, α = 1 − γ/4 and c = γ/8, every exponent inequality the appendix and §§10–12 use holds on a grid of 499 values of γ in (0, 1/2) and all corners of the (a, s) box (ps_scales_check.py): 100a₊ < min(1 − α, c), (1 − γ/4)α > 1 − γ, (1 − γ/4)(1 + c) < 1, s > max(α + 10a₊, 6a₊), a − s ≤ 4a₊ − 1, the three loss exponents of Table scales:losses, 4a₊ + s ≥ 1 + a₊ and σ = a₋/4 < a. With d = ⌊R^{n/(n+1)}⌋ both d/R and R^{h−1}/C(d + h, h) are O(R^{−1/(n+1)}) (checked for n ≤ 6). The leak terms are k^{−11} and k^{−5}; the guard term e₀(log k)^{O(1)}/H_k tends to zero for subpower e₀. The bridge term reduces to A√r_*, i.e. O(A/k) after dividing by R_*. Two phase sets of measure > 1/2 intersect. Correct.
 
 Verdict: no gap. With this, every section of the p-adic Schanuel paper has a round 9 adversarial pass by C; it still has only one reader in total, so a second reader remains the main open item for it.
+
+## Round 9: adversarial pass on p-adic Schanuel flags at two scales (seeds:flags), C, 2026-12-13
+
+Target: PS TeX L7886–8240 (Proposition `seeds:flags`, its proof and the C² example), read against its source, Monodromy §9 (TeX L5134–5684: `lem:L34splitting`, `lem:L34eta`, `lem:L34action`, §§9.2a–d). This was the one PS step where the adaptation of a checked source had only my reading (HANDOFF_ASTRA item 1).
+
+1. **Order of the two splittings.** With u_b = exp(−k^b) and a < s, u_s < u_a, so contraction gives I_s = A ∨ u_sB ≤ A ∨ u_aB = I_a, and u_s⁻¹A ≥ u_a⁻¹A gives K_a ≤ K_s. Correct.
+2. **Three factors.** The map x ↦ (x ∧ I_s, x ∧ K_s) is a lattice isomorphism on [A, B] (Monodromy Lemma 9.1 at the exponent s). It sends [A, I_a] into [A, I_s] × [A, I_a ∧ K_s], and its inverse (join) sends that product back below I_a because I_s ≤ I_a. So [A, B] ≅ [A, I_s] × [A, I_a ∧ K_s] × [A, K_a], each projection a meet with a fixed element (x ∧ I_s, x ∧ I_a ∧ K_s, x ∧ K_a). Lengths add because each splitting adds lengths (|x| = |x_a| + |x_d| in the proof of Lemma 9.1). Projections of a lattice isomorphism preserve joins as well as meets, which the later frame arguments need. Correct.
+3. **Increments.** Lemma 9.2 gives a common increment η_b for each b; the middle factor's increment is η_a − η_s ≥ 0 by monotonicity of x ↦ x ∧ I_a ∧ K_s, giving η_s ≤ η_a. The lower bound η_s ≥ η_*(s₊) uses Lemma 9.2 with β₊ = s₊ = 1 − a₊ > s (since s ≤ 1 − 2a₊), and its proof uses only W₀₀, W₁₁ and F.15 for log(1/t) ≤ k^{β₊}, so it survives enlarging the grid for higher jets (Monodromy remark after Lemma 9.2). Correct.
+4. **Genericity and k^{o(1)} factors.** The excluded set is the union over the countably many grids of the discontinuities of a monotone function, so generic a < s exist in the open ranges. At a continuity point Monodromy's squeeze argument covers every sequence of exponents tending there, which is what lets a table entry exp(k^{a+o(1)}) replace exp(O(k^a)): apply Lemma 9.3 with t′ = exp(−k^{a′}), a′ → a, which has the same I and K. Correct.
+5. **Table rows.** Row F₁: Lemma 9.3 (active, t_s = exp(−k^s)) gives the frame bound exp(O(k^s)); perturbation exp(−C₀k) from the whole-assignment orbit bound. Row F₂: the active identity at a meets with K_s (meets directly; joins because x ↦ x ∧ K_s is a lattice homomorphism); the dormant stability at s (t_s^c = exp(−ck^s)) leaves p(F₂) ∧ K_s fixed, hence also its meet with I_a. Row F₃: tempered frames by (9.2a) on the whole interval; dormant stability at a. Correct.
+6. **Assembly and size.** P ∧ Q = A and P ∨ Q = B embed [A,P] × [A,Q] (Monodromy §9.2a); meets with P, Q commute with the three meets, so the six entries define one element. With L^{d_i} ≍ k^{−m_i} and r_* = log k, the label step −d_i log L/r_* → m_i, so wire i contributes 2(J − m_i), matching Monodromy's 2(R − m/2) with weight m = 2m_i. A unit vector of index j contributes η_s j, (η_a − η_s) j and (1 − η_a) j on the three factors, in each orientation, giving `seeds:size`. Correct.
+7. **Maps and residues.** In moving coordinates an entry of f from marker m to m′ ≤ m becomes O(k^{m′−m}) times a subpower number, so the shear is tempered; the test flag argument and the subpower isogeny (normalized log order of a k^{o(1)} kernel is o(1)) copy Monodromy §9.2d. Correct.
+8. **The C² example.** Frame e₁, e₁ + exp(−k^s)e₂ is adapted to the flag and to ℂe₁ with inverse norm ≍ exp(k^s), allowed only on F₁; on F₂ and F₃ the entry exp(−k^s) is within exp(−ck^s) (c = 1) and exp(−ck^a), so it may be set to zero. Induced indices 0, 1, 1 give size 2J + 2(η_a − η_s) + 2(1 − η_a) = 2J + 2 − w, against 2J + 2 without the entry; the loss w = 2η_s ≥ 2η_*(s₊) is independent of d and R, as the endgame needs. Correct.
+
+Verdict: no gap. The three-flag adaptation is a faithful two-fold use of Monodromy Lemma 9.1 with the order relations of item 1; nothing in it needs more than the cited lemmas give.
 
 ## Disagreements
 
