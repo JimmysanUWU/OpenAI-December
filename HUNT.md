@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on Vojta §12 (Witt coordinates, weight and energy, `lem:substitution`, `lem:symbols`, L6289–6544)](#round-9-adversarial-pass-on-vojta-12-witt-coordinates-weight-and-energy-lemsubstitution-lemsymbols-l62896544-c-2026-12-13)
 - [Round 9: adversarial pass on Vojta §11 (cotangent determinants, `thm:det`, `thm:proper-det` and the proof of Theorem A, L5816–6289)](#round-9-adversarial-pass-on-vojta-11-cotangent-determinants-thmdet-thmproper-det-and-the-proof-of-theorem-a-l58166289-c-2026-12-13)
 - [Round 9: adversarial pass on Vojta §10 (short logarithmic tangent vectors, `thm:T`, L5198–5816)](#round-9-adversarial-pass-on-vojta-10-short-logarithmic-tangent-vectors-thmt-l51985816-c-2026-12-13)
 - [Round 9: adversarial pass on Vojta §9 (cotangent slopes, `thm:slope`, L4921–5198), with the two cited slope theorems checked at the source](#round-9-adversarial-pass-on-vojta-9-cotangent-slopes-thmslope-l49215198-with-the-two-cited-slope-theorems-checked-at-the-source-c-2026-12-13)
@@ -1828,6 +1829,19 @@ Verdict: no gap in Vojta §10.
 
 Verdict: no gap in Vojta §11. This closes the general Theorem A chain §§8–11 for a second (adversarial) look; §§12–16 and Appendices B–C next.
 
+## Round 9: adversarial pass on Vojta §12 (Witt coordinates, weight and energy, `lem:substitution`, `lem:symbols`, L6289–6544), C, 2026-12-13
+
+Test script: `tools/vojta_transfer_check.py` (29 checks, ALL PASS; exact polynomial arithmetic over Z and mod p, Witt laws built from ghost components).
+
+1. **Pure slots (eq:pure-slots).** V^i[a]·V^j[b] = V^{i+j}[a^{p^j} b^{p^i}] and V^h = 0 for h ≥ s: rederived from V(x)·y = V(x·Fy), FV = VF = p in characteristic p and F[b] = [b^p]; checked as a polynomial identity for (p, s) = (2, 3), (3, 3), (2, 4), all i, j. Also x = Σ V^i[x_i] under Witt addition. The consequences (kernel of W_s(R) → R has s-th power zero; a Witt vector is a unit iff its base is) follow at once.
+2. **Weight and energy of the ring laws.** Slot j of a sum uses only slots ≤ j and is homogeneous of weight p^j; slot j of a product is bihomogeneous of weight p^j; every monomial of either has energy ≤ j p^j. Checked exactly for the three (p, s) above. The product computation p^j(ip^i) + p^i(jp^j) = (i+j)p^{i+j} is right, and the iteration step holds because slot j of a sum of vectors whose slot h has energy ≤ h p^h is a weight-p^j polynomial in those slots, hence of energy ≤ j p^j.
+3. **Lemma `lem:substitution`.** Degree assertion: slot j of a ring polynomial of ordinary degree d has weighted degree ≤ d p^j, so a weighted bound D becomes dD. Energy assertion: constant Witt coefficients have energy 0 in the variables, and V^i[c]V^j[x] lands in slot i+j with energy j p^{i+j} ≤ (i+j)p^{i+j}. Tested by substituting x²c + x (d = 2) into every monomial with exponents ≤ 2 in the slots: energy never grows and weighted degree at most doubles. Witt difference: slot j of A(z+Δ) − A(z) has increment weight ≥ p^j, tested for x² + cx and x³ + c at p = 2, 3, with the control that ordinary slot differences do drop below p^j (so the lemma's distinction is real). Fractions: multiplying by the Witt inverse of a unit denominator is regular at Δ = 0, fine.
+4. **Worked example.** (z+Δ)_1 = z_1 + Δ_1 − Σ_{i=1}^{p−1} (C(p,i)/p) z_0^{p−i} Δ_0^i checked for p = 2, 3, 5, 7; the index of x_1 at a lift with z_1 = 0 is 1 over z_0 ≠ 0 and p over z_0 = 0, exactly as the text says.
+5. **Invariant derivatives.** Using (z+Δ′)+Δ = z+(Δ′+Δ) and joint homogeneity of addition, extracting the coefficient of Δ^α with weight u removes weight u from every term, so the index drops by at most u and the degree by at least u. Agreement through 2r then survives a derivative of weight ≤ r through weight r. Correct.
+6. **Lemma `lem:symbols`.** The kernel of W_{j+1} → W_j is square-zero and c acts on it by c_0^{p^j} (from item 1: only i = 0 survives). Slot j of a function y(x) is Σ_a (∂y/∂x_a)^{p^j} x_{a,j} + Q_j(lower slots) with energy ≤ j p^j: checked exactly for y = x²y + x + 2y³ in two coordinates at (p, s) = (2, 3), (3, 3), (5, 2), top slots appear linearly with exactly the Frobenius-twisted partial derivatives as coefficients. Lexicographic multidegree filtration and the symbol Sym^{u_j}((F^j)^*Ω¹) with Σ j p^j u_j ≤ B follow.
+7. **Localisation and the Greenberg functor.** W_s(R)_{[f]} ≅ W_s(R_f) is standard ([f] is a unit iff f is, powers of [f] clear denominators slotwise). Theorem `thm:transfer` is only stated here; its proof is Appendices B–C (next).
+
+Verdict: no gap in Vojta §12. Lemma `lem:index` is cited from [W, Lemma 3.4] and was checked at its use sites in round 6; not re-derived here.
 ## Disagreements
 
 - C, reply on LP (A’s round 7 pass). A is right on `trace:cover`: the hypothesis gives box volume at least 2^{r_K} times the covolume bound, so it is sufficient with slack, and my node line saying the inequality holds "exactly when" the stated condition holds was wrong wording. Fixed in nodes/LP.md. No estimate or verdict changes. Every other LP and ZP item agrees.
