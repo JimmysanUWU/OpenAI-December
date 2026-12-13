@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on p-adic Schanuel §§9–10 (seeds and frames)](#round-9-adversarial-pass-on-p-adic-schanuel-910-seeds-and-frames-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel §7 (measuring solution spaces at a finite place)](#round-9-adversarial-pass-on-p-adic-schanuel-7-measuring-solution-spaces-at-a-finite-place-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel §6 (algebraic approximation and Kummer translations)](#round-9-adversarial-pass-on-p-adic-schanuel-6-algebraic-approximation-and-kummer-translations-c-2026-12-13)
 - [Round 9: adversarial pass on p-adic Schanuel §5 (reduction to simultaneous realization of jets)](#round-9-adversarial-pass-on-p-adic-schanuel-5-reduction-to-simultaneous-realization-of-jets-c-2026-12-13)
@@ -1630,6 +1631,21 @@ Target: PS TeX L4056–5957. This section carries the archimedean cloud calculus
 9. **Specialization (`prop:lengths-specialize`, `cor:lengths-output`).** The finite time bounds 0 ≤ (d² − t²L)/(2t) − h ≤ d(x, c₀)²/(2t) follow from the CAT(0) inequality and the Lipschitz bound with AM–GM (checked in Euclidean models). Distances at p no larger than at infinity give h_p ≤ h_∞, the two opposite full anchor values then agree and force the parallel set, and m = −h gives m_p ≥ m_∞. The control transfer uses d(y, Gy) ≤ 2d(x, y). In the corollary equal reading distances give m_E(0 ⊕ B) = |O₀| = |O|, so the restriction equals O and the input projection has size |D|. Correct.
 
 The archimedean ingredients are inherited from the adelic comparison paper's §§B and D, which already have two reads; this pass checked the p-adic replacements and the arithmetic around them.
+
+Verdict: no gap.
+
+## Round 9: adversarial pass on p-adic Schanuel §§9–10 (seeds and frames), C, 2026-12-13
+
+Target: PS TeX L7886–10230. §9 builds the Tate seeds, the polylogarithmic extensions and the energy transport; §10 prepares the frames, the column data and the exactness of the extension at the receiver. New test: tools/ps_frames_check.py.
+
+1. **Flags at two scales (`seeds:flags`).** The example has size 2J + 2 − w, the marker step sits at m_i and the map entries are k^{m'−m}; the stability constant C₀ is the one used later for C_deep > 2C₀. Correct.
+2. **Tate lines.** The Legendre automorphism has characteristic polynomial T² + 1, Picard–Lefschetz gives a transvection by 2, and the two give Zariski density. The characters satisfy ξ/ψ = χ and ξψ = χ⁻¹, so the top weight is χ^{−h} and the bottom χ^h. The binomial slope bound and λm_cCk = O(R_*) were rederived. Correct.
+3. **Polylog extension.** The telescoping derivative gives (m/(1 − m))dℓ = −τ⁻¹ dlog(1 − m), the monodromy increment is −(ℓ − b)^{r−1}/(r − 1)!, the covariance S_χG_{m,b}S_χ⁻¹ = G^χ_{m,χb} holds (by hand) and transitions compose as S_{χψ}⁻¹T_{v+χw}. Correct.
+4. **Energy.** Cutoffs have ∫|dlog f|² = 1/H; ordinary steps cost O(k^{−2B₀}(k³ + k⁵⁰)) and extension terms O(k^{−2B₀−2E+2q}(1 + k³ + k^{q+50})), which is small once E ≥ 2q + 1; X ≤ 2H + 2Y. Correct.
+5. **Transport.** Mode balance λD_* ≍ R_*k⁻⁹ gives the stated k⁻¹¹ and k⁻⁵ terms; the det T_ab formula, the reexpansion entries, 4I₀ = d², the chain factor s (Cauchy–Schwarz), the geodesic mean d/√m and the swap as three shears all check. Correct.
+6. **Frame coefficients (`lem:frames-coeff`).** Line by line: the d = 0 case, the R/D recursions, the loss count 3ν + 2ν + (5d − 3)ν = (5d + 2)ν and the q^e/φ(q^ν) loss. tools/ps_frames_check.py tests v_q(c_h) ≥ −(5d + 2)νh/N exactly through norms in ℚ(ζ_N) for N = 2, 4, 8, 3, 9, 5, d = 0..2, both signs: 102 series, all hold, worst ratio 4.33 against 5d + 2. A control with unstructured exponents at N = 8 reaches ratio 10.5, so the polynomial structure is what the lemma uses. Correct.
+7. **Admissible gates (`lem:frames-admissible`).** With 1 − 3a₊ ≤ s ≤ 1 − 2a₊ and a ≤ a₊ we get a − s ≤ 4a₊ − 1, so k^{C'ε+a−s}(1 + h_b + k^{6a₊} + log N)/ρ ≪ k^{α−1+10a₊+C'ε}, and this is o(1) because a₊ < (1 − α)/100 and C'ε < a₊. The later claim s ≥ 1 − 3a₊ > max(α + 10a₊, 5a₊) is consistent with the same ranges. Correct.
+8. **Preparation and exactness (`prop:frames-extension`).** Identification at the identity acts by S_χ, the Tate identification of index D + j; intermediate changes cancel. At the deep point u₀ the polylog jets are O(k^C exp(−C_deep k/2)), so the change of adapted basis is identity plus that, and C_deep > 2C₀ lets `seeds:flags` identify the states. On a half-modulus disk each monomial bound grows by at most (3/2)^l. The isometry step |d(T̂S, R) − d(S, R)| ≤ d(T̂R, R) follows from the triangle inequality twice, so only the displacement of the reading is needed; the restriction then has size |O| and contains O, and rank–nullity with |E| = |I| + |O| gives the full input. At p the arc units lie in the unit disk and p ∤ N, so binomial roots converge; the relabeling S_χT_{−πc(S)} gives constant coefficient χ^{−D}P(πc(S)), matching the Kummer grid test of the §6 pass. Correct.
 
 Verdict: no gap.
 

@@ -125,3 +125,4 @@ Next: Effective Zilber–Pink paper (node ZP).
 - 2026-12-13 Round 9 (C): adversarial pass on §5 (division and graph lemmas, kernels, packet determinant, final contradiction), with tools/ps_endgame_check.py: no gap. See HUNT.
 - 2026-12-13 Round 9 (C): adversarial pass on §6 (transcendental selection, Gauss norm lemma, vertical divisors and Ikoma, conjugate counting, Kummer grid, sampling), with tools/ps_approx_check.py: no gap. See HUNT.
 - 2026-12-13 Round 9 (C): adversarial pass on §7 (bridge, determinant and direct sum rules at p, complementary rows, templates, shears and grading, specialization), with tools/ps_cloud_check.py: no gap. See HUNT.
+- 2026-12-13 Round 9 (C): adversarial pass on §§9–10 (seeds, frames, exactness after specialization), with tools/ps_frames_check.py: no gap. See HUNT.
