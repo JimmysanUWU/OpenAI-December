@@ -12,7 +12,7 @@ No mathematical gap has been found anywhere in the release. "Two readers" means 
 
 | Result (paper) | What is claimed | Readers on the load-bearing steps | Verdict | Open items |
 |---|---|---|---|---|
-| Trunk: Euclidean tensors (Nov 24), Arithmetic tensor geometry, Adelic comparison | A product formula for tensors (AC Thm A.1) and transport for Hodge filtrations (AC Thm H.1). Every flagship result depends on these. | Two | No gap | ATG Thm 5.8 for d > 2 has one reader (not used downstream) |
+| Trunk: Euclidean tensors (Nov 24), Arithmetic tensor geometry, Adelic comparison | A product formula for tensors (AC Thm A.1) and transport for Hodge filtrations (AC Thm H.1). Every flagship result depends on these. | Two | No gap | ATG Thm 5.8 for d > 2 has one reader (not used downstream). The parts of AC §§E–G that Astra's checks do not name have one reader, with a round 9 adversarial pass and nine test scripts |
 | Monodromy and algebraic relations among periods | Fixed line test, period orbit bound, orbit span descent | Two, plus five adversarial rounds by C | No gap | None |
 | Extended Riemann hypothesis for Dedekind zeta functions | ERH for every number field, hence GRH for Dirichlet L-functions and RH | Two | No gap | Appendix A (primes in short intervals) has one reader |
 | Schanuel's conjecture | trdeg Q(z, e^z) ≥ rank of z, over C | Two | No gap | None |

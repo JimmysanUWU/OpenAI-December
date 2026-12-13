@@ -2,7 +2,7 @@
 
 All scripts are self-written, use only the Python standard library and numpy, and read nothing from the release except where noted (the two Lean scanners and `citeall.py` read the release's source text as data). Run each with `python3 -I tools/<name>.py`.
 
-**Full run, 2026-12-13 ~15:10 UTC (Claude):** every script below passes, except the two marked "long" (not rerun; their earlier results are in [nodes/B0-line-proof.md](../nodes/B0-line-proof.md) §11) and the two Lean scanners (which take a source root and module names as arguments; their results are in HUNT round 9 and [lean/AUDIT.md](../lean/AUDIT.md)). Lines that say False below are deliberate controls, which must fail.
+**Full run, 2026-12-13 ~16:25 UTC (Claude), all 58 scripts:** every script below passes (53 run, every exit code 0, no FAIL line), except the two marked "long" (not rerun; their earlier results are in [nodes/B0-line-proof.md](../nodes/B0-line-proof.md) §11) the two Lean scanners (which take a source root and module names as arguments; their results are in HUNT round 9 and [lean/AUDIT.md](../lean/AUDIT.md)), and `citeall.py` (reads the release PDFs; its earlier result stands). Lines that say False below are deliberate controls, which must fail.
 
 ## abc, Vojta and the EffectiveABC Lean route
 

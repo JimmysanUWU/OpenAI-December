@@ -2002,7 +2002,7 @@ Verdict: no gap. The fee is fixed because tensor powers keep the set of points, 
 
    All hold with the paper's signs.
 
-Not covered in this pass: AC §§F7–F8 and F10–F14 beyond what A checked (A covered F.15 and its uniformity for M1), and §G.9–G.10b. Those parts keep my round 4 rebuild as their only check.
+Not covered in this pass: AC §§F7–F8 and F10–F14 beyond what A checked (A covered F.15 and its uniformity for M1), and §G.9–G.10b. Those parts kept my round 4 rebuild as their only check until the next entry, which covers them.
 
 Verdict: no gap. One wording point is noted in item 8 (which column index the phase refers to). It changes nothing.
 ## Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781), C, 2026-12-13
