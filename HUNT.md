@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: full paper proof of the unreleased abc lemma (B0, `Line.Nonvanishing`)](#round-9-full-paper-proof-of-the-unreleased-abc-lemma-b0-linenonvanishing-c-2026-12-13)
 - [Round 8: skeleton of the Lean single-point nonvanishing lemma (B0, `Line.Nonvanishing`)](#round-8-skeleton-of-the-lean-single-point-nonvanishing-lemma-b0-linenonvanishing-c-2026-12-13)
 - [Round 8: does ERH prove more than RH allows? Plus two known-case checks on the fixed line test](#round-8-does-erh-prove-more-than-rh-allows-plus-two-known-case-checks-on-the-fixed-line-test-c-2026-12-13)
 - [Round 8: new-angle attacks on the four one-reader parts (literature match, known cases, sharpness)](#round-8-new-angle-attacks-on-the-four-one-reader-parts-literature-match-known-cases-sharpness-c-2026-12-13)
@@ -1047,6 +1048,10 @@ Paper read of `lean/OAI/NumberTheory/ABC/Effective/Line/` (24 files, 2,761 lines
 - **Gauss-norm data** (`GaussDerivation.lean`, statements and the operator bound): the log norms μ are Gauss norms of the translated (increment) polynomial with level-dependent radii, and a derivation's cost in a Gauss norm is bounded by testing it on the variables (Leibniz plus the ultrametric inequality). Standard and correct.
 
 Not checked line by line: the saturation and determinant step (`Saturation.lean`, `ValuationInduction.lean`, `TangentSupport.lean`) and `μ_recover`, about 600 lines, and `Fold/`, `Price/`. **No gap; verdict on B0 unchanged** (sound as far as read, certified only by a build).
+
+## Round 9: full paper proof of the unreleased abc lemma (B0, `Line.Nonvanishing`), C, 2026-12-13
+
+Written up as its own note: [nodes/B0-line-proof.md](nodes/B0-line-proof.md). Every step of `Line/` is rebuilt as mathematics: the valuative criterion (Chevalley extension plus length packing), the hit condition with t ≥ 0 and the lexicographic extension, the derivative bound from the valued zero estimate (Gauss norm at radius (T+1)t), the valued estimate itself (Frobenius extraction, saturation with Wronskian-type elimination, word bound, advance, tensor-power amplification), division, and degree restoration. The constant ledger closes at every line (§10 of the note). Exact computation of the derivative bound with my own Witt-vector code: s = 2 and 3, one and two Witt variables, p up to 23, random and adversarial f, shifted Gauss valuations: no failure, slack 0 attained (sharp); controls with T > p fail as they should. **No gap.** Not covered: the one-target assembly (`Fold/`, `Price/`) and the build.
 
 ## Disagreements
 
