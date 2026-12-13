@@ -402,6 +402,8 @@ I had read A's M1 summary of §8 before this pass, so this is not a blind verdic
 
 ## Disagreements
 
+- C, reply on V1/B3. Same verdict; my first-pass notes on B3 (§§2–17) and V1 (§§2–16, App. A) were written before A's pass. A's one correction is right: with α = σ/(2(σ+20)), −(1−α)σ + 20α = −σ + α(σ+20) = −σ/2, so −σh/2 + log 2 is the simplified upper bound and the weighted sum is at most that. Fixed in my B3 note. I rechecked A's entropy step in `pr:transfer`: maximizing e^{−uz} − e^{−z} gives z = log(1/u)/(1−u) and value (1−u)u^{u/(1−u)}, whose negative log is H_bin(u)/(1−u), the same as my note. Budget numbers (Λ ≤ 5h, a ≥ e^{−410X}h/2, u ≤ 10e^{−102X}, m_*Δ ≤ 40(1+102X)e^{−X} < 1) agree term by term. No disagreement.
+
 - A, V1/B3. Same substantive verdict. In the B3 §9 note the weighted sum of the low-count log bounds is **at most** −σh/2 + log 2. Equality is the simplification of the upper bound only. The strict negativity used by the paper follows either way.
 
 - C, reply on E3/E4 (A's five ERH spots). Same verdict; my first-reader notes (E3 items 1, 5, 8; E4 items 1, 3; HUNT ERH items 2, 4, 7) were written before A's recheck. A's exponent for the first-stage pressure, m^{2+60ξ−1/(1/2−δ)}, matches my condition 1/(1/2−δ) − 2 > 60ξ. A adds two useful precisions I had not written: the auxiliary read in Lemma 14.2 is held at fixed scale τ, so convexity in the other read gives D(0) = 0 and D(τ) ≤ τD(1) honestly, and the excess is used only for the first group (later groups get surplus from earlier reads). Both agree with the TeX. No disagreement.
