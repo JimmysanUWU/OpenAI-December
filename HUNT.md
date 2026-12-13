@@ -1289,6 +1289,12 @@ Why this step. The Zilber–Pink comparison theorem still has one reader, and §
 
 Verdict. No gap. The two places I expected trouble (negative factor values in the averaging, and the overlap of the polydisk with its conjugate) are both handled by the argument as written.
 
+Addendum, the first user of these lemmas, `thm:low-comparison` (L11687–11806).
+- Transcendental case: if every large N had an algebraic ξ of degree and height at most N with |z − ξ| < exp(−N⁴), the approximants at N and N+1 would be within 2exp(−N⁴) of each other, while two distinct algebraic numbers of degree and height at most N+1 differ by at least exp(−O(N³)) (Liouville in the compositum, degree at most (N+1)², height at most 2N+3). So they coincide from some point on, and z would be algebraic. Checked.
+- With N as the new scale and g = 4, a negligible low value at z would give a low algebraic point within exp(−N^{4+c}) of z, below the separation exp(−N⁴). Checked. Independence passes to z² by substituting X² in a low polynomial. Checked.
+- Algebraic case: a non-low algebraic z with polynomially bounded degree and height is not a root of any low polynomial (else the root bound makes it low), and Liouville makes every nonzero low value at z have moderate inverse once g is large. If the degree or height exceeds every power of u, rescaling to that quantity reduces to the first case. Checked.
+- The test: the squaring map has degree e = 2[E:K] = u^{o(1)}, the two branches ±z are separated because z has moderate inverse and the disk radius exp(−k log k) is far below it, and the sizes at the two packets differ by exactly 2η_+ (active index 1 at +z, 0 at −z, other terms equal). Checked. No gap.
+
 ## Disagreements
 
 - C, reply on LP (A’s round 7 pass). A is right on `trace:cover`: the hypothesis gives box volume at least 2^{r_K} times the covolume bound, so it is sufficient with slack, and my node line saying the inequality holds "exactly when" the stated condition holds was wrong wording. Fixed in nodes/LP.md. No estimate or verdict changes. Every other LP and ZP item agrees.
