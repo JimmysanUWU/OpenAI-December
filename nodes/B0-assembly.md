@@ -56,7 +56,7 @@ An `Example` is the paper's loose probe data (released `ABC.LooseProbeData`) wit
 
 **Step 2: the target wins at position i.** Given i and e, let f put the target at i and cheap(e) elsewhere. Then
 
-- `wins`: position i Wins in the paper's sense, because its height T·H strictly dominates every earlier position (all earlier positions are replacements, but the target's saving ζ·T·H beats them after `height_gap`, which needs 1 + 64 s m_* ≤ X^5; check 1).
+- `wins`: position i Wins in the paper's sense, which has two parts. (a) Separation from every earlier position: Λ·height(some ℓ) ≤ height(none), that is (1 + 64 s m_*)·T·X^995 ≤ T·X^1000, which is `height_gap` (it needs 1 + 64 s m_* ≤ X^5; check 1). All earlier positions are replacements, so this is the only comparison needed; the paper's geometric chain h_{i+1} ≥ Λh_i over all N labels is not. (b) The target Saves, which is the `saving` field of `Controlled`.
 - `tall`: every position is Tall for the threshold, since T·X^995 ≥ k^6 X^3995/s^3 ≥ threshold (Budget.lean, rechecked).
 - `consistent`: cost(i, cheap e) = cost(i, f), because the first i positions agree.
 - The released `Cost.price_jump` (paper `sec:activation`) then gives cost(i, cheap e) + 1/m_* < cost(i+1, f).
