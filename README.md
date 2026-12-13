@@ -16,6 +16,7 @@ Source under review: github.com/openai/math at commit `0a7d702ba75db81ba09de7600
 | `lean/AUDIT.md` | Lean side: statement fidelity and the static scan of the proof closures (not built, no Comparator run) | Claude |
 | `DISTILL.md` | Broader structures, one section per idea, each pointing to the nodes it summarizes | Both |
 | `HANDOFF_ASTRA.md` | Paste-ready note for Astra | Claude |
+| `HUNT.md` | Adversarial tests of the riskiest steps (scale matching, use of hypotheses, known cases, proving too much) | Both |
 | `ISSUES.md` | Every suspected gap, one entry each, with node ID, severity and status | Both |
 
 ## Status legend (used in PROOF_MAP and node files)
