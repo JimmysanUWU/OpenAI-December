@@ -29,6 +29,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `invderiv_random.py` | the same bound, random, s = 2 | 0 failures in 40 |
 | `invderiv_test.py` | shape test of the same bound | control (T > p) fails as it should |
 | `b0_assembly_constants.py` | fifteen scale inequalities of the one-target assembly | ALL PASS |
+| `b0_fold_check.py` | B0 folding repair in exact integers: ℓ-divisible simple letters give ℓ^{step}-divisible entries (so the congruence must be mod ℓ^s), commutator words for each root, Hermite node-change matrix (congruence, block vanishing, unit determinant mod ℓ ≥ m with no factorials), the block-lifted inverse | ALL PASS |
 
 ## Trunk, ERH, Schanuel
 
