@@ -139,3 +139,4 @@ At `lem:point-tests` a nonzero value of size below every standard threshold give
 - Round 9 (C): adversarial pass on §geometry (special closures, `lem:closed`, `lem:gain`). No gap. Every section of the Shimura presentation has now had one.
 - Round 9 (C): adversarial pass on §J3 with exact arithmetic (`tools/zp_jet_check.py`). No gap.
 - Round 9 (C): adversarial pass on §§M2–M3 (`thm:qualMT` against the CM trap; level convention needed and imposed). No gap.
+- Round 9 (C): adversarial pass on §M5 (`prop:extension`). No gap. With §M1, §M2–M3, §M4 (low comparison) and §M5, every part of §M has had one.

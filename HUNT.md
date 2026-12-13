@@ -8,6 +8,7 @@ Line-by-line reads (the nodes) can miss a proof that is locally correct but glob
 
 Rounds in order of the log below, newest first. Each line links to its section.
 
+- [Round 9: adversarial pass on Zilber–Pink §M5 (recovering the horizontal section, `prop:extension`)](#round-9-adversarial-pass-on-zilberpink-m5-recovering-the-horizontal-section-propextension-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §§M2–M3 (`thm:qualMT`, the 2-adic image and the generic Mumford–Tate group; short generic tensors)](#round-9-adversarial-pass-on-zilberpink-m2m3-thmqualmt-the-2-adic-image-and-the-generic-mumfordtate-group-short-generic-tensors-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §J3 (mean jet order, the change of lattice and the final contradiction)](#round-9-adversarial-pass-on-zilberpink-j3-mean-jet-order-the-change-of-lattice-and-the-final-contradiction-c-2026-12-13)
 - [Round 9: adversarial pass on Zilber–Pink §geometry (special closures in a product: central quotient, smallest subdatum, closedness, the gain lemma)](#round-9-adversarial-pass-on-zilberpink-geometry-special-closures-in-a-product-central-quotient-smallest-subdatum-closedness-the-gain-lemma-c-2026-12-13)
@@ -1409,6 +1410,17 @@ Target: ZP TeX L11461–11683. One reader (C, round 6). Different angle: test th
 5. **Short tensors (`prop:small-tensors`).** Hodge vectors are the solutions of gv − v = 0 modulo the equation spaces, so minors bound them. Transport preserves the positive form pulled back from Gr^W_0, and a Gram determinant in a short rational basis is at least the reciprocal of its denominator, which turns the preserved length into a polynomial bound on coordinates.
 
 Verdict: no gap. The level-4 convention is necessary for the theorem as stated, and the paper imposes it.
+
+## Round 9: adversarial pass on Zilber–Pink §M5 (recovering the horizontal section, `prop:extension`), C, 2026-12-13
+
+Target: ZP TeX L11821–11905, which closes `thm:period`(i).
+
+1. **No poles on the resolution.** Along a boundary divisor of the resolution the pulled-back residue is a sum of commuting nilpotents with multiplicities, so nilpotent. A pole of order j > 0 with leading coefficient a gives −ja + Res(a) = 0 from the horizontal equation, so a is an eigenvector of eigenvalue j ≠ 0, impossible. Over exceptional divisors lying above interior points of S the bundle is the flat bundle itself and the local monodromy is trivial (S is smooth at neat level), so nothing new happens there.
+2. **Degree independent of the resolution.** The map uses sections of π*𝒪(m) with no common zero (the monomials), is generically one to one (a graph over X°), so deg Z = (π*𝒪(m))^{dim X} = m^{dim X} deg X̄. No complexity bound on π is used, as the paper says.
+3. **Jet order.** If a degree-Δ form is nonzero on Z, cut Z by general hyperplanes through the point down to a curve of degree ≤ Δ on which the form is still nonzero; Bézout on that curve bounds the vanishing order at the point by Δ·Δ. So testing through order Δ² decides vanishing on Z (Z is irreducible as an image of an irreducible variety).
+4. **Inputs.** The initial value comes from `thm:low-comparison` (checked in the §B entry addendum) and the polynomial size of the transported vector from `prop:small-tensors` (entry above).
+
+Verdict: no gap.
 
 ## Disagreements
 
