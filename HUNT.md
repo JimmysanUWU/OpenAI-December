@@ -52,6 +52,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 50: iterating the compression step, ATG §14, C, 2026-12-14](#round-50-iterating-the-compression-step-atg-14-c-2026-12-14)
 - [Round 51: the routing potential and the routing lemma's volumes, ATG §13, C, 2026-12-14](#round-51-the-routing-potential-and-the-routing-lemmas-volumes-atg-13-c-2026-12-14)
 - [Round 52: AC Theorem A.1(4), uniform increase with extra legs (Astra's third risk), C, 2026-12-14](#round-52-ac-theorem-a14-uniform-increase-with-extra-legs-astras-third-risk-c-2026-12-14)
+- [Round 53: where the upper certificate meets the two-error lower bound, ATG §15, C, 2026-12-14](#round-53-where-the-upper-certificate-meets-the-two-error-lower-bound-atg-15-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2773,6 +2774,21 @@ No gap. With rounds 39–42 (§10 and §13's verification), 43 (imported sorts),
 5. The archimedean sum rule: adding m summands with weights √p_i is a contraction (unweighted it costs √m), and the optimal weights turn soft_{w′} into soft_{w′+sλ/2} exactly, as at L1866–1872. The continuity bound holds.
 
 No gap. The loss is the operator norm that matches each place's coefficient norm, it is stable under extra legs and powers, and one sampled functional serves every operation. This answers Astra's third risk.
+
+## Round 53: where the upper certificate meets the two-error lower bound, ATG §15, C, 2026-12-14
+
+**Why this target.** Astra wrote that its first two risks meet at the final contradiction: the upper certificate and the two-error lower bound must concern exactly the same object, coefficient field, precision and spectral quantifier. This round lines the two sides up (ATG L5195–5215, L5335–5345, L5514–5531 against Corollary `modular:cor:coordinate-barrier`, L2505–2525, and Thm `modular:thm:modular-hyper`, L2030–2064).
+
+**Side by side.**
+- *Object.* The contradiction compares I with C, where I is the identity on the E binary rails of the unit frame, each joining −e_j to e_j. The corollary's W is exactly a product of E binary wires joining −e_j to e_j. For each fixed d, w the rail assignment only permutes indices at each terminal, an invertible local map, so the accelerator's bound applies unchanged.
+- *Field.* The certificate (eq:diagonal-cheap) bounds 𝒫_k(C) as the supremum over ordinary **real** k-flat functionals at the frame terminals. The corollary is Thm modular-hyper with F = ℝ allowed, and 𝒫_k there is the same supremum over ordinary systems on the whole flat (L1446). C is dyadic, so both sides read it as a real tensor.
+- *Precision.* The accelerator gives errors 2^{1000E}ℤ and 2^{−1000E}. Scaling by 2^{j_d} with |j_d| ≤ 100E and summing fewer than 2^{m+1+λ} terms gives 2^{100E} and 2^{−100E} (eq:diagonal-cheap). Adding eq:diagonal-small gives I − C ∈ 2^{20E}ℤ + [−2^{−18E}, 2^{−18E}], well inside the corollary's 2^{4E} and 2^{−4E}.
+- *Quantifier.* The certificate holds at every ordinary real functional; the corollary's lower bound is for the supremum over the same class. An upper bound for all against a lower bound for the supremum is the right way round.
+- *Denominator.* C has denominator exponent B ≤ Eh^{O(1)}, so log₂(B+1) = o(E) and the corollary's loss is O(log h), far below the certificate's gap d_*E/2.
+
+**Script** `tools/final_interface_check.py`: the exponent chain; the rail tensor built explicitly for E = 1 to 8 (‖W‖_F = 2^{E/2}, the worst Frobenius error, χ = 0 attained only at the origin); θ = (1 + o(1))/(1 + B/(4E)) for every B; and the final inequality at E = 2^h.
+
+No gap. The two sides concern the same tensor, field, precision and class of functionals, with the quantifiers in the right order.
 
 ## Disagreements
 

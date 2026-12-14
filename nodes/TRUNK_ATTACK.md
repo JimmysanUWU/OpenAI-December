@@ -142,6 +142,8 @@ Round 50 (`tools/descent_rails_check.py`) takes the question Astra left open aft
 
 Round 52 (`tools/ac_inheritance_check.py`) takes Astra's third risk, AC Thm A.1(4). The loss under an operation with arbitrary extra legs is exactly the operator norm matching each place's coefficient norm (Euclidean with ℓ₂ operator norm at infinity, max norm at finite places). It is multiplicative on powers, and every sampled functional obeys it for all operations at once because the inheritance inequalities are part of admissibility.
 
+Round 53 (`tools/final_interface_check.py`) lines up the two sides of the final contradiction, where Astra's first two risks meet. The upper certificate and the coordinate barrier concern the same rail tensor, the same field (real), the same class of ordinary functionals with the quantifiers the right way round, and precisions 2^{20E} and 2^{−18E} against a hypothesis of 2^{4E} and 2^{−4E}.
+
 No gap.
 
 ### 2. The product inequality Σ_v n_v(E P_v − H) ≥ 0 (AC Lemma A.6 and §A8)
