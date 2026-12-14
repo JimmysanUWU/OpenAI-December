@@ -159,6 +159,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 157: polarization of Witt polynomials, abc section 5, third pass, C, 2026-12-14](#round-157-polarization-of-witt-polynomials-abc-section-5-third-pass-c-2026-12-14)
 - [Round 158: is any symbol defined in two senses, all twelve papers, C, 2026-12-14](#round-158-is-any-symbol-defined-in-two-senses-all-twelve-papers-c-2026-12-14)
 - [Round 159: closure of the space V in my B0 division step, C, 2026-12-14](#round-159-closure-of-the-space-v-in-my-b0-division-step-c-2026-12-14)
+- [Round 160: log bases and height normalizations where the papers cite each other, C, 2026-12-14](#round-160-log-bases-and-height-normalizations-where-the-papers-cite-each-other-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -5046,6 +5047,18 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 3. Control: when the target's ratio is a marked ratio (β = 0), pull_c L has positive order, and Y₀·g has smaller order than L·g in all 90 cases. Closure fails, so admissibility is exactly what carries it.
 
 **Verdict.** No gap. Every step of my B0 note now has a machine check except Lemma V, which is classical.
+
+## Round 160: log bases and height normalizations where the papers cite each other, C, 2026-12-14
+**Why this target.** A normalization mismatch at a paper boundary is one of the failure types in the 01:15 mandate. Two papers work in base-two logarithms: Arithmetic tensor geometry ("binary logarithms unless otherwise specified", L185) and the November 24 Euclidean geometry paper. Most of the others use natural logarithms. Round 54 checked the one crossing into the comparison paper's planar bound. This round checks every crossing.
+
+**Method (`tools/log_base_audit.py`).** For each paper the script finds the bibliography keys of the two base-two papers, prints every sentence that fixes a log base or a height normalization, and lists every citation of the two papers, marking whether a base conversion is mentioned within six lines. It found 136 citations outside ATG itself. I read every one that cites a numbered result (theorem, proposition, lemma, equation or section) and the sentence it supports.
+
+**Result.**
+1. *Conventions.* AC: base e unless indicated (L335), and it converts log ranks explicitly (L3474). ERH: natural logarithms (L1484, L2262, L7984). PS: natural, converting from base two at L4171 and L12266. abc: converts at L3477. Leopoldt: base two where it uses the tensor results (L271, L1515, L2122), natural elsewhere (L6883), each stated. Every paper that uses heights uses absolute logarithmic heights and says so (AC L13805, ZP L1211, Monodromy L827 and L1356, MT L930, PS L2922, abc L6364).
+2. *Explicit conversions* (abc L3477, ERH L3102, PS L4171 and L12266, AC L3474): each multiplies values in bits by log 2. This is right because every cited statement is homogeneous of degree one in log units: the width formula H = W·log q (Nov24 Thm 5.3), the increase bound (W(T) − W(S))·log d (ATG (A.3)), the triangle value (3/2)·log q, and the Gaussian cut formula with log cut ranks (ATG Thm A.1). None carries an additive constant in bits into the other paper.
+3. *Citations with no conversion nearby.* In ERH, abc and PS these cite either qualitative facts (Zariski closure, extension of spectral points, geodesic coupling in Nov24 Lemma 3.2 and Prop 3.3, submodularity, strict comparison, exterior-power shears, column counts) or the same homogeneous formulas, restated in the citing paper's own base (for example ERH L901: "H equals log q times half the perimeter"). Leopoldt cites ATG Thm 1.1 and §16 in base two, the base it states for that part. ZP cites ATG only for sections 8 and 16 as background (L8731), with no quantity carried over.
+
+**Verdict.** No normalization mismatch at any paper boundary. The base change from bits is always a common factor on homogeneous statements, and heights are absolute logarithmic heights throughout.
 
 ## Disagreements
 
