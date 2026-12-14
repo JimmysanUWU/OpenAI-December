@@ -64,6 +64,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 62: separate precision bounds for wire substitutions, C, 2026-12-14](#round-62-separate-precision-bounds-for-wire-substitutions-c-2026-12-14)
 - [Round 63: the symbols Delta and delta in ATG, two definitions of one set function, C, 2026-12-14](#round-63-the-symbols-delta-and-delta-in-atg-two-definitions-of-one-set-function-c-2026-12-14)
 - [Round 64: AC restriction bounds from Smith normal form, C, 2026-12-14](#round-64-ac-restriction-bounds-from-smith-normal-form-c-2026-12-14)
+- [Round 65: AC transport energy on finite bands, C, 2026-12-14](#round-65-ac-transport-energy-on-finite-bands-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2954,6 +2955,23 @@ No gap. The Δ wording is logged as a presentation point in [ISSUES.md](ISSUES.m
 2. diag(2^p, 2^{-p}) uses both shifts −p and p, so the margin cannot be shortened at either end.
 3. Unimodular matrices commute with ρ_I on kernel elements (500 cases). Control: 2I is integral but kills the top digit of a band, which is why the factors must be unimodular.
 4. Pullbacks of a common band under shifts with |s| ≤ p lie in I⁺.
+
+No gap.
+
+## Round 65: AC transport energy on finite bands, C, 2026-12-14
+
+**Why this target.** AC thm:padenergy (L10000–10123) is the end of the single-reader §E and the form in which §§F–H use the pad: transport energy is a limit over finite bands, and one primitive serves every real frame. It has three limits (bands, cusp truncations, an invariant mean over dilations), so I checked their order and the finite facts underneath.
+
+**The proof, by hand.**
+1. *Limits.* For a fixed band I, J(ρ_I f) ≤ liminf J(f_n) because digit grading is nonexpansive and the restricted fields converge by contraction, then lower semicontinuity in a fixed target (§C9). Taking f_n = ρ_n f gives J(ρ_n f) → sup_I J(ρ_I f). The band limit is taken at fixed k, before the macroscopic limit, as the full band convention of §E8 requires.
+2. *Cusps.* The field is cut off toward a fixed point of the finite monodromy group (a barycenter in the capped set). Local Lipschitz bounds grow polynomially in the distance along the cusp while the area beyond height t decays like e^{−t}, so the tails of 0 ≤ J ≤ 2𝓔 are summable and uniform as the cutoff recedes.
+3. *Grading.* In the integral frame a preserved coordinate flag makes each monodromy matrix block triangular; the diagonal blocks are integral with determinants multiplying to ±1, so each is ±1 and each block acts bijectively on every band.
+4. *Invariant mean.* Averaging over products of finitely many scalars with exponents uniform in {0, …, N−1} moves by at most 2‖f‖/N under multiplication by one of them, by telescoping in that exponent; the weak-star cluster point over finite sets and N → ∞ is an invariant mean. Dilation invariance of total energy is checked first (constant partner, determinant balance), so averaging does not change the total.
+
+**Checks (`tools/padenergy_check.py`, ALL PASS).**
+1. The Følner bound 2‖f‖/N holds exactly on 200 random bounded functions, including multiplicatively dependent scalars; a step function attains it.
+2. On 300 random integral unimodular block triangular matrices, both diagonal blocks have determinant ±1 and act bijectively on bands of width 1 to 4. Control: a rational block triangular matrix of determinant 1 with blocks 2 and 1/2 is not integral, and the block 2 is not injective on a band, which is why the paper needs the integral frame.
+3. The common action on two copies preserves the diagonal and acts by g on the difference.
 
 No gap.
 
