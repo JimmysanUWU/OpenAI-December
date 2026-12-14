@@ -123,6 +123,15 @@ So the denominator exponent B must stay well below 2^{cE}: at B of order E·2^E 
 
 Map of trunk imports: AC adapts ATG §8.2 and the proof of Cor 8.4 rather than citing them as black boxes, and cites Thms 8.1 and 16.4 only as related work. LP gives its own proofs where it cites ATG §§16–17. So ATG Part IV is not load-bearing as a black box anywhere. No gap.
 
+**Rounds 39–40: the plane's compression step** (ATG `lem:compressor` and `lem:speed`, L2935–3990). This is the half of the plane argument that turns the two-error bound into a speedup, and it was the last part of ATG §§6–15 without a dedicated pass. Round 39 checked that its verifier accepts exactly the right traces, each once (`tools/trace_verification_check.py`). Round 40 checked its energy argument (`tools/compression_energy_check.py`):
+- the six-point substitution keeps at most half the energy;
+- degree restoration costs a factor independent of the degree reached;
+- the shear makes each group's load square at most 2t a_v, so corrections cannot pile up on long wires;
+- the order of constant choices that halves the load has no circularity;
+- every overhead is o(X_*).
+
+No gap.
+
 ### 2. The product inequality Σ_v n_v(E P_v − H) ≥ 0 (AC Lemma A.6 and §A8)
 
 **The claim.** H, which comes from the order over ℚ, is paid for at every place by the local functionals.

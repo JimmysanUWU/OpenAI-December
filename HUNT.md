@@ -39,6 +39,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 37: AC shared-label gain (parity lattice box) and the map of ATG Part IV imports, C, 2026-12-14](#round-37-ac-shared-label-gain-parity-lattice-box-and-the-map-of-atg-part-iv-imports-c-2026-12-14)
 - [Round 38: one H for all number fields, compactness conditions checked one by one (ERH r:input), C, 2026-12-14](#round-38-one-h-for-all-number-fields-compactness-conditions-checked-one-by-one-erh-rinput-c-2026-12-14)
 - [Round 39: verification layer of the compression step (tagged permutations, bitonic sorting, memory check), C, 2026-12-14](#round-39-verification-layer-of-the-compression-step-tagged-permutations-bitonic-sorting-memory-check-c-2026-12-14)
+- [Round 40: energy halving, repacking and error budget of the compression step, C, 2026-12-14](#round-40-energy-halving-repacking-and-error-budget-of-the-compression-step-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2549,6 +2550,33 @@ No gap. No script this round: the content is closedness and quantifier order.
    - On all 6774 single-value corruptions it agrees with replaying the trace in time order.
 
 No gap.
+
+## Round 40: energy halving, repacking and error budget of the compression step, C, 2026-12-14
+
+**Why this target.** ATG `lem:compressor` (L2935–3600) is where the plane's contradiction gets its speed. Each of N ≤ a log h rounds must halve the total load X, so that the surviving paths number 2^{X_*+o(X_*)} with X_* = 2^{−N}X_0. The paper itself warns that a few corrections on long wires could cancel the whole decrease. Round 12 rebuilt the bookkeeping sizes; this round checks the energy argument and the repacking that keeps the corrections spread out.
+
+**Findings** (script `tools/compression_energy_check.py`).
+1. *Six-point substitution* (L3157–3215).
+   - The group masses (16/31)(1/2, 1/4, 5/6, 1) sum to 4/3.
+   - In both placements the locally summed edges are exactly one group, so the retained energies of the two placements add up to the full supply energy, and the better one keeps at most half. With the motif constant 31/16 < J' < 2 this gives the factor ρ = J'/(2(1−δ_0)) < 1.
+   - Every retained edge joins two distinct bases. The retained mass at each role is at most 4/3 (112/93, 12/31, 100/93). Since every new position plays each role equally often, every orientation gives in-mass = out-mass = 4/3, so the slot count d(3K/4)(4p/3p') = d' is exact.
+2. *Bundling* (L3176–3182). Concatenation never raises energy, an even integer split into s fields has sum of squares at most b²/s + s/4, and the bundle's demand energy is at most the old energy plus 3s/(4p). Summed over bundles this is O(n²d²), structural at the fixed degree, so "Y² + O(n²)" holds.
+3. *Degree restoration* (L3285–3305). Concatenating D_0 fields at mass D_0p/d_0 costs at most d_0Y², and the port graph's Poincaré inequality with constant γ_H gives the motif inequality with J = 2γ_H d_0/d_H, so the coefficient d_0 + 2J'_f is right. The block's product of coefficients can be made at most 1/4 because ρ does not depend on the degree reached. (The cube-exclusion input to γ_H was rebuilt in round 25.)
+4. *Grouping factors* (L3378–3398). On random base graphs: 1 ≤ t_v ≤ R, t_vμ_v ≤ Rx, neighbouring t_v differ by at most 8d_0, and the group count lies between n/R and 6n/R. The upper bound uses μ_v ≤ M_1 ≤ Dx ≤ Rx, which is why R ≥ D² is assumed.
+5. *Shear and affine choice* (L3400–3455), by full enumeration over GF(8) × F_2²:
+   - two distinct new high indices have the two-point law of sampling without replacement;
+   - the expected slice-mean variance is at most a_vR/H_hi;
+   - for any shear list with largest bias ε, E(S_G − tμ)² ≤ (t + t(t−1)ε)a_v exactly as derived, hence ≤ 2ta_v once ε ≤ 1/R.
+
+   Control: with no shear and a load concentrated in one low coordinate, the group square is 4800 against the bound's 3200, and the full shear list brings it to 1200. So the shear is what stops correlated loads from piling up in one group.
+6. *Halving* (L3520–3545). f² ≤ 2uf + (f−u)_+² and Σℓ ≤ mn + 2Y hold. The stated inputs give B_r = 2A_rC_0², which is independent of D, R and δ. With that constant, the stated order of choices (r, then D ≥ 2A_rC_0, then R, then δ) brings the total load to at most X/2 and keeps M'_1, M'_2 ≤ D(X/2)/n'. There is no circularity.
+7. *Budgets* (L3555–3640).
+   - The cut width exponent is −β + 2γ = −0.046 with β = .05 and γ = .002, below the −0.03 claimed.
+   - Cut fields (Sh^{−.03}), settings (O((S/w)log²h)) and exterior bits are all o(X_*), since X_* ≥ C_S S h^{−a} with a < .001.
+   - h^{.3} digit levels cover entries of size 2^{O(h^{.252})}.
+   - |j'| ≤ O(S) + O(Sh^{.05}) ≤ Sh.
+
+No gap. The energy decrease survives the corrections because the repacking bounds Σf² by the total correction count plus a term that shrinks with R, which is the mechanism the paper describes.
 
 ## Disagreements
 
