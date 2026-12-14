@@ -124,7 +124,7 @@
 
 **Most likely failure mode.** A uniformity over infinitely many tests used where only a finite list is supplied.
 
-**Status.** The statement is checked one polynomial at a time, and each polynomial is a finite list, so the per-polynomial order (polynomial, then list, then embeddings) is enough. I rank it lower, but it is still worth one more read of how `prop:P34mean` uses the list.
+**Status.** The statement is checked one polynomial at a time, and each polynomial is a finite list, so the per-polynomial order (polynomial, then list, then embeddings) is enough. I rank it lower. **Round 28** read how `prop:P34mean` uses the list. It meets every hypothesis: the instructions vary with k, which both Monodromy `thm:availability` and AC §H1c allow; the operations, packets and band ranges are bounded; and the list is prescribed before the embeddings. No gap.
 
 ### 6. Normalizations of the comparison across papers
 
