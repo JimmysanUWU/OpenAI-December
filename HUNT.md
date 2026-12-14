@@ -141,6 +141,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 139: amplification on a square, AC section A4, C, 2026-12-14](#round-139-amplification-on-a-square-ac-section-a4-c-2026-12-14)
 - [Round 140: the height estimate setup, AC section A3, C, 2026-12-14](#round-140-the-height-estimate-setup-ac-section-a3-c-2026-12-14)
 - [Round 141: blocked comparison and the minimal plane, AC section A2, C, 2026-12-14](#round-141-blocked-comparison-and-the-minimal-plane-ac-section-a2-c-2026-12-14)
+- [Round 142: normalizations and examples of the comparison theorem, AC section A1, C, 2026-12-14](#round-142-normalizations-and-examples-of-the-comparison-theorem-ac-section-a1-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4670,6 +4671,26 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 9. p(tx)/t is monotone for convex p with value 0 at the coincident configuration.
 
 **Verdict.** No gap. With rounds 3, 29 and this one, every part of §A2 has been tested.
+
+## Round 142: normalizations and examples of the comparison theorem, AC section A1, C, 2026-12-14
+
+**Why this target.** §A1 (AC L305–503) fixes the normalizations behind `thm:Aprices`: the weights n_v, the Euclidean and maximum norms, the mean width W(S), and the worked examples (a scalar, a wire, diag(1, p^m)). Rounds 13, 16 and 21 tested the statement of the theorem on matrices, three-point tensors and shared labels. The normalizations themselves and the leg-moving rule for shared labels had no test of their own.
+
+**By hand.**
+1. *Weights.* n_v = [K_v : Q_{v₀}]/[K : Q] sums to one over the places above each rational place, and with the absolute value extending the usual one, Σ_v n_v log|c|_v = log|N(c)|/[K : Q] − (the same) = 0. In Q(i) this means n = 1 at the complex place, 1/2 at each of two split places, and 1 at inert places and at 1 + i.
+2. *Heights.* A nonzero vector has F_v at least |x_j|_v for any nonzero coordinate (Euclidean norm at infinity, maximum norm at finite places), so Σ n_v log F_v ≥ Σ n_v log|x_j|_v = 0, and scaling by c adds Σ n_v log|c|_v = 0.
+3. *Mean width.* With g = ρθ and E ρ = √(π/2), W(S) = (1/2)∫ h_S(θ) dθ, which is half the perimeter of the convex hull by Cauchy's formula, and a segment gets its length.
+4. *Leg moving.* Moving one point by δ raises max⟨x, g⟩ by at most max(0, ⟨δ, g⟩), whose mean is |δ|/√(2π). So W(S) moves by at most |δ|, and D_S(q) moves by at most |δ| log q, as the leg-moving rule in (2) requires.
+5. *Examples.* A wire at infinity has value (W + λ/2) log q = W log q + λ log √q, so its gap is zero, and at finite places the gap is zero too. diag(1, p^m) at v above p has P_v = log(1 + p^{−mλ}), so the gap log 2 − P_v increases strictly with m. For a scalar the sum in (3) is the product formula.
+
+**Checks (`tools/aprices_setup_check.py`, 5 checks, ALL PASS).**
+1. Σ_v n_v log|c|_v = 0 for 1500 Gaussian integers, with split, inert and ramified primes handled by exact division in Z[i].
+2. Heights of 400 random vectors over Z[i] are nonnegative (minimum 0) and unchanged under scaling.
+3. W(S) from a 20000-direction average equals the half perimeter of the hull on 300 random sets, and a segment gets its length.
+4. W(S) is 1-Lipschitz in each point on 500 random moves (maximum ratio 1.000, attained by stretching a segment).
+5. The wire has zero gap at every place, the diag(1, p^m) gap increases strictly with m, and a scalar gives sum zero.
+
+**Verdict.** No gap. With this round every subsection of AC §A has a trunk-attack round.
 
 ## Disagreements
 

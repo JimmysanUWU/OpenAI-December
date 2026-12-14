@@ -173,6 +173,7 @@ No gap.
 | AC §A part | Lines | Rounds | Verdict |
 |---|---|---|---|
 | §A10 bridge inequality (`prop:Abridge`) | L1908–2010 | 3, 134 | no gap |
+| §A1 setup of `thm:Aprices`: weights n_v, norms, mean width, leg moving, worked examples | L305–503 | 3, 13, 16, 21, 142 | no gap |
 | §A2 blocked comparison, `lem:Apreorder`, `lem:Acomparison`, `lem:Aplane` | L504–835 | 3, 29, 141 | no gap |
 | §A3 height estimate `lem:Aheight`, common Σ-unit, α and the tile inequalities | L836–918 | 3, 140 | no gap |
 | §A4 amplification on a square, `lem:Asquare`, microscopic values, smoothing, line excess | L919–1173 | 3, 139 | no gap |
