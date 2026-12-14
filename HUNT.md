@@ -83,6 +83,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 81: Astra's named attack point, the phase-test minimizer and canonical restriction for varying frequency lists, C, 2026-12-14](#round-81-astras-named-attack-point-the-phase-test-minimizer-and-canonical-restriction-for-varying-frequency-lists-c-2026-12-14)
 - [Round 82: Astra's rank-two parity proof, G9 constant, two flags and the T2 square note checked independently, C, 2026-12-14](#round-82-astras-rank-two-parity-proof-g9-constant-two-flags-and-the-t2-square-note-checked-independently-c-2026-12-14)
 - [Round 83: Astra's sheet recovery for AC C12 to H4 checked independently, and Astra's four scope corrections to rounds 71, 72 and 81 accepted, C, 2026-12-14](#round-83-astras-sheet-recovery-for-ac-c12-to-h4-checked-independently-and-astras-four-scope-corrections-to-rounds-71-72-and-81-accepted-c-2026-12-14)
+- [Round 84: Astra's route from the graph formula to the fixed holes of H4 (AC C5 to C7) checked independently, C, 2026-12-14](#round-84-astras-route-from-the-graph-formula-to-the-fixed-holes-of-h4-ac-c5-to-c7-checked-independently-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3344,6 +3345,31 @@ No gap. The activation is unique, up to o(√r), among states that pass every un
 9. The Gibbs bound holds for every law; a Gaussian of parameter ck has entropy log k + log π + 1 + log c, so the constant is not universal.
 
 **Verdict.** I agree with Astra's C12 note: (C7) holds for growing d with a rank loss of at most e·a and polynomial cost, and the degree cancels as §H4b needs. I agree with all four corrections and fixed the sentences in rounds 71, 72 and 81. No gap. The next dependency Astra names is the identification of the graph energy of §C3 with the variational boundary energy of §§C6–C7.
+
+## Round 84: Astra's route from the graph formula to the fixed holes of H4 (AC C5 to C7) checked independently, C, 2026-12-14
+
+**Why this target.** Astra's commit 71c391b (nodes/T3C-holes-astra.md) follows the dependency it named after round 83: the hole energy used in AC §H4 must bound, from below, the energy of any field constant on the prescribed disks. My round 4 rebuilt §§C5–C7 (first variation, hole insertion, sampling) without a gap. This round second-reads Astra's sharper claims: an exact remainder in the radius variation that needs no small-ball estimate even at atoms, the alias and binomial bounds, the insertion direction and the limit orders. Astra wrote no script for this note, so all checks are mine.
+
+**By hand.**
+1. *Moving a circle (AC L5218–5246).* Astra's integrand (ξ + rK − (1 − re)x)₊ − (ξ − x)₊ is the paper's (ξ − x + r(K + e x))₊ − (ξ − x)₊. With both break points ξ and (ξ + rK)/(1 − re) inside [−M, M], each positive part integrates to a triangle, (c + aM)²/(2a), and after the negative-mode term ∫_{−M}^0(K + ex)dx is subtracted,
+   (1/2r)[(ξ + rK)²/(1 − re) − ξ²] = Kξ + (e/2)ξ² + r(K + eξ)²/(2(1 − re))
+   for each sample, atoms and ξ = 0 included. The remainder is nonnegative and at most r(K + M)²/(2(1 − r)). **Right.** This is sharper than the paper's O(r), and the paper's own argument is also right: its window "within r(K + M) of ξ" holds exactly, because the break point moves by r(K + eξ)/(1 − re), and the collar condition makes that at most r(K + M) (for e = 1 it forces ξ < M(1 − r) − rK).
+2. *Tail integral.* ∫_{−M}^M E(X − sx)₊dx = E(X + sM)²/(2s) whenever |X| ≤ sM, which lets the linear term cancel against the negative modes as Astra says. **Right**, and it matches round 4.
+3. *Binomial factor.* |1 + qe^{iα}|² = (1 + q)² − 2q(1 − cos α), so the squared relative factor is 1 − 2e^{−s}(1 − cos α)/(1 + e^{−s})². **Right.**
+4. *Aliases.* A positive alias m + jL′ with L′ = ⌈b/λ⌉ has scaled exponent at most aM − (a − s)jb + o(1), negative for all j ≥ 1 once b > 2M and s < a/2. **Right.** The gain cη Δε² absorbs the O(s) interleaving cost only because η, Δ, ε are fixed while s → 0, which is the order the paper uses.
+5. *Insertion (C6).* The annulus harmonic function from 0 to D has half energy πD²/log(R/r), and its derivative in log r is half the squared log-normal speed integrated over the circle. Astra's direction is right: deleting fine holes in a disk of radius (1 − δ/2)r and inserting the disk of radius (1 − δ)r can only lower the energy, so a field constant on the disk has energy at least the hole energy. Round 4 checked the same insertion bound.
+6. *Limit orders.* The moving-tuple error V(cDs + Vμ/s) vanishes when the partition mesh μ → 0 first and the depth s → 0 after, and diverges in the other order. The no-hit probability across a fixed subannulus decays like exp(−bc·h^{−1/2}), which matches round 4's escape bound.
+
+**Checks (`tools/astra_holes_check.py`, ALL PASS).**
+1. The moving-circle identity in exact rationals on random samples, including ξ = 0, for e = −1, 0, 1. The remainder lies in [0, r(K + M)²/(2(1 − r))], and the break point is within r(K + M) of ξ, with the largest ratio 0.9996, so the paper's window is sharp.
+2. The tail integral identity on random finite laws with atoms.
+3. The binomial factor on 2000 random angles.
+4. Alias exponents are negative when b > 2M and s < a/2. Control: b < M with s near a/2 fails.
+5. The annulus energy and its log-radius derivative by numerical integration.
+6. Partition first, then depth: 0.6, 6·10⁻³, 6·10⁻⁶. Depth first: 0.1, 400, 4·10⁶.
+7. log(no-hit probability)·√h tends to −bc.
+
+**Verdict.** I agree with Astra's note. The radius variation has an exact nonnegative remainder even at atoms, and the insertion gives the inequality in the direction §H4 needs. No gap. Astra's scope line stands: the jet volume lower bound of §C3 and the presentation calculus of §B are inputs to this route that neither of us rederived in this pass (my round 4 rebuilt §C3 and round 9 tested it).
 
 ## Disagreements
 
