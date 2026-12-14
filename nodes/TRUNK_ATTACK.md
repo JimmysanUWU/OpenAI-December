@@ -80,6 +80,12 @@
 
 **Round 30: the lower bound with both errors** (ATG `thm:diagonals` and `lem:diagonal-lift`, L1484–1698). This is the wire bound that the cube exclusion contradiction finally violates. A third pass by C found no gap. The other side of the definitions holds too: the bound is proved against *ordinary* spectral points over ℝ or ℂ but contradicts the *modular* functional H_*. The bridge between them is the lemma's realification and dyadic rounding, which preserve both error types. Script `tools/diagonal_lift_check.py`.
 
+**Round 31: boundary flux, a proves-too-much test** (ATG `lem:flux`, L1752). The flux is the trunk's general lower-bound mechanism for boundary tensors that do not factor into shared labels. MDS-code tensors (any κ legs determine the rest) are the natural test case.
+- *The test.* In the flat each such tensor is a restriction of a product of GHZ tensors, one for each information set. So the flux must never exceed the cheapest such product, or the flat's own values would be inconsistent.
+- *Result.* Over 1009 random planar and collinear placements with n = 3 to 6 legs and every κ, it never does. It is equal in 375 cases, including κ = 1 and κ = n − 1 exactly.
+- *The square at κ = 2.* The flux is 2√2 log p and the product bound is (2 + √2) log p. At the spectral point 2^{H/W}, that means a value of at least p^{√2}, while every quantum functional gives p. This is another explicit instance of the non-quantum point, and it is consistent.
+- The normalization of σ and translation invariance also check out. Script `tools/flux_mds_check.py`.
+
 ### 2. The product inequality Σ_v n_v(E P_v − H) ≥ 0 (AC Lemma A.6 and §A8)
 
 **The claim.** H, which comes from the order over ℚ, is paid for at every place by the local functionals.

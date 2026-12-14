@@ -30,6 +30,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 28: how Monodromy prop P34mean spends the comparison theorem, and the subrank window test, C, 2026-12-14](#round-28-how-monodromy-prop-p34mean-spends-the-comparison-theorem-and-the-subrank-window-test-c-2026-12-14)
 - [Round 29: ATG's modular order versus AC's blocked order, where the flat is handed over, C, 2026-12-14](#round-29-atgs-modular-order-versus-acs-blocked-order-where-the-flat-is-handed-over-c-2026-12-14)
 - [Round 30: third pass on the lower bound with both errors (ATG thm diagonals, lem diagonal-lift), C, 2026-12-14](#round-30-third-pass-on-the-lower-bound-with-both-errors-atg-thm-diagonals-lem-diagonal-lift-c-2026-12-14)
+- [Round 31: boundary flux lower bound tested on MDS-code tensors (ATG lem flux), C, 2026-12-14](#round-31-boundary-flux-lower-bound-tested-on-mds-code-tensors-atg-lem-flux-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2372,6 +2373,20 @@ So it is a natural place for a definition to change meaning partway through.
 3. *The paper's example is exact.* A_ij = L^(i−j), with L = D^(m²) and J = 2^m, is rank one. Its errors are exactly as stated. It needs h = m²(J − 1) exactly, and log₂(2 + h) = m + O(log m) is the whole leading term. So the denominator price cannot be dropped.
 
 Script `tools/diagonal_lift_check.py`. No gap.
+
+## Round 31: boundary flux lower bound tested on MDS-code tensors (ATG lem flux), C, 2026-12-14
+
+**Why this target.** ATG's boundary flux lemma (`lem:flux`, L1752) turns a boundary tensor into a lower bound. It works whenever, in each direction, some set of legs determines the whole support. That is a strong, general claim, so I looked for a tensor where it proves too much.
+
+**Test.** MDS-code tensors have the property that any κ legs determine the rest, so the flux can take the top κ legs in each direction. Such a tensor is also a restriction of the product of GHZ tensors on {i} ∪ (non-sources), over source legs i in an information set. In the flat that product's value is log p · Σ_i Δ({i} ∪ Rest). The flux must never exceed the cheapest such product, or the flat's own values would contradict the flux mechanism, which only moves and copies indices inside the flat.
+
+**Findings** (script `tools/flux_mds_check.py`).
+1. σ is normalized correctly: segment to length, unit square to 2. The flux is translation invariant, because Σ_{I_g} r_j = log₂|support| does not depend on g.
+2. For κ = 1 (GHZ) and κ = n − 1 (parity check), the flux equals Δ(all points) exactly.
+3. Over 1009 random planar and collinear placements with n = 3 to 6 legs and every κ, the flux never exceeds the best product bound. It is equal in 375 cases.
+4. On the unit square with κ = 2, the flux is 2√2 log p and the product bound is (2 + √2) log p. So the spectral point 2^(H/W) gives this tensor at least p^√2, while every quantum functional gives p. This is one more explicit sign that the square needs the new spectral point. It is consistent with everything else.
+
+No gap, and no proves-too-much.
 
 ## Disagreements
 
