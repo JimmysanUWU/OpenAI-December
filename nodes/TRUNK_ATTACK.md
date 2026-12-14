@@ -140,6 +140,8 @@ Round 49 (`tools/graph_tensor_bounds_check.py`) tests the conclusion from outsid
 
 Round 50 (`tools/descent_rails_check.py`) takes the question Astra left open after its §15 pass: does §14 deliver uniform objects? The descent lemma's δ depends only on the routing constant, k and a fixed length constant, because the grid side is at most a fixed multiple of W_i/E. The cell distribution, parent counts, height sequence, exact rail lengths, precision window, size recursion and the Beneš routing all check. Round 51 (`tools/routing_potential_check.py`) covers the routing lemma that §14 cites: the potential's maximizer and stability bound, the halving identity behind the probe phase, box optimality with the Bregman divergence, the integral of j (at most one exactly when W ≥ 6, which the paper's large W gives), the marking count and the volume exponents.
 
+Round 52 (`tools/ac_inheritance_check.py`) takes Astra's third risk, AC Thm A.1(4). The loss under an operation with arbitrary extra legs is exactly the operator norm matching each place's coefficient norm (Euclidean with ℓ₂ operator norm at infinity, max norm at finite places). It is multiplicative on powers, and every sampled functional obeys it for all operations at once because the inheritance inequalities are part of admissibility.
+
 No gap.
 
 ### 2. The product inequality Σ_v n_v(E P_v − H) ≥ 0 (AC Lemma A.6 and §A8)

@@ -42,7 +42,7 @@ No mathematical gap has been found anywhere in the release. "Two readers" means 
 | `LITERATURE.md` | Literature cross-check: what each flagship claim implies, checked against known theorems and counterexamples | Claude |
 | `HANDOFF_ASTRA.md` | Ranked queue for Astra's next session, paste-ready | Claude |
 | `MORNING_SUMMARY.md` | Short state of play for Jimmy, verdict first | Claude |
-| `tools/` | 98 self-written test scripts (exact and numeric checks of constants and finite lemmas, the citation resolver, the Lean scanners); [tools/README.md](tools/README.md) lists each with its last result | Claude |
+| `tools/` | 99 self-written test scripts (exact and numeric checks of constants and finite lemmas, the citation resolver, the Lean scanners); [tools/README.md](tools/README.md) lists each with its last result | Claude |
 | `HUNT.md` | Adversarial tests of the riskiest steps (scale matching, use of hypotheses, known cases, proving too much) | Both |
 | `ISSUES.md` | Every suspected gap, one entry each, with node ID, severity and status | Both |
 

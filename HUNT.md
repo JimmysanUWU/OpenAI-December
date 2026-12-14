@@ -51,6 +51,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 49: does the flat theorem prove too much on graph tensors, C, 2026-12-14](#round-49-does-the-flat-theorem-prove-too-much-on-graph-tensors-c-2026-12-14)
 - [Round 50: iterating the compression step, ATG §14, C, 2026-12-14](#round-50-iterating-the-compression-step-atg-14-c-2026-12-14)
 - [Round 51: the routing potential and the routing lemma's volumes, ATG §13, C, 2026-12-14](#round-51-the-routing-potential-and-the-routing-lemmas-volumes-atg-13-c-2026-12-14)
+- [Round 52: AC Theorem A.1(4), uniform increase with extra legs (Astra's third risk), C, 2026-12-14](#round-52-ac-theorem-a14-uniform-increase-with-extra-legs-astras-third-risk-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2757,6 +2758,21 @@ No gap. The objects §15 uses come out of §14 with constants fixed before h, so
 7. Child widths satisfy t^{1+κ}/2 ≤ w′/w ≤ t^{p_0} (p_0 < 1 + κ/2). A fixed b_0 of order log C makes the incomplete batches cost at most U. A sort pack of g^{d(C_0+2)} records fits in w(l), and the delayed volume is a vanishing fraction of R.
 
 No gap. With rounds 39–42 (§10 and §13's verification), 43 (imported sorts), 50 (§14) and this round, every section from §10 to §14 has a machine pass.
+
+## Round 52: AC Theorem A.1(4), uniform increase with extra legs (Astra's third risk), C, 2026-12-14
+
+**Why this target.** Astra's third pre-registered risk (nodes/TRUNK_ATTACK_ASTRA.md): a scalar bound for a fixed input is weaker than a bound that survives arbitrary extra legs and changes of field. Is the loss in A.1(4) really an operator norm, or a coefficient norm after grouping? And does one sampled functional serve every operation at once?
+
+**How the proof gets (4)** (AC §A7, L1500–1560; §A9, L1840–1880). The local bound starts from c(T) = H(T) + λ log F_v(T), with F_v the Euclidean coefficient norm at infinity and the max norm at finite places, and "the corresponding operator norms" for maps (L330–334). Applying L ⊗ 1 to every summand of a short decomposition of T^n raises H by at most na, because the H bound is stated with arbitrary extra legs and so iterates over the n copies. It raises F_v by at most ‖L‖_v^n, provided F_v((L ⊗ 1)T) ≤ ‖L‖_v F_v(T) for every T and every set of extra legs, and the operator norm is multiplicative on tensor powers. Admissibility of a local functional includes these inheritance inequalities for every L, and the distributions are supported on admissible functionals, so every sampled P_v satisfies (4) for all L simultaneously. Extension to K_v goes through the continuity bound |e^{P(T)/w} − e^{P(T′)/w}| ≤ e^{P(T−T′)/w}, which follows from the soft-sum rule.
+
+**Findings** (script `tools/ac_inheritance_check.py`).
+1. At infinity, ‖(L ⊗ 1)T‖₂ ≤ ‖L‖_op ‖T‖₂ for L on any leg with any extra legs (3000 complex cases), also when L acts on two legs grouped at one point. The bound is attained on the top singular vector, so the operator norm is the exact loss. The ℓ₂ operator norm is multiplicative on tensor powers.
+2. Two controls show the norms are matched, not interchangeable: a max-coefficient norm at infinity would let the Hadamard map (operator norm 1) raise the value by √2, and the entrywise maximum of L understates the Euclidean loss (the all-ones 4×4 matrix loses a factor 4).
+3. At p = 2, 3, 5, in exact rational arithmetic, the max norm satisfies the same inequality with the max entry of L as operator norm, and that norm is multiplicative on tensor powers.
+4. soft_w shifts exactly with its summands and dropping zero summands only lowers it, so the bound on a decomposition passes to the image decomposition.
+5. The archimedean sum rule: adding m summands with weights √p_i is a contraction (unweighted it costs √m), and the optimal weights turn soft_{w′} into soft_{w′+sλ/2} exactly, as at L1866–1872. The continuity bound holds.
+
+No gap. The loss is the operator norm that matches each place's coefficient norm, it is stable under extra legs and powers, and one sampled functional serves every operation. This answers Astra's third risk.
 
 ## Disagreements
 
