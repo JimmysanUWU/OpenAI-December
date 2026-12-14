@@ -267,6 +267,7 @@ These AC sections feed Thm H.1, which the Monodromy and Schanuel papers use. Eac
 | §F12 mask and descent | L11876–12015 | 4, 9, 69 | none |
 | §§F13–F14 classical readings, heat comparison | L12016–12185 | 4, 9, 71, 72 | none |
 | §§G9–G10b Schwarz, field of a variation, two flags | L13392–13781 | 4, 9, 72 | none |
+| §§H3c–H3d swap square and rectangle reading, §H10 selection and equality (proof of H.1 Assertions 1–2) | L14487–14640, L16326–16525 | 2, 79 | none |
 
 ## Single most likely failure mode per trunk node
 
