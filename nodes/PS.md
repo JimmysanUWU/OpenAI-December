@@ -236,6 +236,8 @@ Astra's verdict above leaves out the full proof of `thm:realization` (§11, L111
 
 **Coordinate selection, scripted (round 154, `tools/ps_coordinate_selection_check.py`).** The close-root step (roots of every size, so x need not lie in the unit disk), heights, Liouville at two scales, Gelfond's inequality, the resultant bound, the Newton contraction and the elimination step all hold. No gap; still my reading only.
 
+**Section 12 computations, scripted (round 155, `tools/ps_realization_columns_check.py`).** The Taylor formula and code precision, the recovery above R, the X and t jet ranks (formed before restricting to the graph), the simultaneous-frame criterion, projection stability, division by A in the log coordinate and the height-expectation bound all hold. No gap; still my reading only.
+
 **Assembly of `thm:realization` and the final contradiction (L12018–12202, L2864–2894).** Quantifier order checked. No gap.
 - γ is fixed by the unpowered point, then a_+ = γ/1600, s_+ = 1 − a_+, η_* = η_*(s_+) from `seeds:flags`, and B_0 = 200. None of these depend on d or R. `seeds:flags` states that its lower bound is independent of grid range, ranks and local functionals.
 - C_0: `contact:uniform` gives D_0·binom(R + h − 2, h − 1). Since (R − 1 + i)/i ≤ R, this is ≤ D_0R^{h−1}, so C_0 = D_0 works. The difference of binomials is a sum of e ≤ D_0 terms, each ≤ binom(R + h − 2, h − 1). The last assertion makes C_0 survive the powering that is chosen after d and R.

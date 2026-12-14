@@ -154,6 +154,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 152: matched radii, series bounds and the upper bound, p-adic Schanuel sections 8.1 and 8.2, C, 2026-12-14](#round-152-matched-radii-series-bounds-and-the-upper-bound-p-adic-schanuel-sections-81-and-82-c-2026-12-14)
 - [Round 153: flags at two scales, the three-factor split, p-adic Schanuel Proposition seeds:flags, C, 2026-12-14](#round-153-flags-at-two-scales-the-three-factor-split-p-adic-schanuel-proposition-seedsflags-c-2026-12-14)
 - [Round 154: selection of independent coordinates and analytic sections, p-adic Schanuel section 6.1, C, 2026-12-14](#round-154-selection-of-independent-coordinates-and-analytic-sections-p-adic-schanuel-section-61-c-2026-12-14)
+- [Round 155: Taylor lifts, ordinary ranks and the cap, p-adic Schanuel section 12, C, 2026-12-14](#round-155-taylor-lifts-ordinary-ranks-and-the-cap-p-adic-schanuel-section-12-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4956,6 +4957,28 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 8. Characteristic polynomials of multiplication by f vanish at f(β) for every root (285 cases). l^k times the k-th power of the companion matrix is integral, and the surviving constant coefficient is bounded as claimed.
 
 **Verdict.** No gap. The only thing the text leaves implicit is that x need not lie in the unit disk. As item 1 shows, that changes only bounded constants. The step still has one reader.
+
+## Round 155: Taylor lifts, ordinary ranks and the cap, p-adic Schanuel section 12, C, 2026-12-14
+
+**Why this target.** Section 12 of the Schanuel paper (L11114–12202) proves the simultaneous realization theorem, which is the last step before the contradiction. Round 9 read it by hand and round 11 read its assembly again, both mine. The paper's argument rests on finite computations: Taylor formulas, ranks of jet matrices, frames built from right inverses, and division by the ramp. Round 9 called these linear algebra identities and wrote no script. This round scripts each of them, with a control that breaks every hypothesis the text uses.
+
+**By hand.**
+1. *Lifts (`ordinary:jets`).* A centered output term of degree ≥ j already lies in step j, so only lower degrees of a lift need prescribing. A multiplier for a derivative of order j − |β| affects the product through degree R + j − 1 only through its terms below order R + |β|, which is exactly the precision of the code for (−z)^β.
+2. *Ordinary ranks.* The kernel of c ↦ j_i(Σ c_λ f_λ) has dimension j − r_i. Adjoining the independent variables B and u is injective on jets, and multiplying by the unit A is invertible. So the active index sum is Rj − Σ r_i, which gives the upper bound wΣr_i. For equality, E log⁺|σx| ≤ h(x) and E log⁻|σx| ≤ h(1/x) = h(x) give the factor 2, and fixing the embedding on a ground field F multiplies exception probabilities by at most [F:Q].
+3. *Jets of X and t.* Their jet spaces in (X, t, ξ) meet only in constants, so r_i = C(n + i − 1, n) + i − 1 and Σr_i = D_X + D_t − R. This needs the jets formed before restricting to the graph, and the text does form them first.
+4. *Simultaneous frames.* An element v ∈ K_i ⊖ K_{i+1} is the least-norm preimage of ρ_{i+1}v, so ‖v‖ ≤ N‖ρ_{i+1}v‖. The frame is triangular by grades, so its inverse is at most (cN)^g.
+5. *Cap.* Through step R the helpers fill the image of ρ_i. Above R, P_≥ has order ≥ i − R, so the multiplier's unprescribed terms (order ≥ R) enter only at order ≥ i, and division by A recovers P_≥ because deg P_≥ ≤ d < i. Division by A costs exp(k^s) times a constant because the ramp is kept in its logarithmic coordinate (the text says so). In the ordinary coordinate the cost would grow with the jet order.
+
+**Checks (`tools/ps_realization_columns_check.py`, 7 checks, ALL PASS).**
+1. The multivariate Taylor identity holds exactly (143 cases). The product is unchanged when the multiplier changes from order R + |β| on. Control: a change at order R + |β| − 1 alters it in 300 of 300 cases.
+2. Recovery above R is exact in one and two variables (44 cases). Control: degree d ≥ i loses terms (60 of 60).
+3. Exact rational ranks for n = 1, 2, 3 and R = 2, 3, 4 match C(n+i−1, n) + i − 1 and D_X + D_t − R. Control: on the graph t = X₁ the sums drop (for example 41 to 35 at n = 3, R = 4). The columns G^R t^j have vanishing jets below order R.
+4. Frames built as in the text have inverse norm ≤ (2N)^g in 300 random cases, and log(inverse)/log(2N) is at most 1.16. Control: as S₀ approaches a flag step, N and the frame inverse grow together, one decade for each decade.
+5. Flag projections move by ≤ 0.58 κ²ε under frame changes of size ε, and deleting a small off-diagonal block moves them by O(κ²δ). Control: a frame with two nearly parallel vectors amplifies a 10⁻⁹ change about 10⁷ times, which is why tempered frames are needed.
+6. The jet operator norm of division by A, divided by exp(k^s), is 0.80, 0.94 and 0.98 at orders 4, 8 and 16, below e. Control: in the coordinate u the top coefficient alone is exp(Nk^s).
+7. Mean |log|σx|| ≤ 2h(x) over 2474 irreducible quadratics and cubics, with equality exactly when the leading and constant coefficients are ±1. Conditioning on Q(√2) inside Q(√2, ∛3) never more than doubles an exception frequency.
+
+**Verdict.** No gap. The section is still read only by me.
 
 ## Disagreements
 
