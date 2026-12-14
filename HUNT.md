@@ -149,6 +149,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 147: strict spectral comparison and change of field, Nov 24 paper section 2, C, 2026-12-14](#round-147-strict-spectral-comparison-and-change-of-field-nov-24-paper-section-2-c-2026-12-14)
 - [Round 148: converting a metric inequality into wire identities, the selector check, Nov 24 paper Theorem 12.1 and ATG section 10.2, C, 2026-12-14](#round-148-converting-a-metric-inequality-into-wire-identities-the-selector-check-nov-24-paper-theorem-121-and-atg-section-102-c-2026-12-14)
 - [Round 149: coefficients from torus values, Puiseux sheets and the archimedean mean, p-adic Schanuel section 8.3, C, 2026-12-14](#round-149-coefficients-from-torus-values-puiseux-sheets-and-the-archimedean-mean-p-adic-schanuel-section-83-c-2026-12-14)
+- [Round 150: from log volumes to increments, common wires, clipping and pivots, p-adic Schanuel section 8.4, C, 2026-12-14](#round-150-from-log-volumes-to-increments-common-wires-clipping-and-pivots-p-adic-schanuel-section-84-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4843,6 +4844,28 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 7. For balanced counts, log((l!/∏n_i!)^D)/(Dl) tends to log q with gap O(log l/l), for every D.
 
 **Verdict.** No gap. Every constant is independent of the number of sheets, the generic phase realizes the supremum for all rotations at once, and the pole correction in the Poisson step is exactly what the shift between the two tori costs.
+
+## Round 150: from log volumes to increments, common wires, clipping and pivots, p-adic Schanuel section 8.4, C, 2026-12-14
+
+**Why this target.** This is the step that turns the log-volume comparison of §8.3 (round 149) into the increment comparison that `thm:comparison` states (PS L7008–7292). Round 9 item 9 checked its mesh, clipping and pivot claims by hand; this round attacks it with a script. The failure types tried: a construction that changes the active factor, an approximation whose error does not shrink, a pivot that could vanish at the other place, and a limit that loses the convex order.
+
+**By hand.**
+1. *Common wires.* The midpoint row of the template table is the average of its endpoint rows, so the midpoint is identified in the apartment of the fixed bases, and the two endpoints use only ordinary wires and permutations. Translating the first factor by b gives R(b, t) when b < t, and translating the second by b − 3u gives it when b > t.
+2. *Slots.* Moving fraction 1/j toward the j-th placement multiplies the slots already used by (j − 1)/j and puts 1/j into slot j. By induction every slot ends at 1/m, so the squared distance to the all-origin point is d(O, F)²/m while the active factor never moves.
+3. *Finite expressions.* After clipping both endpoints to [−MR_*, MR_*] around G_b, the relative coordinate lies in [−2MR_*, 2MR_*], and max_x min{ux, ξ − (1 − u)x} = uξ at x = ξ, so a mesh of that range gives the geodesic within its spacing. Clipping is nonexpansive and fixes exactly its interval; a nonexpansive map fixing both ends of a segment fixes every point because d(a, f(z)) + d(f(z), b) ≤ d(a, b) forces equality, which needs unique geodesics, as the paper says.
+4. *Pivots.* After the column factors V_b are pulled out on the right, the matrix is a rational scalar matrix tensored with identity blocks. The pivot minor is chosen on that scalar matrix in a fixed order, before any evaluation, so its block minor is det(S_min)^d ∏det V_{b_i}, which is nonzero at every place. Reducing the scalar minor to the identity and multiplying each pivot row block by V_{b_i}^{−1} leaves s′·V_{b_i}^{−1}V_b in the other columns.
+5. *Limits and convex order.* The chain bound F(s) ≤ Σ F_i(s/j) and the inequality ‖(|ξ_AE| − u)₊‖₂ ≤ ‖(|ξ_AC| − u)₊‖₂ + d_raw(C, E) give uniform quadratic tails. Increments are 1-Lipschitz in the threshold, so a countable dense set suffices. The negative right derivative of E(ξ − s)₊ is P(ξ > s), E(ξ − s)₊ + s tends to Eξ, and a convex piecewise linear function is affine plus a nonnegative combination of (x − t)₊. So the two one-sided comparisons give equal means on arcs and the convex order in general.
+
+**Checks (`tools/ps_increments_pivot_check.py`, 10 checks, ALL PASS).**
+1. The template table and both translations give R(b, t) in 500 exact cases. Control: the other factor gives the wrong template every time.
+2. Slot moving leaves every slot at exactly 1/m, with squared error 1/m, for m = 2 to 50. Control: steps of 1/m each time do worse for every m ≥ 3.
+3. The mesh formula is within the spacing of the geodesic for scalars and componentwise in one apartment, in 3000 cases. Control: a mesh of only [−M, M] misses in 2839 of 3000 cases with |ξ| > M.
+4. The clamp is nonexpansive in ℓ2 and fixes its interval and every segment in it. Control: in ℓ∞ the map (x, y) ↦ (x, max(0, 1 − |x|)) is nonexpansive, fixes both ends of a segment and moves its midpoint, so unique geodesics are needed.
+5. The scalar pivot minor stays nonsingular for every choice of invertible column factors, with the exact determinant formula, and the reduced rows are exact. Control: a singular scalar minor is singular for every evaluation.
+6. The chain bounds hold pointwise and in L2 in 2000 random cases.
+7. The increment calculus and the piecewise linear decomposition hold numerically and exactly.
+
+**Verdict.** No gap. The active factor is never moved, the pivot never depends on an evaluation, and every approximation error is bounded uniformly before the limit is taken.
 
 ## Disagreements
 
