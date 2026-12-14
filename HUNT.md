@@ -20,6 +20,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 18: Frobenius extraction and the nonvanishing step of the B0 line lemma, run exactly, C, 2026-12-14](#round-18-frobenius-extraction-and-the-nonvanishing-step-of-the-b0-line-lemma-run-exactly-c-2026-12-14)
 - [Round 19: the division step of the B0 line lemma on small closed spaces, C, 2026-12-14](#round-19-the-division-step-of-the-b0-line-lemma-on-small-closed-spaces-c-2026-12-14)
 - [Round 20: the Wronskian step of the Witt polynomial bound with real Witt tangents, C, 2026-12-14](#round-20-the-wronskian-step-of-the-witt-polynomial-bound-with-real-witt-tangents-c-2026-12-14)
+- [Round 21: attacking the trunk's definitions and the ranked list of likeliest failures, C, 2026-12-14](#round-21-attacking-the-trunks-definitions-and-the-ranked-list-of-likeliest-failures-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2184,6 +2185,27 @@ Verdict: no gap. One sentence added to B0-assembly §5.2 saying why the congruen
 **What was done.** New script `tools/wronskian_lower_check.py` runs section 1 with the actual Witt tangents over F_p (one and two Witt variables, s = 2, p ≤ 7, L ≤ 3), picking columns greedily from word values in decreasing length.
 
 **Findings.** Every A_i and B_{i,n} is killed by every upper tangent; A_i is nonzero within the weight bound; the column count is at most N. A control that takes the columns in increasing length gives partial Wronskians that are not `Lower`, so the order in the note matters and is the right one. No change to the note.
+
+## Round 21: attacking the trunk's definitions and the ranked list of likeliest failures, C, 2026-12-14
+
+**Why this target.** Every earlier round asked whether each step follows. This round asks whether the trunk's new objects mean what the later papers use them to mean, and whether a trunk statement could be false or too strong even if each step checks. The ranked list of likeliest failures, with one failure mode per trunk node, is in [nodes/TRUNK_ATTACK.md](nodes/TRUNK_ATTACK.md). It was written before reading any pick of Astra's.
+
+**What was done.**
+1. Compared the adelic comparison theorem as stated in AC Thm A.1 with its six restatements (abc Thm 9.1, Vojta via abc, ZP, p-adic Schanuel, Monodromy, and ERH's all-fields version). I checked the field condition, the weights n_v, the norms F_v, the λ/2 shift, the mean width W and whether H depends on λ.
+2. Tested the mean-width rule against known spectral points with the new script `tools/trunk_mean_width_check.py`.
+3. Reread ATG `lem:modorder` (how the dyadic order composes) and ERH's compactness proof of one H over ℚ̄.
+
+**Findings.**
+- All six restatements match AC exactly. Vojta's ordinary-sum rule follows from the direct sum rule by folding blocks, and at infinity the folding map's norm √q is what the λ/2 shift pays for.
+- For three points, H is a known quantum functional, with θ_k = 1 − 2d_ij/perimeter ≥ 0.
+- For four points it cannot be. On a square no θ fits the six wires (least-squares residual 0.24). So the existence of H for four or more points rests wholly on the new spectral points of Nov 24 and ATG Thm 5.8. This is ranked as the likeliest place for a failure.
+- On complete-graph EPR networks, the planar ratio Σd/W never exceeds the largest cut ⌊k²/4⌋, so H asks for nothing beyond flattening ranks there.
+- The tree, shared-corner and triangle conditions forced by restrictions all hold.
+- The composition in `lem:modorder` raises the inner rate to absorb the outer map's denominators, as it must.
+- ERH's limit H keeps every rule that ERH uses.
+- No gap found.
+
+**Next.** I will test four-point configurations against known asymptotic subranks (W states, graph tensors), check whether any flagship needs four non-collinear points, and write out the unit theorem constants in AC Lemma A.6.
 
 ## Disagreements
 

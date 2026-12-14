@@ -1,0 +1,94 @@
+# Trunk attack: where the trunk is most likely to fail (C, 14 Dec, written before reading any Astra pick)
+
+**Why this file.** All nine flagship papers rest on the trunk: the Nov 24 Euclidean geometry paper (T0), Arithmetic tensor geometry (ATG, T1), the adelic comparison theorem (AC Thm A.1, T2) and the transport and Hodge sections of AC (T3, used by Monodromy). Up to round 20 we checked that each trunk step follows from the one before. This file asks a different question: do the trunk's new objects mean what the later papers use them to mean, and could a trunk statement be false even though every step checks? It ranks the places where a failure is most likely, gives the single most likely failure mode for each trunk node, and records what has been tried so far. Paper side only.
+
+## Ranked list (most likely to fail first)
+
+### 1. Existence of the geometric functional H for four or more points (Nov 24 Thm 1.1 and ATG Thm 5.8)
+
+**The claim.** On every finite set of points in the plane there is a functional H on placed tensors that is additive on products, monotone under restriction, and adds direct sums by the mean-width rule soft_{W(S)}. Equivalently, for each configuration S, T ↦ exp(H(T)/W(S)) is a point of Strassen's asymptotic spectrum of |S|-party tensors (it is multiplicative, additive on direct sums, monotone and normalized on GHZ tensors), and it is also monotone for the dyadic two-error order of ATG §5.1.
+
+**Why it ranks first.**
+- It is the foundation of everything: without H there is no comparison theorem, and every flagship falls.
+- For three points it asks for nothing new. The quantum functional F^θ of Christandl, Vrana and Zuiddam with θ_k = 1 − 2d_ij/(perimeter) has exactly the required values on every wire (θ_i + θ_j = d_ij/W) and on the GHZ tensor (Σθ = 1), and θ ≥ 0 is the triangle inequality. Its direct sum additivity reproduces the soft rule (checked numerically on A ⊕ B with two wires: both give 2.5 log 2 on the unit equilateral triangle).
+- For four points it asks for spectral points that no known family supplies. On the unit square the wires along edges need θ_i + θ_j = 1/2, and the diagonals need θ_i + θ_k = √2/2. Summing the two edge pairs and the two diagonal pairs gives Σθ = 1 and Σθ = √2 at once, so no quantum functional fits. The existence of new points of the asymptotic spectrum of 4-party tensors is a strong claim in an area where experts have few constructions.
+- The proof is long and by contradiction (ATG §§6–15: a two-error lower bound in a k-flat, then compression and routing under cube exclusion). For all d, it has one reader (C); at d = 2, A gave a separate rank argument. A wrong uniformity or limit order there would not show up as a broken local step.
+
+**Most likely failure mode.** A uniformity in the tensor power n, or in the precision c of the dyadic order, that holds for each fixed configuration but is used for a family of configurations (cube corners at shrinking scales), so the contradiction does not close for four or more points.
+
+**Tests so far (all consistent).**
+- *Graph tensors.* The functional's value on the complete-graph EPR network on k points is Σ_{pairs} d_ij log 2. The best planar ratio Σd_ij/W(S) found by search is k²/4 (k = 3 to 8), approached by two clusters on a line, which is exactly the largest cut. So H never asks for more than the largest flattening rank on these tensors and cannot clash with the known upper bounds on their asymptotic rank (Christandl, Vrana and Zuiddam, exponent per edge at most 0.77 for k ≥ 4). The reason is the Gaussian projection formula: wire lengths and mean width are both averages of one-dimensional projections.
+- *Spanning trees.* A tree of EPR pairs restricts to the GHZ tensor, so H needs tree length ≥ W(S). This always holds, again by projection.
+- *Shared corners.* GHZ_A ⊗ GHZ_B restricts to GHZ_{A∪B} when A and B share a point. So H needs W(A ∪ B) ≤ W(A) + W(B), which holds.
+- *Matrices and three-point tensors.* Rounds 13 and 16.
+
+**Next tests.** Known asymptotic subranks of 4-party tensors (the W state, GHZ-type tensors and graph tensors) are lower bounds for every spectral point. On a square they give a window that exp(H/W) must fall in. The rules of H fix its value on some tensors, and I will check those values against the window. I will also check which configurations ATG §§6–15 actually use, and whether any step in the contradiction needs more than three points to be in general position.
+
+### 2. The product inequality Σ_v n_v(E P_v − H) ≥ 0 (AC Lemma A.6 and §A8)
+
+**The claim.** H, which comes from the order over ℚ, is paid for at every place by the local functionals.
+
+**Why it ranks second.** This is the only point where the archimedean and nonarchimedean sides meet, and every arithmetic application uses it. The proof amplifies on a J × J grid, lifts block maps to a large extension L/K with random entries at the non-distinguished embeddings, takes the unnormalized trace, and uses CRT at finite places. It has many parameters, chosen in the order J, θ, δ, B′, [L:K], d, n.
+
+**Most likely failure mode.** The unit theorem step. The lifts must be tiny at the distinguished embedding and at most e^{δl} elsewhere, which needs ([L:K] − 1)δ > B′. The constant in the unit theorem depends on L (through its regulator), and L is chosen after B′. If that constant is not absorbed by the later limit n → ∞, the trace bound fails. A second risk: the trace must keep the signal at the distinguished place while the mean-zero entries cancel elsewhere only on average, so a union bound over e^{2τn} terms must beat that average.
+
+**Tests so far.** Statement tests on matrices (round 13) and on GL(ℤ)-orbits of three-point GHZ tensors (round 16) found no case where (3) asks for more than the caps allow. The parameter order was checked in round 6 and by A.
+
+**Next test.** I will write out the unit theorem step with explicit constants and confirm that the regulator enters only as an additive O_L(1), which n → ∞ then absorbs.
+
+### 3. One H for all number fields (ERH Thm `r:input`, compactness)
+
+**The claim.** ERH replaces AC's field-by-field H_E by one H over ℚ̄, using Tychonoff on all values of H and of witness functionals, so that H does not change when roots are adjoined.
+
+**Why it ranks third.** This is a restatement with a new quantifier (one H before the field), which is exactly the kind of strengthening between papers that step checks miss.
+
+**Most likely failure mode.** A rule that is not closed under pointwise limits. Examples are the supremum B_v, or "for every nonzero tensor over F" when the condition ranges over infinitely many fields at once. A second possibility is that a later ERH step uses a property of AC's archimedean P_v (plurisubharmonicity, or the λ/2 shift) that the compactness limit does not keep.
+
+**Status.** I read the proof again this round. Each condition involves finitely many fields, the values at coincident points pin the coordinates to compact intervals, and the rules are closed. The proof keeps only the finite places plus the upper bound at infinity, and ERH uses only that. No problem found.
+
+### 4. Direct sum versus stack (abc §9, Vojta §2, ZP §T)
+
+**The claim.** The soft rule applies to a direct sum, where every summand has its own block at every point of S. abc and Vojta also use a "stack", where blocks are separate only at one point M, and "recording the summand at one point", which abc warns is a different operation.
+
+**Most likely failure mode.** A downstream estimate applies soft_{W(S)} to a stack, or to a sum whose blocks are not separated at every point of S. The value of a stack is in general larger.
+
+**Next test.** I will find every downstream use of the soft rule and check the block structure at each one.
+
+### 5. Transport for a finite list of tests versus all polynomials (AC Thm H.1(1) into Monodromy M4)
+
+**The claim.** H.1(1) gives agreement of limiting squared displacements for a prescribed finite list of tests. Monodromy concludes that every polynomial vanishing at the period point vanishes on G(ℂ)·c^{-1}.
+
+**Most likely failure mode.** A uniformity over infinitely many tests used where only a finite list is supplied.
+
+**Status.** The statement is checked one polynomial at a time, and each polynomial is a finite list, so the per-polynomial order (polynomial, then list, then embeddings) is enough. I rank it lower, but it is still worth one more read of how `prop:P34mean` uses the list.
+
+### 6. Normalizations of the comparison across papers
+
+**Checked this round, no mismatch.** AC Thm A.1 is restated in abc (Thm 9.1), Vojta (via abc Thm 9.1, K = ℚ(i)), ZP §T, p-adic Schanuel, Monodromy and ERH (with its own all-fields version). All six use:
+- a totally imaginary field, or one containing i;
+- n_v = [K_v:ℚ_{v0}]/[K:ℚ] with the usual absolute value;
+- F_v Euclidean at infinity and the maximum norm at finite places;
+- one H for every λ;
+- the shift λ/2 at infinity only;
+- W(S) as half the perimeter of the convex hull (a segment counted twice), with the Gaussian normalization √(2π)·E max⟨x, g⟩.
+
+abc and ERH recompute this normalization themselves and agree. Vojta's sum rule exp(H(ΣY_j)/w) ≤ Σ exp(H(Y_j)/w) for ordinary sums follows from the direct sum rule by folding the blocks at every point. At finite places the folding map has operator norm 1. At infinity it has norm √q, which is where the λ/2 shift comes from.
+
+## Single most likely failure mode per trunk node
+
+| Node | What it gives | Most likely failure mode | Tried |
+|---|---|---|---|
+| T0 (Nov 24 Thm 1.1, Thm 5.3) | GHZ value = mean width × log q on a Euclidean flat | Euclidean flats exist only for three points (quantum functionals); four-point configurations need new spectral points | Graph tensor and tree tests consistent; square shows that four points need non-quantum points |
+| T1 (ATG two-error bound) | Wire cost ≥ n·w(1 − o(1)) for dyadic approximations with a 2q-divisible error | Dyadic denominators in the maps erode the divisibility exponent cn faster than the definition allows | `lem:modorder` reread: rates are raised to absorb denominators, by composition; consistent |
+| T1a | Flat diagonal law on convex regions | Convexity used where only star-shapedness holds | Not yet |
+| T1b (Gaussian cut formula) | Value on abelian code tensors = Gaussian average of log cut ranks | Applied to tensors that are not abelian codes (a direct sum of codes is not a code) | A ⊕ B with two wires: the cut average (about 1.79) exceeds the soft rule (1.73), so the formula must not be applied to it, and AC applies it only to codes (Lemma A.11 parity network) |
+| T1c (ATG Thm 5.8) | Modular spectral d-flats for every d | Uniformity over a shrinking family of configurations in §§6–15 | Bookkeeping rebuilt (round 12); the uniformity question is open |
+| T1d (scored exterior powers) | Logistic formula for M_n/n | Limit order between n and the scores | Checked:2 |
+| T2 (AC Thm A.1) | H, P_v and the product inequality | Unit theorem constants depending on L (item 2) | Statement tests consistent (rounds 13, 16) |
+| T2a | Scalars reduce to the product formula | None found | Checked |
+| T3B–T3H (AC §§B–H) | Cloud metric, transport, Hodge comparison | Finite list of tests used as if uniform over all tests (item 5) | Per-polynomial order suffices |
+| ERH `r:input` | One H over ℚ̄ | A rule not closed under pointwise limits (item 3) | Reread: closed |
+
+## What would change the picture
+
+A clash in item 1 would remove H for four or more points. abc, Vojta and ZP place tensors at three or more points; whether any flagship needs four non-collinear points is itself worth checking, because a three-point H is supplied by known quantum functionals. I will check that next.
