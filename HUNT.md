@@ -95,6 +95,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 93: the cloud metric and its curvature bound, AC section B3, C, 2026-12-14](#round-93-the-cloud-metric-and-its-curvature-bound-ac-section-b3-c-2026-12-14)
 - [Round 94: the cold wire law, AC section B7, C, 2026-12-14](#round-94-the-cold-wire-law-ac-section-b7-c-2026-12-14)
 - [Round 95: the mask representation and the cold apartments, AC section B8, C, 2026-12-14](#round-95-the-mask-representation-and-the-cold-apartments-ac-section-b8-c-2026-12-14)
+- [Round 96: two filtrations on one register, AC section B6, C, 2026-12-14](#round-96-two-filtrations-on-one-register-ac-section-b6-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3617,6 +3618,26 @@ No gap. The activation is unique, up to o(√r), among states that pass every un
 A first version of test 1 added numpy booleans (which add as "or") and miscounted j; the rank data were right, and with integer counts every cut matches.
 
 **Verdict.** No gap. The mask volume, the lattice identification and the quadratic form c/2 hold; the paper's m ≥ 2 assumption is exactly what the four-line apartment needs.
+
+## Round 96: two filtrations on one register, AC section B6, C, 2026-12-14
+
+**Why this target.** §B6 (AC L3016–3140) sets up the templates R(b,t), the GHZ registers, the Walsh transform for t < b, and the jointly adapted basis that turns two filtrations into a product of templates. It states `thm:templates`, whose proof is spread over §§B7–B10 (rounds 89, 90, 94, 95). Earlier coverage: my round 4 (GHZ volume) and Astra's 13 Dec read (T3B.md, 9daa122). This round checks the construction that §§B7–B10 take as given.
+
+**By hand.**
+1. *Adapted basis.* Lift each graded piece U_a/U_{>a}, taken from the top, with a basis adapted to the induced flag U_a ∩ L_c, choosing each lift inside U_a ∩ L_c. The result is adapted to both filtrations. Each element's top and bottom temperatures are the multisets {t_i} and {b_i}. **Right.**
+2. *Depends only on the filtrations.* For every adapted basis, the number of elements with top ≥ a and bottom ≤ a′ is dim(U_a ∩ L_{a′}). So the multiset of (top, bottom) pairs, which is all the template product uses, is an invariant of the two filtrations. Bases (f), (g) with the same filtrations share their adapted bases, so `lem:padvolume` (round 95) gives the same lattice. This is how part 3's first sentence is proved, and it needs nothing beyond these two facts. **Right.**
+3. *The example.* With two registers, equal top and bottom lines pair the highest top with the lowest bottom. Distinct lines pair the highest top with the highest bottom. So the pairing can change when the temperatures are reordered, exactly the crossing that §B8's mask generator handles. **Right.**
+4. *Walsh and GHZ.* The Walsh transform is unitary, and a new additive identification of 𝒟 with F₂^m permutes the characters. The GHZ register's volume (t − b)log d/(2√B) depends only on the extreme taps, because the width of hub plus taps is h + (t − b)/(2√B) + o(1) whatever the interior taps are. **Right.**
+5. *Controlled operations (part 4).* Putting a controlling tap at every target tap and compensating there uses only tap independence and local unitaries, which preserve the lattice by §B2. **Right.**
+
+**Checks (`tools/two_filtrations_check.py`, ALL PASS).**
+1. The paper's lifting construction gives a jointly adapted basis with the right multisets, over GF(2) and GF(3) with ties (50 cases). A first greedy version of my script, not the paper's construction, failed to complete the basis in 29 of 50 cases; with the construction as the paper states it every case completes.
+2. The pair counts equal dim(U_a ∩ L_{a′}) for all a, a′.
+3. The two-register pairing rule (100 cases over GF(3)).
+4. The Walsh transform is unitary and characters are permuted (m ≤ 4).
+5. The GHZ volume is independent of the interior taps.
+
+**Verdict.** No gap. The template product is well defined from the two filtrations, and the set-up §§B7–B10 rely on is as stated.
 
 ## Disagreements
 
