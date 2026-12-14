@@ -227,7 +227,7 @@ abc and ERH recompute this normalization themselves and agree. Vojta's sum rule 
 | T1a | Flat diagonal law on convex regions | Convexity used where only star-shapedness holds | Convexity is really used (hull points, blow-up at relative interior points), and every application is on a whole flat or plane (round 45) |
 | T1b (Gaussian cut formula) | Value on abelian code tensors = Gaussian average of log cut ranks | Applied to tensors that are not abelian codes (a direct sum of codes is not a code) | A ⊕ B with two wires: the cut average (about 1.79) exceeds the soft rule (1.73), so the formula must not be applied to it, and AC applies it only to codes (Lemma A.11 parity network) |
 | T1c (ATG Thm 5.8) | Modular spectral d-flats for every d | Uniformity over a shrinking family of configurations in §§6–15 | Bookkeeping rebuilt (round 12); uniformity closed (round 45): rescaling keeps the class, the gap is relative and every use normalizes the scale first |
-| T1d (scored exterior powers) | Logistic formula for M_n/n | Limit order between n and the scores | Checked:2 |
+| T1d (scored exterior powers) | Logistic formula for M_n/n | Limit order between n and the scores | Checked:2; the finite-length error is independent of the scores, so the limits commute (round 46, exact two-input case up to score gaps of 10^5) |
 | T2 (AC Thm A.1) | H, P_v and the product inequality | Unit theorem constants depending on L (item 2) | Statement tests consistent (rounds 13, 16) |
 | T2a | Scalars reduce to the product formula | None found | Checked |
 | T3B–T3H (AC §§B–H) | Cloud metric, transport, Hodge comparison | Finite list of tests used as if uniform over all tests (item 5) | Per-polynomial order suffices |

@@ -45,6 +45,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 43: sorting and compaction lemmas imported from the November paper, C, 2026-12-14](#round-43-sorting-and-compaction-lemmas-imported-from-the-november-paper-c-2026-12-14)
 - [Round 44: lift-and-trace step of the product inequality, third pass, C, 2026-12-14](#round-44-lift-and-trace-step-of-the-product-inequality-third-pass-c-2026-12-14)
 - [Round 45: cube exclusion at every scale and the flat diagonal law's convexity, C, 2026-12-14](#round-45-cube-exclusion-at-every-scale-and-the-flat-diagonal-laws-convexity-c-2026-12-14)
+- [Round 46: scored exterior powers, the error is uniform in the scores, C, 2026-12-14](#round-46-scored-exterior-powers-the-error-is-uniform-in-the-scores-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2664,6 +2665,21 @@ No gap.
 5. *T1a, convexity in the flat diagonal law.* `spatial:thm:flatlaw` really uses convexity: it adjoins points of the hull of V, and it needs relative interior points of that hull inside the region for the blow-up limit. Every application in the release is on a whole flat or plane (ATG L1737 and L5546; OGeometry ew, hilbert and diagonal sections on spans), so convexity always holds. Also, in a complete geodesic CAT(0) space, an isometric copy of a Euclidean triangle spans a flat triangle, so the convex hull is available there in any case.
 
 No gap. The uniformity question for T1c is closed, and the T1a failure mode does not arise.
+
+## Round 46: scored exterior powers, the error is uniform in the scores, C, 2026-12-14
+
+**Why this target.** The trunk table lists the failure mode for T1d (ATG `thm:scored-exterior`, used in AC §B7) as a limit order between the length n and the scores. AC needs this because its scores diverge in the cold limit (AC L3150: "This factor can diverge in the cold limit even when the volume shift stays fixed"). If the finite-length error grew with the scores, taking n → ∞ first and the cold limit second could give a different answer.
+
+**What the papers say.** ATG `eq:scored-error` gives 0 ≤ nF − M_n ≤ sΔ_x ln(n+1), and AC restates it as 0 ≤ NF − M_N ≤ nW log(N+1). In both, the right side depends only on the number of inputs and their positions. The proof (`lem:exterior-blocks`) splits jn colours into j blocks and sums over at most (n+1)^{sj} degree tables. The scores add to every piece alike, so the sum bound costs only δ log(number of pieces), and no score enters. AC's passage from degrees to powers (M_N ≤ H*(T_N) ≤ M_N + nW log(N+1)) uses the same count, (N+1)^{np} pieces.
+
+**Findings** (script `tools/scored_uniform_check.py`). The script uses an exact case: one column in rank one, two inputs at unit distance. A degree sector is then a matching of subsets with their complements, so its value is ln C(n,k), and F = t_2 + ln(1 + e^c) with c = t_1 − t_2.
+1. The logistic tail identity E(c + Z)_+ = ln(1 + e^c) holds numerically, and the paper's own example (n = 1, scores zero, M_1 = 0, F = ln 2) comes out right.
+2. 0 ≤ nF − M_n ≤ ln(n+1), at most the paper's 2·ln(n+1), for n up to 1000 and score gaps up to 10^5.
+3. At fixed n the gap *shrinks* as the scores spread (2.88 at c = 0, 0.009 at c = 10, 0 beyond). Cold scores make the finite-length error smaller, not larger.
+4. The supremum over all scores of |M_n/n − F| is at most ln(n+1)/n, so the limits in n and in the scores commute.
+5. The piece counts in both proofs are score-free.
+
+No gap. The T1d failure mode does not arise.
 
 ## Disagreements
 
