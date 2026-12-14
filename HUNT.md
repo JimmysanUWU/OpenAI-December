@@ -120,6 +120,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 118: wire and label conventions and the energy of two nodes, AC sections G1 and G2, C, 2026-12-14](#round-118-wire-and-label-conventions-and-the-energy-of-two-nodes-ac-sections-g1-and-g2-c-2026-12-14)
 - [Round 119: the first variation at a diagonal pair, AC section G3, C, 2026-12-14](#round-119-the-first-variation-at-a-diagonal-pair-ac-section-g3-c-2026-12-14)
 - [Round 120: conservation of length by sweeping, AC section G4, C, 2026-12-14](#round-120-conservation-of-length-by-sweeping-ac-section-g4-c-2026-12-14)
+- [Round 121: clamping, heating rows and the slow class, AC section G5, C, 2026-12-14](#round-121-clamping-heating-rows-and-the-slow-class-ac-section-g5-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4200,6 +4201,26 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 8. The length bookkeeping of the diamond reduction.
 
 **Verdict.** No gap. The sweep estimate and the conservation of shifted defects hold with constants free of k.
+
+## Round 121: clamping, heating rows and the slow class, AC section G5, C, 2026-12-14
+
+**Why this target.** §G5 (AC L12779–12922) builds the operation 𝓡 (heat the homogeneous disk field of a pair for time t = kr^{3/5}, take the base value, clamp): clamping gives uniform localization and orbit bounds, `lem:parallel-energy` says heating rows does not increase column energies, the elliptic pair S = clamp(A⁻, A⁺) satisfies d(𝓡(S), S) = o(√r) and H(𝓡(S)) = o(r/k), and the slow class d(a, m) = o(r^{3/4}) is preserved with H = o(r/k). These are what let §G6 build arbitrarily long paths of small-energy edges. Earlier coverage: round 4 rebuild and Astra's T3G read. No trunk-attack round and no script.
+
+**By hand.**
+1. *Clamping.* Comparing with the lower stop (keeping the higher output) and then the upper stop (keeping the lower) is, in a distributive model, the coordinatewise clamp: nonexpansive, idempotent, and the identity between the stops. The stops are dilate-averages with speed O(k^{−1/2}), and the shear bounds go through the triangular estimates of §G2 with orbit speeds at most exp(C′k). Clamping adds O(1) to a defect comparison and O(1/k) to H. **Right.**
+2. *Heating.* The base value is a product of Maxwell factors: simultaneous U(n) mixing fixes it, and conjugating diagonal phases by unitaries reaches every unitary (spectral theorem), so the swap test of §D1 applies. Distances and summed defects contract by W comparison; column energies by the W submean inequality with transporters that commute with the vertical action. **Right.**
+3. *The elliptic pair.* In the Cayley basis e₁ = (1, −i)/√2, e₂ = (1, i)/√2, SL₂(ℝ) becomes SU(1,1) and the symplectic form becomes the indefinite Hermitian form. The dual coordinates of (z₁, z₂) are (z₁ ∓ iz₂)/√2, and the conjugate of the first with the second is a unitary change of (x₁ + ix₂, y₁ + iy₂), so Maxwell symmetry makes the tensor square of the base activation exactly (A⁻, A⁺), with the conjugate on the first coordinate. Then `thm:Ftheta` with two copies and t = kr^{3/5} = o(kr) gives motion o(√r) and energy o(r/t) ⊂ o(r/k). **Right.**
+4. *The slow class.* For slow inputs, the heated field of S is a test in the evolution variational inequality: initial squared distance o(r^{3/2}) divided by t = kr^{3/5} is o(r^{9/10}/k) = o(r/k), and the test's energy is o(r/t). The window o(r^{3/4}) sits strictly between the O(√r) motion and the o(r) hypothesis of the sweep estimate. **Right.**
+
+**Checks (`tools/clamp_heat_check.py`, 8 checks, ALL PASS).**
+1. The coordinatewise clamp is nonexpansive, idempotent and fixes nodes between the stops (2000 cases).
+2. Cayley conjugation sends 500 random elements of SL₂(ℝ) into SU(1,1); the symplectic form becomes ±diag(1, −1).
+3. The dual Cayley coordinates and the unitary change to (x₁ + ix₂, y₁ + iy₂) (500 cases).
+4. Every unitary is VDV* with diagonal phases D (300 cases).
+5. For gradient flows of convex quadratics, J(x_t) ≤ J(y) + |x₀ − y|²/2t and |x_t − x₀| ≤ 2δ + √(2tJ(y)) (300 cases), the two consequences of (C4) used here and in §F14.
+6. The exponent arithmetic: (o(r^{3/4}))²/(kr^{3/5}) and r/t are o(r/k), and t = o(kr).
+
+**Verdict.** No gap. Clamping, `lem:parallel-energy`, the elliptic pair estimate and the preservation of the slow class hold as stated.
 
 ## Disagreements
 
