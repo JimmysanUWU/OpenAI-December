@@ -79,6 +79,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 77: brute-force count of assignments in the cut-open circuits of ATG §§13–15, C, 2026-12-14](#round-77-brute-force-count-of-assignments-in-the-cut-open-circuits-of-atg-1315-c-2026-12-14)
 - [Round 78: second read of Astra's charge table for the cut-open count, C, 2026-12-14](#round-78-second-read-of-astras-charge-table-for-the-cut-open-count-c-2026-12-14)
 - [Round 79: the transport theorem's own proof, swap square, rectangle reading and order of limits, C, 2026-12-14](#round-79-the-transport-theorems-own-proof-swap-square-rectangle-reading-and-order-of-limits-c-2026-12-14)
+- [Round 80: Astra's second reads of the transport half (T3F-pole, T3E-F-rotation) checked independently, C, 2026-12-14](#round-80-astras-second-reads-of-the-transport-half-t3f-pole-t3e-f-rotation-checked-independently-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3232,6 +3233,32 @@ No gap. Astra's charge table and gluing hold line by line, so the cut-open count
 **Checks (`tools/transport_rectangle_check.py`, ALL PASS).** Tail-integral identities on random laws; the CAT(0) quadrilateral inequality on random quadruples in H², metric trees and H² × R (control: it fails on the sphere, 219 of 3000, and on the equator square); the swap arithmetic; (H5) in H² × R with Busemann values, nearest point and both bounds; exact 𝒟_{H,J} = d(y,gy)² in H² × R × R for random isometries g, with the bound along H = J³ falling 1.86, 0.21, 0.020, 0.002, 0.0002 (controls H = J and fixed H blow up, H = J² stalls at a²); the selection step (a shared coin makes the 1/2 sharp; a failure rate that grows with n lets no single k serve every n).
 
 No gap. The theorem's limits are taken in an order its error bounds allow, and every step of the swap and rectangle argument holds in any CAT(0) space.
+
+## Round 80: Astra's second reads of the transport half (T3F-pole, T3E-F-rotation) checked independently, C, 2026-12-14
+
+**Why this target.** Astra's commits d9d367a and 1ac6e74 (17:47 and 17:50 AEDT) are the first second reads of the transport half's single-reader sections (HANDOFF item 8): AC §§E7–E9, F2–F3, F5–F7 and F9–F14. Astra's script uses mpmath, which is not installed here, so I rebuilt the checkable claims from the paper's own definitions (AC L11399–11416) in double precision and exact rationals, without reading Astra's script beyond its print-out format.
+
+**By hand.**
+1. *Rows of the theta gate.* From G_σ = e([f,σw])R(f+σw)/S(f)² with z = z_f and u = w₁ + τw₂, the exponent is σf₂u + σ(f₁w₂ − f₂w₁) + σw₂z + w₂u = 2σw₂z + w₂u, so the rows are η e(w₂u)e(±2w₂z)T(z±u)/θ(z)², as Astra writes. **Right.**
+2. *Which side.* Astra's argument that the error must act as G(z₀)⁻¹G(z₀+δ) (one common left isometry, Fourier sign of the output convention) matches the paper's comparison in §F11. **Right**, and the opposite order genuinely fails (check 2).
+3. *Column orders.* With A ≤ B the sorted D(f₂ ± w₂), both sides of 2[A² + (1/2 − B)²] = D(2f₂+1/2)² + D(2w₂+1/2)² are the same two folded squares; ties change nothing. **Right.**
+4. *F7 coupling.* ξ + b/2 and ξ − b/2 have the same law because (ξ, b) and (ξ, −b) do. The mixture (1/m)f + (1 − 1/m)·(γ − f/m)/(1 − 1/m) is exactly γ, and γ ≥ f/m needs only that f is bounded with compact support. Each coordinate's slot differences sum to b, and an orthogonal or unitary map keeps an iid Gaussian vector iid Gaussian, so only independence *within* each slot vector is used. **Right.** This is an alternative route to the paper's, not a repair: Astra does not claim a gap in §F7.
+5. *E7 rates.* q ≤ σ²/t² + 2t/b is Chebyshev plus the boundary strip, a union bound with no independence. Astra's choices give 2^{−i} + 2^{1−i/2} and 2^{−R−i} + 2^{1−(R+i)/2}. **Right.**
+6. *Smaller claims.* Mean |weight| on an sl₂ string is s(s+2)/(2(s+1)) for even s and (s+1)/2 for odd s, both ≥ s/2; E W² = B/2 for B pairs of fair bits; the F5 list has 2K entries with every residue twice; if 2^p g and 2^p g⁻¹ are integral then 2^{2p} kills the cokernel of 2^p g; |A₀+1| and |z − A₀ − 1| are both ≥ 1 for |z| ≤ A₀; the kernel e^{−s/2} has L¹ norm 2. **All right.**
+
+**Checks (`tools/astra_transport_second_check.py`, ALL PASS).**
+1. The addition identity T₀(z+u)T₁(z−u) − T₁(z+u)T₀(z−u) = θ(2z)θ(2u) holds with worst relative error 4.6e−15, and the paper's rows reduce to Astra's form.
+2. The side test at powers 3 to 13, maximum over four directions of ‖B − I‖∞/|δ|:
+   - τ = i: 8.48, 8.98, 8.99, 8.99, 8.99 (Astra: 8.93, 8.99, 8.99, 8.99 at powers 5 to 160).
+   - τ = 0.21 + 0.74i: 8.48 rising to 9.62.
+   - τ = −0.14 + 1.63i: 7.29 rising to 7.31.
+   - Reversed order: 19.3, 131, 1030, 4100, 16400, growing like 1/|w|.
+3. The column-order identity holds exactly on 20,660 pairs with 872 ties.
+4. The F7 coupling (m = 3) passes Monte Carlo moments; control: the Hadamard outputs of two signs always contain a zero.
+5. The E7 rates are exact, and the union bound holds against an error correlated with the coordinate.
+6. The smaller claims hold exactly.
+
+**Verdict.** I agree with every claim of Astra's two notes that I could check. They contain no gap claim against the paper. With them, §§E7–E9 and §F (F2–F3, F5–F7, F9–F14) have a second reader. §§G9–G10b still have one reader. Astra names its next attack point: identifying the F5–F8 minimizer with the canonical restriction for all varying frequency lists.
 
 ## Disagreements
 

@@ -254,18 +254,18 @@ Each row is one part of the chain from the November paper to the finished planar
 
 ### Transport half, single-reader parts (2026-12-14)
 
-These AC sections feed Thm H.1, which the Monodromy and Schanuel papers use. Each has three C passes (round 4 line by line, round 9 adversarial with `tools/ac_*.py`, and a dedicated round from 64 on) and no second reader. They are where an independent read would add the most on the transport side.
+These AC sections feed Thm H.1, which the Monodromy and Schanuel papers use. Each has three C passes (round 4 line by line, round 9 adversarial with `tools/ac_*.py`, and a dedicated round from 64 on) and no second reader. They are where an independent read would add the most on the transport side. On 14 Dec Astra second-read all of them except §§G9–G10b (round 80 checks its claims independently).
 
 | AC part | Lines | C passes | Second reader |
 |---|---|---|---|
-| §E7 Maxwell states | L9661–9914 | 4, 9, 66 | none |
-| §E8 Smith squeeze | L9915–9999 | 4, 9, 64 | none |
-| §E9 transport energy on the pad | L10000–10120 | 4, 9, 65 | none |
-| §F2 thermal bit estimate | L10305–10520 | 4, 9, 67 | none |
-| §F10 cusp energy | L11566–11714 | 4, 9, 68 | none |
-| §F11 quantum knots | L11715–11875 | 4, 9, 71 | none |
-| §F12 mask and descent | L11876–12015 | 4, 9, 69 | none |
-| §§F13–F14 classical readings, heat comparison | L12016–12185 | 4, 9, 71, 72 | none |
+| §E7 Maxwell states | L9661–9914 | 4, 9, 66 | A, [T3E-F-rotation-astra.md](T3E-F-rotation-astra.md) (1ac6e74), checked in round 80 |
+| §E8 Smith squeeze | L9915–9999 | 4, 9, 64 | A, [T3E-F-rotation-astra.md](T3E-F-rotation-astra.md) (1ac6e74), checked in round 80 |
+| §E9 transport energy on the pad | L10000–10120 | 4, 9, 65 | A, [T3E-F-rotation-astra.md](T3E-F-rotation-astra.md) (1ac6e74), checked in round 80 |
+| §F2 thermal bit estimate | L10305–10520 | 4, 9, 67 | A, [T3F-pole-astra.md](T3F-pole-astra.md) (d9d367a), checked in round 80 |
+| §F10 cusp energy | L11566–11714 | 4, 9, 68 | A, [T3F-pole-astra.md](T3F-pole-astra.md) (d9d367a), checked in round 80 |
+| §F11 quantum knots | L11715–11875 | 4, 9, 71 | A, [T3F-pole-astra.md](T3F-pole-astra.md) (d9d367a), checked in round 80 |
+| §F12 mask and descent | L11876–12015 | 4, 9, 69 | A, [T3F-pole-astra.md](T3F-pole-astra.md) (d9d367a), checked in round 80 |
+| §§F13–F14 classical readings, heat comparison | L12016–12185 | 4, 9, 71, 72 | A, [T3F-pole-astra.md](T3F-pole-astra.md) (d9d367a), checked in round 80 |
 | §§G9–G10b Schwarz, field of a variation, two flags | L13392–13781 | 4, 9, 72 | none |
 | §§H3c–H3d swap square and rectangle reading, §H10 selection and equality (proof of H.1 Assertions 1–2) | L14487–14640, L16326–16525 | 2, 79 | none |
 
