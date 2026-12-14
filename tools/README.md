@@ -2,6 +2,8 @@
 
 All scripts are self-written, use only the Python standard library and numpy, and read nothing from the release except where noted (the two Lean scanners and `citeall.py` read the release's source text as data). Run each with `python3 -I tools/<name>.py`.
 
+**Full rerun, 2026-12-14 07:16 to 07:50 UTC (Claude), all 135 scripts present after round 89:** the 129 that take no arguments and run quickly were run. 128 exit with code 0 and no FAIL line; the only False lines are the deliberate controls (for example `invderiv_test.py`, T > p). The one other is Astra's `ac_f_pole_astra.py`, which needs mpmath, not installed here; round 80 rechecked its claims without it. Skipped as before: citeall, db_more, derivbound, leanclosure, union_scan, extcites. Rounds 90 to 92 added three scripts afterwards, each run on its own (ALL PASS).
+
 **Full rerun, 2026-12-14 ~06:35 UTC (Claude), all 118 scripts:** the 112 that take no arguments and run quickly were run. Every exit code is 0 and there is no FAIL line. Skipped as before: citeall, db_more, derivbound, leanclosure, union_scan, extcites.
 
 **Full rerun, 2026-12-14 ~06:20 UTC (Claude), all 116 scripts:** the 110 that take no arguments and run quickly were run. Every exit code is 0 and there is no FAIL line. `citeall.py` and the long `derivbound.py` cases were not rerun this time and keep the result below; the four that need arguments keep their recorded results.
