@@ -34,6 +34,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 32: moving indices and copying labels in the flux argument (ATG section 17.1), C, 2026-12-14](#round-32-moving-indices-and-copying-labels-in-the-flux-argument-atg-section-171-c-2026-12-14)
 - [Round 33: proof of the boundary flux lemma (poles, replication, copying), C, 2026-12-14](#round-33-proof-of-the-boundary-flux-lemma-poles-replication-copying-c-2026-12-14)
 - [Round 34: two-error bound for products of shared labels (lattice box), C, 2026-12-14](#round-34-two-error-bound-for-products-of-shared-labels-lattice-box-c-2026-12-14)
+- [Round 35: probe lemma, trace two-error bound and coordinate barrier, C, 2026-12-14](#round-35-probe-lemma-trace-two-error-bound-and-coordinate-barrier-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2453,6 +2454,28 @@ By hand I also checked:
 - the minimax step in `cor:averaged` (separating a compact convex hull from the orthant gives nonnegative weights).
 
 The probe lemma `lem:transfer-probes` was read at outline level only (dense union, pointed ultralimit, completion containing the flat).
+
+No gap.
+
+## Round 35: probe lemma, trace two-error bound and coordinate barrier, C, 2026-12-14
+
+**Why this target.** These finish ATG §hyperedge (round 34). They are what Part III's induction step calls: `lem:transfer-probes` supplies the probes, eq:trace-bound is the form that AC uses, and `cor:coordinate-barrier` is the lower bound that the induction step must beat with a denominator exponent of at most E^{1+o(1)}.
+
+**Findings.**
+1. *Probe lemma* (L2073–2101, by hand). If the bound failed at every stage j, each pair in the dense union would lose at most C/j in distance. C is the uniform bound on H(Z) obtained by gathering at o, and the wires are nonexpansive, so H(W′) ≤ w(W′). The violating maps keep H(Z) > b′. The pointed ultralimit is then isometric on the dense union, its completion contains ℝ^k, and values pass to the limit by `spatial:prop:plane`. This contradicts 𝒫_k(Z) ≤ b. It holds. Testing several bounds at once is fine, because each extra probe adds at most its length to both sides.
+2. *eq:trace-bound.* K_A ≤ χ ≤ diam(S) log2 D_Y and h ≤ log2 3 give the stated form (script check 9b of round 34).
+3. *cor:coordinate-barrier* (script `tools/coordinate_barrier_check.py`).
+   - χ = 0, with the minimum at o = 0 (k ≤ 4), and Δ(S_2) = 2√2.
+   - ε ≤ 2^{−7E/2} from the 2^{2E} entries.
+   - h(θ,α,β)/θ ≤ log2(1 + B/4E) + 1/ln 2 + o(1) for B up to 2^{√E}, and β log2(1/β) ≤ (1−β)/ln 2.
+   - The paper's remark holds: bounding the entropy by log2 3 first would lose order B/E (3.2, 17.4, 160 at B/4E = 1, 10, 100), against 2.0, 4.8, 8.1 when the entropy is kept.
+4. *Sharpness example* (k = 1).
+   - Construction: Z is block diagonal with rank-one blocks of size s, with entries 2^{4E(i−j)}. Below the diagonal these are multiples of 2^{4E}; above it they are at most 2^{−4E}.
+   - Checked exactly with fractions for E ≤ 3: Z = I_{2^E} + G + L with denominator exponent B = 4E(s−1) and rank 2^E/s.
+   - It loses exactly 2 log2 s = 2 log2(1 + B/4E). This equals the paper's own loss from the robust cut rank theorem (L2562), so that rank bound is attained.
+   - It stays below the theorem's bound 2h/θ at the actual ε (for example 6.0 against 8.9 at E = 3, s = 8).
+   - Consequence: the leading term of the barrier is exactly right. The induction's denominator budget E^{1+o(1)} is not slack, because B of order E·2^E lets the value drop by 2E.
+5. *Below the threshold.* When B < 4E the tiny part must vanish, so Z is an integer matrix ≡ I mod 2 and has full rank.
 
 No gap.
 

@@ -110,6 +110,13 @@ The divisibility argument (integer maps throughout, convex weights never enterin
 
 No gap.
 
+**Round 35: the probe lemma, the trace form and the coordinate barrier** (ATG L2066–2108 and L2461–2566). I checked these with a numerical script (`tools/coordinate_barrier_check.py`):
+- *The probe lemma* (`lem:transfer-probes`) is a compactness argument. I rebuilt it by hand, and it holds given the ultralimit proposition.
+- *The trace bound and `cor:coordinate-barrier`* are checked term by term.
+- *A sharpness example.* It shows that the barrier's leading term is exactly right. On the line, take block-diagonal matrices whose blocks of size s have rank one, with entries 2^{4E(i−j)}. Each is I_{2^E} up to a divisible part and a tiny part, with denominator exponent B = 4E(s−1). It loses exactly 2 log2(1 + B/4E), which is the paper's own rank-bound loss, and the theorem's bound sits just above it.
+
+So the denominator budget E^{1+o(1)} in the induction step is not slack: a larger budget really does let the value drop. No gap.
+
 ### 2. The product inequality Σ_v n_v(E P_v − H) ≥ 0 (AC Lemma A.6 and §A8)
 
 **The claim.** H, which comes from the order over ℚ, is paid for at every place by the local functionals.
