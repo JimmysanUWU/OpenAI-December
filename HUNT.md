@@ -54,6 +54,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 52: AC Theorem A.1(4), uniform increase with extra legs (Astra's third risk), C, 2026-12-14](#round-52-ac-theorem-a14-uniform-increase-with-extra-legs-astras-third-risk-c-2026-12-14)
 - [Round 53: where the upper certificate meets the two-error lower bound, ATG §15, C, 2026-12-14](#round-53-where-the-upper-certificate-meets-the-two-error-lower-bound-atg-15-c-2026-12-14)
 - [Round 54: exporting the planar bound, normalizations and log bases, C, 2026-12-14](#round-54-exporting-the-planar-bound-normalizations-and-log-bases-c-2026-12-14)
+- [Round 55: the dominating homogeneous system in ATG §14, C, 2026-12-14](#round-55-the-dominating-homogeneous-system-in-atg-14-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2801,6 +2802,22 @@ No gap. The two sides concern the same tensor, field, precision and class of fun
 3. *AC's conversion.* AC works in natural logarithms (L334) and says so where it imports ATG §3: "multiply the base-two values … by log 2. A binary wire thus contributes |x − y| log 2" (L526–528). Its parity lemma `lem:Alabels` gets M·W(S)·log 2 from the Gaussian cut formula, consistent with that conversion and with round 49's identity W = √(π/2) E(range). ATG's scored error bound `eq:scored-error` is restated as nW log(N+1) in natural units (round 46).
 
 No gap. The export keeps the base, the field and the class of functionals. Rounds 21, 36, 37 and 44 already cover the remaining hand-over steps (restatements, LP's use, AC's parity labels, AC's lift and trace).
+
+## Round 55: the dominating homogeneous system in ATG §14, C, 2026-12-14
+
+**Why this target.** Astra's §14 note (commit 2b5131a) raises a real caution: if one bounds each cut's rank by its own worst history and then sums the cuts, two different histories can be charged against one budget. Astra gives an alternative bookkeeping and says the paper's own route avoids the problem through a homogeneous system that dominates the given one. That route rests on one paragraph (ATG L803–814) and one sentence in §14 (L4915–4918), so I checked both.
+
+**What the paper says.** "Start with any ordinary real functional on the k-flat. By §3 it suffices to bound a homogeneous functional dominating it." The §3 paragraph: H(T;tx)/t is nondecreasing by convexity from the collapsed placement and bounded by transport; the limit is a homogeneous system that dominates the original; the normalized points stay spectral by compactness because the rescaled diagonal values stay between diameter and spanning tree length.
+
+**Checks.**
+1. *Monotonicity.* For convex f with f(0) ≤ 0, f(t)/t is nondecreasing. Here f(0) is the value at the collapsed placement, where a nonzero tensor is one vector at one point and so equivalent to the unit, value 0. A control with f(0) > 0 does break monotonicity, so the collapsed value is needed and is there.
+2. *Limit.* Transport gives f(t) ≤ t·Σ log dim·|x_i|, so the limit exists, dominates the value at t = 1 and is positively homogeneous.
+3. *Spectral.* The normalized point 2^{H/δ} is unchanged by rescaling, because H and δ are both divided by t. The rescaled δ stays between diameter and spanning tree length (checked for the Gaussian width in the plane), so it has positive finite limits, and a limit point in the compact spectrum gives the limit values for all placements at once. Every comparison respected at each placement passes to the limit.
+4. *The history sum.* `lem:routing` bounds Σ H_i(D_i(ζ)) for one descriptor ζ and for any functionals chosen per cell. D_i(ζ) is one integral tensor, so whatever sum over internal histories it contains is inside one functional value. §14 then applies one dominating homogeneous functional to the spliced product, so no cut is charged with its own worst history. The script shows the overcount Astra warns about (per-cut maxima 6 against a single history's 3) and the log-sum bound that the paper uses instead.
+
+Script: `tools/homogeneous_domination_check.py`, ALL PASS. No gap. Astra's alternative bookkeeping is a valid second route and is not needed.
+
+**Concordance with Astra's commits 2b5131a and 58567ce.** Astra's new hand verdicts on §13 (multiplicity under truncation), §14 (return to original pins), §§7–8 (off-support inputs, terminal-only witnesses) and A.1(4) agree with my rounds 50 to 54: same constants (c > C₁ + 5000, ∫j = (1 + 8W ln 2)/W², 2^{13}/16 > 200), the same operator-norm argument with extra legs, and the same log 2 conversion at AC L525–528. No disagreement to log.
 
 ## Disagreements
 
