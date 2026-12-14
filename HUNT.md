@@ -108,6 +108,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 106: objects, the order and the lattice of objects, AC section D7, C, 2026-12-14](#round-106-objects-the-order-and-the-lattice-of-objects-ac-section-d7-c-2026-12-14)
 - [Round 107: metric formula, saturation, clips and purity, AC sections D8 and D9, C, 2026-12-14](#round-107-metric-formula-saturation-clips-and-purity-ac-sections-d8-and-d9-c-2026-12-14)
 - [Round 108: the pad, localization and Reynolds markers, AC sections E1 and E2, C, 2026-12-14](#round-108-the-pad-localization-and-reynolds-markers-ac-sections-e1-and-e2-c-2026-12-14)
+- [Round 109: real linear action by limits of permutations, AC section E3, C, 2026-12-14](#round-109-real-linear-action-by-limits-of-permutations-ac-section-e3-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3917,6 +3918,30 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 7. The length corrections O(√(n + 1))e^{−cn} have exponentially small tail sums.
 
 **Verdict.** No gap. The pad, canonical restriction, the subtracted length, the tail estimates and the Reynolds markers hold as stated.
+
+## Round 109: real linear action by limits of permutations, AC section E3, C, 2026-12-14
+
+**Why this target.** §E3 (AC L8965–9311) builds the action of GL_m(R) on the pad: `lem:rareperm` (small-support permutations move a capped state by C(b + 1)^C ε^c, via Valiant–Brebner routing), `lem:identitygrid` (an implementation with derivative the identity moves ρ_n x by Ce^{−cn}, via addresses, buffers and carries), `prop:unitdet`, `thm:padGL` with (E1) ℓ(gx) = ℓ(x) − T log|det g|, and refolding (§E3d). This is the step that lets later sections rotate copies by real matrices, which the Maxwell states and all of §§F–H use. Earlier coverage: my round 4 rebuild (including the routing load bound), Astra's T3E items 3–5 and its independent check of E.3–E.6. No trunk-attack round and no script.
+
+**By hand.**
+1. *rareperm.* A toggle of a fresh hot bit on an event of probability ε fixes the cold product, and the two readings differ by conditional entropies bounded by that event's entropy, so (D1) gives O(ε^c). The two toggles and the controlled link connect the four letters of each pair, so one bounded word swaps the endpoints for all pairs at once. A general permutation is two involutions; each is routed by bit fixing through a random intermediate vertex; expected load at a fixed step and vertex is at most one, E e^N ≤ exp(e − 1), and a union bound over 2^b vertices and 2b steps gives load O(b + 1) per step and O((b + 1)²) through a vertex; greedy colouring gives polynomially many families of disjoint paths, each stage a matching of fixed difference. With a control the schedules are padded with identities so the difference is common. **Right.**
+2. *identitygrid.* Offsets are chosen per address; translating the lower digits has exponentially small cost by the upper cap of the remainder; writing the offset as qM + a, the address moves by q + 1{z′ < a}, and the new buffer fixes the carry except in the one cell straddling a (none when a = 0), probability 2^{−p}. The predicted address map is corrected to a permutation by changing a fraction equal to its total variation distance from uniform, which is exponentially small; the remaining block permutation is handled by the lower cap and the residual by rareperm with b = 2mn. **Right.**
+3. *unitdet and padGL.* Two implementations differ by an identity-derivative implementation, so the limit is choice-free; consecutive radii agree exponentially; the Reynolds projection restores the upper cap at exponentially small cost. Continuity near the identity uses that conjugated elementary shear tangents span the traceless matrices. Arbitrary determinants use a balancing partner and the swap test; the length change is a continuous character vanishing on |det| = 1, fixed by the one-digit shift (−T log 2), which gives (E1). **Right.**
+4. *Refolding.* Section D1's identification divides squared distances by N, respects caps and commutes with product tails. **Right.**
+
+**Checks (`tools/linear_action_check.py`, ALL PASS).**
+1. On the four letters of a pair, the two toggles and the controlled link generate S₄ for either linking variant, and the bit-preserving endpoint swap is a word of length 6 (or 4).
+2. Every one of 300 random permutations is the product of two involutions by cycle reflection.
+3. Valiant–Brebner routing simulated for b = 6, 8, 10, 12: maximum load per step 7, 6, 8, 10 and through a vertex 19, 27, 33, 45, inside O(b + 1) and O((b + 1)²); E e^N ≤ exp(e − 1) for 300 indicator families of total mean at most one.
+4. Exact enumeration of the lower word: the carry identity, and the buffer fails to determine the carry only in the single cell straddling a (none when a is a multiple of the cell), of probability exactly 2^{−p}.
+5. Correcting a map to a permutation changes exactly the total-variation fraction (300 maps).
+6. Rounded real shears are exact grid permutations within a grid unit of the affine map; elimination writes 100 random |det| = 1 matrices as shears times a unimodular diagonal; diagonals come from two shear words.
+7. Conjugated shear tangents span sl_m for m = 2, 3, 4.
+8. The binary baker map is a grid permutation doubling x and halving y up to one grid unit.
+9. The one-digit shift costs −T log 2 and log|det| is additive, which fixes the character in (E1).
+10. Refolding divides squared distances by N.
+
+**Verdict.** No gap. The real linear action, its uniqueness and (E1) hold as stated.
 
 ## Disagreements
 
