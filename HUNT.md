@@ -86,6 +86,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 84: Astra's route from the graph formula to the fixed holes of H4 (AC C5 to C7) checked independently, C, 2026-12-14](#round-84-astras-route-from-the-graph-formula-to-the-fixed-holes-of-h4-ac-c5-to-c7-checked-independently-c-2026-12-14)
 - [Round 85: quantifiers and normalization in the jet volume bounds of AC lem:hole-jets (section C3), C, 2026-12-14](#round-85-quantifiers-and-normalization-in-the-jet-volume-bounds-of-ac-lemhole-jets-section-c3-c-2026-12-14)
 - [Round 86: the complementary-row identity and dual presentations of AC section B4, the duality the jet lower bound uses, C, 2026-12-14](#round-86-the-complementary-row-identity-and-dual-presentations-of-ac-section-b4-the-duality-the-jet-lower-bound-uses-c-2026-12-14)
+- [Round 87: the interchange and tensor product rule for volumes, AC prop:cloud-interchange (section B5), C, 2026-12-14](#round-87-the-interchange-and-tensor-product-rule-for-volumes-ac-propcloud-interchange-section-b5-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3412,6 +3413,28 @@ No gap. The activation is unique, up to o(√r), among states that pass every un
 5. The dual presentation has total volume −V_tot on 300 random cases.
 
 **Verdict.** No gap. The identity holds modulo o(D) because λ → 0 along B; the proof relies on that without saying so, which is at most an exposition point and needs no new argument. In the model given by the definition itself the identity is exact. The jet lower bound of round 85 therefore has all its inputs checked.
+
+## Round 87: the interchange and tensor product rule for volumes, AC prop:cloud-interchange (section B5), C, 2026-12-14
+
+**Why this target.** `prop:cloud-interchange` (AC L2808–2871) gives v(A ⊗ A′) = v(A) + v(A′), which every product of presentations downstream uses, and it rests on the complementary-row identity of round 86. Earlier coverage: my round 4 (node T3B.md item 9 onward) and Astra's 13 Dec read (T3B.md, 9daa122). This round tests the proof's algebra and its error scales.
+
+**By hand.**
+1. *Rectangles.* Additivity of the local functional on tensor products of generators gives f(I × J) = |J|f(I) + |I|f′(J). **Right.**
+2. *Strip equality.* The complement of (I × U′) ∪ (U × J) is I^c × J^c. The complement identity for the product and then for each factor, with |det(G ⊗ G′)| = |det G|^{|U′|}|det G′|^{|U|}, gives f(union) = f(I × U′) + f(U × J) − f(I × J). **Right.**
+3. *Deletions.* For a fixed intersection Z and X ⊂ X′ with X′ ∩ Y = Z, the gap changes by [f(X′) − f(X)] − [f(X′ ∪ Y) − f(X ∪ Y)] ≥ 0 by submodularity. So the gap is nondecreasing in each part, and a zero gap at full strips forces zero after any deletion outside the intersection. **Right.**
+4. *Volume formula.* Conditioning the output rectangle i × j on L = (I × J) ∪ (I × j) ∪ (i × J) and expanding with the rectangle formula gives |j|V(A) + |i|V(A′), the claimed total volume. **Right.**
+5. *Extra equations.* Two applications of the strip equality, keeping first i × J and then i × (J ∪ j) outside the intersection, give f(L ∪ E) − f(L) = f(L ∪ (i × j) ∪ E) − f(L ∪ (i × j)). So the equations E imposed when A is processed first change nothing. **Right.**
+6. *Error scale.* Each complement identity holds modulo o(D) at its own dimension. Applied to a factor and repeated over the other factor's |U′| indices, the errors are o(D)·D′ = o(DD′), the product scale. The slack of round 86 is λDD′/(2e) = o(DD′) for the same reason as there. **Right.**
+
+**Checks (`tools/interchange_check.py`, ALL PASS).** In the singular-value model f(U) = λΣlog σ_i(U) (AC L2078), on rows of G ⊗ G′ for 150 random complex pairs of sizes 2 to 4:
+1. the rectangle formula;
+2. the strip equality, also after random deletions outside the intersection; control: random sets that are not strips have a strictly positive gap;
+3. submodularity on random row sets;
+4. the conditional volume |j|V(A) + |i|V(A′);
+5. the extra equations change no conditional volume;
+6. the determinant identity.
+
+**Verdict.** No gap. The interchange rests only on the complement identity of round 86 and on submodularity, and its errors stay at the product's own scale.
 
 ## Disagreements
 
