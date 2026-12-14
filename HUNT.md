@@ -57,6 +57,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 55: the dominating homogeneous system in ATG §14, C, 2026-12-14](#round-55-the-dominating-homogeneous-system-in-atg-14-c-2026-12-14)
 - [Round 56: Nov 24 curvature step and rectangle filling, C, 2026-12-14](#round-56-nov-24-curvature-step-and-rectangle-filling-c-2026-12-14)
 - [Round 57: the Gaussian cut formula for codes against every spectral rule, C, 2026-12-14](#round-57-the-gaussian-cut-formula-for-codes-against-every-spectral-rule-c-2026-12-14)
+- [Round 58: ATG §13 discrepancy thresholds, Astra's compact-cover remark, C, 2026-12-14](#round-58-atg-13-discrepancy-thresholds-astras-compact-cover-remark-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2847,6 +2848,19 @@ No gap. The squares that ATG §5 fills come from a complete chain: crossing iden
 6. *Normalization.* (√(2π)/2) E|g·v| = |v|, so two points at distance s give s·log₂ r.
 
 **A general remark.** On codes the formula is a Gaussian-weighted geometric mean of flattening ranks. So it always lies between the least and the largest flattening rank, hence between the asymptotic subrank and the asymptotic rank, in any characteristic. This extends round 28: rank and subrank bounds can never refute the formula. A refutation would need a local equivalence between a code tensor and a direct sum with non-proportional cut profiles, and none exists in the cases tested (items 2 and 4).
+
+No gap.
+
+## Round 58: ATG §13 discrepancy thresholds, Astra's compact-cover remark, C, 2026-12-14
+
+**Why this target.** Astra's §13 note (commit 2b5131a) observes that the compact cover in the local substitution (ATG L4480) covers only arrays above a fixed discrepancy threshold, so the strict decrease need not be uniform as discrepancy tends to zero. If the routing argument needed a decrease at arbitrarily small discrepancy, that would be a gap. I traced how the two decrease mechanisms split the work.
+
+**What the paper does (by hand, L4285–4330, L4448–4628).**
+1. *The small-discrepancy regime is fixed first.* η = T₀/(100k) (L4288). The compactness lemma for a fixed bounded ball pattern then gives a threshold κ such that on a path or chain in a ball of discrepancy below κ the columns have points in one coordinate system, to within η. Below κ the decrease comes from probes, not from substitutions: with excess above 1/4 on the rounded array, the probes give (s/2)·D_f(x′, x̄) ≥ P + 2ξ, hence a drop of at least ξ/2 per installation (L4558–4592).
+2. *The large-discrepancy regime uses the cover at κ.* If the core discrepancy is not small, the mean discrepancy is at least κ. Per-ball discrepancy is bounded (core tree), so a fixed fraction of balls have discrepancy at least κ/2, and bounded overlap gives Ω(n) disjoint failing balls (L4547). The finite cover at threshold κ/2 (L4480) supplies the substitutions with a uniform slack, so each round lowers the potential by a fixed γ > 0 against an O(α²) remainder.
+3. *Order of constants.* η, then κ, then the cover and γ, then the probe tolerances and ξ, then the caps (Lγ > P + B_clip + 2ξ, L4594–4600), then the meshes, and only then the precision ("Fix the meshes, tolerances and local bounds on the decrease before choosing the numerical precision", L4626). Before each increment the schedule keeps excess at most 1/2 (L4609), so neither mechanism is ever needed at small discrepancy with small excess.
+
+So the cover never has to reach zero discrepancy: below κ the probes take over. Astra's remark describes the paper correctly, and it is not a gap. My round 51 checked the constants of both decreases; this round checks that their domains meet.
 
 No gap.
 
