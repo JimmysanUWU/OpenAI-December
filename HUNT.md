@@ -163,6 +163,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 161: cited results used with stronger quantifiers than they state, C, 2026-12-14](#round-161-cited-results-used-with-stronger-quantifiers-than-they-state-c-2026-12-14)
 - [Round 162: limits and order of choices at paper boundaries, C, 2026-12-14](#round-162-limits-and-order-of-choices-at-paper-boundaries-c-2026-12-14)
 - [Round 163: terms defined in more than one paper, C, 2026-12-14](#round-163-terms-defined-in-more-than-one-paper-c-2026-12-14)
+- [Round 164: the Monodromy paper's direct links into AC, C, 2026-12-14](#round-164-the-monodromy-papers-direct-links-into-ac-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -5111,6 +5112,21 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 7. *Negligible* means different things in ZP (a ring-theoretic ideal of small numbers) and LP (bounded by U^(−c) for every c). The two papers do not cite each other.
 
 **Verdict.** No term is used in one paper with a meaning that differs from the paper whose result it borrows.
+
+## Round 164: the Monodromy paper's direct links into AC, C, 2026-12-14
+**Why this target.** The Monodromy paper refers to AC through its own link macro (`\\AdelicRef`, `\\AdelicEq`), not through `\\cite`. So round 7's `citeall.py` and the cross-paper audits of rounds 160 to 162 never saw these references: 355 links to 111 distinct places in AC, plus 13 equation links. Monodromy is the heaviest user of AC downstream (the fixed line test that carries Schanuel), so a link to the wrong result would matter. The content was read line by line in rounds 2 to 6 and again in round 9, but no check had confirmed the links themselves.
+
+**Method (`tools/adelicref_audit.py`).** The script reads the named destinations in AC's PDF (266 anchors, from raw and decompressed streams), then checks each link: the target exists; the displayed label matches the anchor (for example subsubsection H.3.1 shows as H3a); the word before the link (Theorem, Lemma, ...) is the anchor's kind; the 13 equation anchors exist and their order matches the order of their tags (C3 before C7 before D1 ... before H13). It then lists the 167 links to numbered results and flags the 48 whose context mentions uniformity, limits, order of choices or hypotheses. I read all 48 against the AC statement.
+
+**Result.**
+1. Every link resolves, every label and kind matches, and the equation anchors are in tag order. No link points at a different result than the text names.
+2. Uniformity claims (20 sites). Each is in the AC statement or its proof. Examples: L5833 lets the constant C be chosen before the grid, since G.9(1) makes C depend only on the index range and the number of factors and G.11 needs a band radius depending only on N (2 + 12N). L7662 needs the tail clipping error small uniformly in n; Lemma H.3's proof bounds the tails by the Gaussian variances of §B6 and the bounded support of the singular-value law, neither of which depends on n. L7279 uses Lemma H.8 uniformly over a compact family of patches, which H.8 states with C1 independent of k, n and B.
+3. Orders of choices (5 sites). L8686 takes the Laurent cutoff large first and the jet parameter small second, which is the order of Lemma C.2 (M fixed large, then δ → 0, with M allowed to depend on the compact subset). L6362 prescribes the diagrams before choosing embeddings and thermal data, as Theorem B.13 allows (the field is fixed through the B limit and may vary later). L7792 chooses the boundary mesh before n, justified by Theorem C.5's passage to the limit and compactness.
+4. Hypotheses (23 sites). Each named hypothesis is supplied in the citing paragraph: G.4 and G.5 for oriented pairs satisfying the sweep hypotheses, the packet hypotheses of H.1(3) for the straight cusp arc, the caps for D.9 and D.6, the realized hole energies for H.9 at (H6) to (H7). L6245 reads D.6's shear test as an equivalence for displacements of size o(1); in the macroscopic limit the displacement is zero, and D.6's converse applies there.
+
+**Scope.** The content of these AC results was rebuilt in earlier rounds; this round checks the wiring between the papers and the claims made at each junction. Round 74 already covered how Monodromy uses H.1's finite test lists.
+
+**Verdict.** All 368 links into AC resolve to the result they name, and every uniformity, order or hypothesis claimed at a link is given by the AC statement or its proof.
 
 ## Disagreements
 
