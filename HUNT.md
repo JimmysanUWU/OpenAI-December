@@ -2277,7 +2277,7 @@ No gap.
 2. Cube exclusion is spent on bounded-degree graphs with a uniform Poincaré inequality for squared distances over the class (ATG L3233–3275, Nov 24 Prop. 11.2), and on shortening addresses.
    - Whether such graphs exist for *all* Hadamard spaces is an open question; Eskenazis's 2026 workshop notes state it as open.
    - The trunk's construction stops exactly where that open case begins: it needs the Grassmannian gap that only cube exclusion supplies.
-   - So it claims a new but weaker result, which was already rebuilt in [T0](T0.md).
+   - So it claims a new but weaker result, which was already rebuilt in [T0](nodes/T0.md).
 3. The six-point motif inequality with J = 31/16 holds and is tight in Euclidean space. Random and hill-climbing searches in trees, the hyperbolic plane, stars and products of stars never exceed it. A non-CAT(0) control breaks it. Script `tools/motif_cat0_check.py`.
 
 No gap.
