@@ -88,6 +88,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 86: the complementary-row identity and dual presentations of AC section B4, the duality the jet lower bound uses, C, 2026-12-14](#round-86-the-complementary-row-identity-and-dual-presentations-of-ac-section-b4-the-duality-the-jet-lower-bound-uses-c-2026-12-14)
 - [Round 87: the interchange and tensor product rule for volumes, AC prop:cloud-interchange (section B5), C, 2026-12-14](#round-87-the-interchange-and-tensor-product-rule-for-volumes-ac-propcloud-interchange-section-b5-c-2026-12-14)
 - [Round 88: the tensor product metric and the center map, AC thm:cloud-center (section B5), C, 2026-12-14](#round-88-the-tensor-product-metric-and-the-center-map-ac-thmcloud-center-section-b5-c-2026-12-14)
+- [Round 89: the segment through opposite flags in AC section B10, equality of thermal and cold distances, C, 2026-12-14](#round-89-the-segment-through-opposite-flags-in-ac-section-b10-equality-of-thermal-and-cold-distances-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3456,6 +3457,26 @@ No gap. The activation is unique, up to o(√r), among states that pass every un
 4. The positivity limit with its exact error term Σ|m_i|(d_i² − b_ii)/n.
 
 **Verdict.** No gap. Every step uses only CAT(0) comparison and separate isometry, both established earlier in §B, and the limit in n is taken after the bound that is uniform in n.
+
+## Round 89: the segment through opposite flags in AC section B10, equality of thermal and cold distances, C, 2026-12-14
+
+**Why this target.** §B10 (AC L3785–3880) is where the comparison paper shows that its thermal distance equals the cold one, which every later distance in the paper depends on. Earlier coverage: my round 4 (T3B.md item 15) and Astra's 13 Dec read (T3B.md, 9daa122). This round looks at the quantifiers: n fixed through the limit in B, then n → ∞; a law independent of n; and the algebraic opposition of the flags.
+
+**By hand.**
+1. *Opposite flags.* With coordinate forms as tops and the first j Vandermonde rows as bottoms, a top subspace of dimension d − j and the bottom subspace of dimension j are complementary exactly when the j × j minor on the complementary columns is nonzero. That minor is a Vandermonde determinant in distinct nodes, so it never vanishes. Starting the powers at degree zero matters: from degree one, a column at node 0 kills the minors. **Right.**
+2. *From squared distance to distance.* With 0 ≤ d/n ≤ L = γ√(c/2) and E(d/n)² → L², we have E(L − d/n) ≤ E(L² − (d/n)²)/L → 0. So the expected deficit is o(n). **Right.**
+3. *Deficits add.* Cold lengths add along the geodesic and thermal distances obey the triangle inequality, so the step deficits sum to at most the endpoint deficit. Each is nonnegative by contraction. **Right.**
+4. *Positive proportion.* A step law independent of n with expected deficit δ₀ on at least ηn of the n steps gives ηnδ₀ ≤ o(n), so δ₀ = 0. The step law is independent of n because vertical translation leaves the law of the local functional stationary (§B1). No independence between repetitions is used. **Right.**
+5. *Order of limits.* n is fixed while B → ∞ and the C′√n bound holds in the limiting distribution with C′ independent of n and s. Only then does n → ∞, inside dominated convergence with the first-step cold tail as majorant. The endpoint move of O(√n) is n coordinates each moved by at most |b_*| + γ. **Right.**
+
+**Checks (`tools/thermal_cold_check.py`, ALL PASS).**
+1. Every minor of the first j Vandermonde rows on every j columns is nonzero over F_p, p = 11, 13, 101, for d ≤ 10, exhaustively. Control: powers from degree one with node 0 give vanishing minors.
+2. The deficit bound from second moments on 2000 random laws.
+3. Additivity of deficits on 2000 random paths in the hyperbolic plane.
+4. The positive-proportion contradiction at the paper's rate.
+5. The O(√n) endpoint move.
+
+**Verdict.** No gap. The B-limit is taken at fixed n before n grows, the step law is independent of n, and the flags are opposite for every strict top order.
 
 ## Disagreements
 
