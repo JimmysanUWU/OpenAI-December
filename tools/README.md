@@ -47,6 +47,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `invderiv_random.py` | the same bound, random, s = 2 | 0 failures in 40 |
 | `invderiv_test.py` | shape test of the same bound | control (T > p) fails as it should |
 | `b0_assembly_constants.py` | scale inequalities of the one-target assembly; since 14 Dec every check is a real inequality (three literal `True` checks and one weak check replaced, prime count from the source H^90, width ≤ s^21) | ALL PASS |
+| `sweep_variation_check.py` | round 119: AC section G3; difference of shear densities, the commutator diag(1,-1), label action of exp(uC) and the sign of (G1), parallel-set limit, factorization order, commuting mixed pairs and period | ALL PASS |
 | `two_node_energy_check.py` | round 118: AC sections G1-G2; wire and label pairing, the quadratic form M and its seminorm triangle, SU(1,1) and SU(2) sections, the symmetry by conjugation and interchange, the diagonal formula, diamond comparison bookkeeping | ALL PASS |
 | `theta_cusp_order_check.py` | round 117: AC section F9; exact rational q-series for S and the theta block, column orders against the determinant order, L_gamma homogeneity, rotation ambiguity of g, Clifford finiteness, uniform RMS of log singular values | ALL PASS |
 | `diamond_shear_check.py` | round 116: AC section F8; saturation slack, Shannon diamond and strict valuation, real tests from conjugate tests, carry vectors, small-disk frequencies, harmonic majorant constants, subharmonic P_3 displacement under the maximum principle | ALL PASS |

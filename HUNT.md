@@ -118,6 +118,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 116: the diamond of conjugate activations and the detection of small shears, AC section F8, C, 2026-12-14](#round-116-the-diamond-of-conjugate-activations-and-the-detection-of-small-shears-ac-section-f8-c-2026-12-14)
 - [Round 117: the elliptic field set-up and the theta matrix at the cusps, AC section F9, C, 2026-12-14](#round-117-the-elliptic-field-set-up-and-the-theta-matrix-at-the-cusps-ac-section-f9-c-2026-12-14)
 - [Round 118: wire and label conventions and the energy of two nodes, AC sections G1 and G2, C, 2026-12-14](#round-118-wire-and-label-conventions-and-the-energy-of-two-nodes-ac-sections-g1-and-g2-c-2026-12-14)
+- [Round 119: the first variation at a diagonal pair, AC section G3, C, 2026-12-14](#round-119-the-first-variation-at-a-diagonal-pair-ac-section-g3-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4153,6 +4154,28 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 7. The diamond bookkeeping gives X + Y ≤ C(H(a, b) + p₀²) with C = max(2, 3C_shear + 4).
 
 **Verdict.** No gap. The conventions are consistent, and `lem:homogeneous-pairs`, the diagonal formula and `lem:diamond-comparison` hold as stated.
+
+## Round 119: the first variation at a diagonal pair, AC section G3, C, 2026-12-14
+
+**Why this target.** §G3 (AC L12403–12551) proves `lem:sweep-variation`: the one-sided derivative of X − Y along the geodesic from the diagonal pair (w_s, w_s) to (a, b) equals −(d/ds)[d(w_s, a)² − d(w_s, b)²] (G1). This identity is how the elliptic energy of a pair controls the difference of distances to a moving test node, which drives the partial isometry of §G4 and every square of the Hodge grid. The signs are the risk: two orientations, an inverse transpose, and a rescaling limit. Earlier coverage: round 4 rebuild and Astra's T3G read. No trunk-attack round and no script.
+
+**By hand.**
+1. *The difference.* With U = A + B (Hermitian plus skew) the lower generator is U* = A − B, so for any symmetric P and alternating b, M(U) − M(U*) = 2Σ_j P(A_j, B_j) + 2b(A₁, B₂) + 2b(B₁, A₂). Each term vanishes at t = 0 because skew generators fix the U(2)-invariant diagonal pair. **Right.**
+2. *Symmetric part.* In the rescaled limit P_t(A, B)/t → ⟨πA, R_B v_E⟩ with R_B skew and R_BπA = π[B, A], so the sum is −2⟨πC, v_E⟩ with C = Σ[B_j, A_j] = diag(1, −1). The factorization exp(u(tA + B)) = exp(uB)exp(tC(t, u)) with C(0, u) = uA + O(u²) is what makes the limiting isometry a rotation plus a translation. **Right.**
+3. *Matching the derivative.* In the parallel set |Mv − πC|² = M²d₀² − 2M⟨πC, v_E⟩ + |πC|², so the upper bound 2d₀(d(πC, Mv) − Md₀) tends to −2⟨πC, v_E⟩, and −C gives the reverse bound at a point of differentiability. exp(uC) is diag(e^u, e^{−u}) on wires and diag(e^{−u}, e^u) on labels, so it moves the pair to (w_{s−u}, w_{s+u}), and d/du[d(w_{s−u}, a)² + d(w_{s+u}, b)²] = −(d/ds)[d(w_s, a)² − d(w_s, b)²]. The signs in (G1) are consistent. **Right.**
+4. *Alternating part.* A_j and B_{3−j} commute and exp(uB) has period 4π, so the cylinder is well defined; its limiting primitive vanishes by the parallel-set collapse (rank at most one) with cancelling caps, and lower semicontinuity with weights ε^{−1}, ε passes the signed integral to the limit because the horizontal energy converges. **Right.**
+
+**Checks (`tools/sweep_variation_check.py`, 12 checks, ALL PASS).**
+1. U = A + B, U* = A − B, with A Hermitian and B skew.
+2. The difference identity for 500 random symmetric P and alternating b on the real 8-dimensional space of 2×2 complex matrices.
+3. Σ[B_j, A_j] = diag(1, −1), and a skew operator turns Σ⟨πA_j, R_{B_j}v⟩ into −⟨πC, v⟩.
+4. exp(uC) acts on labels by diag(e^{−u}, e^u), and the chain rule gives the right side of (G1) with its sign.
+5. The parallel-set formula for 300 random vectors and the M → ∞ limit of the upper bound.
+6. C(0, u) − uA is O(u²): halving u divides the error by 3.99 to 4.00.
+7. [A₁, B₂] = [A₂, B₁] = 0, controls [A_j, B_j] ≠ 0, and exp(uB_j) has period 4π (not 2π).
+8. B_j generates unitaries, so it fixes the diagonal pair.
+
+**Verdict.** No gap. (G1) holds with the stated sign.
 
 ## Disagreements
 
