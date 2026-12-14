@@ -14,6 +14,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `witzero_test.py` | abc `wit:zero`: D^p = d/dY on W₂ over F_p, invariant derivation formula | ALL PASS |
 | `polar_test.py` | abc §5 polarization: sign matrices, commutator identity, Koszul freeness | ALL PASS |
 | `decoder_test.py` | abc §6: central translation, packet ratios, decoder budget | ALL PASS |
+| `division_step_check.py` | B0 line lemma (round 19): the division step (section 8) on random closed spaces of forms over F_p; nonvanishing on the line whenever the module holds a base polynomial; module-closure step; unclosed control | ALL PASS |
 | `frobenius_extraction_check.py` | B0 line lemma (round 18): Frobenius extraction (F) and the Step 6 nonvanishing step run literally over F_p; kills, weights, p-th power end, Gauss loss bounds, greedy choice of a, point kept nonzero; two negative controls | ALL PASS |
 | `witt_tangent_check.py` | B0 line lemma foundations (round 17): invariant Witt derivatives from ghost components; integrality, triangularity, δ constant terms, D_j^p = D_{j+1}, commutation, ker D_0 = p-th powers, for p ≤ 7 and s ≤ 3 | ALL PASS |
 | `ac_three_point_check.py` | AC Thm A.1 on three-point tensors (round 16): GL(Z)-orbits of GHZ (forced finite values never push the required archimedean value above either cap; the ‖T‖_F ≥ √n·gm|c| integrality bound), direct sum rule vs leg moving (Gibbs), associativity, enlarging S, one-point limit, the W tensor's window | ALL PASS |

@@ -231,3 +231,13 @@ The single-variable case covers the two-variable statements, because the derivat
 - Step 6: at random points where f is nonzero, the extraction keeps the value nonzero and ends at a p-th power.
 
 Controls: always taking a = 0 loses the point in most trials, and stopping at D^{p−2} leaves the tangent alive, so the test can see both failure modes. No change to the note.
+
+## Round 19 (C, 14 Dec): the division step, checked on small closed spaces
+
+`tools/division_step_check.py` (ALL PASS) tests section 8 over F_p in R = F_p[X0, X1, Y0, Y1] (two Witt variables, s = 2, weights 1 and p), for (p, B) = (2,4), (2,5), (3,4), (3,6), (5,5), (5,6). It builds random spaces V of forms of weight B (many of them made of multiples of L, so that they lean towards vanishing on the line), closes them under "L·g ∈ V ⇒ Y0·g ∈ V", and checks:
+
+- whenever the Base-module of V holds a nonzero base polynomial in weights B to B+3 (150 of 240 spaces), some element of V is nonzero at every point (x, y) with x0 = a·y0 and y0 ≠ 0;
+- the module-closure step itself: if F in the module is divisible by L, then Y0·F/L is in the module in the same weight (169 cases);
+- control: the unclosed V = span{L·Y0^(B−1)} holds a base polynomial and still vanishes on the whole line, so the closure is what carries the argument.
+
+The closure property of the actual V (section 8's first paragraph, via admissibility and `low_factor`) is not tested here; it was checked by hand in round 8. No change to the note.

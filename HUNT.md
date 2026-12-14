@@ -18,6 +18,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 16: the adelic comparison theorem on three-point tensors, C, 2026-12-14](#round-16-the-adelic-comparison-theorem-on-three-point-tensors-c-2026-12-14)
 - [Round 17: exact checks of the Witt tangent facts under the B0 line lemma, C, 2026-12-14](#round-17-exact-checks-of-the-witt-tangent-facts-under-the-b0-line-lemma-c-2026-12-14)
 - [Round 18: Frobenius extraction and the nonvanishing step of the B0 line lemma, run exactly, C, 2026-12-14](#round-18-frobenius-extraction-and-the-nonvanishing-step-of-the-b0-line-lemma-run-exactly-c-2026-12-14)
+- [Round 19: the division step of the B0 line lemma on small closed spaces, C, 2026-12-14](#round-19-the-division-step-of-the-b0-line-lemma-on-small-closed-spaces-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2166,6 +2167,14 @@ Verdict: no gap. One sentence added to B0-assembly §5.2 saying why the congruen
 **What was done.** New script `tools/frobenius_extraction_check.py` runs (F) literally over F_p with one and two Witt variables, s ≤ 3 and p ≤ 5, on random lowers of every level, with monomial Gauss norms of both signs and with point evaluation.
 
 **Findings.** Every claim holds: D_{i,j}X_{i,j} = 1 exactly (so the identity choosing a has no correction terms), kills persist, weights do not increase, the end is a p-th power of the right weight, the loss bounds hold, and the point stays nonzero. Two negative controls (a = 0 always; D^{p−2}) fail as expected. No change to the note.
+
+## Round 19: the division step of the B0 line lemma on small closed spaces, C, 2026-12-14
+
+**Why this target.** The division step (Step 5) turns the span identity into a nonvanishing value. Its module-closure argument was added after Astra's 14 Dec note and had only my reading.
+
+**What was done.** New script `tools/division_step_check.py` builds random spaces of weight-B forms in two Witt variables (s = 2) over F_p, closes them under "L·g ∈ V ⇒ Y0·g ∈ V", finds base polynomials in their Base-modules by linear algebra, and tests the conclusion at every point of the line x0 = a·y0, y0 ≠ 0. It also tests the module-closure step directly and runs an unclosed control.
+
+**Findings.** All hold, and the control fails as it should. One slip of mine in the test, not in the note: my first version looked for Y0·F/L one weight too high and reported a false failure; Y0·F/L has the same weight as F, and with that fixed all 169 cases pass. No change to the note.
 
 ## Disagreements
 
