@@ -77,6 +77,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 75: Zilber–Pink borrows the proof of AC Prop H.10, C, 2026-12-14](#round-75-zilberpink-borrows-the-proof-of-ac-prop-h10-c-2026-12-14)
 - [Round 76: Astra's three scope corrections (commit 7363335) checked against the sources, C, 2026-12-14](#round-76-astras-three-scope-corrections-commit-7363335-checked-against-the-sources-c-2026-12-14)
 - [Round 77: brute-force count of assignments in the cut-open circuits of ATG §§13–15, C, 2026-12-14](#round-77-brute-force-count-of-assignments-in-the-cut-open-circuits-of-atg-1315-c-2026-12-14)
+- [Round 78: second read of Astra's charge table for the cut-open count, C, 2026-12-14](#round-78-second-read-of-astras-charge-table-for-the-cut-open-count-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3198,6 +3199,22 @@ Astra's handoff also suggests what a fresh reviewer should do: an independent co
 No gap. What this does not do is enumerate the paper's actual gates, which the paper does not give in full. It checks that the counting principle is right and that each hypothesis it needs is either stated in the paper or, for feedback, easy to arrange.
 
 **Concordance with Astra's commit 8d36cc3 (nodes/T1c-cut-open.md), written at the same time and independently.** Astra did the same job in more depth and reaches the same verdict, no contradiction. Its note supplies what my check only flags: an explicit implementation in which both ends of every shared field are exposed as separate input buffers (which removes the feedback case), inactive branches are evaluated as total functions with no hidden guesses, and every source bit is charged in a table that gives B = 4 + 2C_N + 4C_F + C_B, with ∃B ∀c ∃h₀(c). It also shows by enumeration that false traces really do pass once a call is cut (2 exact accepted assignments become 32), which is why every path, not only the true ones, has to be bounded. I reran tools/atg_cut_open.py and get its stated numbers (2/32/16; 16, 576, 576, 8192; 4096; 109671 and 120; 1 and 128; 6561, 16 and 8). My controls 3a and 3c are the two holes Astra's implementation closes. I agree with Astra that the paper's sentence "processing is deterministic" is not by itself a proof of the bound, and that with Astra's implementation it is.
+
+## Round 78: second read of Astra's charge table for the cut-open count, C, 2026-12-14
+
+**Why this target.** Astra's nodes/T1c-cut-open.md (commit 8d36cc3) has one reader. Its §2 table and §3 gluing give B and C₁ independent of the precision c. I checked every width it uses against ATG.
+
+**By hand.**
+1. *Row 1.* Tag(g,w) has n input and n output words of w bits and g address bits at each output (ATG L3868–3871), so 2nw + ng ≤ 3R when g ≤ w. Catalysts with both ends add 2N_c ≤ 2C_N R, with N_c = O(R) independent of c (L4397, L4417). **(3 + 2C_N)mR is right.**
+2. *Row 2.* A switchable first child has 2n′w′ + n′g′ + 1 incidences, at most 4n′w′ (four times its volume) because w′ = ⌈g′^{1+κ}⌉ ≥ g′. Its physical volume is O(mR) per cell with a structural constant (L4413, L4417). **4C_F mR is right.**
+3. *Row 3.* The four ratios match the paper's own volumes: the ordinary trace O_c(ng polylog g) = o(R) (L4728), the delayed sorts O_c(Rg^{−dκ} polylog g) (L4762), and O(h) gates per first child or parent. All tend to zero along g ≥ (log h)², g′ = ⌊tg⌋ − b₀. The first two only drop below one at very large g, which is allowed, since the lemma is for h ≥ h₀(c) with no rate. **Right**, and the order ∃B ∀c ∃h₀(c) is what L4404 and L4417 state.
+4. *Gluing.* 𝒲_i = 2^{13i}⌈Dh^{2κ}⌉ (L4830) and U_i ≤ 2𝒲_i (L4864) give a geometric sum with ratio 8192, so C₁ = 2 + (C_S′ + 2B)·8192/8191 depends only on structural constants. **Right.**
+5. *Precision window.* With c > C₁ + 5000 and U ≥ W ≥ E, every retained exponent satisfies cU + j > 2048E and C₁W + j − cU < −2048E, and the omitted low tail costs at most 2^{−2048E−2W}, matching ATG L5012–5020. **Right.**
+6. *Uniqueness (§4).* Without the ordering test, s unused slots give s! completions; Astra's 8 slots with 3 prescribed give 5! = 120. **Right.**
+
+**Checks (`tools/charge_table_check.py`, ALL PASS).** Rows 1 and 2 as exact integer inequalities (control: row 2 fails once g′ > 2w′); the row-3 ratios in log arithmetic; the geometric sum in exact rationals; the window inequalities on 3000 random parameter sets (control: c = C₁ + 1 fails); 120 and 1 completions.
+
+No gap. Astra's charge table and gluing hold line by line, so the cut-open count now has two readers who agree and a constructive bound.
 
 ## Disagreements
 
