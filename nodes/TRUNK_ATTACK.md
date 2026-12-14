@@ -41,7 +41,14 @@
 
 **Tests so far.** Statement tests on matrices (round 13) and on GL(ℤ)-orbits of three-point GHZ tensors (round 16) found no case where (3) asks for more than the caps allow. The parameter order was checked in round 6 and by A.
 
-**Next test.** I will write out the unit theorem step with explicit constants and confirm that the regulator enters only as an additive O_L(1), which n → ∞ then absorbs.
+**Round 23: the unit theorem step holds.** AC §A6 (L1340–1375) chooses θ and δ, then B′, then the extension L, then the chunk length d, and only then lets n → ∞.
+- With ([L:K] − 1)δ > B′, the target log sizes have weighted mean μl > 0.
+- The unit theorem then gives a unit u that matches the targets up to a bounded error depending only on L (the covering radius of the unit lattice). Fixed basis sizes and the degree also depend only on L.
+- Randomized rounding of the coordinates in the basis u·b_i has the exact target as its expectation. That gives mean zero at the non-distinguished embeddings and an integral lift. Its error at each place is at most N·e^{c_L}·e^{−μl} times the tolerance.
+- So every constant that depends on L is absorbed because l ≥ d and d is chosen after L. The paper says so explicitly for the basis-expansion factor [L:K]^{sn/d} ≤ e^{τn}.
+- The second-moment step needs independent lifts per chunk and per map. The paper takes them, so cross terms vanish. The union bound over e^{J²n/100} entries is beaten by e^{−6J²n}.
+- The finitely-many-lifts remark is what feeds Cor. A.sim (fixed finite lists over K).
+- No gap.
 
 ### 3. One H for all number fields (ERH Thm `r:input`, compactness)
 
@@ -59,7 +66,10 @@
 
 **Most likely failure mode.** A downstream estimate applies soft_{W(S)} to a stack, or to a sum whose blocks are not separated at every point of S. The value of a stack is in general larger.
 
-**Next test.** I will find every downstream use of the soft rule and check the block structure at each one.
+**Round 23: no misuse.**
+- abc §10 defines a stack at M, notes that the direct sum rule would need separate blocks at every point, and bounds stacks by an explicit single map (upper) and by projection (lower), never by the soft rule.
+- Vojta (L675–680) copies the position tag to the fourth point *before* applying the direct sum rule, so the m summands have separate blocks at all four points.
+- ERH's worked example (L965–980) applies the finite-place rule to diag(1, p) at two points one unit apart: log(1 + 1/p), as the soft rule gives.
 
 ### 5. Transport for a finite list of tests versus all polynomials (AC Thm H.1(1) into Monodromy M4)
 
@@ -98,4 +108,9 @@ abc and ERH recompute this normalization themselves and agree. Vojta's sum rule 
 
 ## What would change the picture
 
-A clash in item 1 would remove H for four or more points. abc, Vojta and ZP place tensors at three or more points; whether any flagship needs four non-collinear points is itself worth checking, because a three-point H is supplied by known quantum functionals. I will check that next.
+A clash in item 1 would remove H for four or more points. Round 23 checked whether a flagship could avoid it, and abc cannot.
+- abc §10 places A = (−1, 0), L = (0, t), M = (ℓ, t), T = (ℓ + G, 0).
+- Its gain e = w − |AT| is the mean width of the quadrilateral minus the wire A–T. That gain is of order t², and it vanishes when the points are collinear.
+- So the abc contradiction rests on the value of H for four non-collinear points (with joint convexity and the copying lemma, which abc proves from the rules).
+- Vojta uses the same four-point step.
+- Item 1 is therefore load-bearing for the abc and Vojta families, not only in principle.

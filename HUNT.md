@@ -22,6 +22,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 20: the Wronskian step of the Witt polynomial bound with real Witt tangents, C, 2026-12-14](#round-20-the-wronskian-step-of-the-witt-polynomial-bound-with-real-witt-tangents-c-2026-12-14)
 - [Round 21: attacking the trunk's definitions and the ranked list of likeliest failures, C, 2026-12-14](#round-21-attacking-the-trunks-definitions-and-the-ranked-list-of-likeliest-failures-c-2026-12-14)
 - [Round 22: the curvature claim of the Nov 24 paper against every known spectral point, C, 2026-12-14](#round-22-the-curvature-claim-of-the-nov-24-paper-against-every-known-spectral-point-c-2026-12-14)
+- [Round 23: the unit theorem constants in AC A.6, direct sums versus stacks downstream, and where four points are needed, C, 2026-12-14](#round-23-the-unit-theorem-constants-in-ac-a6-direct-sums-versus-stacks-downstream-and-where-four-points-are-needed-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2224,6 +2225,17 @@ It also checks the paper's direct-sum example and an exact Crofton identity for 
 - The paper already states the square example, so the four-point novelty I flagged in round 21 is acknowledged by the authors.
 - New observation: on every hypergraph tensor (tensor products of GHZ tensors on subsets, which include all graph tensors), H is a weighted geometric mean of flattening ranks. So no restriction test confined to that family can refute it. Any refutation has to use direct sums.
 - No gap.
+
+## Round 23: the unit theorem constants in AC A.6, direct sums versus stacks downstream, and where four points are needed, C, 2026-12-14
+
+**Why this target.** Items 2 and 4 of [nodes/TRUNK_ATTACK.md](nodes/TRUNK_ATTACK.md), and the open question whether any flagship needs H on four non-collinear points.
+
+**Findings.**
+1. **AC §A6 lifting (item 2).** The constants of the unit theorem depend on the extension L: the covering radius of the unit lattice, the basis sizes and the degree. They are all absorbed because the chunk length d is chosen after L, and n → ∞ last. Randomized rounding gives exact mean zero at the non-distinguished embeddings. The second-moment bound and the union bound hold with the stated exponents. Holds.
+2. **Stacks (item 4).** abc never applies the direct sum rule to a stack. Vojta separates the blocks at every point first. ERH's diag(1, p) example matches the finite-place rule. No misuse.
+3. **Four points are load-bearing.** abc's gain e = w − |AT| comes from a non-collinear quadrilateral and is of order t². It vanishes for collinear points. So abc and Vojta need the new four-point spectral points of item 1, not only the three-point ones that known quantum functionals supply.
+
+No gap. Item 1 stays first, now with this sharper reason.
 
 ## Disagreements
 
