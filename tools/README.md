@@ -47,6 +47,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `invderiv_random.py` | the same bound, random, s = 2 | 0 failures in 40 |
 | `invderiv_test.py` | shape test of the same bound | control (T > p) fails as it should |
 | `b0_assembly_constants.py` | scale inequalities of the one-target assembly; since 14 Dec every check is a real inequality (three literal `True` checks and one weak check replaced, prime count from the source H^90, width ≤ s^21) | ALL PASS |
+| `sweep_estimate_check.py` | round 120: AC section G4; the two-sided exponential kernel, barycentre identity of the minimizer, contraction, exact profile slope 1/(2A+2), the Euclidean pairing identity, smoothed dilation speed, PSD form bound, length bookkeeping | ALL PASS |
 | `sweep_variation_check.py` | round 119: AC section G3; difference of shear densities, the commutator diag(1,-1), label action of exp(uC) and the sign of (G1), parallel-set limit, factorization order, commuting mixed pairs and period | ALL PASS |
 | `two_node_energy_check.py` | round 118: AC sections G1-G2; wire and label pairing, the quadratic form M and its seminorm triangle, SU(1,1) and SU(2) sections, the symmetry by conjugation and interchange, the diagonal formula, diamond comparison bookkeeping | ALL PASS |
 | `theta_cusp_order_check.py` | round 117: AC section F9; exact rational q-series for S and the theta block, column orders against the determinant order, L_gamma homogeneity, rotation ambiguity of g, Clifford finiteness, uniform RMS of log singular values | ALL PASS |

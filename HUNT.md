@@ -119,6 +119,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 117: the elliptic field set-up and the theta matrix at the cusps, AC section F9, C, 2026-12-14](#round-117-the-elliptic-field-set-up-and-the-theta-matrix-at-the-cusps-ac-section-f9-c-2026-12-14)
 - [Round 118: wire and label conventions and the energy of two nodes, AC sections G1 and G2, C, 2026-12-14](#round-118-wire-and-label-conventions-and-the-energy-of-two-nodes-ac-sections-g1-and-g2-c-2026-12-14)
 - [Round 119: the first variation at a diagonal pair, AC section G3, C, 2026-12-14](#round-119-the-first-variation-at-a-diagonal-pair-ac-section-g3-c-2026-12-14)
+- [Round 120: conservation of length by sweeping, AC section G4, C, 2026-12-14](#round-120-conservation-of-length-by-sweeping-ac-section-g4-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4176,6 +4177,29 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 8. B_j generates unitaries, so it fixes the diagonal pair.
 
 **Verdict.** No gap. (G1) holds with the stated sign.
+
+## Round 120: conservation of length by sweeping, AC section G4, C, 2026-12-14
+
+**Why this target.** §G4 (AC L12552–12778) proves `thm:sweep`: two localized nodes with H(a, b) = o(r/k) and d(a, b) = o(r) have lengths within o(r), and `cor:sweep`: shifted defects are conserved along such edges (G3). This is the conservation law that makes the small-energy edges a partial isometry, and so it carries the whole Hodge grid. It combines a smoothing step, a strong-convexity minimizer, a discrete kernel, and an exact profile computation, each with constants that must not depend on k. Earlier coverage: round 4 rebuild and Astra's T3G read. No trunk-attack round and no script.
+
+**By hand.**
+1. *Smoothing.* Averaging a node over dilates g_s, s uniform on [0, k], keeps lengths (affinity and (E1)) and the hypotheses (convexity), and gives dilation speed O(k^{−1/2}): the derivative of the average is (step(s + k) − step(s))/k, whose norm is O(√k)/k. Comparing with (a, a) and relabelling reduces to (G2), since 2ℓ(a) − ℓ(b₋) − ℓ(b₊) = ℓ(a) − ℓ(b) when comparison keeps length sums. **Right.**
+2. *Why the test node suffices.* Δ_t ⪯ tη_k I with η_k = o(r/k); Δ_t(1, −1) ≥ 0, and the reversal bound with property 1 gives Δ_t(1, 0) ≥ −tη_k − O(t/k). A positive semidefinite 2×2 form bounded on two independent vectors is bounded in norm, and O(1/k) = o(r/k) because r = log k → ∞. So by (G1) the s-derivative of the squared-distance difference is o(r/k), its change over [0, k] is o(r), and that change is −2⟨w_k − w₀, a − b⟩. **Right.**
+3. *The minimizer.* With a single dyadic secant speed, the minimizer of d(v, g_hv)²/h² + k^{−2}d(v, f)² is the barycentre of g_hv, g_{−h}v and f with weights 1, 1, h²/k² (for an isometry, 2I − R − Rᵀ is the Hessian of the first term). The two-sided kernel K_n = tanh(α/2)e^{−α|n|} with 2 cosh α = 2 + h²/k² solves the same recursion and sums to one, and barycentre contraction gives (2 + ε)B ≤ 2B + εO(1), so B = O(1) uniformly in k and h. As h → 0, α ~ h/k and the kernel becomes ½e^{−|v|} in units of k. **Right.**
+4. *The profile.* For |x| < A the density of μ * ½e^{−|·|} is exactly 1/(2A + 2): Lebesgue measure on [−A, A] loses ½e^{−(A∓x)} at the two ends and the atoms restore exactly that. With the band |j| ≤ C₀k and A > C₀ log 2 + 2, both x and x − 1 stay inside (−A, A), so the profile difference between s = k and s = 0 is the constant c* = −T/(2A + 2) on the band, and (D2) pairs it with the length difference. **Right.**
+5. *Shifted defects.* Parallel comparison keeps orbit speeds, distances (√(d(a, b)² + d(a′, b′)²) = o(r)), localization and energy, so the sweep applies to the lower output and the first input, and (E2) subtracts; slicing reduces s > 0 to s = 0 on a narrower interval. **Right.**
+
+**Checks (`tools/sweep_estimate_check.py`, 16 checks, ALL PASS).**
+1. The kernel solves the discrete recursion to 1e−12 and is normalized; α/√ε → 1.
+2. For 300 random orthogonal maps the minimizer equals the barycentre with weights 1, 1, h²/k².
+3. The contraction inequality forces B ≤ C₀.
+4. F′ = 1/(2A + 2) inside (−A, A) for A = 1.5, 3, 7.2 by quadrature, smaller outside; the tail integral e^{x−A}; on the band the profile difference is the constant −T/(2A + 2).
+5. The squared-distance difference changes by −2⟨w_k − w₀, a − b⟩.
+6. In the digit-flat model, steps k apart are about 0.70√k apart, and the exact average over dilates in [0, k] moves at speed 0.70/√k for k = 64 to 4096. A first version sampled the average at 257 points and showed a spurious growth of the speed; the exact average removes it.
+7. A positive semidefinite form bounded by ε on (1, −1) and (1, 0) has norm at most 10ε.
+8. The length bookkeeping of the diamond reduction.
+
+**Verdict.** No gap. The sweep estimate and the conservation of shifted defects hold with constants free of k.
 
 ## Disagreements
 
