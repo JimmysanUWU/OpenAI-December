@@ -102,6 +102,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 100: stability, symmetric comparison and local minimality, AC section C9, C, 2026-12-14](#round-100-stability-symmetric-comparison-and-local-minimality-ac-section-c9-c-2026-12-14)
 - [Round 101: heat flow and the disk walk, AC section C10, C, 2026-12-14](#round-101-heat-flow-and-the-disk-walk-ac-section-c10-c-2026-12-14)
 - [Round 102: transport energy density of an orbit, AC section C11, C, 2026-12-14](#round-102-transport-energy-density-of-an-orbit-ac-section-c11-c-2026-12-14)
+- [Round 103: register spaces, swap test and readings, AC sections D1 and D2, C, 2026-12-14](#round-103-register-spaces-swap-test-and-readings-ac-sections-d1-and-d2-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3778,6 +3779,29 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 6. b is recovered from densities on basis pairs.
 
 **Verdict.** No gap. The orbit density has the stated form. Every subsection of the comparison paper's interpolation section now has its own trunk-attack round.
+
+## Round 103: register spaces, swap test and readings, AC sections D1 and D2, C, 2026-12-14
+
+**Why this target.** §D1 (AC L7500–7669) builds the register spaces (auxiliary registers, replicas, refolding, spectators), averaging out a register and the swap test (`lem:Dswap`). §D2 (L7669–7822) sets the anchor line normalization and the readings of statistics (`lem:Dreading`, inequality (D1)). PS imports §D1 directly (HUNT item 7 of the PS imports list), and every entropy-defect argument in §§D3–D9 starts from these. Earlier coverage: my round 3 rebuild of the swap test, Astra's T3D notes and the PS-import check. No trunk-attack round and no script.
+
+**By hand.**
+1. *Averaging.* m placements of x on disjoint copies have product barycenter at fraction 1/m along each factor's segment from the base, so at distance d/√m from the product base. An orbit barycenter of a finite isometry group is the metric projection onto the fixed set: for fixed z the mean squared distance from the orbit equals d(x, z)², and the barycenter minimizes mean squared distance and is fixed. For nested closed convex sets the projections satisfy d(p₁, p₂)² ≤ d(x, p₂)² − d(x, p₁)² (obtuse angle at p₁ in CAT(0)), so the projections converge. Removing k placements moves the barycenter by O(k/m) by W₁ contraction. **Right.**
+2. *Swap test.* Before the swap the averaged point tends to x; after it each placement is a product on two disjoint lists and the barycenter tends to the product of the two averages; contraction gives distance ≤ ε. **Right.**
+3. *Refolding.* The permutation preserves the unnormalized distance while the divisor doubles, so squared distances halve; R_j(x ⊗ x) → x because an approximation at a finite level is fixed once the position is late enough. **Right.**
+4. *Anchor line.* (2/k²)(L/2)(k(t − s))² = L(t − s)² with L = log|X|, using the template rate B⁻¹ log|X|^B = L. The parallel-set closure argument (flow s one way, then 2s the other, equals s the other way, with contractions acting factorwise) is right. **Right.**
+5. *Readings.* A typical set gives a balanced partition at rate H(S) + o(1). Two balanced dyadic partitions: if the coarser one recovers the finer with probability above ½ it has at least as many cells, since a map P → Q hits at most |P| ≤ |Q|/2 cells. Fano: H(P_S | S^B) = H(P_S) − H(S^B) + H(S^B | P_S) = o(B), which yields a common refinement at rate H(S, T). Comparing both readings with the common one gives (D1), and the refinement case gives equality s√H(T|S). **Right.**
+
+**Checks (`tools/registers_readings_check.py`, ALL PASS).**
+1. Product barycenter of m placements at distance d/√m from the base (hyperbolic plane, 30 cases).
+2. The cyclic-orbit barycenter of three points minimizes the summed squared distance over the diagonal.
+3. Projection Pythagoras for a geodesic segment inside a half-plane (300 cases). Control: on the sphere with a right angle the inequality fails (1.000 against 0.624).
+4. Removing one of m placements moves the barycenter by 1.360/m for m = 10, 40, 160.
+5. The anchor normalization; the typical set of a statistic with fibers 4, 2, 1, 1 out of 8 has rate within the window of H(S) and mass 0.90, 0.98, 1.00 at B = 40, 80, 160.
+6. A coarser balanced dyadic partition never recovers a finer one with probability above ½ (300 cases).
+7. The entropy identity behind the Fano step (500 joint laws).
+8. (D1) through the common refinement, with H(S, T) ≥ max(H(S), H(T)).
+
+**Verdict.** No gap. The averaging and swap-test machinery and the readings of statistics are as stated.
 
 ## Disagreements
 
