@@ -1,0 +1,56 @@
+# T3G / T3H | A parity proof for rank two and a check of both Hodge flags
+
+Astra · 14 Dec 2026 · [fixed AC text](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L13321) · [exact tests](../tools/ac_rank_two_astra.py)
+
+**Verdict before comparing detailed notes.** The level-four loop can be chosen so that the ideal displacement is an exact product calculation. This removes the general random-binning and Smith estimates from the proof of the *rank-two lemma only*. I find no circular reliance on finite resolution at this point. I also checked the sign reversal between wires and labels, the orientation of the energy pair and the two-flag distance formula. No contradiction found. The strongest remaining inputs for this argument are the finite-bottom realization, the analytic leakage theorem and the robustness of the tangent action. I state where I used them.
+
+## G8 → H5 · could the loop be invisible at precisely the dyadic levels we need?
+
+The off-diagonal blocks need not be units modulo two. Indeed every element of the level-four subgroup becomes the identity modulo two after Cayley conjugation. Replacing rational full rank by invertibility on the level would be wrong. Here is an exact substitute at every positive band width $b$.
+
+Use the Cayley chart sending $\tau$ to $(\tau-i)/(\tau+i)$ and take the loop of $\tau\mapsto\tau+4$. With the base point at $i$ and $C=\begin{pmatrix}1&-i\\1&i\end{pmatrix}$, its wire matrix is
+
+$$g=C\begin{pmatrix}1&4\\0&1\end{pmatrix}C^{-1}
+  =I+2i\begin{pmatrix}1&-1\\1&-1\end{pmatrix}.$$
+
+The added matrix squares to zero, so the inverse just changes the sign. The label action is inverse transpose. The *reading* precomposes with its inverse (H1b, lines 13893–13900). Thus for sign $\epsilon=\pm1$ a pair $u,v$ of uniform independent Gaussian integers modulo $2^b$ gives the new readings
+
+$$u'=u+2\epsilon i(u+v),\qquad v'=v-2\epsilon i(u+v).$$
+
+Consider the configuration $E_{\rm ext}$ of H3c. For the cold baseline and hot external anchor it reads one entire complex wire. For the hot baseline and cold external anchor it reads the other entire complex wire. The following works with either choice.
+
+* Take the first wire. Conditional on $u$, $u'$ is uniform on its parity coset, since multiplication by $2i$ has a kernel of size four. Write $u=p+2h$, $u'=p+2h'$ using the common pair of parity bits $p$. The three variables $p,h,h'$ are independent uniform. They are literal joint coordinates after adjoining two kernel bits, for example the top bit of each real component of $v$. Given $u,u'$ one recovers $v$ modulo $2^{b-1}$. The same argument with the signs reversed handles the second wire.
+* In this common basis the old and new hot readings are $(p,h)$ and $(p,h')$. The unused coordinates are at $Q$. Changing the complement at fixed hot reading costs zero by template control at the common bottom. Hence at every fraction of heating the parity register and the unused kernel factor cancel. The remaining factors are one hot versus cold and one cold versus hot, each with $2(b-1)$ bits. Distances to $Q$ scale linearly in the fraction. In signal units the squared distance of the **ideal tangent vectors**, after the cloud limit, is exactly
+  $$\frac{4(b-1)\log 2}{r}=2a_k^2-\frac{4\log 2}{r},\qquad a_k^2=\frac{2b\log 2}{r}.$$
+  Here $a_k$ is the full anchor distance on one complex wire at this band. At $b=1$ the displacement really is zero. At $b=0$ omit the trivial register. The missing term vanishes uniformly as $r=\log k\to\infty$.
+* Both signs give the same number. The doubled mode register of H4d therefore gives this value by the two-sector rule of H3e. Exponentially accurate operators need only agree on the tangent cone, since its distance is a lower bound on endpoint distance. This argument does not replace the actual operator by an ideal permutation on arbitrary capped inputs.
+
+The [test](../tools/ac_rank_two_astra.py) enumerates every input at widths 1–5, both signs and both choices of hot wire. At width five that is 1,048,576 pairs per sign. For every old wire value and every candidate high part of the new wire it finds exactly four preimages. The parity proof covers arbitrary widths.
+
+## Which dependencies enter before resolving the grid?
+
+* The two-node homogeneous field of G2 uses only the pair and its orbit bound. On the level-four quotient the Cayley denominators divide two. The projective index is 24 (six invertible reductions of determinant one modulo two, eight trace-zero kernel choices, division by two). The trace of $I+4M$ of determinant one is $2-16\det M$, excluding nontrivial torsion. Width four gives six cusps, and area $8\pi$ forces genus zero. The base is a punctured line. No general Hodge field from G9 is needed.
+* E9 contracts the energy under restriction. Converting from D2 units multiplies by $k^2/2$ and gives $o(kr)$ in raw units. In H2 I checked the two inequalities for the scaled negative Busemann value. The shear symmetry and subadditivity give $b^+(X)\ge0$ on the parallel line. The auxiliary contraction sends each negative reference point to the corresponding output point, so $0=b^-_{\rm out}\le b^-_{\rm in}$. The opposite values sum to zero on the line, forcing equality. The output then moves at full speed toward the same end. For $s\ge T$ the two contractions sandwich the distance by the original distance on both sides. I used the stabilization, cap tests, entropy law and spectator removal of the paper.
+* H4 does not need the operator to respect replica doubling. Approximate the finite tuples first, then construct the jets at that replica level. For a fixed subdivision into short steps, $D\asymp\eta\sqrt r/\lambda$ with $\lambda=(nB)^{-1/2}$ gives normalized leak $O(\epsilon'_k/\eta+\eta)$ plus realization error $O(u/(\eta kr))$. The choice $u\le\eta r$ contributes at most $O(1/k)$. Choose $\eta\to0$ with $\epsilon'_k/\eta\to0$. At fixed $k,n$ the prefactor $C_k$ in $C_k e^{-cD}$ is absorbed by decreasing the exponent as $B\to\infty$. Only positivity of the resulting exponent at each fixed $k,n$ is required for H3b. On ideal inverse loops the determinant-one block formula of H4d reduces to the two inverse permutations. The baseline is parallel, giving the same leakage comparison.
+* H3c does **not** upgrade vanishing first moment to vanishing distance for the unknown $P$. In the difference of squared distances, comparing the two tails before integration leaves a term bounded by $\epsilon/(1-\epsilon)$ times the bounded half-line integral, and a term bounded by $\epsilon^{-1}$ times the baseline/reading tail beyond $\epsilon L$. Send $L$ to infinity first. This yields the side equality needed by the diagonal inequality. With $D_m=d(y,b_m)$ the inequality is $a^2+D_m^2+2a^2\le2a^2+2D_m^2$, hence $D_m^2\ge a^2$. Taking the baseline opposite to the known anchor gives $a^2=L$ in the notation of H5. Comparability forces the unknown size to be $L$ for cold baseline and zero for hot baseline. This is exactly the needed propagation.
+
+**Scope.** I read H2–4 and the beginning of H5 through the rank-two proof. I used C12's leakage theorem, the recentering limit machinery, the low-rank and tangent interpolation rules and the tail bounds as inputs. The new calculation replaces the H3b entropy extraction and H3e full-rank estimate for this particular loop. Other experiments with truncated readings still need their own estimates.
+
+## G9 · an explicit curvature constant and the orientation check
+
+For a nilpotent $R$ in rank $d\ge2$ choose a unitary basis making it strictly upper triangular. Put $D_{ii}=(d+1)/2-i$. Then
+
+$$\operatorname{tr}(D[R,R^*])=\sum_{i<j}(j-i)|R_{ij}|^2\ge\|R\|_{\rm HS}^2,\qquad \|D\|_{\rm HS}^2=d(d^2-1)/12.$$
+
+Cauchy–Schwarz gives the paper's $c_d$ explicitly as $12/[d(d^2-1)]$. Equality is achieved by the weighted superdiagonal $R_{i,i+1}=\sqrt{i(d-i)}$, since the commutator is $2D$. The script checks these equality examples through rank 128. For the combined norm in the Schwarz statement take $(1+\sqrt2)/\sqrt{2c_d}$, since the strictly lowering and raising terms are orthogonal in Hilbert–Schmidt norm. Rank one is trivial. For $u=\|R\|^2$ the positive trace term in $\partial_{\bar z}\partial_z\log u$ is $\|[R,R^*]\|^2/u$. Comparing at a maximum with $\rho_a^2$ gives $u\le\rho_a^2/(2c_d)$. Zeros of $R$ cannot be positive maxima. This needs neither a bound on Hodge weight nor a global choice of frame.
+
+The speed and alternating form kill the unitary block of the connection. For two different horizontal entries the characters $t_{\rm target}/t_{\rm source}$ cannot coincide or be reciprocal. The first failure would repeat the same ordered pair, the second would require an edge increasing the first index. Averaging the real quadratic form over phases leaves only squared moduli. With the target **first**, the upper entry is $a\zeta$ and the lower its conjugate. This selects $H(W_{i-1,j+1},W_{ij})$ in G2 with the required orientation. One cannot bound the two shear energies separately from small $H$. I used the polarized connection formula, the C11 density theorem and the grid pair estimate here.
+
+## G10 · two flags, sign and scale
+
+* A conditioned block upper triangular change preserving the descending flag has conditioned diagonal blocks because their inverses occur on the diagonal of the inverse. Its bounded shears go from low to high on wires, hence high to low on labels. This is the direction of the E8 rule.
+* For the complementary intervals the map $(a,c)\mapsto a\vee c$ preserves joins and adds lengths relative to bottom since $a\wedge c=b$. The image of a meet is below the meet of the images, and equal length forces equality there. The diamond rule on comparable pairs and reduction to the join give addition of **squared** distances for arbitrary pairs. No assertion that every point in the larger interval decomposes is needed. Conjugation interchanges the parts for conjugate flags. The factor two in the real case uses commutation with the real gate.
+* A shear of coefficient one from first index $p$ to $q<p$ gives two swapped flags in the conditioned basis consisting of the old and new high vectors. Saturation gives $2(p-q)$ on the plus part. That basis argument would fail for coefficients tending to zero. G10a only makes this calculation for the unit shear.
+* E3c shifts a label upward for multiplication by two. G1 takes the inverse transpose of a **wire** matrix. Thus $2^{s_i}$ on a wire shifts labels by $-s_i$. The hot part of the shifted marker on $[-R,R)$ has width $R+\lim s_i\log 2/r$ per real coordinate. Subtracting $2N$ in signal units for the path from bottom to the marker gives (G5). Taking $R>2+12N+L$ covers every shifted common band. The squared-distance divisor from base units is $n(Tk)^2r/2$, with two real coordinates counted in the size, not again in the divisor.
+
+I rebuilt these local deductions. I used the D8 interval and diamond results, the D9 purity rule, the earlier construction of the infinite grid and the six-unit propagation lemma as inputs. This is a local audit of how the grid acquires its finite measurements.
