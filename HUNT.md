@@ -103,6 +103,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 101: heat flow and the disk walk, AC section C10, C, 2026-12-14](#round-101-heat-flow-and-the-disk-walk-ac-section-c10-c-2026-12-14)
 - [Round 102: transport energy density of an orbit, AC section C11, C, 2026-12-14](#round-102-transport-energy-density-of-an-orbit-ac-section-c11-c-2026-12-14)
 - [Round 103: register spaces, swap test and readings, AC sections D1 and D2, C, 2026-12-14](#round-103-register-spaces-swap-test-and-readings-ac-sections-d1-and-d2-c-2026-12-14)
+- [Round 104: entropy, defects and the shear test, AC sections D3 and D4, C, 2026-12-14](#round-104-entropy-defects-and-the-shear-test-ac-sections-d3-and-d4-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3802,6 +3803,29 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 8. (D1) through the common refinement, with H(S, T) ≥ max(H(S), H(T)).
 
 **Verdict.** No gap. The averaging and swap-test machinery and the readings of statistics are as stated.
+
+## Round 104: entropy, defects and the shear test, AC sections D3 and D4, C, 2026-12-14
+
+**Why this target.** §D3 (AC L7822–7931) defines entropy h_x(S) as the scaled Busemann function of the reading ray, the length ℓ = −h(X), the parallel splitting (D2), subadditivity, and the entropy defect e_f with its calculus (`lem:Ddefects`). §D4 (L7931–8080) gives the caps and control rules (`def:caps`), the shear test (`prop:Dshear`, the step that makes η > 0 in Monodromy `lem:L34eta`), the anchor example (`ex:anchororder`) and the Reynolds projection. Earlier coverage: my round 3 rebuild, Astra's T3D items 4–5 and 3–4 of its second list, and the spot check during the LP deduction pass (HUNT, LP §1 section). No trunk-attack round and no script.
+
+**By hand.**
+1. *Entropy and length.* (d(x, r(t))² − t²L)/(2t) → √L·b(x) with b the Busemann function, so h is convex, √L-Lipschitz and W-subharmonic; on the reading line through x the function ℓ = −h(X) is affine, giving (D2) d(a + s, b)² = d(a, b)² + 2s(ℓ(a) − ℓ(b)) + Ls² from the product splitting R × Y. **Right.**
+2. *Subadditivity.* For fixed t the map v ↦ (d(x, r_v(t))² − t²‖v‖²)/(2t) is convex: along the flat, d(x, r_v(t))² is convex in v, and the correction subtracts exactly the quadratic part of a flat's own geometry, leaving the θ(1 − θ) term with the right sign. It is positively homogeneous in the limit (rescale t), so h(S) + h(T) ≥ h(S, T); the three-coordinate version follows the same way. **Right.**
+3. *Defects.* e_f ≥ 0 because the joint reading (X, Y − fX) reads (X, Y) and the product state has h(X, Y) = h(X) + h(Y). D(y, x) − D(x, y) = ℓ(y) − ℓ(x) because the partitions by Y − X and X − Y coincide. The composition and row/column rules follow from the triangular change of variables and the three-coordinate inequality with common coordinate Z − gfX (as in T3D item 3). **Right.**
+4. *Shear test.* The ray comparison d(p, γ(s))² ≤ d(p, γ(0))² + s²L_Y + 2s(h_p(Y) − h_γ(0)(Y)) is convexity of t ↦ d(p, γ(t))² − t²L_Y with slope at infinity 2(h_p − h_γ(0)). Substituting d(p, γ(0))² = s²L_Y, h_p = h(Y) + e_f and h_γ(0) = h(Y) + sL_Y gives 2s·e_f, with s = u − l; the zero-width case gives 0. **Right.**
+5. *Control rule 1.* Controlled even permutations on two control values generate a subdirect product of A_n × A_n (n ≥ 8, simple, trivial centralizer); Goursat leaves only the full product or a graph of an automorphism, and the conjugated constants separating the control values exclude the graph. **Right.**
+6. *Anchor order.* For anchors D(c_s, c_t) = 0 when the source is hotter, so the opposite-defect identity gives D(c_t, c_s) = L·max(t − s, 0). **Right.**
+
+**Checks (`tools/entropy_defect_check.py`, ALL PASS).**
+1. (D2) in H² × R, 500 cases.
+2. Convexity of the corrected ray function in the velocity (300 cases at finite t); subadditivity and positive homogeneity of the closed-form limit, and the finite-t value at t = 10⁴ within 7·10⁻⁴ of it.
+3. Ray comparison inequality in H² for random speeds and base points (500 cases).
+4. Shear-test bookkeeping reduces to 2s·e_f.
+5. Anchor order in a classical model (uniform laws on subgroups of Z₁₆, temperature = entropy level): D(c_t, c_s) = L·max(t − s, 0) exactly. Control: the symmetric formula L|t − s| fails.
+6. Shannon model of the defect calculus on Z₈ → Z₄ → Z₂ (300 random product laws): nonnegativity, the opposite-defect identity, composition, row and column subadditivity. Control: on a correlated state (Y = X) the "defect" is negative, so the product hypothesis is needed.
+7. The centralizer in S_n of a 3-cycle and an n-cycle (generators of A_n) is trivial for n = 5, 6. Control: a single 3-cycle has a centralizer of order 6.
+
+**Verdict.** No gap. Entropy, the defect calculus and the shear test hold as stated, with the product hypothesis used exactly where the paper uses it.
 
 ## Disagreements
 
