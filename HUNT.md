@@ -56,6 +56,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 54: exporting the planar bound, normalizations and log bases, C, 2026-12-14](#round-54-exporting-the-planar-bound-normalizations-and-log-bases-c-2026-12-14)
 - [Round 55: the dominating homogeneous system in ATG §14, C, 2026-12-14](#round-55-the-dominating-homogeneous-system-in-atg-14-c-2026-12-14)
 - [Round 56: Nov 24 curvature step and rectangle filling, C, 2026-12-14](#round-56-nov-24-curvature-step-and-rectangle-filling-c-2026-12-14)
+- [Round 57: the Gaussian cut formula for codes against every spectral rule, C, 2026-12-14](#round-57-the-gaussian-cut-formula-for-codes-against-every-spectral-rule-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2832,6 +2833,22 @@ Script: `tools/homogeneous_domination_check.py`, ALL PASS. No gap. Astra's alter
 5. *Cube filling* (L238–241). At every stage two parallel edges of a box have a Euclidean rectangle as their endpoint configuration, so induction on coordinates goes through (d = 2, 3, 4).
 
 No gap. The squares that ATG §5 fills come from a complete chain: crossing identity (round 47), norm rigidity (round 48), CAT(0) and flat rectangles (this round).
+
+## Round 57: the Gaussian cut formula for codes against every spectral rule, C, 2026-12-14
+
+**Why this target.** ATG `thm:code-cut` (L7023) says every spectral system on a flat gives a code tensor T_C the value (√(2π)/2) E_g ∫ log₂ r(cut) dt, with r(S) = |π_S C||π_{S^c} C|/|C|. AC's parity lemma `lem:Alabels` uses it. My earlier passes (nodes/T1b.md, round 4) checked the proof line by line. This round asks the outside question: does the formula respect every rule a spectral value must obey, in every characteristic?
+
+**Checks (`tools/code_cut_consistency_check.py`, ALL PASS).**
+1. *The count.* The Forney and Trott count equals the exact flattening rank over Q, GF(2) and GF(3) on 1056 cuts of random codes in products of Z_2, Z_3 and Z_4. The flattening matrix is a disjoint union of all-ones blocks, so its rank is field-free, as the theorem's "over any field" needs.
+2. *Equivalent tensors get equal values.* Over C the Fourier transform sends T_C to |C|·T_{C⊥} (checked entrywise), and C and C⊥ have the same cut profile. So the formula gives the two equivalent tensors the same value, as it must.
+3. *Three points over C.* The Gaussian weights of the three one-point cuts are θ_j·W with θ_j = 1 − d_kl/W (Monte Carlo), and the formula equals the quantum functional on code tensors, Π(|π_j C|/|K_j|)^{θ_j}, where K_j is the set of codewords living on coordinate j alone. This extends round 21's agreement on wires to all codes.
+4. *Characteristic 2.* For C = {(x, y, x+y)} in Z_2³, an explicit change of basis over F_2 takes T_C to the W tensor; T_C has rank 3 over F_2 and rank 2 over Q. The formula gives the value 2 at every placement. That is inside the window [2^{h(1/3)}, 2] = [1.8899, 2] set by the asymptotic subrank and rank of W, so nothing is violated. It does show that over F_2 the three-point flat systems are not Strassen's support functionals, which give W at most 1.8899 at the equilateral triangle. So my round 21 remark that three points ask for nothing new holds over C, not over F_2. No downstream paper relies on the three-point systems being known ones.
+5. *Why the theorem is limited to codes.* On a general direct sum, a weighted geometric mean of additive cut ranks is strictly superadditive unless the cut profiles are proportional, so the integral cannot be a spectral value for all tensors, which is the paper's own remark at L6994. For a union of k cosets the sum bound holds cut by cut.
+6. *Normalization.* (√(2π)/2) E|g·v| = |v|, so two points at distance s give s·log₂ r.
+
+**A general remark.** On codes the formula is a Gaussian-weighted geometric mean of flattening ranks. So it always lies between the least and the largest flattening rank, hence between the asymptotic subrank and the asymptotic rank, in any characteristic. This extends round 28: rank and subrank bounds can never refute the formula. A refutation would need a local equivalence between a code tensor and a direct sum with non-proportional cut profiles, and none exists in the cases tested (items 2 and 4).
+
+No gap.
 
 ## Disagreements
 
