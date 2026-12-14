@@ -48,6 +48,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 46: scored exterior powers, the error is uniform in the scores, C, 2026-12-14](#round-46-scored-exterior-powers-the-error-is-uniform-in-the-scores-c-2026-12-14)
 - [Round 47: the crossing identity behind nonpositive curvature, computed exactly, C, 2026-12-14](#round-47-the-crossing-identity-behind-nonpositive-curvature-computed-exactly-c-2026-12-14)
 - [Round 48: norm rigidity, from the crossing identity to the parallelogram law, C, 2026-12-14](#round-48-norm-rigidity-from-the-crossing-identity-to-the-parallelogram-law-c-2026-12-14)
+- [Round 49: does the flat theorem prove too much on graph tensors, C, 2026-12-14](#round-49-does-the-flat-theorem-prove-too-much-on-graph-tensors-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2710,6 +2711,18 @@ No gap. The algebraic source of nonpositive curvature is now machine-checked at 
 5. In the Euclidean plane, S − A_−² equals A_+² − S on every sample. The δ window is empty, so the argument correctly cannot refute an inner-product norm.
 
 No gap. Together with round 47, the chain from the integral identity to Euclidean normed planes is now computed at each finite step.
+
+## Round 49: does the flat theorem prove too much on graph tensors, C, 2026-12-14
+
+**Why this target.** Every row of the failure-mode table now has a dedicated test, so this round tests the trunk's conclusion from the outside. If Thm 5.8 (`modular:thm:flat`) and Corollary `modular:cor:hilbert` hold, they hand out spectral values for every tensor placed in a Hilbert space. A wrong theorem often shows itself by giving a value that known bounds forbid.
+
+**The test.** Put an EPR pair of dimension q on each edge of a graph G on k points of a Euclidean flat. H is additive on tensor products and gives d(x,y) log q to each wire (ATG L640–680), and the flat diagonal law gives δ(S) = W(S), the Gaussian width. So the spectral point at S takes the value q^(Σ_edges d / W). Every spectral point lies between the asymptotic subrank and the asymptotic rank. The subrank is at most the smallest cut flattening, q^λ(G), and the asymptotic rank is at least the largest cut flattening, q^maxcut(G). The theorem would prove too much if Σ_edges d / W could leave [λ(G), maxcut(G)].
+
+**Result.** It never can, in any dimension, and the proof is one line. Both Σ_edges d and W are Gaussian averages of one-dimensional projections (d = √(π/2) E|⟨G,v⟩| and W = √(π/2) E range). On a line, the edge sum is the sum over consecutive gaps of the gap times the number of edges crossing that threshold cut, so it lies between λ(G) and maxcut(G) times the range. Both ends are reached: two clusters on a line reproduce the flattening rank of their cut exactly. For triangles the ratio is exactly 2 at every placement, so the matrix multiplication tensor ⟨q,q,q⟩ gets the value q², which equals its asymptotic subrank and is consistent with every known bound on its rank.
+
+**Script** `tools/graph_tensor_bounds_check.py`: the line identity on 3000 graphs with ties; the Gaussian formulas in dimensions 2, 3 and 5; exact planar quadrature against half the hull perimeter; 2000 random planar graphs inside [λ, maxcut]; complete graphs in dimensions 3 and 5; an adversarial planar search for k = 3 to 6 that approaches both bounds and never crosses them; and the two-cluster equality case.
+
+No gap, and no proves-too-much conflict: the Hilbert-space values sit exactly inside the window that known subrank and rank bounds leave open.
 
 ## Disagreements
 

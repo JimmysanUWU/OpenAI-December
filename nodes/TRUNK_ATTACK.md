@@ -136,6 +136,8 @@ Round 41 checked the two precision lemmas it relies on (`lem:templates`, `lem:di
 
 **Round 47: the source of nonpositive curvature** (`tools/crossing_identity_check.py`). The November paper's shifted crossing identity, which makes every spectral space CAT(0), was computed exactly over ℤ: the field identity holds on 49392 matrix coefficients (signs included), the two factorizations add up to C ⊗ Id and pass only through the stated energies, the blocks of C are unimodular, and the state count approaches its constant. Flipping the sign (−1)^{m²} breaks the identity. Round 48 (`tools/norm_rigidity_check.py`) computes the next link, `lem:norm`. Wherever an ℓ_p plane breaks the dual parallelogram inequality, the proof's placements of both summands cost strictly less than the two wires, at the predicted rate. In the Euclidean plane, no shift can do this.
 
+Round 49 (`tools/graph_tensor_bounds_check.py`) tests the conclusion from outside. For an EPR graph tensor on any placement in a Hilbert space, the theorem's value is q^(Σ_edges d / W), and Σ_edges d / W always lies between the minimum cut λ(G) and the maximum cut of G, with both ends reached. So the values never fall below what the asymptotic subrank allows or above what the asymptotic rank allows. Triangles give exactly q², the asymptotic subrank of matrix multiplication.
+
 No gap.
 
 ### 2. The product inequality Σ_v n_v(E P_v − H) ≥ 0 (AC Lemma A.6 and §A8)
