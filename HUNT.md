@@ -4419,7 +4419,7 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 3. (1+s)^{1/2^m}, m ≤ 6: exact coefficient valuations, convergence on ν₂(s) ≥ m+2, the lemma's radius inside it; control: 1 + 2^{m+1} has no 2^m-th root in Z₂ for m = 1, 2, 3.
 4. ν_p(binom(a/e, l)) ≥ −2l ν_p(e) for e ∈ {2, 3, 4, 6, 8, 9, 12}, worst ratio 1.98; integral when p ∤ e.
 5. The root series of y = us + vy² with |u|₃ = |v|₃ = M = 9 (Catalan coefficients) solves the equation and satisfies |c_n| a^n ≤ M a on a = M⁻⁴.
-6. log|[t^j](F^{(i)}/i!)(t(1 + t/2))| ≤ (a′ + 2)(j + i) + 1 for ρ = 1/2, 1/8, i ≤ 20, j ≤ 30 (max ratio 0.67).
+6. log of the coefficient of t^j in (F^{(i)}/i!)(t(1 + t/2)) ≤ (a′ + 2)(j + i) + 1 for ρ = 1/2, 1/8, i ≤ 20, j ≤ 30 (max ratio 0.67).
 7. Compositions, Σ ν_p(e) log p = log e, log lcm of e₀ and 2-group orders ≤ log e₀ + 3 log k; control: an lcm of many distinct primes is not logarithmic, which is why the reduction to the 2-group kernel matters.
 
 **Verdict.** No gap. The dyadic radius loss is as stated (with room to spare), the slopes are uniform in B and n, and (H9)–(H10) follow.
