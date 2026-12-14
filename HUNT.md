@@ -156,6 +156,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 154: selection of independent coordinates and analytic sections, p-adic Schanuel section 6.1, C, 2026-12-14](#round-154-selection-of-independent-coordinates-and-analytic-sections-p-adic-schanuel-section-61-c-2026-12-14)
 - [Round 155: Taylor lifts, ordinary ranks and the cap, p-adic Schanuel section 12, C, 2026-12-14](#round-155-taylor-lifts-ordinary-ranks-and-the-cap-p-adic-schanuel-section-12-c-2026-12-14)
 - [Round 156: Witt interface and simultaneous vanishing, abc sections 2 and 3, C, 2026-12-14](#round-156-witt-interface-and-simultaneous-vanishing-abc-sections-2-and-3-c-2026-12-14)
+- [Round 157: polarization of Witt polynomials, abc section 5, third pass, C, 2026-12-14](#round-157-polarization-of-witt-polynomials-abc-section-5-third-pass-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4983,7 +4984,7 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 
 ## Round 156: Witt interface and simultaneous vanishing, abc sections 2 and 3, C, 2026-12-14
 
-**Why this target.** HANDOFF item 7 lists abc §§2–8 as one-reader work. Rounds 6 and 8 rebuilt them twice by hand, but only §4 had a script (`abc_rational_test.py`). Sections 2 and 3 (L703–1434) turn the failure of abc into polynomials on Witt vectors. The finite obstruction depends on three of their results: the energy lemma, the translation estimate for powers and the zero estimate. This round tests each of them in exact Witt arithmetic.
+**Why this target.** HANDOFF item 7 lists abc §§2–8 as one-reader work. Rounds 6 and 9 rebuilt them twice, and round 9 scripted them (`witcount_test.py`, `witzero_test.py`, `abc_rational_test.py`, `polar_test.py`, `decoder_test.py`). *Corrected in round 157: this round first said that only §4 had a script, so it is a third pass, not a first scripted one.* Sections 2 and 3 (L703–1434) turn the failure of abc into polynomials on Witt vectors. The finite obstruction depends on three of their results: the energy lemma, the translation estimate for powers and the zero estimate. This round tests each of them in exact Witt arithmetic.
 
 **By hand.**
 1. *Witt laws.* The ghost recursion p^j F_j = C_j − Σ_{i<j} p^i F_i^{p^{j−i}} is integral because C_j ≡ φ(C_{j−1}) mod p^j. The same recursion gives weight p^j in slot j of a sum and bidegree (p^j, p^j) in slot j of a product. The energy jp^j bound comes from the pure-slot rule V^i[a]V^j[b] = V^{i+j}[a^{p^j}b^{p^i}], which holds only in characteristic p. The lemma is stated in characteristic p, so that is enough.
@@ -5001,6 +5002,24 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 6. The Hölder ledger, the dimension bound, the fraction below 1/100 at s = 2^{⌈10⁶/ε⌉} and the final exponents for p ∤ e and p | e all hold.
 
 **Verdict.** No gap. These sections still have only my reading.
+
+## Round 157: polarization of Witt polynomials, abc section 5, third pass, C, 2026-12-14
+**Correction first.** The grep before this round found that round 9 had already scripted abc §§5–6 (`tools/polar_test.py`, `tools/decoder_test.py`) and §§3–4 (`tools/witcount_test.py`, `tools/witzero_test.py`, `tools/abc_rational_test.py`). So round 156 was wrong to say that only §4 had a script, and rounds 156 and 157 are third C passes, not first scripted ones. I have fixed the round 156 text. This is the same slip as rounds 64–69 (see round 70). What the two rounds add over round 9 is listed in their checks: the controls, the adversarial weights and the exact group-law energies.
+
+**Why this target anyway.** Section 5 (L1863–2311) is where the Witt certificate becomes linear algebra: the averaged products, the BCH sign rows, the deletion bound and the freeness lemma `polar:linear`. Round 9 tested the moments and the freeness mechanism for q = 2. It argued the deletion bound, the 5√(3c) margin, the Lucas rule and the specialization energies by hand.
+
+**By hand.** The specialization Y_j = t^(jp^j)X_j needs every nonlinear term in slot j of the group law to have energy below jp^j. Each such term is a product of lower slots of weight p^j, so its energy is at most (j−1)p^j. The linear term has energy exactly jp^j and survives. The commutator bound follows from the deletion bound with λ_i = d_i/(q−1): then λ_i ≤ 1 and Σλ_i² ≤ Σd_i/(q−1) ≤ cnq/(q−1) ≤ 2cn, so Σd_i(a_iv)² ≤ (q−1)√(6c)n‖v‖². Hence Σ(q−1−2d_i)(a_iv)² ≥ (q−1)n‖v‖²(1 − 2√2·√(3c)), and 2√2 < 5 leaves room inside the paper's (q−1)(1−5√(3c)). Round 9 reached the same margin another way.
+
+**Checks (`tools/abc_polarization_check.py`, 7 checks, ALL PASS).**
+1. σ_d(X + Z𝟏) = Σ C(d,k)σ_k(X)Z^(d−k), exact over Q for n ≤ 6 (repeat of round 9).
+2. BCH rows over F₂, F₄, F₈, F₁₆, every f ≤ Q: AᵀA = nI and Σ(a_iv)⁴ = n(3‖v‖⁴ − 2Σv_j⁴) exactly, and the cube identity for all triples. *New control:* without the wx³ term, 31 of 150 random v break the bound 3n‖v‖⁴, so the cubic term is needed.
+3. *New.* Deletion bound with the worst weights (λ proportional to (a_iv)², and the cn heaviest rows) for c from 10⁻⁴ to 0.05: the largest ratio to √(3c)n‖v‖² is 0.966, so the bound is close to sharp and holds. The columns stay independent after deleting those rows.
+4. *New.* Distribution algebra: Π e_h^(m_h) = (Π m_h!)u_m mod p for every m < p³ and e_h^p = 0, p = 3, 5, 7 (Lucas).
+5. *New.* Exact Witt sums of two and three vectors, differences and negation, p = 2, 3, 5, 7, length 2 or 3: every nonlinear monomial in slot j uses only lower slots and has energy at most (j−1)p^j, with equality attained. Every linear term has energy exactly jp^j. Channel bookkeeping: lower digits sum to P − p^j, all slots fit in sqP.
+6. [x*, x] = q − 1 − 2d and x*x^d = d(q−d)x^(d−1) in the stated metric; the Laplacian identity as a matrix identity for n_I = 3, f = 2, q = 3. *New:* the freeness mechanism for q = 3 and random 8-row subsets of the BCH rows: in all 8 cases freeness reaches at least as far as positivity of the commutators, and it fails soon after.
+7. *New.* The commutator bound Σ(q−1−2d_i)a_iᵀa_i ⪰ n(q−1)(1−5√(3c)) with degree profiles piled greedily onto the worst eigenvector (Q = 8, 16; q = 2, 5, 20; c up to 0.02): at most 37% of the 5√(3c) margin is used.
+
+**Verdict.** No gap in abc §5. It now has three C passes and still one reader. Before the next round I grep tools/ for every abc and PS script name, so that the queue only holds parts with no script.
 
 ## Disagreements
 
