@@ -117,6 +117,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 115: passing the phase test after averaging over rotations, AC section F7, C, 2026-12-14](#round-115-passing-the-phase-test-after-averaging-over-rotations-ac-section-f7-c-2026-12-14)
 - [Round 116: the diamond of conjugate activations and the detection of small shears, AC section F8, C, 2026-12-14](#round-116-the-diamond-of-conjugate-activations-and-the-detection-of-small-shears-ac-section-f8-c-2026-12-14)
 - [Round 117: the elliptic field set-up and the theta matrix at the cusps, AC section F9, C, 2026-12-14](#round-117-the-elliptic-field-set-up-and-the-theta-matrix-at-the-cusps-ac-section-f9-c-2026-12-14)
+- [Round 118: wire and label conventions and the energy of two nodes, AC sections G1 and G2, C, 2026-12-14](#round-118-wire-and-label-conventions-and-the-energy-of-two-nodes-ac-sections-g1-and-g2-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4130,6 +4131,28 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 6. dist(2f, ℤ²) ≥ 1/(3M) on the shifted grid for M = 8 to 512 and both residues of N mod 3; the RMS of log⁺ of the inverse distances stays between 1.10 and 1.18 for both f and p; control: the maximum grows by about log 64 over the same range.
 
 **Verdict.** No gap. The theta matrix has the stated invertibility, finite monodromy, uniform RMS bound and cusp column orders.
+
+## Round 118: wire and label conventions and the energy of two nodes, AC sections G1 and G2, C, 2026-12-14
+
+**Why this target.** §G1 (AC L12188–12265) fixes the conventions of the Hodge grid: wires dual to labels by the real part of the complex pairing, g_s as e^s on labels, two energy scales, macroscopic units. §G2 (L12266–12402) defines the two-node density M(α, γ) with X = M(1, 0), Y = M(0, 1), H = M(1, 1), proves `lem:homogeneous-pairs` (convexity, the symmetry H(a, b) = H(b̄, ā), monotonicity under comparison, slicing and shifts), the diagonal formula M_{a,a} = ½(α + γ)²p(a)², and `lem:diamond-comparison`. Earlier coverage: round 4 rebuild and Astra's T3G read; round 9 named G9–G10 but not these. No trunk-attack round and no script.
+
+**By hand.**
+1. *Conventions.* Re((x + iy)(u + iv)) = xu − yv, so the real Gram matrix is diag(1, −1); the label action dual to multiplication by c on wires is multiplication by 1/c, which is complex linear, and conjugating wires conjugates labels. The energy scale o(r/k) integrated over a dilation interval of length k gives o(r), as stated. **Right.**
+2. *The form.* M is ½(P(L(1), L(1)) + P(L(i), L(i))) + 𝔟(L(1), L(i)); it is positive semidefinite by the area bound, like ½(|u|² + |v|²) + ω(u, v) for a Kähler pair. The example (α − γ)² has X = Y = 1, H = 0, which is why X and Y are estimated only after comparing with a diagonal pair. **Right.**
+3. *Realizing M by fields.* The section z ↦ (1 − |z|²)^{−1/2}[[1, z], [z̄, 1]] of SU(1,1) takes the line ℂ(0, 1) to ℂ(z, 1) and has derivatives L(1), L(i) at 0 with α = γ = 1; the SU(2) section gives α = 1, γ = −1; conjugation by diag(c, 1/c) turns (α, γ) into (c²α, γ/c²), so all ratios are reached up to a speed factor. Conjugation followed by interchange of wires fixes every element of SU(1,1), which gives H(a, b) = H(b̄, ā); it does not fix SU(2), and the paper claims the symmetry only for H. **Right.**
+4. *Diagonal.* The Hermitian parts of L(1) and L(i) both have eigenvalues ±(α + γ)/2. A U(2)-invariant pair (a, a) moves under a Hermitian generator with eigenvalues ±λ at speed √2·λp, so M_{a,a} = ½(α + γ)²p²; interchanging the wires fixes the first Hermitian part and negates the second, so the alternating term vanishes. Hence H(a, a) = 2p², the "+ 2p₀²" in the diamond comparison. **Right.**
+5. *Diamond comparison.* Parallel comparison with (a, a) gives H(a, b₋) + H(a, b₊) ≤ H(a, b) + 2p₀². One shear speed at each output is bounded by the copy of a, so one of X, Y is O(p₀²), and √Y ≤ √H + √X gives the other: X + Y ≤ 2H + 3X ≤ C(H + p₀²). **Right.**
+
+**Checks (`tools/two_node_energy_check.py`, 15 checks, ALL PASS).**
+1. The pairing, its Gram matrix, the dual action 1/c, g_s and conjugation (500 cases).
+2. The (α − γ)² example, and √Y ≤ √H + √X with X + Y ≤ 2H + 3X for 3000 positive semidefinite forms.
+3. Derivatives of the SU(1,1) and SU(2) sections at 0 are L(1), L(i) with the stated (α, γ); the SU(1,1) section is in the group and moves the line correctly; diagonal conjugation reaches every positive ratio.
+4. Interchange after conjugation fixes 300 random elements of SU(1,1); control: it does not fix SU(2).
+5. The diagonal formula on 500 random (α, γ, p), with the swap behaviour of the Hermitian parts.
+6. ½(|u|² + |v|²) + ω(u, v) ≥ 0, with equality at v = −iu.
+7. The diamond bookkeeping gives X + Y ≤ C(H(a, b) + p₀²) with C = max(2, 3C_shear + 4).
+
+**Verdict.** No gap. The conventions are consistent, and `lem:homogeneous-pairs`, the diagonal formula and `lem:diamond-comparison` hold as stated.
 
 ## Disagreements
 
