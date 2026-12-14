@@ -105,6 +105,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 103: register spaces, swap test and readings, AC sections D1 and D2, C, 2026-12-14](#round-103-register-spaces-swap-test-and-readings-ac-sections-d1-and-d2-c-2026-12-14)
 - [Round 104: entropy, defects and the shear test, AC sections D3 and D4, C, 2026-12-14](#round-104-entropy-defects-and-the-shear-test-ac-sections-d3-and-d4-c-2026-12-14)
 - [Round 105: projection onto products, graded states and the comparator, AC sections D5 and D6, C, 2026-12-14](#round-105-projection-onto-products-graded-states-and-the-comparator-ac-sections-d5-and-d6-c-2026-12-14)
+- [Round 106: objects, the order and the lattice of objects, AC section D7, C, 2026-12-14](#round-106-objects-the-order-and-the-lattice-of-objects-ac-section-d7-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3849,6 +3850,27 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 7. Cap bookkeeping for the flowed quotient: caps [l + s, u + s], restored by translating back, and l + s ≥ u exactly when s ≥ u − l.
 
 **Verdict.** No gap. The split projection, the graded states, their length shares, section independence and the comparator hold as stated.
+
+## Round 106: objects, the order and the lattice of objects, AC section D7, C, 2026-12-14
+
+**Why this target.** §D7 (AC L8287–8408) normalizes by a scale r and passes to an ultralimit, defines objects (both self-arrow defects vanish) and arrows (zero defect), the order a ≤ b ⟺ D(a, b) = 0, the universal properties of flags and residues, and `prop:Dlattice`: the comparator gives meet and join, the objects form a modular lattice with valuation ℓ, and (D6) D(a, b) = ℓ(a) − ℓ(a ∧ b) = ℓ(a ∨ b) − ℓ(b). This lattice is what §§D8–D9 and the Hodge sections build on. Earlier coverage: my rounds 3 and 4, Astra's T3D item 8 and item 6 of its second list, and the comparator checks in the deep pass on the orbit bound. No trunk-attack round and no script.
+
+**By hand.**
+1. *Normalization.* Equality and inequality are of normalized differences, so a finite length difference makes sense even when each normalized length diverges; this is what lets §D8 subtract lengths of shifted states. **Right.**
+2. *Order.* With a ≤ b, the opposite-defect identity gives ℓ(b) − ℓ(a) = D(b, a) ≥ 0, and equality of lengths forces D(b, a) = 0, so ℓ is strictly increasing. Order equality gives zero distance because both shears between copies have zero displacement by (D3) and three shears give the signed swap. **Right.**
+3. *Flags.* The arrows x → x_Q and x_K → x come from (D4) with the source or target in one degree; the factorization properties are (D4) one way and composition the other; transitivity of residues follows from the induced arrow and equality of lengths. **Right.**
+4. *Lattice.* Incoming arrows to the higher output are tested by the diagonal inclusion and column rule, outgoing arrows from the lower output by the difference quotient and row rule; components are extracted by product inclusions and projections. (D5) then gives (D6), hence the valuation identity ℓ(a ∨ b) + ℓ(a ∧ b) = ℓ(a) + ℓ(b). For a ≤ c, ℓ(a ∨ (b ∧ c)) − ℓ((a ∨ b) ∧ c) = ℓ(b ∧ c) + ℓ(b ∨ c) − ℓ(b) − ℓ(c) = 0 (using a ∧ b ∧ c = a ∧ b and a ∨ b ∨ c = b ∨ c), and strict monotonicity turns the inequality into equality. **Right.** The paper claims modular, not distributive, and modular is all that holds in general (check 3b).
+
+**Checks (`tools/lattice_order_check.py`, ALL PASS).** The exact unnormalized Shannon model on F₂³ (16 subgroups) and on cyclic groups.
+1. Uniform laws on subgroups satisfy both self-arrow conditions; 200 random laws all fail them, so in this model the objects are exactly the subgroup laws.
+2. a ≤ b ⟺ D(a, b) = 0 ⟺ G_b ⊆ G_a. The lower output (law of A − B) is uniform on G_a + G_b, and (D6) holds on all 256 pairs with the join realized by G_a ∩ G_b.
+3. The modular law on all 4096 triples and the valuation identity on all pairs. Control: distributivity fails on 588 triples (three lines in a plane), so the paper's word "modular" is the right one. The paper's own proof route (equal valuations for a ≤ c) checked on every triple.
+4. Anchors (subgroup laws on Z₁₆): c_t ≤ c_s exactly when t ≤ s.
+5. Residue lengths on B/A for Z₈ ⊃ 2Z₈ ⊃ 4Z₈ agree both ways (the chain rule; 300 laws).
+6. Three elementary shears compose to the signed swap (X, Y) ↦ (Y, −X) over Z₂, Z₃, Z₅, Z₁₂.
+7. Normalization: a normalized length difference tends to zero although each normalized length diverges.
+
+**Verdict.** No gap. Objects, the order, the flag properties and the modular lattice with valuation ℓ hold as stated.
 
 ## Disagreements
 

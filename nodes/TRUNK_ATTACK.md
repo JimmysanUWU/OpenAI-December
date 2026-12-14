@@ -289,6 +289,7 @@ These AC sections feed Thm H.1, which the Monodromy and Schanuel papers use. Eac
 | §§D1–D2 register spaces, averaging, swap test (`lem:Dswap`), anchor lines, readings (`lem:Dreading`) | L7500–7822 | 3, 4, 103 | A, [T3D.md](T3D.md); PS import check |
 | §§D3–D4 entropy, length, defects (`lem:Ddefects`), caps, shear test (`prop:Dshear`), anchor order | L7822–8080 | 3, 4, 104 | A, [T3D.md](T3D.md); LP spot check |
 | §§D5–D6 split projection (`prop:Dsplit`), graded states, length shares, grading with caps (`thm:Dgrade`, D4), comparator (D5) | L8080–8287 | 3, 4, 105 | A, [T3D.md](T3D.md); PS import check |
+| §D7 normalization, objects and arrows, order, flags and residues, lattice of objects (`prop:Dlattice`, D6) | L8287–8408 | 3, 4, 106 | A, [T3D.md](T3D.md) |
 
 ## Single most likely failure mode per trunk node
 
