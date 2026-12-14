@@ -261,6 +261,7 @@ These AC sections feed Thm H.1, which the Monodromy and Schanuel papers use. Eac
 | §E7 Maxwell states | L9661–9914 | 4, 9, 66 | A, [T3E-F-rotation-astra.md](T3E-F-rotation-astra.md) (1ac6e74), checked in round 80 |
 | §E8 Smith squeeze | L9915–9999 | 4, 9, 64 | A, [T3E-F-rotation-astra.md](T3E-F-rotation-astra.md) (1ac6e74), checked in round 80 |
 | §E9 transport energy on the pad | L10000–10120 | 4, 9, 65 | A, [T3E-F-rotation-astra.md](T3E-F-rotation-astra.md) (1ac6e74), checked in round 80 |
+| §F1 drift, holomorphic action (`lem:Fhol`), matched drift (`lem:Fmatched`), geodesic speed | L10185–10304 | 4, 111 | A, [T3F.md](T3F.md) |
 | §F2 thermal bit estimate | L10305–10520 | 4, 9, 67 | A, [T3F-pole-astra.md](T3F-pole-astra.md) (d9d367a), checked in round 80 |
 | §F10 cusp energy | L11566–11714 | 4, 9, 68 | A, [T3F-pole-astra.md](T3F-pole-astra.md) (d9d367a), checked in round 80 |
 | §F11 quantum knots | L11715–11875 | 4, 9, 71 | A, [T3F-pole-astra.md](T3F-pole-astra.md) (d9d367a), checked in round 80 |

@@ -110,6 +110,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 108: the pad, localization and Reynolds markers, AC sections E1 and E2, C, 2026-12-14](#round-108-the-pad-localization-and-reynolds-markers-ac-sections-e1-and-e2-c-2026-12-14)
 - [Round 109: real linear action by limits of permutations, AC section E3, C, 2026-12-14](#round-109-real-linear-action-by-limits-of-permutations-ac-section-e3-c-2026-12-14)
 - [Round 110: coordinate flags, slicing, tail estimates, defects and Maxwell speed, AC sections E4 to E6, C, 2026-12-14](#round-110-coordinate-flags-slicing-tail-estimates-defects-and-maxwell-speed-ac-sections-e4-to-e6-c-2026-12-14)
+- [Round 111: holomorphic gates and matched drift, AC section F1, C, 2026-12-14](#round-111-holomorphic-gates-and-matched-drift-ac-section-f1-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3966,6 +3967,24 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 8. A constant change under g that is additive under iteration and never makes a defect negative must be zero.
 
 **Verdict.** No gap. Flags, slicing, the tail estimates, pad defects and the Maxwell speed bounds hold as stated. Every subsection of AC §E now has a trunk-attack round (§§E7–E9 in rounds 64–66 and earlier passes).
+
+## Round 111: holomorphic gates and matched drift, AC section F1, C, 2026-12-14
+
+**Why this target.** §F1 (AC L10185–10305) defines the drift of a gate, proves that a holomorphic family of gates with strong continuity carries W maps to W maps (`lem:Fhol`), that a gate moves a state fixed by its unitary factors and imaginary powers by at most its drift (`lem:Fmatched`), and that s ↦ g^s p is then a geodesic of speed equal to the drift. The phase-test lower bound and the attaining disks of §§F5–F8, and through them the elliptic activations behind the Hodge grid, all measure displacement with these two lemmas. Earlier coverage: my round 4 rebuild, T3F item 1. No trunk-attack round and no script.
+
+**By hand.**
+1. *Drift.* After normalizing |det| = 1, the log singular values of the B-th tensor power are sums of B independent one-copy values with mean zero, so the RMS of B^{−1/2} times them is exactly the one-copy standard deviation, as stated. **Right.**
+2. *Holomorphic action.* The proof approximates both maps by hole solutions on a compact subdisk, applies g to the first output before computing the joined volume (holomorphic at finite B), and needs the error of g(z′_B)u(z) to be small along varying sequences z′_B → z, uniformly before later cutoff limits. That is why the hypothesis is strong continuity along sequences, and the paper says so; continuity at fixed arguments would not control the varying evaluation points. The maximum principle of §C2 and the distance comparison of §C4 then finish. **Right.**
+3. *Matched drift.* On the strip 0 < Re z < N with an affine threshold, the edge tail integrals are constant by the invariance hypothesis (which must include exponents varying with B, again because evaluation points vary), the horizontal sides are controlled through the origin and lose harmonic measure, and the maximum principle gives F_{p,gp}(s/N) ≤ N^{−1}F_{p,g^N p}(s). With both relative laws centred this is convex domination, so d(p, gp) ≤ d(p, g^N p)/N ≤ (2d(p, O) + N·drift)/N, and N → ∞ gives the drift. Geodesic speed: the upper bound holds for every increment, speed at the origin is exact by the bounded fourth moments, and subadditivity forces equality. **Right.**
+
+**Checks (`tools/holomorphic_gate_check.py`, ALL PASS).** One wire is modelled by the symmetric space P_n of positive definite matrices (CAT(0)), with gates acting by A ↦ gAg*.
+1. For normalized complex gates (n = 2, 3; B = 1, 3, 6) the drift of the B-th tensor power, computed from all n^B singular values, equals the one-copy standard deviation to 10⁻¹⁰; the Kronecker power's singular values are the products.
+2. A positive diagonal gate moves every diagonal point (fixed by all its imaginary powers and phases) by exactly the drift-type amount 2·RMS(log g). Control: 100 of 100 random points not fixed by the imaginary powers are moved strictly more, so the invariance hypothesis is what makes the lemma's bound attainable.
+3. The displacement of an isometry is convex along geodesics of P_n (100 random cases), which is what lets strong continuity be checked on generators of a convex hull.
+4. Tail-integral domination at scale 1/N implies second-moment domination (200 dominated pairs), and (2d₀ + N·drift)/N tends to the drift.
+5. s ↦ g^s p is a geodesic of constant speed at a point fixed by the imaginary powers (50 cases).
+
+**Verdict.** No gap. Drift, the holomorphic action and matched drift hold as stated, and both lemmas carry the varying-sequence hypotheses their proofs need.
 
 ## Disagreements
 
