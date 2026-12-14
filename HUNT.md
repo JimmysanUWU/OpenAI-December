@@ -134,6 +134,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 132: arithmetic comparison of normalized log volumes, AC section H9, C, 2026-12-14](#round-132-arithmetic-comparison-of-normalized-log-volumes-ac-section-h9-c-2026-12-14)
 - [Round 133: the setup of the transport theorem, AC section H1, C, 2026-12-14](#round-133-the-setup-of-the-transport-theorem-ac-section-h1-c-2026-12-14)
 - [Round 134: the bridge inequality, AC section A10, C, 2026-12-14](#round-134-the-bridge-inequality-ac-section-a10-c-2026-12-14)
+- [Round 135: continuity, stationarity and plurisubharmonicity, AC section A9, C, 2026-12-14](#round-135-continuity-stationarity-and-plurisubharmonicity-ac-section-a9-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4515,6 +4516,26 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 9. Unmatched boundary copies in a box are O(L) out of L² (a bookkeeping check only).
 
 **Verdict.** No gap. The bridge inequality holds as stated, with the remainder bound tight to first order.
+
+## Round 135: continuity, stationarity and plurisubharmonicity, AC section A9, C, 2026-12-14
+
+**Why this target.** §A9 (AC L1840–1907) concludes `thm:Aprices`: the local functionals extend continuously to the completions, the sum bound is made to depend only on the points used, a translation-invariant law is chosen by compactness and averaging, and the disk maximum principle gives plurisubharmonicity, which §§B1, H8 and H9 all use. Earlier coverage: round 3 by hand and round 52 (inheritance with extra legs); no script on this section.
+
+**By hand.**
+1. *Continuity.* The ordinary sum bound e^{P(A+B)/w} ≤ e^{P(A)/w} + e^{P(B)/w} applied to T = T′ + (T − T′) both ways gives |e^{P(T)/w} − e^{P(T′)/w}| ≤ e^{P(T−T′)/w}, uniform over admissible functionals.
+2. *Local sum bound.* With weights √p_i the bound is soft_{w′}(x_i − s(λ/2) log p_i), and p_i ∝ exp(x_i/(w′ + sλ/2)) turns it exactly into soft_{w′+sλ/2}(x): x_i − (sλ/2) log p_i = (w′/W) x_i + (sλ/2) log Z with W = w′ + sλ/2, so the soft sum is (w′ + sλ/2) log Z. This choice is also the best one.
+3. *Maximum principle.* Entries of T(z)^n have degree ≤ dn, so the mean over the (dn+1)-th roots of unity is exactly T(0)^n; dn roots would not do. The soft sum of dn+1 terms and the scalar rule cost O(log(n+1)), which vanishes after dividing by n.
+4. *Invariance and harmonic comparison.* Box averages of translates have boundary loss O(1/L); every harmonic polynomial is Re h with h holomorphic, so multiplying by e^{−h} subtracts it from the local functional.
+
+**Checks (`tools/aprices_conclusion_check.py`, 8 checks, ALL PASS).**
+1. The weight identity on 300 random cases, and the stated weights minimize the bound over 6000 random probability vectors.
+2. The roots-of-unity average for matrix polynomials of degree up to 3 and powers up to 4; control: with dn roots the top degree aliases.
+3. The per-copy maximum principle for matrix polynomials, n = 1, 5, 20.
+4. The sum bound and the continuity inequality for a norm-type functional.
+5. The Følner bound for box averages.
+6. Harmonic polynomials as real parts.
+
+**Verdict.** No gap. The conclusion of the product theorem holds as written; the sum bound's parameter w′ + sλ/2 is exactly what the weights give.
 
 ## Disagreements
 
