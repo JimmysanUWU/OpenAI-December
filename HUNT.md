@@ -146,6 +146,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 144: the dyadic order, flattening ranks and even radices, ATG section 5.1, C, 2026-12-14](#round-144-the-dyadic-order-flattening-ranks-and-even-radices-atg-section-51-c-2026-12-14)
 - [Round 145: copying a readable label, the entropy lower bound and dilation on a flat, ATG section 4, C, 2026-12-14](#round-145-copying-a-readable-label-the-entropy-lower-bound-and-dilation-on-a-flat-atg-section-4-c-2026-12-14)
 - [Round 146: moving one index and joint convexity, the source of the trunk's geodesic convexity, Nov 24 paper section 3, C, 2026-12-14](#round-146-moving-one-index-and-joint-convexity-the-source-of-the-trunks-geodesic-convexity-nov-24-paper-section-3-c-2026-12-14)
+- [Round 147: strict spectral comparison and change of field, Nov 24 paper section 2, C, 2026-12-14](#round-147-strict-spectral-comparison-and-change-of-field-nov-24-paper-section-2-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4780,6 +4781,25 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 6. End to end, over 200 random tables, couplings and 7498 leaves, every leaf's product-law mean is at most the coupled mean of the original table plus 2rε. Control: for a synchronized wire with no splitting, the product mean is 2t(1−t) > 0, against coupled mean 0. That gap is why the splitting is needed.
 
 **Verdict.** No gap. Joint convexity for every coupling, which ATG uses with the common-fraction coupling, follows as the November paper proves it.
+
+## Round 147: strict spectral comparison and change of field, Nov 24 paper section 2, C, 2026-12-14
+
+**Why this target.** ATG `spatial:prop:spectral` (L620) cites the November paper's Lemmas 2.2 and 2.3 (prices.tex L166–270) for two facts. First, a strict inequality at every spectral point gives X^n ≤ CY^n. Second, changing the field leaves the joint values unchanged. The ERH paper uses the first directly (L8126). Node T0 read both proofs. This round takes apart each step: the separation, the extreme state, the trading that removes the common summand, and the passage from a finite extension back to the ground field.
+
+**By hand.**
+1. *Separation.* In the localized group completion A, P is the cone of sums of (a − b)/s with a ≥ b. Flattening rank keeps −1 out of P. If z ∉ P then P − Q≥0·z also excludes −1, and a Hahn–Banach-type extension, done one direction at a time using integer bounds, gives a functional positive on P with ℓ(z) ≤ 0.
+2. *Extreme state.* Successive minimization over nested compact faces gives a unique, hence extreme, state with ℓ(z) ≤ 0. For a tensor 1 ≤ s ≤ r, u = s/(1 + s) and v = 1/(1 + s) are both at least 1/(r + 1) in the cone order. u − 1/(r+1) has numerator sr − 1 ≥ 0, and v − 1/(r+1) has numerator r − s ≥ 0. So ℓ splits into ℓ(u)·ℓ(u·)/ℓ(u) + ℓ(v)·ℓ(v·)/ℓ(v), and extremality gives ℓ(uh) = ℓ(u)ℓ(h). With vs = u this yields ℓ(sh) = ℓ(s)ℓ(h).
+3. *From the cone to a restriction.* Compactness gives b with bF(Y) > (b + 1)F(X) everywhere, so bY − (b + 1)X ∈ P. Clearing denominators gives cbY + w ≥ c(b + 1)X + w. Since cY ≥ 1, choose q with qcY ≥ w. Then q(b+1)cY ≥ qbcY + w ≥ q(b+1)cX + w ≥ q(b+1)cX, where the middle step trades one cbY at a time while keeping w. Iterating c'Y ≥ c'X gives c'Y^m ≥ c'X^m, and X^m ≤ c'X^m ≤ c'Y^m ≤ KY^m.
+4. *Field change.* If F over k is missed by the restricted K-spectrum, a basic neighbourhood misses it. A rational polynomial negative at F and positive on the image becomes F(Y) − F(X) for tensors X, Y over k. Strict comparison over K gives X^m ≤ CY^m. Zariski's lemma specializes the finitely many map coefficients into a finite extension L/k. A k-linear λ: L → k with λ(1) = 1 writes X^{mn} as at most [L:k]^{|J|} scaled restrictions of (CY^m)^n, because X is over k, so λ fixes it. The factor [L:k]^{|J|} depends on m but not n, so n-th roots give F(X)^m ≤ CF(Y)^m for every m, which is impossible when F(X) > F(Y).
+
+**Checks (`tools/strict_comparison_field_check.py`, 5 checks, ALL PASS).** These are models of the algebraic steps; the proof itself is checked by hand above.
+1. In the algebra of functions on a finite set with the nonnegative cone, the u, v decomposition of a state is exact, u, v ≥ 1/(r + 1), and point evaluations (the extreme states) are multiplicative. Control: mixed states fail multiplicativity in 297 of 300 cases.
+2. The trading chain gives q(b+1)cY ≥ q(b+1)cX whenever both hypotheses hold. With an absorbing summand w and no bound qcY ≥ w, the conclusion fails, which is why the proof needs that bound.
+3. Six trilinear restrictions over Q(∛2), with irrational maps and a rational result, are rebuilt exactly as 27 = 3^3 scaled rational restrictions using λ = coefficient of 1. Control: λ with λ(1) = 2 fails in all 6 cases.
+4. A restriction over Q(t) with a result free of t specializes correctly at 600 rational values.
+5. The closing limit and the choice of b behave as stated.
+
+**Verdict.** No gap. The trading step and the normalization λ(1) = 1 are the two places where a careless version would fail, and the proof has both.
 
 ## Disagreements
 

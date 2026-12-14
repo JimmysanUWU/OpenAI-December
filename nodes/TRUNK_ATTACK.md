@@ -252,6 +252,7 @@ Each row is one part of the chain from the November paper to the finished planar
 | Nov 24 crossing identity, norm rigidity, CAT(0), rectangle and cube filling | Nov curvature.tex L21–241 | 22, 47, 48, 56 | used as input (§5 note) |
 | Nov 24 flat law (`thm:flatlaw`, cited as OGeometry Thm 5.3), copying a common label (`lem:submod`), triangle density | Nov ew.tex L1–295 | T0, 21, 143 | T0 note |
 | Nov 24 one index and joint convexity (`lem:wire-one-index`, `prop:joint-convexity`, source of ATG `spatial:lem:convexity`) | Nov prices.tex L407–583 | T0, 56, 146 | T0 note |
+| Nov 24 strict spectral comparison and change of field (`lem:spectral-comparison`, `lem:comparison`, cited by ATG `spatial:prop:spectral` and ERH L8126) | Nov prices.tex L166–270 | T0, 147 | T0 note |
 | §§3–5 spectral points, copying, modular comparison and flats (incl. §5 imports: insertion, Strassen duality, square filling, rescaling) | L583–1437 | 24, 45, 60, 61, 62 | §5 note, no gap |
 | §5.1 dyadic order: `modular:lem:modorder` (semiring, flattening ranks), `modular:lem:strict`, `modular:lem:radix` | L925–1119 | 24, 144 | §5 note, no gap; base-two logs needed for c > 1 + log r |
 | §4 small steps: `eq:modsum`, the proof of `spatial:cor:partial-label-entropy`, translations and dilations on a flat | L680–818 | 60, 61, 145 | T1a note, no gap |

@@ -49,6 +49,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `invderiv_random.py` | the same bound, random, s = 2 | 0 failures in 40 |
 | `invderiv_test.py` | shape test of the same bound | control (T > p) fails as it should |
 | `b0_assembly_constants.py` | scale inequalities of the one-target assembly; since 14 Dec every check is a real inequality (three literal `True` checks and one weak check replaced, prime count from the source H^90, width ≤ s^21) | ALL PASS |
+| `strict_comparison_field_check.py` | round 147: Nov 24 Lemmas 2.2 and 2.3; extreme states multiplicative (mixed-state control), trading chain (absorbing-summand control), field change over Q(cbrt 2) (lambda(1)=2 control), specialization over Q(t), closing limits | ALL PASS |
 | `one_index_convexity_check.py` | round 146: Nov 24 Lemma 3.2 and Prop 3.3; exterior identity over Z, level ratios, two-term bound with a middle-level control, splitting game, telescoping, leaf means against the coupled mean with a synchronized-wire control | ALL PASS |
 | `read_entropy_proof_check.py` | round 145: ATG section 4; word sorting identity, read-copy (with a non-readable control), read-entropy, Gibbs sharpness, modsum, multinomial rate, all with cut ranks | ALL PASS |
 | `atg_modorder_check.py` | round 144: ATG section 5.1; odd determinant mod 2, Weyl count and the determinant contradiction (base-two logs, with a natural-log control), Bezout units, batching budgets, even-radix rounding with an odd-radix control | ALL PASS |
