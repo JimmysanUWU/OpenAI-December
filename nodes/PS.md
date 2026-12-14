@@ -224,6 +224,8 @@ Astra's verdict above leaves out the full proof of `thm:realization` (§11, L111
 - *Newton map.* On ‖T‖ ≤ R_0^{1/2}: the constant term is ≤ M²R_0 ≤ R_0^{1/2}; the Lipschitz constant is ≤ M²R_0^{1/2} = exp(2K^{1−δ} − ½K^{1−δ/2}) < 1; the fixed point vanishes at A = 0 by uniqueness. On Ω_K the variation is ≤ e^{−K}R_0^{−1/2}.
 - *Small value to identity.* After clearing denominators the characteristic polynomial specializes at a to c(a)·χ_a with c(a) ≠ 0 (a ∈ U). So Q(a, ·) ≠ 0, and the constant coefficient after removing the Y-power is a nonzero integer polynomial with |c_0(a)|_p ≤ |f_K(b*)|_p. Z depends on K, and b* is generic on each Z_K because a is algebraically independent and the fiber is finite. This is all part (ii) needs.
 
+**§8.3, coefficients from torus evaluations (round 149, `tools/ps_torus_recovery_check.py`).** Interpolation on a torus, the generic phase, the Puiseux sheet descent and the two-torus Poisson comparison all hold, with constants independent of the number of sheets. No gap.
+
 **Assembly of `thm:realization` and the final contradiction (L12018–12202, L2864–2894).** Quantifier order checked. No gap.
 - γ is fixed by the unpowered point, then a_+ = γ/1600, s_+ = 1 − a_+, η_* = η_*(s_+) from `seeds:flags`, and B_0 = 200. None of these depend on d or R. `seeds:flags` states that its lower bound is independent of grid range, ranks and local functionals.
 - C_0: `contact:uniform` gives D_0·binom(R + h − 2, h − 1). Since (R − 1 + i)/i ≤ R, this is ≤ D_0R^{h−1}, so C_0 = D_0 works. The difference of binomials is a sum of e ≤ D_0 terms, each ≤ binom(R + h − 2, h − 1). The last assertion makes C_0 survive the powering that is chosen after d and R.

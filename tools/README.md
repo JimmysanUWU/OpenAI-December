@@ -51,6 +51,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `invderiv_random.py` | the same bound, random, s = 2 | 0 failures in 40 |
 | `invderiv_test.py` | shape test of the same bound | control (T > p) fails as it should |
 | `b0_assembly_constants.py` | scale inequalities of the one-target assembly; since 14 Dec every check is a real inequality (three literal `True` checks and one weak check replaced, prime count from the source H^90, width ≤ s^21) | ALL PASS |
+| `ps_torus_recovery_check.py` | round 149: PS 8.3; truncation tail, Fourier and p-adic Lagrange extraction (shared-residue control), generic phase in two variables, sheet descent, two-torus Poisson comparison (no-pole-term control), multinomial count | ALL PASS |
 | `conversion_selector_check.py` | round 148: Nov 24 Thm 12.1 and ATG 10.2; upward rounding, dual norm, ATG's epsilon-net, spanning trees cross every cut, width energy bound with a no-gap control, selector check with a disconnected control | ALL PASS |
 | `strict_comparison_field_check.py` | round 147: Nov 24 Lemmas 2.2 and 2.3; extreme states multiplicative (mixed-state control), trading chain (absorbing-summand control), field change over Q(cbrt 2) (lambda(1)=2 control), specialization over Q(t), closing limits | ALL PASS |
 | `one_index_convexity_check.py` | round 146: Nov 24 Lemma 3.2 and Prop 3.3; exterior identity over Z, level ratios, two-term bound with a middle-level control, splitting game, telescoping, leaf means against the coupled mean with a synchronized-wire control | ALL PASS |
