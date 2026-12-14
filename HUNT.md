@@ -113,6 +113,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 111: holomorphic gates and matched drift, AC section F1, C, 2026-12-14](#round-111-holomorphic-gates-and-matched-drift-ac-section-f1-c-2026-12-14)
 - [Round 112: phase displacement at a reading and the cyclic crossing, AC sections F3 and F4, C, 2026-12-14](#round-112-phase-displacement-at-a-reading-and-the-cyclic-crossing-ac-sections-f3-and-f4-c-2026-12-14)
 - [Round 113: the phase-test lower bound and the digit residue, AC section F5, C, 2026-12-14](#round-113-the-phase-test-lower-bound-and-the-digit-residue-ac-section-f5-c-2026-12-14)
+- [Round 114: the exit estimate and the knot state, AC section F6, C, 2026-12-14](#round-114-the-exit-estimate-and-the-knot-state-ac-section-f6-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4034,6 +4035,30 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 9. H(J₀ | q) ≤ H(J₀) on 1000 joint laws, the direction used in `cor:Fdigit`.
 
 **Verdict.** No gap. The lower bound (F3), its near-uniqueness and the digit residue hold as stated.
+
+## Round 114: the exit estimate and the knot state, AC section F6, C, 2026-12-14
+
+**Why this target.** §F6 (AC L10854–10998) attains the phase-test bound: `lem:Fexit` bounds how far Brownian motion travels before it falls into a lattice of exponentially small holes, and `prop:Fknots` builds from it a state v with ℓ(v) − ℓ(p) ≤ Tr + O(1), d(v,p)² ≤ T²r + O(1) and displacement O(1) under every symmetric frequency list of bounded second moment. Earlier coverage: round 9 item 7 (`tools/ac_f56_check.py`: annulus and Azuma bounds, a small-k simulation, knot entropy, truncation), round 80 (Astra's second read) and rounds 81 and 83 (the knot entropy constant). This round adds what those did not: the constants as functions of k, the off-centre start, the failure accounting, the rounding of frequencies and the centre bounds.
+
+**By hand.**
+1. *Stopping rate.* Starting within d₀ of a lattice point, the hole of radius e^{−Ck} is hit before the circle of radius 2d₀ with probability log(2d₀/ρ)/log(2d₀e^{Ck}) ≥ log 2/(log 2d₀ + Ck) ≥ c/k with c = log 2/(|log 2d₀| + C), and that circle lies within 3d₀ of the start. Survival through ⌈Ak⌉ steps is at most (1 − c/k)^{⌈Ak⌉} ≤ e^{−cA}. **Right.**
+2. *Distance.* The marked increments are centred (the exit point from a disk is uniform on its circle) and each coordinate lies in [−3d₀, 3d₀]. The maximal Hoeffding–Azuma bound at (C₁A√k − 3d₀)/√2 per coordinate has exponent about C₁²A/(36d₀²), free of k, and an incomplete last step adds at most 3d₀. **Right.**
+3. *Knot entropy.* The start √k z_R has modulus O(√k), so the knot j has E|j|² ≤ 2|√k z_R|² + 2E D*² = O(k) whatever the centre. Gibbs against e^{−|j|²/k} gives log Σ e^{−|j|²/k} + E|j|²/k = log k + O(1), the lattice sum being πk up to an error e^{−π²k}. Failure sets j = 0 and records a symbol and the R truncated bits; its cost is the failure probability times O(R) plus a binary entropy, made bounded by enlarging the outer parallelogram at each k. Conditioning on the boundary parameter and coarse labels only lowers entropy. **Right.**
+4. *Length and distance at the centre.* On each boundary reading the gain in length is T times the extra entropy and the squared distance is T² times it (refinement, §D2). Length is harmonic and squared distance subharmonic along W disks, so the centre has ℓ(v) − ℓ(p) ≤ T(r + O(1)) and d(v,p)² ≤ T²(r + O(1)). **Right.**
+5. *Displacement.* On success the boundary query is the knot over √k, with bounded mean square, so the mean drift bound of `lem:Fmatched` is O(1); the leftover has modulus at most e^{−2k}/√k, inside (F2). The truncation error is at most √2·2^{−R} ≤ 2·2^{−R} ≤ e^{−2k} at R = ⌈4k⌉. Odd rounding of each frequency to a Gaussian integer keeps the list symmetric, leaves residuals of modulus at most 1/√2, keeps the second moment at most 2m₂ + 1, and bounds the entropy by Gibbs against a fixed discrete Gaussian, so the entropy part of `lem:Fphase` gives O(1). **Right.**
+6. *Proves-too-much check.* The statement allows any symmetric list of bounded second moment, which is weaker than the uniform bound in the definition of the test, so the proposition is stronger than F7 needs. Nothing in the proof uses the uniform bound: the drift is a mean and the entropy is bounded through the second moment. **Consistent.**
+
+**Checks (`tools/knot_disk_check.py`, 14 checks, ALL PASS).**
+1. Simulated hitting probability of a hole of radius 0.05 before the circle of radius 2 from distance 1: 0.182 against the formula 0.188 (4000 paths); the formula dominates log 2/log(2d₀/ε) for every start within d₀.
+2. The per-step stopping probability is at least c/k for all k up to 5000 (unit square lattice, holes e^{−2k}), and (1 − c/k)^{⌈Ak⌉} ≤ e^{−cA}.
+3. Walks with increments uniform on the circle of radius 3d₀, for k = 25, 100, 400 and A = 1, 2, 3: the simulated tail of the maximum stays below the maximal Azuma bound, whose exponent does not change when k is multiplied by four.
+4. log Σ_{Z²} e^{−|j|²/k} − log(πk) is zero to double precision for k = 10 to 10⁴.
+5. The Gibbs bound holds, and E|j|²/k stays bounded, for 300 knot laws centred up to 2√k away from the origin.
+6. Odd Gaussian-integer rounding on 500 symmetric lists: symmetry kept, residual at most 1/√2, second moment at most 2m₂ + 1, entropy bounded as claimed.
+7. Truncation error at most 2·2^{−R} ≤ e^{−2k} at R = ⌈4k⌉.
+8. In a product model, the mean of boundary readings has length equal to the mean T·E and squared distance at most the mean T²E.
+
+**Verdict.** No gap. The exit estimate holds with constants free of k, and the knot state meets the length, distance and displacement bounds as stated.
 
 ## Disagreements
 

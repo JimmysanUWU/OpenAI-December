@@ -265,6 +265,7 @@ These AC sections feed Thm H.1, which the Monodromy and Schanuel papers use. Eac
 | §F2 thermal bit estimate | L10305–10520 | 4, 9, 67 | A, [T3F-pole-astra.md](T3F-pole-astra.md) (d9d367a), checked in round 80 |
 | §§F3–F4 phase displacement at a reading (`lem:Fphase`, F2), shifting a reading (`lem:Fshift`), cyclic crossing (`lem:Fcross`) | L10521–10723 | 4, 9, 112 | A, [T3F.md](T3F.md) |
 | §F5 phase-test lower bound (`thm:Ftest`, F3) and digit residue (`cor:Fdigit`) | L10724–10853 | 4, 9, 81, 113 | A, [T3F.md](T3F.md) |
+| §F6 exit estimate (`lem:Fexit`) and knot state (`prop:Fknots`) | L10854–10998 | 4, 9, 80, 81, 83, 114 | A, [T3F.md](T3F.md) |
 | §F10 cusp energy | L11566–11714 | 4, 9, 68 | A, [T3F-pole-astra.md](T3F-pole-astra.md) (d9d367a), checked in round 80 |
 | §F11 quantum knots | L11715–11875 | 4, 9, 71 | A, [T3F-pole-astra.md](T3F-pole-astra.md) (d9d367a), checked in round 80 |
 | §F12 mask and descent | L11876–12015 | 4, 9, 69 | A, [T3F-pole-astra.md](T3F-pole-astra.md) (d9d367a), checked in round 80 |
