@@ -100,6 +100,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 98: comparison and disk interpolation, AC section C4, C, 2026-12-14](#round-98-comparison-and-disk-interpolation-ac-section-c4-c-2026-12-14)
 - [Round 99: gluing, reflection and the local primitive, AC section C8, C, 2026-12-14](#round-99-gluing-reflection-and-the-local-primitive-ac-section-c8-c-2026-12-14)
 - [Round 100: stability, symmetric comparison and local minimality, AC section C9, C, 2026-12-14](#round-100-stability-symmetric-comparison-and-local-minimality-ac-section-c9-c-2026-12-14)
+- [Round 101: heat flow and the disk walk, AC section C10, C, 2026-12-14](#round-101-heat-flow-and-the-disk-walk-ac-section-c10-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3732,6 +3733,30 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 7. Local minimality in the scalar case: E(f + w) − E(f) = E(w) for a discrete harmonic f and compactly supported w (100 cases). Control: for a non-harmonic f, moving along the discrete Laplacian lowers the energy below E(f) + E(w).
 
 **Verdict.** No gap. Primitives pass to ultralimits, (C2) and (C3) hold with the stated constants (sharp in the scalar case), and W maps are local minimizers with the Dirichlet energy of the displacement as the margin.
+
+## Round 101: heat flow and the disk walk, AC section C10, C, 2026-12-14
+
+**Why this target.** §C10 (AC L6594–7055) builds the variational heat flow (`prop:C-heat`, inequality (C4)), the heat inequality for squared distance (`lem:C-subcaloric`, (C5)), uniform regularity (`prop:C-regular`, (C6)), the approximation of heat by repeated disk interpolation (`thm:C-walk`) and the homogeneous-field bound (`cor:C-homogeneous`). The time normalization nρ²/4 and the √(2tE) displacement bound feed §C11 and the Hodge comparison. Earlier coverage: my round 3 hand checks of the subcaloric identity and the disk walk clock (HUNT C-entries) and Astra's T3C.md. No trunk-attack round and no script.
+
+**By hand.**
+1. *Resolvent step.* Minimizing J(x) + D(x, x₀)²/(2τ) and comparing along the segment to y gives D(x,y)² + D(x,x₀)² + 2τJ(x) ≤ D(x₀,y)² + 2τJ(y) by strong convexity of D(·, x₀)² in CAT(0) and convexity of J. Energies decrease and the squared displacement over total time u is at most 2uJ(F₀). **Right.**
+2. *Two step sizes.* Adding the two resolvent inequalities weighted 1/τ and 1/σ makes the energies cancel and bounds the squared distance at (i, j) by a weighted mean of (i−1, j) and (i, j−1) with weights σ/(τ+σ) and τ/(τ+σ). The time difference is then a martingale with mean-zero increments −τ and +σ, so the expected squared deviation is at most max(τ,σ)(iτ + jσ) and the stated bound follows by Cauchy–Schwarz. **Right.**
+3. *Heat inequality.* The integration by parts ¼∫(|∇((1−2r)d)|² − |∇d|²) = ∫[−r(1−r)|∇d|² + ½(1−2r)(Δr)d²] and the cross term 2rdd₀ − 2r(1−r)d² ≤ r(d₀² − d²) + 2r²d² give ∫φ(d² − d₀²)/τ ≤ ∫(Δφ)d² after dividing by ε. In the scalar case (∂_t − Δ)(F − G)² = −2|∇(F − G)|². **Right.**
+4. *Tails and regularity.* Δcosh(ar) = a²cosh(ar) + a·sinh(ar)/r (plane) or a·coth(r)sinh(ar) (hyperbolic plane), at most 2a²cosh(ar) for a ≥ 1, which gives Pr(max r > R) ≤ 2exp(Ca²t − aR). Transvection displacement e^r·d(q,q′) against Gaussian tails gives (C6). **Right.**
+5. *Disk walk.* For the generator Δ the exit time from the centre of a disk of radius ρ has mean ρ²/4 (Δr² = 4) and second moment 3ρ⁴/32 in the plane, O(ρ⁴) in general. The maximal martingale inequality gives a clock error O(√n ρ²) = O(ρ√T), and the hyperbolic bias O(nρ⁴) is smaller. The circle average has Fourier multiplier J₀(ρk) = 1 − ρ²k²/4 + O(ρ⁴), which confirms the time ρ²/4 per step (a disk average would give ρ²/8). **Right.**
+6. *Covers and homogeneous fields.* Factoring z₁^d − z₂^d = Π(z₁ − ζ^k z₂) gives a lift within |z₁^d − z₂^d|^{1/d}, so a positive Hölder exponent survives. In the corollary, (C4) with G = F₀ gives the pointwise displacement √(2tE), and D ≤ 2√(2tE) + √p·D with p ≤ R²/(4t) < 1/2 once t > R²/2. **Right.**
+
+**Checks (`tools/heat_walk_check.py`, ALL PASS).**
+1. The resolvent inequality for a quadratic and an ℓ¹ energy (1000 cases).
+2. The two-step-size bound over all index pairs up to 40 (worst ratio 0.36), the displacement bound 2uJ(F₀), and the zero-mean clock increments.
+3. (∂_t − Δ)u² = −2|∇u|² for a band-limited heat solution (spectral).
+4. The cosh bound with C = 2 in both planes (the paper only needs some C), and the Brownian tail by Monte Carlo.
+5. Exit-time mean 0.2525 and second moment 0.0948 against 0.25 and 0.09375 (20000 walks, small time-step overshoot), and the clock error ‖Z‖₂/ρ stays near 0.22 as ρ goes from 0.2 to 0.05 with nρ² = 1.
+6. Iterated circle averages match heat at time nρ²/4 with error falling like ρ² (6e−3, 1e−3, 3e−4). Control: the clock nρ²/8 misses by 0.24.
+7. The lift bound through z ↦ z^d (5000 cases).
+8. The exit-probability arithmetic in the corollary.
+
+**Verdict.** No gap. The flow's time normalization is right, the walk approximates it with the stated error, and the homogeneous-field bound follows.
 
 ## Disagreements
 
