@@ -47,6 +47,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `invderiv_random.py` | the same bound, random, s = 2 | 0 failures in 40 |
 | `invderiv_test.py` | shape test of the same bound | control (T > p) fails as it should |
 | `b0_assembly_constants.py` | scale inequalities of the one-target assembly; since 14 Dec every check is a real inequality (three literal `True` checks and one weak check replaced, prime count from the source H^90, width ≤ s^21) | ALL PASS |
+| `chunk_simulation_check.py` | round 138: AC section A5; chunk weight depends only on the Z count, Gordan generators, closure margin, the value table from one cutoff, batching rate, the small-norm part, tile and scaffold counts | ALL PASS |
 | `envelope_check.py` | round 137: AC section A7; entropy maximization gives the soft sum, binomial entropy bounds, equal terms, Euler identity and coordinate bounds, gradient limits at a kink | ALL PASS |
 | `parity_network_check.py` | round 136: AC section A8; parity networks over GF(2): unique sweep, independent checks, cut rank equals straddling copies on random cuts, norm multiplier, signs kill cross terms | ALL PASS |
 | `aprices_conclusion_check.py` | round 135: AC section A9; weighted soft-sum identity and its optimality, roots-of-unity average and control, maximum principle per copy, continuity, Folner boxes, harmonic polynomials | ALL PASS |

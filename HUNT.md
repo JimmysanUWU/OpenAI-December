@@ -137,6 +137,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 135: continuity, stationarity and plurisubharmonicity, AC section A9, C, 2026-12-14](#round-135-continuity-stationarity-and-plurisubharmonicity-ac-section-a9-c-2026-12-14)
 - [Round 136: shared labels and the parity network, AC section A8, C, 2026-12-14](#round-136-shared-labels-and-the-parity-network-ac-section-a8-c-2026-12-14)
 - [Round 137: the envelope of local functionals, AC section A7, C, 2026-12-14](#round-137-the-envelope-of-local-functionals-ac-section-a7-c-2026-12-14)
+- [Round 138: chunks, closures and simulation on blocks, AC section A5, C, 2026-12-14](#round-138-chunks-closures-and-simulation-on-blocks-ac-section-a5-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4575,6 +4576,29 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 5. At a kink containing the ray, the ray coordinate of the gradient equals the value on the ray from both sides.
 
 **Verdict.** No gap. The envelope lemma's derivative step gives exactly the ordinary sum bound with parameter w.
+
+## Round 138: chunks, closures and simulation on blocks, AC section A5, C, 2026-12-14
+
+**Why this target.** §A5 (AC L1174–1301) is where the product theorem's amplified square meets the norm side. `lem:Aboundary` chooses C, D, Y, m₀ so that D^J ⪯ R = G_J^{m₀}C^J, H(Y) < H(D), and every product of chunk closures of nonnegative total weight sits strictly below Y^{JL}; `cor:Asim` turns this into exact simulation on bounded blocks with C_ε e^{εL} terms; and R^n splits as 𝓕_v + 𝒞_v with F_v(𝓕_v) ≤ e^{−10J²n}. Round 3 rebuilt it by hand (HUNT line on A5); no trunk-attack round had tested the weight bookkeeping, the Gordan step, the value table or the batching rate.
+
+**By hand.**
+1. *Weight is a function of the Z count.* The total weight of a chunk list is Σ(i − αl) over tile factors and chunks, which is (number of Z_v occurrences) − α·n·(number of tile factors). So 𝒞_v does not depend on the chunk partition, as the paper says, and a chunk may have a Z fraction far below α as long as the total does not.
+2. *Linearity carries the averages.* Both tile inequalities of §A3 are linear in the Z fraction t, so the average over tiles of per-tile values equals the value at the average fraction. That is what lets the closure bound use H(T) − 100W_* for nonnegative total weight and the norm bound use −100 for negative weight, without any per-tile condition.
+3. *Closure margin.* Per tile occurrence the value is at most (H(T) − 100W_* + e_x + W_* log 2)/J, with average e_x ≤ 1. With (1 + o(1))m₀J² tiles, scaffold (2A + 1)Jm₀ and the C factor, a copy of R contributes at most J(p(C) + m₀(N − 98 + o(1))) ≤ J(p(C) + m₀(N − 10)), since W_* ≥ 1 and N = 2A + H(T).
+4. *Value table.* One cutoff φ supported in 𝒰 with φ(H|_B) = 1 gives f_D = −1 + φ(N − 1) ∈ [−1, N − 2] and f_Y = M + 1 + φ(N − 6 − M) ∈ [N − 5, M + 1]. Within 1/4 these give all six entries. Then H(Y) < H(D) by a gap of at least 3 − 1/2; closures are below Y^{JL} inside 𝒰 (N − 10 against > N − 10) and outside (M against > M); D^J ⪯ R inside 𝒰 by p(G_J) ≥ (N − 1)J and outside since p(D) < p(C) and p(G_J) ≥ 0.
+5. *Gordan and batching.* The chunk list is finite with rational weights, so multiplicity vectors of nonnegative weight are the lattice points of a rational cone, finitely generated. Each generator has positive length and nonnegative weight, so `lem:Aboundary` applies to it. With K copies supplying every power of a generator product (Transfer Prop. 3.1), batches of size b ≥ log K/(εℓ) cost at most εL in log count, and remainders cost a bounded factor. The finite block list needs fixed batches, which is why the paper does not use whole powers.
+6. *Small part.* Terms with Z fraction below α have log norm ≤ −100 per tile occurrence by linearity; there are at most 2^{nT} of them, so log F_v(𝓕_v) ≤ nT(log 2 − 100) + o(J²)n + O(J)n ≤ −10J²n.
+
+**Checks (`tools/chunk_simulation_check.py`, 8 checks, ALL PASS).**
+1. Total chunk weight equals Z count − α·n·T on 300 random terms and partitions, in exact rationals.
+2. Irreducible nonnegative-weight multiplicity vectors for four rational weight lists: the set is finite (3, 4, 7, 9 generators) and unchanged when the search box grows from 7 to 10.
+3. The closure value per copy of R stays below J(p(C) + m₀(N − 10)) over 2000 random parameter sets with W_* ≥ 1 (worst slack −87).
+4. The one-cutoff construction gives all six table entries, H(Y) < H(D), both closure comparisons and D^J ⪯ R on 3000 samples. Control: with approximation error 3/2 the gap at H|_B can close, so any error below 3/2 would do.
+5. Batching keeps the copy count below C_ε e^{εL} for three (K, ℓ, ε).
+6. The exact sum over terms of Z fraction below α is ≤ nT(log 2 − 100) for 400 admissible norm pairs (worst slack −5).
+7. Tile count / J² → 1; the scaffold has O(J^{3/2}) labels with O(J) touching B.
+
+**Verdict.** No gap. The step that carries the section is linearity in the Z fraction: it makes the split independent of chunks and lets both §A3 inequalities apply on average.
 
 ## Disagreements
 
