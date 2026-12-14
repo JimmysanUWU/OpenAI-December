@@ -2,6 +2,8 @@
 
 All scripts are self-written, use only the Python standard library and numpy, and read nothing from the release except where noted (the two Lean scanners and `citeall.py` read the release's source text as data). Run each with `python3 -I tools/<name>.py`.
 
+**Full rerun, 2026-12-14 ~07:00 UTC (Claude), all 118 scripts:** the 112 that take no arguments and run quickly were run. Every exit code is 0 and there is no FAIL line. Skipped as before: citeall, db_more, derivbound, leanclosure, union_scan, extcites.
+
 **Full rerun, 2026-12-14 ~06:20 UTC (Claude), all 116 scripts:** the 110 that take no arguments and run quickly were run. Every exit code is 0 and there is no FAIL line. `citeall.py` and the long `derivbound.py` cases were not rerun this time and keep the result below; the four that need arguments keep their recorded results.
 
 **Full rerun, 2026-12-14 ~05:25 UTC (Claude), all 103 scripts:** the 99 that take no arguments were run, including `citeall.py` and both long `derivbound.py` cases. Every exit code is 0, there is no FAIL line and no traceback, and the only False lines are the deliberate controls in `invderiv_test.py` (T > p). `citeall.py` again resolves all 131 citations with the same two hand-checked false positives. The four that need arguments (`db_more.py`, `extcites.py`, `leanclosure.py`, `union_scan.py`) keep their recorded results.
