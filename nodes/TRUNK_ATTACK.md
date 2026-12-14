@@ -288,6 +288,7 @@ These AC sections feed Thm H.1, which the Monodromy and Schanuel papers use. Eac
 | §C3 jet estimates (`lem:hole-jets`), the input behind Astra's C5–C7 and C12 notes | L4313–4458 | 4, 85 | A, [T3C.md](T3C.md) (e9a242c); Astra's C5–C7 and C12 notes checked in rounds 83–84 |
 | §§D1–D2 register spaces, averaging, swap test (`lem:Dswap`), anchor lines, readings (`lem:Dreading`) | L7500–7822 | 3, 4, 103 | A, [T3D.md](T3D.md); PS import check |
 | §§D3–D4 entropy, length, defects (`lem:Ddefects`), caps, shear test (`prop:Dshear`), anchor order | L7822–8080 | 3, 4, 104 | A, [T3D.md](T3D.md); LP spot check |
+| §§D5–D6 split projection (`prop:Dsplit`), graded states, length shares, grading with caps (`thm:Dgrade`, D4), comparator (D5) | L8080–8287 | 3, 4, 105 | A, [T3D.md](T3D.md); PS import check |
 
 ## Single most likely failure mode per trunk node
 

@@ -104,6 +104,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 102: transport energy density of an orbit, AC section C11, C, 2026-12-14](#round-102-transport-energy-density-of-an-orbit-ac-section-c11-c-2026-12-14)
 - [Round 103: register spaces, swap test and readings, AC sections D1 and D2, C, 2026-12-14](#round-103-register-spaces-swap-test-and-readings-ac-sections-d1-and-d2-c-2026-12-14)
 - [Round 104: entropy, defects and the shear test, AC sections D3 and D4, C, 2026-12-14](#round-104-entropy-defects-and-the-shear-test-ac-sections-d3-and-d4-c-2026-12-14)
+- [Round 105: projection onto products, graded states and the comparator, AC sections D5 and D6, C, 2026-12-14](#round-105-projection-onto-products-graded-states-and-the-comparator-ac-sections-d5-and-d6-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3821,11 +3822,33 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 2. Convexity of the corrected ray function in the velocity (300 cases at finite t); subadditivity and positive homogeneity of the closed-form limit, and the finite-t value at t = 10⁴ within 7·10⁻⁴ of it.
 3. Ray comparison inequality in H² for random speeds and base points (500 cases).
 4. Shear-test bookkeeping reduces to 2s·e_f.
-5. Anchor order in a classical model (uniform laws on subgroups of Z₁₆, temperature = entropy level): D(c_t, c_s) = L·max(t − s, 0) exactly. Control: the symmetric formula L|t − s| fails.
+5. Anchor order in a classical model (Shannon entropy, uniform laws on subgroups of Z₁₆; Shannon entropy is h_{c_t} = −tH at negative temperature, so temperature = minus the entropy level): D(c_t, c_s) = L·max(t − s, 0) exactly. Control: the symmetric formula L|t − s| fails.
 6. Shannon model of the defect calculus on Z₈ → Z₄ → Z₂ (300 random product laws): nonnegativity, the opposite-defect identity, composition, row and column subadditivity. Control: on a correlated state (Y = X) the "defect" is negative, so the product hypothesis is needed.
 7. The centralizer in S_n of a 3-cycle and an n-cycle (generators of A_n) is trivial for n = 5, 6. Control: a single 3-cycle has a centralizer of order 6.
 
 **Verdict.** No gap. Entropy, the defect calculus and the shear test hold as stated, with the product hypothesis used exactly where the paper uses it.
+
+## Round 105: projection onto products, graded states and the comparator, AC sections D5 and D6, C, 2026-12-14
+
+**Why this target.** §D5 (AC L8080–8130, `prop:Dsplit`) makes the metric projection onto product states a limit of permutation averages, so it inherits nonexpansiveness, tensorization and the energy inequality. §D6 (L8130–8287) builds the graded states x_Q, x_K by flowing toward the quotient reading before projecting, proves the length shares ℓ(x_Q) = −h_x(Q), ℓ(x_K) = ℓ(x) + h_x(Q), section independence and inequality (D4) for capped states (`thm:Dgrade`), and the comparator (D5). PS imports the split projection, and the comparator is the basic operation of §§D7–D9. Earlier coverage: my rounds 3 and 4 and Astra's T3D items 7 and 5 (second list). No trunk-attack round and no script.
+
+**By hand.**
+1. *Split projection.* The averaging groups increase with the later level, so their fixed sets decrease and the projections converge to projection onto the intersection; every common fixed point splits because the refolded swap displacement tends to zero and refolding only scales it by √2; as the cutoff grows the fixed sets increase and approximate every split product. Nonexpansiveness, equivariance and commutation with central shifts are properties of metric projection; length is preserved by (D2). **Right.**
+2. *Graded states.* For fixed split p, Φ_s(p) decreases by contraction of the flow; F_s is an isometry on split states, so the projection inequality gives d(p_s, p_t)² ≤ Φ_t(p_s) − m_t ≤ m_s − m_t for t ≥ s, and p_s is Cauchy. **Right.**
+3. *Length share.* Projection from below gives m_s + d(p_s, p_0)² + 2s(q_s − q_0) + s²L_Q ≤ d(F_s x, p_0)² (the last two terms are the parallel-splitting expansion along the Q factor); the ray comparison of `prop:Dshear` from above gives ≤ m_0 + 2s(q − q_0) + s²L_Q. Subtracting, 0 ≤ q_s − q ≤ (m_0 − m_s)/(2s), and m_0 − m_s is bounded, so q_s → q. **Right.**
+4. *Grading with caps.* After flowing for s ≥ u − l the quotient's lower cap l + s reaches u, so Q controls permutations on a fresh anchor at u, and the commutator gives every K translation depending on Q. Changing sections adds a function of Q to the K label, and lifting a quotient translation changes K by a carry depending on Q and the controller, which the pair controls by the first control rule. The cap tests pass through the finite averages because the fresh partner is fixed. (D4) follows from nonexpansiveness with transported sections and length conservation. **Right.**
+5. *Comparator.* ℓ(lower) = ℓ(a) − D(a, b) by the length share with Q the difference label, and the higher output takes the rest; on anchors this is L·min(s, t) and L·max(s, t). **Right.**
+
+**Checks (`tools/grading_projection_check.py`, ALL PASS).**
+1. A model where the reading flow genuinely contracts: the hyperbolic plane with the flow toward a boundary point (y ↦ ye^s), split states the geodesic toward that point. For 400 states at 6 times each, m_s decreases and d(p_s, p_t)² ≤ m_s − m_t.
+2. Both sides of the length-share sandwich hold separately.
+3. 0 ≤ q_s − q ≤ (m_0 − m_s)/(2s), and q_s reaches q to 2·10⁻¹⁶ at s = 30. Control: replacing the reading flow by an isometry that is not the flow leaves the quotient share far from −h(Q).
+4. Shannon model: ℓ(x_Q) + ℓ(x_K) = ℓ(x) with ℓ(x_K) = ℓ(x) + h(Q) (300 laws on Z₈ with K = 2Z₈).
+5. Sections of Z₈ → Z₂: a change of section adds a function of Q to the K label, and a lifted quotient translation changes K by a carry depending on Q. H(K | Q) is section independent. Control: the K marginal is not, which is why grading flows toward Q before projecting.
+6. Comparator lengths on anchors are L·min and L·max with length conserved; in the Shannon model ℓ(lower) = −H(A − B) = ℓ(a) − D(a, b) (300 pairs of laws on Z₆).
+7. Cap bookkeeping for the flowed quotient: caps [l + s, u + s], restored by translating back, and l + s ≥ u exactly when s ≥ u − l.
+
+**Verdict.** No gap. The split projection, the graded states, their length shares, section independence and the comparator hold as stated.
 
 ## Disagreements
 

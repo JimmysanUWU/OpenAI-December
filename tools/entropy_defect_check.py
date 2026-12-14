@@ -70,7 +70,7 @@ for ks in range(5):
         x, y = unif_sub(kt), unif_sub(ks)
         diff = np.array([sum(x[i]*y[(j + i) % 16] for i in range(16)) for j in range(16)])   # law of Y - X
         D = Hs(diff) - Hs(y)
-        t, s_ = 4 - kt, 4 - ks                         # temperature = entropy level (h_{c_t} = -t H), L = log 2
+        t, s_ = 4 - kt, 4 - ks   # entropy levels of x, y; with temperature = -level (Shannon h = -t H at t < 0) this is D(c_a,c_b) = L max(a-b,0), L = log 2
         okk &= abs(D - np.log(2)*max(t - s_, 0)) < 1e-12
         ctrl |= abs(D - np.log(2)*abs(t - s_)) > 1e-6  # the symmetric formula fails
 rep("5 anchor defects D(c_t,c_s) = L max(t-s,0) (subgroup laws on Z_16); |t-s| control fails", okk and ctrl)
