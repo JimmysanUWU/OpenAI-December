@@ -135,6 +135,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 133: the setup of the transport theorem, AC section H1, C, 2026-12-14](#round-133-the-setup-of-the-transport-theorem-ac-section-h1-c-2026-12-14)
 - [Round 134: the bridge inequality, AC section A10, C, 2026-12-14](#round-134-the-bridge-inequality-ac-section-a10-c-2026-12-14)
 - [Round 135: continuity, stationarity and plurisubharmonicity, AC section A9, C, 2026-12-14](#round-135-continuity-stationarity-and-plurisubharmonicity-ac-section-a9-c-2026-12-14)
+- [Round 136: shared labels and the parity network, AC section A8, C, 2026-12-14](#round-136-shared-labels-and-the-parity-network-ac-section-a8-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4536,6 +4537,24 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 6. Harmonic polynomials as real parts.
 
 **Verdict.** No gap. The conclusion of the product theorem holds as written; the sum bound's parameter w′ + sλ/2 is exactly what the weights give.
+
+## Round 136: shared labels and the parity network, AC section A8, C, 2026-12-14
+
+**Why this target.** §A8 (AC L1655–1839) turns the envelope inequality into the product inequality with the sharp shared-label term: `lem:Alabels` gives (λ/2) log 2 per shared bit through a parity network whose value H is preserved while its archimedean norm halves per interior check, and the simultaneous selection then yields the direct sum rules. Earlier coverage: round 3 rebuilt the counting step by hand ("AC A8 counting step"); rounds 57, 59 and 60 tested the code cut formula in general; round 76 fixed a summary of where λ/2 comes from. No script had built the parity network itself.
+
+**By hand.**
+1. *H is preserved.* In the sweep along a generic g each check outputs the port of its highest kind, so incoming external legs determine every bit: the external tensor is a binary linear code with no multiplicities. The base-two log rank of the cut matrix is dim P_high + dim P_low − dim C (Forney–Trott state space), at least the difference of high-side incoming legs in the sweeps for g and −g, which is the number of copies straddling the cut; the reverse inequality holds because only straddling copies have rank 2 across the cut. Integrating with the Gaussian cut formula gives M W(S) log 2.
+2. *The norm halves per interior check.* Random signs on internal ports kill cross terms and random flips average the internal bits, so the expected squared Frobenius norm is multiplied by ∏_a 2^{|S_a|−1−b_a}, which is 2^{−1} at each interior check (b_a = |S_a|). With all but o_R(M) checks interior this is 2^{−Mk} for k labels, i.e. (λ/2) log 2 per shared bit at infinity.
+3. *Selection and direct sums.* Closed constraints on compact sets of Radon measures, products of test tensors with integer multiplicities, separation of a compact convex set from the negative orthant, and the multinomial type count (polynomially many types) give the soft sum at scale w.
+
+**Checks (`tools/parity_network_check.py`, 5 checks, ALL PASS).** Exact GF(2) linear algebra on parity networks in abstract lattice boxes, for label point sets of sizes 2, 3 and 4 (including a skew triangle and a unit square).
+1. The external legs determine all copy bits.
+2. The checks are independent: dim C = M + #external − #checks.
+3. On 200 random cuts with generic directions, the log rank of the cut matrix, computed as dim P_high + dim P_low − dim C, equals the number of straddling copies exactly (up to 45 straddling copies).
+4. The norm multiplier identity, and the boundary checks per copy shrink with the box (1.67, 1.08, 0.80, 0.63 for sides 3, 5, 7, 9).
+5. Signs kill cross terms in the squared norm; without them the value differs.
+
+**Verdict.** No gap. The parity network preserves H exactly at every cut, not just on average, and halves the squared norm per interior check, as `lem:Alabels` needs.
 
 ## Disagreements
 
