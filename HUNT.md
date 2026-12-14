@@ -55,6 +55,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 53: where the upper certificate meets the two-error lower bound, ATG §15, C, 2026-12-14](#round-53-where-the-upper-certificate-meets-the-two-error-lower-bound-atg-15-c-2026-12-14)
 - [Round 54: exporting the planar bound, normalizations and log bases, C, 2026-12-14](#round-54-exporting-the-planar-bound-normalizations-and-log-bases-c-2026-12-14)
 - [Round 55: the dominating homogeneous system in ATG §14, C, 2026-12-14](#round-55-the-dominating-homogeneous-system-in-atg-14-c-2026-12-14)
+- [Round 56: Nov 24 curvature step and rectangle filling, C, 2026-12-14](#round-56-nov-24-curvature-step-and-rectangle-filling-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2818,6 +2819,19 @@ No gap. The export keeps the base, the field and the class of functionals. Round
 Script: `tools/homogeneous_domination_check.py`, ALL PASS. No gap. Astra's alternative bookkeeping is a valid second route and is not needed.
 
 **Concordance with Astra's commits 2b5131a and 58567ce.** Astra's new hand verdicts on §13 (multiplicity under truncation), §14 (return to original pins), §§7–8 (off-support inputs, terminal-only witnesses) and A.1(4) agree with my rounds 50 to 54: same constants (c > C₁ + 5000, ∫j = (1 + 8W ln 2)/W², 2^{13}/16 > 200), the same operator-norm argument with extra legs, and the same log 2 conversion at AC L525–528. No disagreement to log.
+
+## Round 56: Nov 24 curvature step and rectangle filling, C, 2026-12-14
+
+**Why this target.** ATG §5 fills squares from four corners using the November paper's `curvature.tex` (L172–241). Astra used those results as inputs and did not rebuild them (commit 58567ce). Rounds 47 and 48 covered the crossing identity and norm rigidity. This round covers everything between norm rigidity and the filled cube: the sector map, the squared midpoint inequality, the four-point inequality and the rectangle and cube filling.
+
+**Checks (by hand, then `tools/nov_curvature_fill_check.py`, ALL PASS).**
+1. *Sector map* (L189–193). With d(a(r), b(r)) = cr, the map H(u,v) = [a(u+v), b(u+v)]_{v/(u+v)} sends affine segments to geodesics: Busemann convexity bounds the distances to the two boundary rays by cv and cu, they add up to the full distance c(u+v), and unique geodesics finish it. The speed N_q(v) ≤ N_p(v) comes from writing q + hv as the s-point from p + hv/(1−s) to z, so the pullback is a seminorm. In rank two it is a norm on an open set, which is exactly what `lem:norm` (L94) assumes. The script shows this last step is needed: in a strictly convex ℓ_p plane every step before norm rigidity goes through and the sector is not Euclidean.
+2. *Squared midpoint inequality* (`lem:catzero`, L198–211). The ratio d(a(s), b(s))/s is nondecreasing and bounded, so the tangent limit has linear separation and Euclidean sectors. The sum of the two sector distances minus 2TA tends to −B(u+v), so the triangle inequality forces u + v ≤ 0, and monotonicity of the ratios gives the original distances at least the limiting ones. The sum is then ≥ 2(A² + B²), which is the right side of eq:cur-mid.
+3. *Four-point inequality* (eq:cur-quad, L219–227). Its gap is exactly cur-mid at B plus cur-mid at D plus the midpoint split of BD (checked to 1e-8 in the hyperbolic plane), so the equality consequences hold: m is the midpoint of both diagonals and opposite sides are equal. cur-mid, cur-cn and cur-quad hold in the hyperbolic plane and fail on the sphere (control).
+4. *Rectangle filling* (L231–236). The sector at m with sides mA, mB is the sector map itself, and its far edge is the geodesic AB, so d(E_s, m) is the model value with no further lemma. For d(E_s, C) the CN upper bound and the cur-mid lower bound both equal (1−s)²a² + b². cur-quad on A, E_s, F_s, D gives d(E_s, F_s) ≥ b, against ≤ b from Busemann. The convex function vanishing at 0, s and 1 vanishes on [0, 1]. A convex function vanishing only at 0 and 1 need not (control).
+5. *Cube filling* (L238–241). At every stage two parallel edges of a box have a Euclidean rectangle as their endpoint configuration, so induction on coordinates goes through (d = 2, 3, 4).
+
+No gap. The squares that ATG §5 fills come from a complete chain: crossing identity (round 47), norm rigidity (round 48), CAT(0) and flat rectangles (this round).
 
 ## Disagreements
 
