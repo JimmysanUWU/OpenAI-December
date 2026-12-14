@@ -288,6 +288,7 @@ These AC sections feed Thm H.1, which the Monodromy and Schanuel papers use. Eac
 | §H6 same loop at both packets: Q(i) vertices by support points, descent to one field, inertia, Betti relabeling, `lem:Hanalyticgrowth` (H8) | L15246–15400 | 2, 129 | [T3.md](T3.md), [T3H.md](T3H.md) item 11 |
 | §H7 `prop:Hseries` (H9)–(H10): level-two contraction, `lem:Hdyadic` radius loss, fractional binomials, slopes through the moving arc | L15401–15692 | 2, 130 | [T3.md](T3.md), [T3H.md](T3H.md) |
 | §H8 `lem:annular-comparison` (H12)–(H13), harmonic amplitude, Harnack domination of the inner exit law, `rem:annular-order` | L15693–15879 | 2, 131 | [T3.md](T3.md), [T3H.md](T3H.md) item 13 |
+| §H9 distances to volume tests, `prop:volume-concentration` (H15)–(H19), sampling by a biquadratic extension | L15880–16325 | 3, 132 | [T3.md](T3.md), [T3H.md](T3H.md) item 14 |
 | §§H3c–H3d swap square and rectangle reading, §H10 selection and equality (proof of H.1 Assertions 1–2) | L14487–14640, L16326–16525 | 2, 79 | none |
 | §B1 normalized log volume, `lem:cloud-volume`, negligible increase | L2035–2143 | 4, 91 | A, [T3B.md](T3B.md) (9daa122) |
 | §B2 presented lattices, `prop:cloud-lattice`, generator comparisons | L2143–2347 | 4, 92 | A, [T3B.md](T3B.md) (9daa122); lattice laws hold mod o(D) only, since E ∨ E ~ E costs (λ/2)log 2 per dimension (round 92) |

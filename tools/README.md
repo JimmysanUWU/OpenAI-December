@@ -47,6 +47,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `invderiv_random.py` | the same bound, random, s = 2 | 0 failures in 40 |
 | `invderiv_test.py` | shape test of the same bound | control (T > p) fails as it should |
 | `b0_assembly_constants.py` | scale inequalities of the one-target assembly; since 14 Dec every check is a real inequality (three literal `True` checks and one weak check replaced, prime count from the source H^90, width ≤ s^21) | ALL PASS |
+| `volume_concentration_check.py` | round 132: AC section H9; archimedean decomposition count, balanced multinomials, Frobenius against operator norm, Poisson kernel minimum, supremum-to-mean with the pole term, DFT aliases on p^2 samples, place masses | ALL PASS |
 | `annular_comparison_check.py` | round 131: AC section H8; annulus harmonic measure, Harnack domination of the inner exit law, submean inequality, segment formula, integrated two-direction chain, CAT(0) tangent comparison, convex order | ALL PASS |
 | `series_height_check.py` | round 130: AC section H7; dyadic binomial valuations, sqrt radius over Q_2 sharp for one step, square-root towers, fractional binomials at p dividing e, simple-root contraction, slopes after substitution, log e = O(log k) | ALL PASS |
 | `same_loop_check.py` | round 129: AC section H6; exact T_pq with no p-q denominator, (H8) growth sharp in s, Cauchy on disks of radius c|t|, inertia conjugation, permutation relabeling, Puiseux splitting, inverse by the reverse loop, open conditions at support points | ALL PASS |

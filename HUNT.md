@@ -131,6 +131,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 129: choosing the same loop at both sets of embeddings, AC section H6, C, 2026-12-14](#round-129-choosing-the-same-loop-at-both-sets-of-embeddings-ac-section-h6-c-2026-12-14)
 - [Round 130: heights of the matrix series, AC section H7, C, 2026-12-14](#round-130-heights-of-the-matrix-series-ac-section-h7-c-2026-12-14)
 - [Round 131: propagating a lower bound across the annulus, AC section H8, C, 2026-12-14](#round-131-propagating-a-lower-bound-across-the-annulus-ac-section-h8-c-2026-12-14)
+- [Round 132: arithmetic comparison of normalized log volumes, AC section H9, C, 2026-12-14](#round-132-arithmetic-comparison-of-normalized-log-volumes-ac-section-h9-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4447,6 +4448,30 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 8. The convex-order remark for x³, e^{x/3} and (x − 1)₊².
 
 **Verdict.** No gap. The comparison constant in the Harnack step is uniform once S is large (and bounded for every S ≥ 3 in the test geometry), and (H12)–(H13) follow as written.
+
+## Round 132: arithmetic comparison of normalized log volumes, AC section H9, C, 2026-12-14
+
+**Why this target.** §H9 (AC L15880–16325) is where the two packets are actually compared: distances become volume tests with arithmetic coefficients and real scores (§H9a), and `prop:volume-concentration` (H15) shows each test concentrates around one number E_∞ common to both packets (§H9b), through (H16)–(H19). It is the arithmetic heart of the transport half. Earlier coverage: my round-3 rebuild by hand (HUNT, "AC Prop volume-concentration (H15), rebuilt") and nodes/T3H.md item 14; the same Poisson and soft-sum steps were checked by hand in the ZP and PS windows. No script and no trunk-attack round on AC's own version.
+
+**By hand.**
+1. *§H9a.* The midpoint approximation sup_v min(v, ξ − v) = ξ/2 has pointwise error at most the mesh spacing for |ξ| up to twice the mesh radius, and tight quadratic tails make it uniform; spectator distances cancel because the templates are the same at both embeddings; pivot normalization by an inverse minor and by inverse unshifted endpoint matrices preserves log volume and commutes with the common inertia rule.
+2. *The maximum E_{h,p}.* The archimedean count of decompositions is Σ exp(−Σ(j_i + m)) = (1 − e^{−1/e})^{−p}, so it costs one unit of slope and a fixed offset per copy. Balanced pivot words number p!/∏α_i!, and (1/p) log of that increases to log q, which returns the subtraction h log d_* at fixed h; with (H16) this gives |E_h| ≤ CR and (H17) λ|j|/p ≤ CR/S (on the negative side λm = O(√r) ≤ CR/S because S = O(k)).
+3. *(H18)–(H19).* The Frobenius norm of the p-th power is at most d_*^{p/2} times the operator norm; the bridge gives back (λ/2) log d per copy, leaving (λ/2) log q; finite places use the maximum norm and the bound of §H7.
+4. *From one coefficient back to the arc.* Sampling p² points of the Puiseux circle recovers the frequency ej up to aliases ej + ap²; since ej = O(p) and the pole bound is O(p), the negative aliases drop below the pole bound once p² ≫ p, and the positive ones are killed by the geometric decay.
+5. *Supremum to mean.* With W = V + λm log|t| subharmonic and L ≥ V on |t| = e^{−S}, the Poisson kernel at radius ratio e^{−1} is at least γ = (e−1)/(e+1), so γ E_θ[L − V] ≤ L − sup_{|t|=e^{−S−1}} V + λm. The +λm is needed: without it a pure pole breaks the inequality.
+6. *Masses and the final bound.* Above each complex place of K the biquadratic extension has four places of weight 2/(4d_K), half an embedding, so each sampling set has mass at least δ/2. Discarded places (a′_v ≥ S/2) have weight O(Σ n_v a′_v/S) = o(δ), and the error C(1/(δk) + (1 + h_b + log k + A)/(δS)) is o(1) by (H1) and S = O(k). The b_v offsets vanish as B → ∞ at fixed k, n, so the bound is uniform in n after the B limit, as the proposition requires.
+
+**Checks (`tools/volume_concentration_check.py`, 9 checks, ALL PASS).**
+1. The decomposition count for denominators e = 1, 2, 3, 6 (also by brute force at p = 2).
+2. Balanced multinomials: the deficit from log 5 is 0.45, 0.089, 0.013, 0.0018 at p = 10, 10², 10³, 10⁴, decreasing.
+3. Frobenius against operator norm, with equality for a unitary matrix.
+4. The Poisson kernel minimum (e−1)/(e+1) = 0.462117 at radius e^{−1}.
+5. The supremum-to-mean step for 200 random Laurent polynomials with poles of order up to 3 (worst ratio 0.85); control: without +λm it fails for a pure pole.
+6. The DFT on p² points equals the alias sum, and the alias placement against an O(p) pole bound, p = 4, 6, 9.
+7. λm ≤ CR/S for S ≤ 3k, and the final bound tends to 0 under (H1).
+8. The place masses for d_K = 4, 8, 12, exactly.
+
+**Verdict.** No gap. Each volume test concentrates at one value common to both packets, with the order of limits (B, then n uniformly, then k) as stated.
 
 ## Disagreements
 
