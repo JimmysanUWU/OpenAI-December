@@ -2474,7 +2474,7 @@ No gap.
    - Checked exactly with fractions for E ≤ 3: Z = I_{2^E} + G + L with denominator exponent B = 4E(s−1) and rank 2^E/s.
    - It loses exactly 2 log2 s = 2 log2(1 + B/4E). This equals the paper's own loss from the robust cut rank theorem (L2562), so that rank bound is attained.
    - It stays below the theorem's bound 2h/θ at the actual ε (for example 6.0 against 8.9 at E = 3, s = 8).
-   - Consequence: the leading term of the barrier is exactly right. The induction's denominator budget E^{1+o(1)} is not slack, because B of order E·2^E lets the value drop by 2E.
+   - Consequence: the leading term of the barrier is exactly right, so the denominator exponent must stay well below 2^{cE}, since B of order E·2^E lets the value drop by 2E. The induction step's actual budget, B ≤ e·h^{O(1)} = E^{1+o(1)} (L2652, L5524), loses only O(log h) against its gap d_*E/2, so it has a wide margin. (Corrected the same day: the first version said the budget had no slack.)
 5. *Below the threshold.* When B < 4E the tiny part must vanish, so Z is an integer matrix ≡ I mod 2 and has full rank.
 
 No gap.

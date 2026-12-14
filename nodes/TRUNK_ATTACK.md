@@ -115,7 +115,7 @@ No gap.
 - *The trace bound and `cor:coordinate-barrier`* are checked term by term.
 - *A sharpness example.* It shows that the barrier's leading term is exactly right. On the line, take block-diagonal matrices whose blocks of size s have rank one, with entries 2^{4E(i−j)}. Each is I_{2^E} up to a divisible part and a tiny part, with denominator exponent B = 4E(s−1). It loses exactly 2 log2(1 + B/4E), which is the paper's own rank-bound loss, and the theorem's bound sits just above it.
 
-So the denominator budget E^{1+o(1)} in the induction step is not slack: a larger budget really does let the value drop. No gap.
+So the denominator exponent B must stay well below 2^{cE}: at B of order E·2^E the value really can drop by the whole 2E. The induction step's actual budget, B ≤ e·h^{O(1)} = E^{1+o(1)} (ATG L2652, L5524), loses only O(log h) against a gap of d_*E/2, so it has a wide margin. (Corrected the same day: the first version of this note said the budget had no slack.) No gap.
 
 ### 2. The product inequality Σ_v n_v(E P_v − H) ≥ 0 (AC Lemma A.6 and §A8)
 
