@@ -72,6 +72,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 70: overlap of rounds 64–69 with rounds 4 and 9, and a coverage table for the transport half, C, 2026-12-14](#round-70-overlap-of-rounds-6469-with-rounds-4-and-9-and-a-coverage-table-for-the-transport-half-c-2026-12-14)
 - [Round 71: uniformity in AC lem:Fquantum, the grid near the half-lattice, and the heat time window, C, 2026-12-14](#round-71-uniformity-in-ac-lemfquantum-the-grid-near-the-half-lattice-and-the-heat-time-window-c-2026-12-14)
 - [Round 72: quantifiers in AC §F13 and §§G9–G10b, C, 2026-12-14](#round-72-quantifiers-in-ac-f13-and-g9g10b-c-2026-12-14)
+- [Round 73: can the transport theorem prove too much, C, 2026-12-14](#round-73-can-the-transport-theorem-prove-too-much-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3118,6 +3119,24 @@ No gap.
 5. The choice H(k) works for C(H) = e^H, e^{e^H} and H^{10}.
 
 No gap.
+
+## Round 73: can the transport theorem prove too much, C, 2026-12-14
+
+**Why this target.** The plane's bound got a proves-too-much test in round 49. AC Thm H.1 (`thm:transport`, L13949) is the other statement the downstream papers lean on, so it gets the same test at the level of its statement. A modelling test of the metric itself would be too deep to trust, so I test only what the statement can force.
+
+**The argument, by hand.**
+1. *What a conflict would need.* Assertion 3 gives a block of d₀ real wires with u upper digits per wire the size d₀u log 2/r, and the size is the squared distance of the step from cold (L15202). A test is a linear automorphism of the wire module, so it permutes labels, and label permutations fix the anchor line pointwise (§D2, L7695). Hence d(y,gy) ≤ 2 d(y, cold), so d(y,gy)² ≤ 4 size. Assertion 2 can contradict this only if 2H(gE|E)/r > 4 size, that is H(gE|E) > 2d₀u log 2.
+2. *Why it cannot.* gE reads d₀u binary digits, so H(gE|E) ≤ H(gE) ≤ d₀u log 2. The (H2) lower bound is therefore at most 2 size, half the triangle bound, for every test whatever its field or level.
+3. *Sharpness.* Swapping the block wires with cold wires of the same width reaches H(gE|E) = d₀u log 2. By the tensor product metric (`thm:cloud-center`, L2905) the swap moves y by size + size = 2 size, so (H2) is an equality there and the factor 2 in (H2) cannot be raised.
+4. *Integral markings (L13903–13908).* The paper says two integral markings differ by a bounded unimodular change of basis, whose upper-digit readings determine each other up to bounded ambiguity, and that a general change of basis at level N has no such bound. Both halves are true and both matter: without integral markings the reading E would depend on the chart by an amount growing with the number of digits, and Assertion 2 would not be well defined.
+
+**Checks (`tools/transport_too_much_check.py`, ALL PASS).** Exact entropies on labels in (ℤ/2^m)^n with the paper's convention (gE)(ℓ) = E(gᵀℓ).
+1. 300 random unimodular tests: H(gE|E) ≤ d₀u log 2 every time (largest ratio 1.000).
+2. The swap and the shear into cold wires reach the cap exactly in 5 shapes.
+3. Control: a test whose transposed action fixes the block coordinates gives H(gE|E) = 0.
+4. For the integral matrix [[2,1],[1,1]], H(E_B|E) stays near 1.38 as m goes from 4 to 8 with u = m/2. For a random change of basis mod 2^m it grows from 2.07 to 5.10.
+
+No gap. The statement cannot force a displacement larger than the anchors allow, and it is sharp for the swap.
 
 ## Disagreements
 
