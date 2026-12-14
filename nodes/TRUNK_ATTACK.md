@@ -119,6 +119,10 @@ So the denominator exponent B must stay well below 2^{cE}: at B of order E·2^E 
 
 **Round 36: the hand-over of the two-error bound** (ATG `thm:modular-hyper` → eq:trace-bound → ATG Thm 1.1 → LP `price:two-errors`, by hand). LP is the only downstream paper that cites ATG Thm 1.1 directly; the others go through AC. At each step the statement matches with only the letters renamed, and the classes of functionals sit the right way round. Its corollary (no saving per copy) and LP's use of it hold. No gap.
 
+**Round 37: AC's own lattice box** (`lem:Alabels`, AC L1685–1785). This is where the gain of ½λ log 2 per shared bit comes from, and it adapts ATG's parity construction (§8.2). I checked it with a numerical script (`tools/ac_parity_labels_check.py`). The cut rank of the parity code equals the number of copies straddling the cut, exactly, on every cut tested, so the checks preserve H. The norm multiplier per check is exactly as stated.
+
+Map of trunk imports: AC adapts ATG §8.2 and the proof of Cor 8.4 rather than citing them as black boxes, and cites Thms 8.1 and 16.4 only as related work. LP gives its own proofs where it cites ATG §§16–17. So ATG Part IV is not load-bearing as a black box anywhere. No gap.
+
 ### 2. The product inequality Σ_v n_v(E P_v − H) ≥ 0 (AC Lemma A.6 and §A8)
 
 **The claim.** H, which comes from the order over ℚ, is paid for at every place by the local functionals.

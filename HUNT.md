@@ -36,6 +36,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 34: two-error bound for products of shared labels (lattice box), C, 2026-12-14](#round-34-two-error-bound-for-products-of-shared-labels-lattice-box-c-2026-12-14)
 - [Round 35: probe lemma, trace two-error bound and coordinate barrier, C, 2026-12-14](#round-35-probe-lemma-trace-two-error-bound-and-coordinate-barrier-c-2026-12-14)
 - [Round 36: hand-over of the two-error bound from ATG Part II to Thm 1.1 and LP, C, 2026-12-14](#round-36-hand-over-of-the-two-error-bound-from-atg-part-ii-to-thm-11-and-lp-c-2026-12-14)
+- [Round 37: AC shared-label gain (parity lattice box) and the map of ATG Part IV imports, C, 2026-12-14](#round-37-ac-shared-label-gain-parity-lattice-box-and-the-map-of-atg-part-iv-imports-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2493,6 +2494,23 @@ No gap.
 6. *LP's application* (`price:modular`, L2558–2580). It uses b′ = m and q = ⌈mD^{a/2}⌉, so β ≤ D^{−a/2}, which is smaller than any power of U. With log D_Y = O(U^{101}) and a relative error of U^{−ω(1)}, both (α+β) log D_Y → 0 and α+β < 1 eventually. Z ≠ 0 because the relative error is below one. The drop is therefore at most Δ(S) log 3 + o(1) = O(1), as stated.
 
 No gap. No script this round: every step is a renaming or a one-line inequality.
+
+## Round 37: AC shared-label gain (parity lattice box) and the map of ATG Part IV imports, C, 2026-12-14
+
+**Why this target.** AC `lem:Alabels` (L1685–1785) gives the gain of ½λ log 2 per shared bit, which "will force the sharp direct sum rule" in Thm A.1. It is AC's adaptation of the ATG parity construction that I had just rebuilt (round 34), so this is a hand-over in the mandate's sense.
+
+**Import map (by hand).**
+- AC cites ATG Thms 8.1 and 16.4 only "for related amplification and trace arguments" (L488–491). It adapts §8.2 (parity) and the proof of Cor 8.4 (selection), writing out its own proofs.
+- LP cites ATG Lemmas 16.2 and 16.3, Thms 16.4 and 16.7 and §17 Lemma 17.1. In each place it gives a direct proof: `trace:cover` replaces Lemma 16.3, the interpolation of 16.2 is written out at L2906+, and Lemma 17.1 is mentioned only as a parallel (L2357).
+- So ATG Part IV (§§16–17) is not load-bearing as a black box anywhere. Its content reaches the flagships only through proofs that LP and AC give themselves, which C and A have already checked.
+
+**Findings on `lem:Alabels`** (script `tools/ac_parity_labels_check.py`).
+1. *H is preserved.* I built the parity network in a lattice box for one binary label on 2, 3 and 4 planar points (R = 5, 4, 3; code dimensions 9, 94, 321). Over F_2, the cut rank dim(high) + dim(low) − dim(code) equals the number of copies straddling the cut on all 240 random cuts. The paper proves "at least" through the sweep count and gets "at most" from the local construction. The data show equality on every cut.
+2. *Normalization.* √(π/2)·E_g[width_g(S)] equals W(S), the half perimeter (50 random sets, Gaussian directions). With item 1 this gives H(U) = M·H(T) through the Gaussian cut formula.
+3. *Norm multiplier.* Independent flips and sign characters on each internal port form a Pauli twirl, which is completely depolarizing (exact check). So E‖U‖² = Π‖T_o‖²·Π_a 2^{|S_a|−1−b_a}. This is exact by exhaustive enumeration on one triangle copy, and agrees within Monte Carlo error on a 2×2 box of wires.
+4. *Per copy.* The log2 multiplier per copy tends to −1 per label as R grows (−0.94 at R = 32 for a wire). Boundary checks are o_R(M), as claimed. This gives the ½λ log 2 per bit after taking square roots and λ log F_v.
+
+No gap.
 
 ## Disagreements
 

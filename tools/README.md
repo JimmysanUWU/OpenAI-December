@@ -39,6 +39,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `invderiv_random.py` | the same bound, random, s = 2 | 0 failures in 40 |
 | `invderiv_test.py` | shape test of the same bound | control (T > p) fails as it should |
 | `b0_assembly_constants.py` | scale inequalities of the one-target assembly; since 14 Dec every check is a real inequality (three literal `True` checks and one weak check replaced, prime count from the source H^90, width ≤ s^21) | ALL PASS |
+| `ac_parity_labels_check.py` | round 37: AC lem:Alabels parity lattice box: cut rank = straddling copies (F_2 rank), Gaussian width normalization, twirl norm multiplier | ALL PASS |
 | `coordinate_barrier_check.py` | round 35: ATG eq:trace-bound and cor:coordinate-barrier constants; sharpness example (rank-one dyadic blocks attain loss 2log2(1+B/4E)) | ALL PASS |
 | `hyperedge_two_error_check.py` | round 34: ATG thm:modular-hyper proof: randomized sweep Gram identity, binomial and divisibility cutoffs, ratio monotonicity, explicit lattice-box codes (bijective projection, flux = N w), correlation theorem pieces | ALL PASS |
 | `flux_poles_check.py` | round 33: ATG lem:flux proof: chamber poles, copying-increment limit Delta(P)a - F_B (error ~1/H), bookkeeping | ALL PASS |
