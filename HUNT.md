@@ -133,6 +133,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 131: propagating a lower bound across the annulus, AC section H8, C, 2026-12-14](#round-131-propagating-a-lower-bound-across-the-annulus-ac-section-h8-c-2026-12-14)
 - [Round 132: arithmetic comparison of normalized log volumes, AC section H9, C, 2026-12-14](#round-132-arithmetic-comparison-of-normalized-log-volumes-ac-section-h9-c-2026-12-14)
 - [Round 133: the setup of the transport theorem, AC section H1, C, 2026-12-14](#round-133-the-setup-of-the-transport-theorem-ac-section-h1-c-2026-12-14)
+- [Round 134: the bridge inequality, AC section A10, C, 2026-12-14](#round-134-the-bridge-inequality-ac-section-a10-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4491,6 +4492,29 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 4. The puncture radius on the k^{7/10} circle for C₀ up to 50.
 
 **Verdict.** No gap. The conventions of §H1 are consistent, the example test is a legitimate test, and the level size matches the dyadic radius loss of §H7. With this round every §H subsection has a dedicated trunk-attack round.
+
+## Round 134: the bridge inequality, AC section A10, C, 2026-12-14
+
+**Why this target.** With every subsection of AC §§B–H covered, the next uncovered stretch is AC §A apart from §A6 (rounds 23, 44) and Thm A.1(4) (round 52): §§A1–A5 and A7–A10 were rebuilt by hand in round 3 but have no trunk-attack round. I start with `prop:Abridge` (AC L1908–2010) because the transport half spends it in §H9 to recover the dimension term (λ/2) log d, with g = √r.
+
+**By hand.**
+1. *Midpoint operation.* e_{ab} ↦ Σ_c (−1)^{c(a+b)}/2 e_{abc} has orthogonal columns of norm 2^{−1/2}, so it is 2^{−1/2} times an isometry and its archimedean increase is g log 2 − (λ/2) log 2 by inheritance.
+2. *Recovery.* With one shared guess bit t, Σ_c (−1)^{ct}(−1)^{c(a+b)}/2 is 1 if t = a + b and 0 otherwise, and adding t to both bits returns (b, a): the input with positions interchanged, at a cost of at most g log 2 in H.
+3. *Places above 2.* (−1)^{c(a+b)} = (−1)^{ca}(−1)^{cb}; the sign matrix [[1, 1], [1, −1]] has Smith form diag(1, 2) over Z₂, so each has value soft_{g/2}(0, −λ log 2) = (g/2) log 2 − (λ/2) log 2 + (g/2) log cosh(λ log 2/g). The scalar 1/2 adds λ log 2, cancelling both linear corrections, so per matched bit the dyadic places lose exactly g log cosh(λ log 2/g) while infinity gains (λ/2) log 2.
+4. *Totals.* log₂ d matched pairs per copy give (λ/2) log d − g log₂ d log cosh(λ log 2/g), and log cosh x ≤ x²/2 gives the stated remainder ½ log 2 · λ²(log d)/g; with g = √r and (H14) this is O(√r), as §H9 uses. Each of the two place sets has weight one and loses m, hence 2m. Padding n copies to a power of two adds less than one bit.
+
+**Checks (`tools/bridge_inequality_check.py`, 9 checks, ALL PASS).**
+1. The singular values of the midpoint operation are all 2^{−1/2}.
+2. Exact recovery and interchange for all four inputs.
+3. The factorization and the Smith form of the sign matrix.
+4. The soft value formula on a grid of g and λ.
+5. The per-bit bookkeeping at infinity and above 2.
+6. The remainder bound, tight as λ/g → 0 (ratio 1.00000).
+7. The O(√r) loss with g = √r under (H14).
+8. Padding adds less than one bit for d up to 100 and n up to 333.
+9. Unmatched boundary copies in a box are O(L) out of L² (a bookkeeping check only).
+
+**Verdict.** No gap. The bridge inequality holds as stated, with the remainder bound tight to first order.
 
 ## Disagreements
 
