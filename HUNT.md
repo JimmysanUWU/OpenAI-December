@@ -155,6 +155,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 153: flags at two scales, the three-factor split, p-adic Schanuel Proposition seeds:flags, C, 2026-12-14](#round-153-flags-at-two-scales-the-three-factor-split-p-adic-schanuel-proposition-seedsflags-c-2026-12-14)
 - [Round 154: selection of independent coordinates and analytic sections, p-adic Schanuel section 6.1, C, 2026-12-14](#round-154-selection-of-independent-coordinates-and-analytic-sections-p-adic-schanuel-section-61-c-2026-12-14)
 - [Round 155: Taylor lifts, ordinary ranks and the cap, p-adic Schanuel section 12, C, 2026-12-14](#round-155-taylor-lifts-ordinary-ranks-and-the-cap-p-adic-schanuel-section-12-c-2026-12-14)
+- [Round 156: Witt interface and simultaneous vanishing, abc sections 2 and 3, C, 2026-12-14](#round-156-witt-interface-and-simultaneous-vanishing-abc-sections-2-and-3-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4979,6 +4980,27 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 7. Mean |log|σx|| ≤ 2h(x) over 2474 irreducible quadratics and cubics, with equality exactly when the leading and constant coefficients are ±1. Conditioning on Q(√2) inside Q(√2, ∛3) never more than doubles an exception frequency.
 
 **Verdict.** No gap. The section is still read only by me.
+
+## Round 156: Witt interface and simultaneous vanishing, abc sections 2 and 3, C, 2026-12-14
+
+**Why this target.** HANDOFF item 7 lists abc §§2–8 as one-reader work. Rounds 6 and 8 rebuilt them twice by hand, but only §4 had a script (`abc_rational_test.py`). Sections 2 and 3 (L703–1434) turn the failure of abc into polynomials on Witt vectors. The finite obstruction depends on three of their results: the energy lemma, the translation estimate for powers and the zero estimate. This round tests each of them in exact Witt arithmetic.
+
+**By hand.**
+1. *Witt laws.* The ghost recursion p^j F_j = C_j − Σ_{i<j} p^i F_i^{p^{j−i}} is integral because C_j ≡ φ(C_{j−1}) mod p^j. The same recursion gives weight p^j in slot j of a sum and bidegree (p^j, p^j) in slot j of a product. The energy jp^j bound comes from the pure-slot rule V^i[a]V^j[b] = V^{i+j}[a^{p^j}b^{p^i}], which holds only in characteristic p. The lemma is stated in characteristic p, so that is enough.
+2. *Translation of a power.* N = G − [G₀] has N^s = 0, so [a]^{e+s−1} = G^e U. For p ∤ e the e-th root of 1 + UΔ exists on truncations, so G^e + [a]^{e+s−1}Δ = (GR)^e. The scaling of slot j by a^{(e+s−1)p^j} gives the loss (e+s−1)r. For p | e the root step fails, and the proof of `wit:target` handles that case separately through the energy bound.
+3. *Zero estimate.* By Wilson's theorem, 𝔇 = ∂_x − x^{p−1}∂_Y has 𝔇^p = ∂_Y. The determinant built from F, 𝔇F, …, 𝔇^dF loses index at most dP/p. The recursion for A_j is the one in (wit:recursion).
+4. *Counting.* With Σb_i = 0 the Dirichlet moments give E(Z − ν)⁴ = L⁴(3(Σb²)² + 6Σb⁴)/(d′(d′+1)(d′+2)(d′+3)). The cells add m(m+1)/T₀ to L, and Z varies by at most 2/T₀ inside a cell (the text says m/T₀, which is generous). The excluded counts for (a) and (b) follow as stated: e ≤ 2x/ε, i ≤ D₀x, and j ≤ D₀(ε + y) independently of e. Hölder then gives εΔ + 4Δ² + 2Δ³/ε.
+5. *Target.* (e + s − 1)(τ + ρ) ≤ εe/200 gives (ii) for p ∤ e. For p | e, the bounds p > 2s/ε and e ≥ p give e(ε − ρ) ≥ s − 1, and the positive slots cost at most (s − 1)D.
+
+**Checks (`tools/abc_witt_vanishing_check.py`, 6 checks, ALL PASS).**
+1. Witt addition and multiplication polynomials over Z for (p, s) = (2,2), (2,3), (3,2), (3,3) and (5,2) are integral and homogeneous as stated, and the length-two formula holds.
+2. Mod p: the pure-slot rule holds for all i and j, pX = V(X^p), the product of s base-zero vectors vanishes, and every monomial of slot j of a sum or product has energy ≤ jp^j. Control: over Z the product slots exceed the energy bound in 6 cases, so the lemma needs characteristic p.
+3. In exact 5-adic and 3-adic arithmetic with s = 2, the translation bound holds in all 1596 coefficients for p ∤ e and is never tight. Control: for e = p and e = 2p the bound fails in 7 coefficients (by up to 17 at e = 6, p = 3), so the hypothesis p ∤ e is needed.
+4. 𝔇^p = ∂_Y mod p for p = 3, 5, 7. Brute force over all points of W₂(F_p) for p = 5 and 7: the number of bases with index ≥ δP is at most 5, against recursion bounds 20 to 60.
+5. The fourth-moment formula is exactly equal to the Dirichlet sum for m ≤ 30. h_m times the fourth root rises from 0.44 to 0.87, below 2. The cell constants and the bound 4/h_m hold for every s from 2 to 10⁴ with T₀ = s⁶. On the actual lattice at s = 3, T₀ = 729 and p = 2, Monte Carlo gives a fourth root of 0.3548, against 0.3561 on the continuous simplex.
+6. The Hölder ledger, the dimension bound, the fraction below 1/100 at s = 2^{⌈10⁶/ε⌉} and the final exponents for p ∤ e and p | e all hold.
+
+**Verdict.** No gap. These sections still have only my reading.
 
 ## Disagreements
 
