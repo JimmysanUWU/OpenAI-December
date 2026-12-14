@@ -208,3 +208,14 @@ So the test can detect a false bound, and the hypothesis that p is large compare
 
 - The one-target assembly (`Assembly.lean` plus `Fold/` and `Price/`, about 2,300 new lines), which turns Proposition L into the abc bound. Round 9 update: now rebuilt on paper in [B0-assembly.md](B0-assembly.md), no gap.
 - Formal certification, which needs a build. This note says the mathematics is right; it does not say the Lean compiles.
+
+## Round 17 (C, 14 Dec): the tangent facts of section 1, checked in exact arithmetic
+
+This note is my own proof and has only my reads, so its foundations got an independent machine check. `tools/witt_tangent_check.py` (ALL PASS) builds the invariant derivatives from the Witt addition polynomials, using ghost components: Σ_{k≤n} p^n X_k^{p^{n−k}−1} A_{j,k} = p^j[n = j], where D_j = Σ_n A_{j,n} ∂/∂X_n. It then verifies, for (p, s) = (2,2), (2,3), (3,2), (3,3), (5,2), (5,3), (7,2):
+
+- the coefficients A_{j,n} are integral, so D_j is defined over F_p;
+- D_j X_n = 0 for n < j, and the constant term of D_j X_n is δ_{jn};
+- D_j^p = D_{j+1} and the D_j commute, on random polynomials;
+- the Frobenius-root fact exactly as stated (with D_0 alone): on all polynomials with exponents below 2p, ker D_0 is the span of the p-th powers, compared by dimension mod p.
+
+The single-variable case covers the two-variable statements, because the derivatives in different Witt variables act on disjoint coordinates. No change to the note.

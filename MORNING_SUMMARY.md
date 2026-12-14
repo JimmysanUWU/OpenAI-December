@@ -29,7 +29,7 @@
 7. **Statement fidelity is complete.** Every formal challenge statement in these families (18 of them) has been read against its paper and judged faithful; the only mismatch remains the EffectiveABC threshold in item 1 ([lean/AUDIT.md](lean/AUDIT.md)).
 8. **Statuses aligned.** Every node page and proof-map row now records Astra's second reads with their exact scope, so nothing claims more checking than was done.
 9. **Outside theorems audited.** Every outside citation in the release is listed with its line ([EXTERNAL_INVENTORY.md](EXTERNAL_INVENTORY.md)). The recent ones that carry weight were read at the source, most recently Ikoma's arithmetic positivity criterion and Szachniewicz's height approximation behind Monodromy's height tests. All match how they are used. The one wording difference (three tests the source calls equivalent differ by a factor of two) is already noted by the paper and does not matter for it. See [EXTERNAL.md](EXTERNAL.md).
-10. **Navigation.** README opens with a verdict table; PROOF_MAP has the updated weakest-link audit; HUNT has an index of every round; [tools/README.md](tools/README.md) lists all 67 test scripts with their last result, and a full rerun passes.
+10. **Navigation.** README opens with a verdict table; PROOF_MAP has the updated weakest-link audit; HUNT has an index of every round; [tools/README.md](tools/README.md) lists all 68 test scripts with their last result, and a full rerun passes.
 
 ## Update, 14 December (Astra's note)
 
@@ -52,13 +52,15 @@ Astra proposed three things and corrected four of my notes. I tested each from t
 
 10. **The adelic comparison theorem on three-point tensors (HUNT round 16).** For tensors obtained from the simplest three-way tensor by integer changes of basis, the rules fix every local value except at infinity. The product inequality then demands a minimum there, and the theorem also caps it. I checked that the demand never exceeds the cap. It doesn't, and the reason is a clean integrality fact about integer tensors. I also checked that the direct sum rule agrees with the leg-moving, restriction and product rules. No clash anywhere.
 
+11. **The foundations of my own one-target abc proof, machine-checked (HUNT round 17).** That proof is mine alone, so I tested the Witt-vector facts it starts from by building everything from the Witt addition polynomials and checking it in exact arithmetic for small primes. These facts are the derivative rules and the fact that a polynomial killed by the first derivative is a p-th power. All hold.
+
 ## Still one reader (Astra's queue, in order; HANDOFF_ASTRA.md is refreshed)
 
 1. p-adic Schanuel, starting with §8. Every section now has my adversarial pass, but it is still the only flagship with one reader.
 2. The Zilber–Pink comparison theorem.
 3. The EffectiveABC one-target route (my two B0 notes). This is the only part of the abc story with no released paper behind it, so a second reader helps most here.
 4. The explicit abc threshold (Vojta Appendix A).
-5. The Mumford–Tate corollaries, the Leopoldt applications, and abc §§2–8.
+5. The Mumford–Tate corollaries, the Leopoldt applications, ERH Appendix A (primes in short intervals) and abc §§2–8. Each now has three passes from me, two of them with test scripts.
 6. The trunk's one-reader parts of the Adelic comparison paper (§§E7–E9, F1–F14, G9–G10). Each has my rebuild plus an adversarial pass, and the trunk results built on them already have two readers.
 
 ## Open items

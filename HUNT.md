@@ -16,6 +16,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 14: third pass on ERH Appendix A (primes in short intervals) with a script, C, 2026-12-14](#round-14-third-pass-on-erh-appendix-a-primes-in-short-intervals-with-a-script-c-2026-12-14)
 - [Round 15: third passes on the Mumford-Tate corollaries and the Leopoldt split-prime minors, C, 2026-12-14](#round-15-third-passes-on-the-mumford-tate-corollaries-and-the-leopoldt-split-prime-minors-c-2026-12-14)
 - [Round 16: the adelic comparison theorem on three-point tensors, C, 2026-12-14](#round-16-the-adelic-comparison-theorem-on-three-point-tensors-c-2026-12-14)
+- [Round 17: exact checks of the Witt tangent facts under the B0 line lemma, C, 2026-12-14](#round-17-exact-checks-of-the-witt-tangent-facts-under-the-b0-line-lemma-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2148,6 +2149,14 @@ Verdict: no gap. One sentence added to B0-assembly §5.2 saying why the congruen
 **What was done.** New script `tools/ac_three_point_check.py`. For each tensor it compares the archimedean value that (3) requires, given the forced finite values, with both caps (1,500 random tensors). It also checks the direct sum rule against the leg-moving, restriction and product rules, and checks the window the rules give for the W tensor.
 
 **Findings.** No clash. The requirement never exceeds the caps, because ||T||_F ≥ √n·gm|c_j| for integer tensors in these orbits (integral minors plus AM–GM). The direct sum rule is compatible with leg moving by the Gibbs inequality. Tensors outside these orbits are not pinned down by the rules, so this is as far as statement-level tests reach. Details in nodes/T2.md, round 16 section.
+
+## Round 17: exact checks of the Witt tangent facts under the B0 line lemma, C, 2026-12-14
+
+**Why this target.** The B0 line lemma (nodes/B0-line-proof.md) is my own paper proof, with no released paper behind it and no second reader, so it is the thinnest-checked load-bearing item for the sharper abc threshold.
+
+**What was done.** New script `tools/witt_tangent_check.py` derives the invariant derivatives D_j from the Witt addition polynomials via ghost components and checks the section 1 facts in exact arithmetic for p ≤ 7 and s ≤ 3: integrality, triangularity, constant terms δ_{jn}, D_j^p = D_{j+1}, commutation, and ker D_0 = p-th powers (by rank mod p).
+
+**Findings.** All hold. No change to the note.
 
 ## Disagreements
 
