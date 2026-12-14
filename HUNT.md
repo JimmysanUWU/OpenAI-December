@@ -91,6 +91,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 89: the segment through opposite flags in AC section B10, equality of thermal and cold distances, C, 2026-12-14](#round-89-the-segment-through-opposite-flags-in-ac-section-b10-equality-of-thermal-and-cold-distances-c-2026-12-14)
 - [Round 90: comparison with local functionals and balanced switches, AC section B9, C, 2026-12-14](#round-90-comparison-with-local-functionals-and-balanced-switches-ac-section-b9-c-2026-12-14)
 - [Round 91: normalized log volume and the negligible increase bound, AC section B1, C, 2026-12-14](#round-91-normalized-log-volume-and-the-negligible-increase-bound-ac-section-b1-c-2026-12-14)
+- [Round 92: the presentation calculus, AC section B2, C, 2026-12-14](#round-92-the-presentation-calculus-ac-section-b2-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3521,6 +3522,27 @@ No gap. The activation is unique, up to o(√r), among states that pass every un
 6. The hub displacement costs O(1/h).
 
 **Verdict.** No gap. The normalized log volume, the determinant rule and the direct sum rule hold as stated, and the negligible increase constant depends only on quantities the definition keeps bounded.
+
+## Round 92: the presentation calculus, AC section B2, C, 2026-12-14
+
+**Why this target.** §B2 (AC L2143–2347) defines presented lattices, their total volume f(R,S) − f(R), the normalization modulo o(D), and proves `prop:cloud-lattice` (gap, order, modular lattice, valuation formula, submodularity), followed by the generator comparisons and the shifted inclusion L(O) ⊂ O[s]. Every distance in §§B3–B10 is built on it. Earlier coverage: my round 4 (valuation and monotonicity only) and Astra's 13 Dec read (T3B.md, 9daa122). No earlier script.
+
+**By hand.**
+1. *Valuation.* In A ⊕ C with outputs (a, c), the flag (a − c, then a on a − c = 0) is a row change of determinant one, so V(A) + V(C) = V(a − c) + V(A∧C), and a − c has the volume of a + c because a sign on all variables of C is a phase on its cloud tags. **Right.**
+2. *Monotonicity.* For the join the equation rows are block diagonal (R_Ax, R_Cy), so multiplying A's output by a phase z is a phase on A's tags plus a scaling of the R_A rows by z, of modulus one. Subharmonicity in z then bounds the value at z = 0, which is V(C) plus the entropy term of an unused system, at most w·(#rows)·log(#blocks) = O(D log B/√B) = o(D). **Right.**
+3. *Literal inclusion.* A hub entry a·id from variable i to variable j of the same type equals the identity plus a times the relabeling of tag j to tag i at every cloud point (relabeling at only some cloud points does not give it). That is a sum of polynomially many terms with norm product max(1, |a|), so the increase is O(B^{−1/2}log m) + λlog⁺|a| per dimension, which is o(D) in total. The shear keeps the solution space and turns the join's output into C's because R_CW and S_CW − S_A lie in the row span of R_A. **Right.**
+4. *Where the limit is used.* Idempotence of the join, E ∨ E ~ E, is a literal equivalence with coefficient one, so it costs λlog√2 per dimension. That is zero only in the limit. So join and meet contraction, and with them the triangle inequality and the modular law, hold modulo o(D) and not at fixed B. The paper states them in that normalization, so this is as written. The steps that need no idempotence (V(A∨C∨E) − V(C∨E) ≤ Δ(A,C), the meet increment along C → A ∨ C, monotonicity) are exact. **Right.**
+5. *Contraction, triangle inequality, modularity.* These follow from items 1 to 4 exactly as the proof says: valuation splits an increase along a literal inclusion into nonnegative join and meet increments, and for A ≤ E both sides of the modular inequality have the same volume. **Right.**
+6. *Shifts and L(O) ⊂ O[s].* A[s] adds s to v by the determinant rule. After scaling by e^{−s/λ} the tagged pair is the wire with the cloud map [I; L′ᵀ] of norm √(1 + ‖L′‖²) ≤ √2. **Right.**
+
+**Checks (`tools/presentation_calculus_check.py`, ALL PASS).** These are in the model with every cloud leg at the origin, where V_tot is λ/2 times the log determinant of the output's Gaussian covariance given the equations.
+1. The valuation formula from the definition of f (200 cases). The sum and difference presentations agree, and join and meet are the covariance and precision sums.
+2. Monotonicity, the exact join step, the exact meet increment, contraction under linear maps, and the triangle inequality (500 cases each).
+3. Join and meet contraction hold up to (λ/2)log 2 per dimension, and that cost is attained by gap(E, E). Control: the first version of this script tested them as exact at fixed λ and they failed, which is how item 4 above was found. In the tropical regime the excess goes to 0.
+4. The modular law in the tropical regime: for A = E[−0.3], the gap and the volume difference per dimension fall from 0.08 to under 10⁻⁴ as λ goes from 0.5 to 0.05.
+5. A[s] adds s; the √2 bound and (λ/2)log 2 per dimension for L(O) ⊂ O[s]; hub shear equals cloud relabeling exactly (control: relabeling at one cloud point fails); entropy correction per dimension → 0.
+
+**Verdict.** No gap. The lattice laws hold modulo o(D) as stated; idempotence of the join costs (λ/2)log 2 per dimension, so they are limit statements, which is how the paper's normalization paragraph frames them.
 
 ## Disagreements
 
