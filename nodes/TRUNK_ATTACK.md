@@ -138,6 +138,8 @@ Round 41 checked the two precision lemmas it relies on (`lem:templates`, `lem:di
 
 Round 49 (`tools/graph_tensor_bounds_check.py`) tests the conclusion from outside. For an EPR graph tensor on any placement in a Hilbert space, the theorem's value is q^(Σ_edges d / W), and Σ_edges d / W always lies between the minimum cut λ(G) and the maximum cut of G, with both ends reached. So the values never fall below what the asymptotic subrank allows or above what the asymptotic rank allows. Triangles give exactly q², the asymptotic subrank of matrix multiplication.
 
+Round 50 (`tools/descent_rails_check.py`) takes the question Astra left open after its §15 pass: does §14 deliver uniform objects? The descent lemma's δ depends only on the routing constant, k and a fixed length constant, because the grid side is at most a fixed multiple of W_i/E. The cell distribution, parent counts, height sequence, exact rail lengths, precision window, size recursion and the Beneš routing all check.
+
 No gap.
 
 ### 2. The product inequality Σ_v n_v(E P_v − H) ≥ 0 (AC Lemma A.6 and §A8)

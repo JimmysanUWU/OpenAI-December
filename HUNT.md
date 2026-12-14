@@ -49,6 +49,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 47: the crossing identity behind nonpositive curvature, computed exactly, C, 2026-12-14](#round-47-the-crossing-identity-behind-nonpositive-curvature-computed-exactly-c-2026-12-14)
 - [Round 48: norm rigidity, from the crossing identity to the parallelogram law, C, 2026-12-14](#round-48-norm-rigidity-from-the-crossing-identity-to-the-parallelogram-law-c-2026-12-14)
 - [Round 49: does the flat theorem prove too much on graph tensors, C, 2026-12-14](#round-49-does-the-flat-theorem-prove-too-much-on-graph-tensors-c-2026-12-14)
+- [Round 50: iterating the compression step, ATG §14, C, 2026-12-14](#round-50-iterating-the-compression-step-atg-14-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2723,6 +2724,23 @@ No gap. Together with round 47, the chain from the integral identity to Euclidea
 **Script** `tools/graph_tensor_bounds_check.py`: the line identity on 3000 graphs with ties; the Gaussian formulas in dimensions 2, 3 and 5; exact planar quadrature against half the hull perimeter; 2000 random planar graphs inside [λ, maxcut]; complete graphs in dimensions 3 and 5; an adversarial planar search for k = 3 to 6 that approaches both bounds and never crosses them; and the two-cluster equality case.
 
 No gap, and no proves-too-much conflict: the Hilbert-space values sit exactly inside the window that known subrank and rank bounds leave open.
+
+## Round 50: iterating the compression step, ATG §14, C, 2026-12-14
+
+**Why this target.** Astra's §15 verdict (nodes/TRUNK_ATTACK_ASTRA.md) ends by naming the remaining vulnerability of the planar construction: whether §§10–14 actually deliver the uniform objects and counts that §15 uses. §14 (`modular:sec:assembly`, L4778–5101, Lemma `modular:lem:descent` and the proof of Thm `modular:thm:accelerate`) is where they are delivered, and it had no dedicated pass of its own.
+
+**What must be uniform.** The descent lemma promises a fixed δ > 0, independent of h, the stage and the fixed pins, such that every discarded term has value at most 2E − δE on the unit terminal frame. δ comes from three quantities: the routing lemma's constant M, the length constant L_0, and a lower bound U_i/q ≥ cE. The grid side q is the least power of two with (q−1)E/(kr) ≥ mN_c. Since mN_c ≤ 2C_N W_i/r and W_i ≥ E, q is at most a fixed multiple of W_i/E, so c depends only on k and the routing constant. L_0 is then fixed large, and δ follows. None of these depends on h.
+
+**Findings** (script `tools/descent_rails_check.py`).
+1. Cyclic assignment of blocks in decreasing load order leaves every cell at most one block load above the average (3000 random cases). Under the paper's bounds (enabled total ≤ W/16, each block ≤ CW/(rd_b), d_b ≥ 16C) every cell carries at most W/(8r), as claimed.
+2. With m = ⌈W/(rR)⌉ parents, U = rmR lies in [W, 2W] whenever rR ≤ W, and the enabled slots fill at most m/8 of them.
+3. The height sequence g_{i+1} = ⌊tg_i⌋ − b_0 stops within 1 + log h / log(1/t) steps, so the volume allowance 2^{13J} stays O(h^κ) when 13/log(1/t) < κ. The enabled bound propagates because 200 < 2^13/16 = 512.
+4. Rail geometry, built exactly in dimensions 2 and 3: grids of q^k cells with spacing three, catalyst ports at the centres ± e_j, random distinct rail selections with several cells sharing a rail in series. The connecting wires total at most 2LE − 2(number of catalyst pairs) + C_k E q²/L, and only the two sloping end segments exceed their axial projection. The gain c/(2ML_0) per rail beats the excess O(1/L_0²) once L_0 is a fixed multiple of M/c.
+5. Precision: with c > C_1 + 5000 and U ≥ W ≥ E, every retained exponent keeps the high error a multiple of 2^{2048E} and the low error below 2^{−2048E}. Precision c = C_1 + 1 fails, as a control.
+6. The size recursion Y ↦ h^{−(a−4κ)}Y + eh^{4κ} obeys the closed form in the proof and reaches eh^{ε/2} within ⌊A/(a−4κ)⌋ + 1 descents.
+7. The Beneš step: two-colouring the 2-regular pair graph splits every permutation into two half permutations (all 8! permutations of 8, random permutations up to 256). That gives one fixed network for all assignments of factors to blocks, which the theorem's fixed external pins need.
+
+No gap. The objects §15 uses come out of §14 with constants fixed before h, so Astra's remaining question is answered for §14. §13's per-permutation wire bound, which §14 cites as the routing lemma, is the next link.
 
 ## Disagreements
 
