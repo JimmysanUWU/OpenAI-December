@@ -23,6 +23,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 21: attacking the trunk's definitions and the ranked list of likeliest failures, C, 2026-12-14](#round-21-attacking-the-trunks-definitions-and-the-ranked-list-of-likeliest-failures-c-2026-12-14)
 - [Round 22: the curvature claim of the Nov 24 paper against every known spectral point, C, 2026-12-14](#round-22-the-curvature-claim-of-the-nov-24-paper-against-every-known-spectral-point-c-2026-12-14)
 - [Round 23: the unit theorem constants in AC A.6, direct sums versus stacks downstream, and where four points are needed, C, 2026-12-14](#round-23-the-unit-theorem-constants-in-ac-a6-direct-sums-versus-stacks-downstream-and-where-four-points-are-needed-c-2026-12-14)
+- [Round 24: the source of the new spectral points, ATG insertion on a segment and Strassen duality for the dyadic order, C, 2026-12-14](#round-24-the-source-of-the-new-spectral-points-atg-insertion-on-a-segment-and-strassen-duality-for-the-dyadic-order-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2236,6 +2237,18 @@ It also checks the paper's direct-sum example and an exact Crofton identity for 
 3. **Four points are load-bearing.** abc's gain e = w − |AT| comes from a non-collinear quadrilateral and is of order t². It vanishes for collinear points. So abc and Vojta need the new four-point spectral points of item 1, not only the three-point ones that known quantum functionals supply.
 
 No gap. Item 1 stays first, now with this sharper reason.
+
+## Round 24: the source of the new spectral points, ATG insertion on a segment and Strassen duality for the dyadic order, C, 2026-12-14
+
+**Why this target.** Item 1 of [nodes/TRUNK_ATTACK.md](nodes/TRUNK_ATTACK.md): find exactly which step creates spectral points beyond the known ones, and attack that step.
+
+**Findings.**
+- Every point beyond the quantum functionals comes from ATG Lemma 5.5 (insertion on a segment), Lemma 5.7 (Strassen duality for the dyadic order) and ultralimits.
+- I rebuilt Lemma 5.5 inequality by inequality and Lemma 5.7's hypotheses against Wigderson–Zuiddam. Both hold. The elimination of the new point works because the only tests with a leg there are the two new wires.
+- Insertion already gives non-quantum points on four collinear points, so the line case is genuinely new but rests on this short, clean argument.
+- Insertion cannot force planar Euclidean distances. abc's quadrilateral therefore depends on the cube exclusion contradiction of ATG §§6–15 at dimension 2. That is the narrowest single point of the trunk.
+
+No gap.
 
 ## Disagreements
 

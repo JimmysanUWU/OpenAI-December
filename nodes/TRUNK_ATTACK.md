@@ -29,6 +29,14 @@
 - Tightness seen: on a collinear triple with the middle point halfway, H on wire xy ⊕ wire yz equals 2√2, the minimum over quantum functionals. On a square, two disjoint opposite wires also give exactly 2√2. Both are consistent: the minimum over spectral points is an upper bound for the asymptotic subrank.
 - Script: `tools/trunk_cat0_check.py`.
 
+**Round 24: where the novelty actually comes from.** I traced the existence proof back to its source. Every beyond-quantum point is produced by two steps.
+- *ATG Lemma 5.5 (`modular:lem:insert`), insertion on a segment.* This is a duality amalgamation. If no extension exists, compactness gives finitely many failing tests. Lemma 5.7 (`modular:lem:strict`, Strassen duality for the dyadic order) turns them into one comparison LT ⪯_M ⊕L_iT_i. Contracting the two equal wire bundles at the new point p by the identity pairing, and sending the smaller bundle index across on the supply side, removes p. Evaluating at the old point then gives L f(T) ≤ Σ 2L_i f(T_i) < L f(T).
+  - I rechecked every inequality: (1+σ)^e > 8s, the multiplicity window (1/(8s), 1/(4s)), the bound ⌈ρu+(1−ρ)v⌉ ≥ min(u,v), d ≤ 1 from GHZ ≥ EPR, and the error bookkeeping.
+  - The step is sound because the only tests with a leg at p are the two new wires.
+  - For Lemma 5.7, the hypotheses of the Wigderson–Zuiddam theorem hold: 1 ⪯ a for nonzero a, a ⪯ r·1 ≤ r·b, and ℕ ordered by flattening rank.
+- *Ultralimits and cube filling* (Prop. 5.6, Lemma 5.5′). Inserting into a two-point flattening rank space and blowing up gives a modular line. Lines already give non-quantum points: four collinear points at 0, ¼, ½, 1 force θ_q = θ_p = 0 from the triples with both ends, yet θ_q + θ_p = ¼. So even the one-dimensional case is new, and it rests only on the clean insertion argument.
+- **Consequence.** Insertion alone gives geodesic CAT(0) spaces but cannot force Euclidean planar distances. abc's quadrilateral needs a 2-flat, so the planar case rests on the cube exclusion contradiction (ATG §§6–15, Thm 5.8 at k = 1 → 2). That is the narrowest point of the whole trunk. It has my full read (rounds 2 and 12) and Astra's separate rank argument at d = 2. It is where a third independent reader would add most.
+
 **Next tests.** Known asymptotic subranks of 4-party tensors (the W state, GHZ-type tensors and graph tensors) are lower bounds for every spectral point. On a square they give a window that exp(H/W) must fall in. The rules of H fix its value on some tensors, and I will check those values against the window. I will also check which configurations ATG §§6–15 actually use, and whether any step in the contradiction needs more than three points to be in general position.
 
 ### 2. The product inequality Σ_v n_v(E P_v − H) ≥ 0 (AC Lemma A.6 and §A8)
