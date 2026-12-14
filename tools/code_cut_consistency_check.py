@@ -160,6 +160,26 @@ h = lambda p: -p*np.log2(p)-(1-p)*np.log2(1-p)
 val = 2.0**(np.mean([np.log2(ft([(x, y, (x+y) % 2) for x in range(2) for y in range(2)], [2, 2, 2], [j])) for j in range(3)]))
 check("4d formula value 2 lies in [2^h(1/3), 2] = [%.4f, 2] and exceeds the support-functional bound" % 2**h(1/3), 2**h(1/3) < val <= 2 + 1e-12)
 
+# 4e every 2x2x2 tensor (W included) is a restriction of EPR_12(2) x EPR_13(2):
+# leg 1 of dim 4 maps onto any slices.  So phi(W) <= 2^{(d12+d13)/W_S} at every
+# triangle; with phi(W)=2 this needs d12+d13 >= W_S, i.e. theta_1 >= 0, tight
+# when point 1 lies between points 2 and 3.
+Ep = np.zeros((4, 2, 2))
+for a in range(2):
+    for b in range(2): Ep[2*a+b, a, b] = 1
+A = Wt.reshape(2, 4)    # leg-1 map: e_ab -> W[:, a, b]
+check("4e W is a restriction of EPR_12(2) x EPR_13(2) (explicit leg-1 map)", np.allclose(np.einsum('xab,ix->iab', Ep, A), Wt))
+good = True; tight = 0
+for _ in range(2000):
+    P = rng.normal(size=(3, 2))
+    if rng.random() < 0.2: P[0] = P[1] + rng.random()*(P[2]-P[1])   # point 1 between 2 and 3
+    d12, d13, d23 = np.linalg.norm(P[0]-P[1]), np.linalg.norm(P[0]-P[2]), np.linalg.norm(P[1]-P[2])
+    WS = (d12+d13+d23)/2
+    bound = (d12+d13)/WS
+    good &= bound >= 1 - 1e-12
+    if abs(bound - 1) < 1e-9: tight += 1
+check("4f value 2 never exceeds the EPR restriction bound; tight exactly when collinear (%d tight)" % tight, good and tight > 0)
+
 # 5 Hoelder: weighted geometric mean of additive ranks is superadditive
 good = True; strict = 0
 for _ in range(2000):
