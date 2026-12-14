@@ -51,6 +51,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `invderiv_random.py` | the same bound, random, s = 2 | 0 failures in 40 |
 | `invderiv_test.py` | shape test of the same bound | control (T > p) fails as it should |
 | `b0_assembly_constants.py` | scale inequalities of the one-target assembly; since 14 Dec every check is a real inequality (three literal `True` checks and one weak check replaced, prime count from the source H^90, width ≤ s^21) | ALL PASS |
+| `quantifier_audit.py` | round 161: each numbered cross-paper citation against the cited statement; lists citing passages that claim uniformity, independence or effectivity (5 of 123, all read in HUNT) | report |
 | `log_base_audit.py` | round 160: log-base and height conventions of every paper, and every citation of the two base-two papers with whether a conversion is mentioned nearby (136 citations, read in HUNT) | report |
 | `b0_division_closure_check.py` | round 159: closure of the space V in the division step of nodes/B0-line-proof.md; length-two Witt arithmetic vs ghosts, the released pull and powX, orders of Y0 g vs L g (marked-ratio control breaks closure) | ALL PASS |
 | `symbol_audit.py` | round 158: every symbol with more than one explicit definition in each paper, and which definitions sit outside proofs (67 found, 26 outside proofs, all read by hand in HUNT) | 26 to read |

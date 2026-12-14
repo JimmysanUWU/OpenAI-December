@@ -160,6 +160,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 158: is any symbol defined in two senses, all twelve papers, C, 2026-12-14](#round-158-is-any-symbol-defined-in-two-senses-all-twelve-papers-c-2026-12-14)
 - [Round 159: closure of the space V in my B0 division step, C, 2026-12-14](#round-159-closure-of-the-space-v-in-my-b0-division-step-c-2026-12-14)
 - [Round 160: log bases and height normalizations where the papers cite each other, C, 2026-12-14](#round-160-log-bases-and-height-normalizations-where-the-papers-cite-each-other-c-2026-12-14)
+- [Round 161: cited results used with stronger quantifiers than they state, C, 2026-12-14](#round-161-cited-results-used-with-stronger-quantifiers-than-they-state-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -5059,6 +5060,22 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 3. *Citations with no conversion nearby.* In ERH, abc and PS these cite either qualitative facts (Zariski closure, extension of spectral points, geodesic coupling in Nov24 Lemma 3.2 and Prop 3.3, submodularity, strict comparison, exterior-power shears, column counts) or the same homogeneous formulas, restated in the citing paper's own base (for example ERH L901: "H equals log q times half the perimeter"). Leopoldt cites ATG Thm 1.1 and §16 in base two, the base it states for that part. ZP cites ATG only for sections 8 and 16 as background (L8731), with no quantity carried over.
 
 **Verdict.** No normalization mismatch at any paper boundary. The base change from bits is always a common factor on homogeneous statements, and heights are absolute logarithmic heights throughout.
+
+## Round 161: cited results used with stronger quantifiers than they state, C, 2026-12-14
+**Why this target.** A silently strengthened quantifier is another failure type in the 01:15 mandate, and the most likely place for one is a paper boundary: a result proved for fixed parameters and then used uniformly. Round 7's `citeall.py` only checked that the 131 cross-paper numbers resolve.
+
+**Method (`tools/quantifier_audit.py`).** For each numbered cross-paper citation (theorem, lemma, proposition, corollary) the script takes the citing passage (five lines) and the cited statement from the cited paper's PDF text. It lists every citing passage that claims uniformity, independence of a parameter, or effectivity, and flags those whose cited statement has no word of the same kind. It found 123 numbered citations. Five citing passages claim one of these, and I read all five against the cited statement.
+
+**Result.**
+1. ZP L5216 cites Monodromy Lemma 8.9 to produce flags and a set containing a *uniformizer*. The word matched, but no quantifier is claimed. False positive.
+2. ATG L3253 applies Nov24 Lemma 11.3, stated for ordinary spectral spaces over a finite field, to CAT(0) spaces that exclude the (k+1)-cube uniformly. The paper does not assume this: it explains that the finite field only indexes subspaces there and that the argument uses only quadrilateral comparison, which holds in CAT(0). Rounds 45 and 143 checked this transfer.
+3. ZP L7278 cites Monodromy Lemma 9.1 and then gives the argument again "to explain its uniformity in n", using only the exponent β + (log p)/r and squeezing between rational cuts, neither of which involves n.
+4. ZP L10375 applies Monodromy Prop 13.1 and then spells out why the constants are independent of the number of seed calls and the register dimensions (averaging the shortfalls over the full field before conditioning on a packet). The uniformity is proved in the citing paper, not assumed.
+5. ZP L10896 (the one flag) needs Monodromy Lemma 2.5 for the pullback of an ample bundle under a dominant generically finite morphism. Lemma 2.5 states exactly that case ("or the pullback of such a bundle by a dominant generically finite morphism to another such model"), so nothing is strengthened. The flag came from the PDF text, where the statement's quantifiers are in words the script did not match.
+
+**Scope.** The net only catches passages that say "uniform", "independent of", "effective" or similar. A strengthening made without such words would not be flagged. The trunk imports, the ATG-to-AC hand-over and AC's uses downstream were each read against their sources in earlier rounds (54, 143 to 148, 73 to 75), which covers the citations that carry the most weight.
+
+**Verdict.** No cited result is used with a stronger quantifier than it states. Where a citing paper needs more uniformity, it proves it on the spot.
 
 ## Disagreements
 
