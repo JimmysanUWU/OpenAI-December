@@ -173,6 +173,7 @@ No gap.
 | AC §A part | Lines | Rounds | Verdict |
 |---|---|---|---|
 | §A10 bridge inequality (`prop:Abridge`) | L1908–2010 | 3, 134 | no gap |
+| §A3 height estimate `lem:Aheight`, common Σ-unit, α and the tile inequalities | L836–918 | 3, 140 | no gap |
 | §A4 amplification on a square, `lem:Asquare`, microscopic values, smoothing, line excess | L919–1173 | 3, 139 | no gap |
 | §A5 chunks, closures, `lem:Aboundary`, `cor:Asim`, the 𝓕_v/𝒞_v split | L1174–1301 | 3, 138 | no gap |
 | §A7 envelope p_v, short decompositions, inheritance, `lem:Aenvelope` | L1503–1654 | 3, 52, 137 | no gap |

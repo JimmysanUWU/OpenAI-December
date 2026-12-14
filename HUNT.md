@@ -139,6 +139,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 137: the envelope of local functionals, AC section A7, C, 2026-12-14](#round-137-the-envelope-of-local-functionals-ac-section-a7-c-2026-12-14)
 - [Round 138: chunks, closures and simulation on blocks, AC section A5, C, 2026-12-14](#round-138-chunks-closures-and-simulation-on-blocks-ac-section-a5-c-2026-12-14)
 - [Round 139: amplification on a square, AC section A4, C, 2026-12-14](#round-139-amplification-on-a-square-ac-section-a4-c-2026-12-14)
+- [Round 140: the height estimate setup, AC section A3, C, 2026-12-14](#round-140-the-height-estimate-setup-ac-section-a3-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4622,6 +4623,27 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 7. The upper-estimate bookkeeping for the homothety ratio.
 
 **Verdict.** No gap. Every quantitative step of the square estimates holds in these models, including in negative curvature, where the CAT(0) inequality is strict.
+
+## Round 140: the height estimate setup, AC section A3, C, 2026-12-14
+
+**Why this target.** §A3 (AC L836–918) states `lem:Aheight`, the contradiction target of the product inequality, and sets up its proof: one common Σ-unit rescales every decomposition, then a rational α and a large m give the two tile inequalities that §§A4–A5 use. Round 3 checked the product-inequality step that calls this lemma (HUNT line on the product inequality), and round 138 used the tile inequalities, but no round had tested the setup itself.
+
+**By hand.**
+1. *Hyperplane.* With 2η = −Σ n_v a_v / Σ n_v > 0, the targets −m(a_v + 2η) satisfy Σ n_v(−m(a_v + 2η)) = −m(Σ n_v a_v − Σ n_v a_v) = 0, so they lie on the weighted product-formula hyperplane, where the Σ-unit logs form a full lattice. The common unit then has log sizes within O(1) of the targets, uniformly in m.
+2. *Class group.* The Σ-units have rank |Σ| − 1 whatever the class number; finiteness of the class group only makes the lattice of a finite index. In Q(√−5) with Σ = {∞, 𝔭₂}, 𝔭₂ is not principal but 𝔭₂² = (2), and 2^k already covers the hyperplane within (log 2)/2.
+3. *After scaling.* log F_v(E_v) ≤ m a_v − m(a_v + 2η) + O(1) ≤ −ηm for large m, and Z_v = T − E_v gives log F_v(Z_v) ≤ Cm by the triangle inequality, with C fixed by T₀, the a_v and η.
+4. *α and the tile inequalities.* α = η/(2(η + C)) depends only on η and C, and gives (1 − t)(−ηm) + tCm ≤ −ηm/2 for t ≤ α. W(S) and W_* are fixed by the fixed positions, so H(E_v) ≤ H(T) + W(S) log 2 and H(Z_v) ≤ H(T) − mδ give (1 − t)H(E_v) + tH(Z_v) ≤ H(T) − 100W_* for t ≥ α once m ≥ (W log 2 + 100W_*)/(αδ). The bound is decreasing in t, so t = α is the binding case.
+5. *Sharpness.* The hypothesis Σ n_v a_v < 0 must be strict: a basis vector has F_v = 1 at every place, so a_v = 0 and E_v = T₀^m, Z_v = 0 work for every m.
+
+**Checks (`tools/height_estimate_check.py`, 6 checks, ALL PASS).**
+1. The targets lie on the hyperplane and η > 0, for 1000 random weight and bound lists.
+2. In Q(√2) with both real places and the prime above 2, the logs of 1 + √2 and √2 span the hyperplane, and every target up to m = 10⁷ is within 0.61 of a unit's log vector.
+3. In Q(√−5), no element has norm 2 (so 𝔭₂ is not principal), yet powers of 2 cover the hyperplane within (log 2)/2.
+4. After scaling, every log F_v(E_v) ≤ −ηm and every log F_v(Z_v) ≤ Cm (1000 cases, three sizes of m).
+5. The α bound on [0, α], and both tile inequalities on [0, α] and [α, 1] once m passes the stated threshold (500 cases).
+6. Control: the strict inequality cannot be relaxed.
+
+**Verdict.** No gap. The constants are chosen in the right order: η and C, then α, then the fixed widths, then m.
 
 ## Disagreements
 
