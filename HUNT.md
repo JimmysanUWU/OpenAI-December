@@ -122,6 +122,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 120: conservation of length by sweeping, AC section G4, C, 2026-12-14](#round-120-conservation-of-length-by-sweeping-ac-section-g4-c-2026-12-14)
 - [Round 121: clamping, heating rows and the slow class, AC section G5, C, 2026-12-14](#round-121-clamping-heating-rows-and-the-slow-class-ac-section-g5-c-2026-12-14)
 - [Round 122: extending a path in both directions, AC section G6, C, 2026-12-14](#round-122-extending-a-path-in-both-directions-ac-section-g6-c-2026-12-14)
+- [Round 123: transversality of opposite orientations, AC section G7, C, 2026-12-14](#round-123-transversality-of-opposite-orientations-ac-section-g7-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4246,6 +4247,28 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 8. Reflection about S maps x_j to x_{2i+1−j} and reverses edge direction.
 
 **Verdict.** No gap. The metric, `lem:heat-paths`, the ladder, the fixed-point extension and the passage to order equality hold as stated.
+
+## Round 123: transversality of opposite orientations, AC section G7, C, 2026-12-14
+
+**Why this target.** §G7 (AC L13053–13203) proves `lem:grid-transverse`: if the saturated edges from a to b and c have opposite complex orientations then b ∧ c = a (b ∨ c = a for incoming edges), and on a band enlarged by ⌈5r/log 2⌉ positions restriction keeps the whole meet-to-join length difference. §G8 uses it to recover the old vertices of each square by joins. Earlier coverage: round 4 rebuild, Astra's T3G read, and round 9, which checked the p-adic Schanuel adaptation of this lemma (base five, spacing about k⁻²) against it. No trunk-attack round on AC's own parameters (spacing 2⁻ᵖ with k⁴/2 ≤ 2ᵖ ≤ k⁴).
+
+**By hand.**
+1. *Sign table.* Positive sides are meet → b₊ and a → join; negative sides are meet → b₋ and b₋ → join. `lem:diamond-comparison` with p₀ = O(1) gives X(a, b₊) = o(r) and Y(a, b₋) = o(r); the §C10 disk estimate on the shear torus gives the positive assertion, interchanging wires the negative one, and conjugate reversal the other two. At the meet the two outgoing sides have opposite signs and at the join the two incoming sides do, which is exactly the lemma's hypothesis.
+2. *Order of limits.* The exceptional fraction ε is fixed first, then the outer radius R (so that the harmonic measure of the outer circle is below ε/2 uniformly in k), then k → ∞; the whole-boundary bound by comparison with (a, a) is the sum of the edge distances for every R, so the bad part contributes at most ε times a fixed quantity and vanishes as ε → 0. The order is right.
+3. *Center calculation.* With basis (0,1), (1,1) the two centers are products in a common basis, the complementary line change is a bounded triangular move from colder to hotter (trivial in order by §E8), and tensorization adds squared distances.
+4. *Lattice step.* For outgoing pure saturated edges the left side of (G4) is T(ℓ(b) + ℓ(c) − 2ℓ(a)) and (D7) bounds the right side by T(ℓ(b) + ℓ(c) − 2ℓ(b ∧ c)), so ℓ(b ∧ c) ≤ ℓ(a) ≤ ℓ(b ∧ c), and strict monotonicity of length on a modular lattice forces b ∧ c = a. Only modularity is used, not distributivity.
+5. *Band restriction.* The dyadic shear 1/2 + iy and its inverse have denominators dividing 2ᵖ ≤ k⁴ = e^{4r}, so p ≤ 4r/log 2, inside the ⌈5r/log 2⌉ enlargement of `lem:smithsqueeze`. Directional defects can only drop under restriction and their sum is pinned by (G4), so both survive, and the restricted meet and join, bracketed by the restrictions of the original ones, keep the full difference.
+
+**Checks (`tools/grid_transverse_check.py`, 24 checks, ALL PASS).**
+1. Harmonic measure with AC's parameters at k = 4, 8, 16 (2ᵖ = 256, 4096, 65536): the average u of log|z − ζ| over the grid is −0.56 at zero for every k, at least −1.70 on the holes, and at least log(R − 1) on the outer circle; the outer harmonic measure is at most 0.287 (R = 10) and 0.180 (R = 100), the same for every k and decreasing in R. The nearest hole costs O(k^{3/2}/k⁴); control: holes of radius e^{−k⁴} would not be negligible.
+2. Reflection z ↦ 1 − z̄ fixes the grid and keeps both parameters near the same grid point; control off the line Re z = 1/2.
+3. Denominators and the Smith margin p ≤ 4r/log 2 < ⌈5r/log 2⌉ for k up to 10⁶; control: denominators k⁶ would exceed it.
+4. exp(Ck − k^{3/2}) → 0 for C = 1, 5, 20.
+5. Squared distances of product centers add.
+6. In a weighted set model (pure saturated edges), (G4) holds exactly when b ∧ c = a (outgoing) and b ∨ c = a (incoming), 3000 cases each, with many controls failing (G4); in the subspace lattice of F₂⁴ the length argument and the modular law hold.
+7. If restriction keeps both edge lengths it keeps d(b, c) and the meet-join difference (2000 cases); control: a shortened edge can lose it.
+
+**Verdict.** No gap. The sign table, the dyadic disk, the center calculation, (G4), the lattice step and the band statement hold as stated with AC's own parameters.
 
 ## Disagreements
 

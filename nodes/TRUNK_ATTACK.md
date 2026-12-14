@@ -278,6 +278,7 @@ These AC sections feed Thm H.1, which the Monodromy and Schanuel papers use. Eac
 | §G4 sweep estimate (`thm:sweep`) and conservation of shifted defects (`cor:sweep`, G3) | L12552–12778 | 4, 120 | A, [T3G.md](T3G.md) |
 | §G5 clamping, heating rows (`lem:parallel-energy`), elliptic pair, slow class | L12779–12922 | 4, 121 | A, [T3G.md](T3G.md) |
 | §G6 metric ρ, `lem:heat-paths`, ladder, Banach extension, order equality | L12923–13052 | 4, 122 | A, [T3G.md](T3G.md) |
+| §G7 sign table, `lem:grid-transverse`, dyadic disk, band restriction | L13053–13203 | 4, 9, 123 | A, [T3G.md](T3G.md) |
 | §§G9–G10b Schwarz, field of a variation, two flags | L13392–13781 | 4, 9, 72 | A, [T3G-H-rank-two-astra.md](T3G-H-rank-two-astra.md) (f561b51), checked in round 82 |
 | §§H3c–H3d swap square and rectangle reading, §H10 selection and equality (proof of H.1 Assertions 1–2) | L14487–14640, L16326–16525 | 2, 79 | none |
 | §B1 normalized log volume, `lem:cloud-volume`, negligible increase | L2035–2143 | 4, 91 | A, [T3B.md](T3B.md) (9daa122) |
