@@ -129,6 +129,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 127: Cauchy transport and the ideal lower bounds, AC section H4 and the end of H3, C, 2026-12-14](#round-127-cauchy-transport-and-the-ideal-lower-bounds-ac-section-h4-and-the-end-of-h3-c-2026-12-14)
 - [Round 128: rank-two transport and the size of a block, AC section H5, C, 2026-12-14](#round-128-rank-two-transport-and-the-size-of-a-block-ac-section-h5-c-2026-12-14)
 - [Round 129: choosing the same loop at both sets of embeddings, AC section H6, C, 2026-12-14](#round-129-choosing-the-same-loop-at-both-sets-of-embeddings-ac-section-h6-c-2026-12-14)
+- [Round 130: heights of the matrix series, AC section H7, C, 2026-12-14](#round-130-heights-of-the-matrix-series-ac-section-h7-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4402,6 +4403,26 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 8. Portmanteau for an open neighbourhood; control: a closed condition loses its mass.
 
 **Verdict.** No gap. The same arithmetic loop works at both packets, U is equivariant for inertia, and (H8) holds with C depending only on the fixed C₁ and the cover data at k.
+
+## Round 130: heights of the matrix series, AC section H7, C, 2026-12-14
+
+**Why this target.** §H7 (AC L15401–15692) proves `prop:Hseries`: the Puiseux coefficients of U^{±1} satisfy (H9) log⁺|[t^j]| ≤ b_v + a′_v(j + m) with m = CD + O_k(1) and (H10) Σ n_v a′_v ≤ C(1 + h_b + log k + A). This is where the level cover must cost only logarithmically in the level, also at places above 2 (`lem:Hdyadic`), and where the slopes survive differentiation, the moving arc and convolution (§H7b). Earlier coverage: my first read (nodes/T3H.md) and the rebuild in nodes/T3.md; no script and no trunk-attack round.
+
+**By hand.**
+1. *`lem:Hdyadic`.* Induction on a central series of the 2-group: lifts of the quotient marking form a Z/2-torsor that the marking splits near zero, so it extends across zero; Kiehl and the PID property of the one-variable Tate algebra make the minus eigenspace free, its generator squares to a unit, and after normalizing the constant term to 1 the square root is the binomial series. It converges once the nonconstant part has norm < |4|_v, because ν₂(binom(1/2, j)) = −j − ν₂(j!) ≥ −2j and the coefficients are integral at odd places. Each step costs a factor |4|_v of radius, so the loss is |4|_v^{log₂|G|}, and with log₂|G| = O(1 + log k) the dyadic loss is C(1 + log k) log|2|_v⁻¹. The per-step |4| is generous: for (1+s)^{1/2^m} the true radius is ν₂(s) ≥ m+2, and the lemma's ν₂(s) ≥ 2m+1 lies inside it.
+2. *Level two.* The simple-root contraction: with coefficient sizes ≤ M_v and |s| < M_v⁻⁴, the root functions have norm ≤ M_v a and the map has Lipschitz constant ≤ M_v² a < 1; the product formula gives Σ n_v log M_v = O(1 + h_b).
+3. *§H7b.* Fractional upper indices a/e at p | e: ν_p(l!) ≤ l/(p−1) ≤ l ν_p(e), so −ν_p(binom(a/e, l)) ≤ 2l ν_p(e), and Σ n_v log|e|_v⁻¹ = log e = O(1 + log k) because the ramification indices are e₀ times 2-group orders. Composition counts are 2^{j′−1}, so their logarithms are O(j′). Taking the i-th derivative before substituting w = u(t) keeps the slope a′_v + O(1) in j + i.
+
+**Checks (`tools/series_height_check.py`, 17 checks, ALL PASS).**
+1. ν₂(binom(1/2, j)) = −j − ν₂(j!) ≥ −2j for j < 200; integral at 3, 5, 7, 11, 13.
+2. √(1+s) over Q₂: the series converges on ν₂(s) ≥ 3, partial sums at s = 8 square to 9 to 2-adic precision 125; control: 5 is not a 2-adic square, so radius |4| is sharp for one step.
+3. (1+s)^{1/2^m}, m ≤ 6: exact coefficient valuations, convergence on ν₂(s) ≥ m+2, the lemma's radius inside it; control: 1 + 2^{m+1} has no 2^m-th root in Z₂ for m = 1, 2, 3.
+4. ν_p(binom(a/e, l)) ≥ −2l ν_p(e) for e ∈ {2, 3, 4, 6, 8, 9, 12}, worst ratio 1.98; integral when p ∤ e.
+5. The root series of y = us + vy² with |u|₃ = |v|₃ = M = 9 (Catalan coefficients) solves the equation and satisfies |c_n| a^n ≤ M a on a = M⁻⁴.
+6. log|[t^j](F^{(i)}/i!)(t(1 + t/2))| ≤ (a′ + 2)(j + i) + 1 for ρ = 1/2, 1/8, i ≤ 20, j ≤ 30 (max ratio 0.67).
+7. Compositions, Σ ν_p(e) log p = log e, log lcm of e₀ and 2-group orders ≤ log e₀ + 3 log k; control: an lcm of many distinct primes is not logarithmic, which is why the reduction to the 2-group kernel matters.
+
+**Verdict.** No gap. The dyadic radius loss is as stated (with room to spare), the slopes are uniform in B and n, and (H9)–(H10) follow.
 
 ## Disagreements
 
