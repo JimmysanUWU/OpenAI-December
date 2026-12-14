@@ -51,6 +51,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `invderiv_random.py` | the same bound, random, s = 2 | 0 failures in 40 |
 | `invderiv_test.py` | shape test of the same bound | control (T > p) fails as it should |
 | `b0_assembly_constants.py` | scale inequalities of the one-target assembly; since 14 Dec every check is a real inequality (three literal `True` checks and one weak check replaced, prime count from the source H^90, width ≤ s^21) | ALL PASS |
+| `term_audit.py` | round 163: terms introduced in a defining sentence in two or more of the twelve papers (81 of 438), one passage per paper, read in HUNT | report |
 | `limit_order_audit.py` | round 162: lists citing passages that take a limit or fix an order of choices near a numbered cross-paper citation (7 of 123, all read in HUNT); checks LP's scale order U, R, D, m and that the two-error loss is o(1) | report and assert |
 | `quantifier_audit.py` | round 161: each numbered cross-paper citation against the cited statement; lists citing passages that claim uniformity, independence or effectivity (5 of 123, all read in HUNT) | report |
 | `log_base_audit.py` | round 160: log-base and height conventions of every paper, and every citation of the two base-two papers with whether a conversion is mentioned nearby (136 citations, read in HUNT) | report |

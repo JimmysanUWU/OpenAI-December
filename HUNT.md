@@ -162,6 +162,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 160: log bases and height normalizations where the papers cite each other, C, 2026-12-14](#round-160-log-bases-and-height-normalizations-where-the-papers-cite-each-other-c-2026-12-14)
 - [Round 161: cited results used with stronger quantifiers than they state, C, 2026-12-14](#round-161-cited-results-used-with-stronger-quantifiers-than-they-state-c-2026-12-14)
 - [Round 162: limits and order of choices at paper boundaries, C, 2026-12-14](#round-162-limits-and-order-of-choices-at-paper-boundaries-c-2026-12-14)
+- [Round 163: terms defined in more than one paper, C, 2026-12-14](#round-163-terms-defined-in-more-than-one-paper-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -5094,6 +5095,22 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 **Scope.** The net only sees passages whose wording mentions a limit or an order of choices near a numbered citation. Limit swaps inside one paper were the subject of the section rounds (for AC, rounds 87 to 142).
 
 **Verdict.** No limit is taken in a different order than the cited result allows, and no parameter is fixed before one it depends on.
+
+## Round 163: terms defined in more than one paper, C, 2026-12-14
+**Why this target.** Round 158 checked symbols inside each paper. A definition used two ways can also cross a paper boundary: a term defined in one paper and used in another, where it means something slightly different. Most downstream papers restate the trunk's vocabulary rather than cite it, so a drift in a restatement would not show up in a citation check.
+
+**Method (`tools/term_audit.py`).** The script lists every term introduced with emphasis in a defining sentence across the twelve papers: 438 terms, 81 of them defined in two or more papers. Most of the 81 are ordinary words used for unrelated local objects (index, block, residue, admissible, seed). I read the defining passages of every technical term that one paper could borrow from another, and checked where the papers actually borrow.
+
+**Result.**
+1. *Geometric tensor functional.* ATG (L227) and ERH (L2283, "as in AC §A1") define it as a class: any compatible system that is homogeneous of degree one under dilations. AC (L370), PS (L4135) and ZP (L8734) call the functional they construct "the" geometric tensor functional. ERH's introduction (L891) also says "the geometric tensor functional [Nov24]", but every property it then uses (monotone under restriction, additive on products, log rank for a unit matrix, the mean-width copy formula of Nov24 Theorem 5.3) holds for every system in Nov24 ("in every such system", Nov24 abstract), and ERH's formal definition is the class. So the two usages never conflict: nothing proved for one specific functional is used for the whole class.
+2. *Placed tensor, tensor restriction, spectral point.* AC, ATG, abc, LP, ERH, PS and Vojta restate these with the same meaning (one linear map per point; Strassen's monotone, normalized, multiplicative points). LP restricts spectral points to complex tensors, which is all it uses (the two-error bound, round 162).
+3. *Specializing disk, seed flag, standard profile.* ZP restates Monodromy's definitions with one change: the disk estimates are in ZP's signal distance. ZP proves its own specialization theorem and its own disk lemma (L8616, L8651) in that distance, so nothing is imported across the change.
+4. *Template.* AC shifts by (t − b) log d/(2√B), PS by λ(t − b)(log D)/2. These agree, since AC's λ is B^(−1/2) (L2043) and PS's λ is (n_*B)^(−1/2) with the replica factor explained at L9382.
+5. *Subpower and tempered.* Monodromy, Schanuel, PS and ZP all mean bounded by k^(o(1)) (a matrix and its inverse, for tempered), with the same limit k → ∞.
+6. *Fixed spreading and fine sheet.* Monodromy and Schanuel give the same definitions.
+7. *Negligible* means different things in ZP (a ring-theoretic ideal of small numbers) and LP (bounded by U^(−c) for every c). The two papers do not cite each other.
+
+**Verdict.** No term is used in one paper with a meaning that differs from the paper whose result it borrows.
 
 ## Disagreements
 
