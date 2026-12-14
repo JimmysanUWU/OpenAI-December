@@ -132,6 +132,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 130: heights of the matrix series, AC section H7, C, 2026-12-14](#round-130-heights-of-the-matrix-series-ac-section-h7-c-2026-12-14)
 - [Round 131: propagating a lower bound across the annulus, AC section H8, C, 2026-12-14](#round-131-propagating-a-lower-bound-across-the-annulus-ac-section-h8-c-2026-12-14)
 - [Round 132: arithmetic comparison of normalized log volumes, AC section H9, C, 2026-12-14](#round-132-arithmetic-comparison-of-normalized-log-volumes-ac-section-h9-c-2026-12-14)
+- [Round 133: the setup of the transport theorem, AC section H1, C, 2026-12-14](#round-133-the-setup-of-the-transport-theorem-ac-section-h1-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4472,6 +4473,24 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 8. The place masses for d_K = 4, 8, 12, exactly.
 
 **Verdict.** No gap. Each volume test concentrates at one value common to both packets, with the order of limits (B, then n uniformly, then k) as stated.
+
+## Round 133: the setup of the transport theorem, AC section H1, C, 2026-12-14
+
+**Why this target.** §H1 (AC L13781–14010) fixes the data of `thm:transport`: the spread and its blocks, the arcs and the window k^{7/10} ≤ S ≤ Ck, the level N = 2^{#positions}, tests commuting with inertia, the label action g^{−t} and the transport (gE)(ℓ) = E(g^t ℓ) of readings, the example at a puncture, and (H1). Earlier coverage: rounds 73–74 tested the statement (proves-too-much, integral markings, bounded test lists) and round 128 the puncture radius. This round covers the conventions and the example, which no script had touched, and cross-checks the level size against what §H7 assumes.
+
+**By hand.**
+1. *Labels.* (gE)(ℓ) = E(g^t ℓ) is a left action, since (g(hE))(ℓ) = E(h^t g^t ℓ) = ((gh)E)(ℓ). In dual coordinates that absorb the minus sign on imaginary coordinates, labels move by g^{−t} and the pairing is invariant.
+2. *The puncture example.* g(y, s, u) = (y, s, u + π(y) + s v_*) commutes with inertia T ⊕ 1 ⊕ 1 because the quotient has trivial inertia, so π(Ty) = π(y). Its transpose inserts the coordinates of ℓ_u through π^t and adds v_*·ℓ_u in the Tate column, as the text says.
+3. *Level size.* The kernel of GL_n(Z/2^m) → GL_n(Z/2) has order 2^{n²(m−1)}. With fixed ranks and m = O(r) digit positions this is log₂|G| = O(1 + log k), exactly the input `lem:Hdyadic` needs in §H7.
+4. *The window.* S ≥ k^{7/10} puts the evaluation circle deep enough that |u(t)| ≥ |t|/2 for |u_j| ≤ C₀^j, and S ≤ Ck is what §§H8–H9 use for b/h = O(η) and λm ≤ CR/S.
+
+**Checks (`tools/transport_setup_check.py`, 9 checks, ALL PASS).** Arithmetic mod N = 2⁵.
+1. The left action on 200 labels; invariance of the pairing in dual coordinates; control: without the inverse transpose the pairing moves.
+2. The puncture test commutes with inertia on 200 random inputs; control: if inertia moves the quotient it does not; the transpose formula.
+3. The kernel order by brute force for n ≤ 2, m ≤ 3, and the log bound for k up to 10¹².
+4. The puncture radius on the k^{7/10} circle for C₀ up to 50.
+
+**Verdict.** No gap. The conventions of §H1 are consistent, the example test is a legitimate test, and the level size matches the dyadic radius loss of §H7. With this round every §H subsection has a dedicated trunk-attack round.
 
 ## Disagreements
 
