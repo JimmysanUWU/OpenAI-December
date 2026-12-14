@@ -14,6 +14,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 12: the trunk plane's complexity bookkeeping rebuilt (ATG §§10.6, 13.3, 15.1–15.4), C, 2026-12-14](#round-12-the-trunk-planes-complexity-bookkeeping-rebuilt-atg-106-133-151154-c-2026-12-14)
 - [Round 13: small explicit tests of the adelic comparison theorem's statement, C, 2026-12-14](#round-13-small-explicit-tests-of-the-adelic-comparison-theorems-statement-c-2026-12-14)
 - [Round 14: third pass on ERH Appendix A (primes in short intervals) with a script, C, 2026-12-14](#round-14-third-pass-on-erh-appendix-a-primes-in-short-intervals-with-a-script-c-2026-12-14)
+- [Round 15: third passes on the Mumford-Tate corollaries and the Leopoldt split-prime minors, C, 2026-12-14](#round-15-third-passes-on-the-mumford-tate-corollaries-and-the-leopoldt-split-prime-minors-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2130,6 +2131,14 @@ Verdict: no gap. One sentence added to B0-assembly §5.2 saying why the congruen
 **What was done.** Rebuilt every step of the proof. New script `tools/erh_short_intervals_check.py` covers the Mellin bound uniformly in η, the zero-sum factors, the prime-power and ramified-prime deletions, the character-sum positivity at ramified primes, the lift count by brute force in five groups, and a numerical count for Q(ζ_q) up to 10⁷.
 
 **Findings.** No gap. Small points made explicit: the per-prime coefficient bound is |U|·f log p per prime of B, summing to n_L log p as stated; the ramified primes cost n_L log D_L with no log x factor; the small-x positivity branch is needed only for the uniform formula, not for the counting statement. The Mellin constant for a sharp bump is about 2·10³, which is harmless because w is fixed once. Details in nodes/E4.md, round 14 section.
+
+## Round 15: third passes on the Mumford-Tate corollaries and the Leopoldt split-prime minors, C, 2026-12-14
+
+**Why this target.** Both are one-reader parts. The MT period corollary is the strongest single claim downstream of Monodromy (it is Grothendieck's period conjecture for H¹ of abelian varieties). The Leopoldt split-prime theorem rests on a combinatorial lemma with a sign argument that is easy to get wrong.
+
+**What was done.** MT: reread L1272–1312 against the exact statement of Monodromy `thm:period-orbit` and checked known cases (CM and non-CM elliptic curves, the Legendre relation). LP: rederived the matching lemma, and tested it in `tools/lp_matching_lemma_check.py` on seven transitive actions. That covers all proper minors, the Jacobi step, the exact ±c_b/n coefficient on 172 minors, and the cofactor adjugate formula, with an intransitive negative control.
+
+**Findings.** No gap in either. The ℓ = 2 in the MT period corollary is only the dyadic convention of the Monodromy paper; any ℓ would do. Details in nodes/MT.md and nodes/LP.md, round 15 sections.
 
 ## Disagreements
 

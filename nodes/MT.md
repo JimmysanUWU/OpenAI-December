@@ -4,7 +4,7 @@
 - **Lean counterpart:** none (no Mumford–Tate statement in `lean/ComparatorChallenges`)
 - **Tag:** NEW (normalizer criterion by an interpolation determinant), ADAPT (reduction, 1-motives)
 - **Owner:** C
-- **Status:** **checked:2** except the period and integral-image corollaries, which have one reader (A second read, round 7). First pass: **checked:C** first pass of the whole paper (§§1–6), no gap; conditional on Monodromy M3 (`thm:Norbit`, used as [Estimates, Thm 6.1]) and M4 (`thm:period-orbit`, only for the period corollary), plus cited published results. Second reader pending.
+- **Status:** **checked:2** except the period and integral-image corollaries, which have one reader (A second read, round 7; C third pass in round 15, last section). First pass: **checked:C** first pass of the whole paper (§§1–6), no gap; conditional on Monodromy M3 (`thm:Norbit`, used as [Estimates, Thm 6.1]) and M4 (`thm:period-orbit`, only for the period corollary), plus cited published results. Second reader pending.
 
 ## Exact statement
 `thm:mt`: for every abelian variety A over a number field F ⊂ C and every prime ℓ, G_ℓ = MT(A)_{Q_ℓ} inside GL(W_{Q_ℓ}), where G_ℓ is the identity component of the Zariski closure of Galois.
@@ -74,3 +74,12 @@ For `cor:finitegen` the transported special-fiber groups are contained in the ge
 The descent, cutoff exponents, determinant gain and weight-operator computation agree with C in HUNT round 6.
 
 - 2026-12-13 Round 9 (C): adversarial pass on the reduction (`sec:descent`) and the corollaries, checked against Chudnovsky and Cadoret–Moonen Thm A (LITERATURE.md §4). No gap. [HUNT entry](../HUNT.md#round-9-adversarial-pass-on-the-mumfordtate-reduction-and-corollaries-secdescent-secone-c-2026-12-13)
+
+## C, round 15 (14 Dec): third pass on the period and integral-image corollaries (MT L1272–1312)
+
+Read against the statement of Monodromy `thm:period-orbit` (Monodromy L3210) rather than its summary. **No gap.**
+
+- **Periods.** `thm:period-orbit` gives: every polynomial over Q̄ vanishing at c_U^{−1} vanishes on G(C)c_U^{−1}, where G is the identity component of the Zariski closure of the 2-adic image, which descends to Q. The orbit has dimension dim G, so trdeg Q̄(c_U) ≥ dim G; c_U and c_U^{−1} generate the same field, and P_A is one of them for H¹(A). MT at ℓ = 2 (Theorem `thm:mt`) gives dim G = dim MT(A), and the action on H¹ is dual to the one on W, which changes neither the group's dimension nor the field. The upper bound is Deligne's absolute Hodge bound (Cor 6.4). Why ℓ = 2: the Monodromy paper works with dyadic images throughout, and MT holds at every ℓ, so any ℓ would do.
+- **Known cases agree.** CM elliptic curve: MT is a 2-dimensional torus and Chudnovsky gives trdeg Q̄(ω, η) = 2. Non-CM elliptic curve: MT = GL₂, predicted trdeg 4. The Legendre relation ω₁η₂ − ω₂η₁ = 2πi is not an algebraic relation over Q̄ among the four entries, because 2πi is transcendental. So the claim is the Grothendieck period conjecture for H¹ of abelian varieties: strong, but consistent with everything known.
+- **Tate classes.** Bogomolov openness gives Lie(image) = Lie MT ⊗ Q_ℓ. Invariants commute with field extension; after Serre's single extension making every G_ℓ connected, the Q_ℓ-span of Hodge tensors is exactly the potentially Galois-fixed tensors.
+- **Integral image.** For the schematic closure 𝒢 of MT in GL(T_ℓ), 𝒢(Z_ℓ) = MT(Q_ℓ) ∩ GL(T_ℓ)(Z_ℓ), the lattice stabiliser, as the paper says. Cadoret–Moonen Thm A(i) and (ii) were already matched to the source in round 8.
