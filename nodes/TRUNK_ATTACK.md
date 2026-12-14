@@ -284,6 +284,7 @@ These AC sections feed Thm H.1, which the Monodromy and Schanuel papers use. Eac
 | §H2 recentering (`lem:H-recenter`): Busemann values, isometry, spectator, step | L14011–14220 | 2, 125 | A, [T3.md](T3.md) |
 | §§H3a–H3b units, `lem:H-tails`, `lem:H-tangent` (H3), `cor:H-box`, robustness | L14221–14486 | 2, 126 | A, [T3.md](T3.md) |
 | §H3 end `prop:H-ideal`; §H4 frames, `lem:Hshort`, `lem:Hcalibration` (H6)–(H7), realization, determinant-one gate | L14641–15049 | 2, 3, 127 | A, [T3.md](T3.md) |
+| §H5 `lem:ranktwo` proof, `prop:Hnorm` (size case split, equality, near-puncture transfer) | L15050–15245 | 2, 75, 82, 128 | A, [T3G-H-rank-two-astra.md](T3G-H-rank-two-astra.md) (f561b51), checked in round 82 |
 | §§H3c–H3d swap square and rectangle reading, §H10 selection and equality (proof of H.1 Assertions 1–2) | L14487–14640, L16326–16525 | 2, 79 | none |
 | §B1 normalized log volume, `lem:cloud-volume`, negligible increase | L2035–2143 | 4, 91 | A, [T3B.md](T3B.md) (9daa122) |
 | §B2 presented lattices, `prop:cloud-lattice`, generator comparisons | L2143–2347 | 4, 92 | A, [T3B.md](T3B.md) (9daa122); lattice laws hold mod o(D) only, since E ∨ E ~ E costs (λ/2)log 2 per dimension (round 92) |

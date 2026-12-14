@@ -127,6 +127,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 125: recentering at a finite bottom temperature, AC section H2, C, 2026-12-14](#round-125-recentering-at-a-finite-bottom-temperature-ac-section-h2-c-2026-12-14)
 - [Round 126: quadratic tails, the tangent entropy bound and linear digit readings, AC sections H3a and H3b, C, 2026-12-14](#round-126-quadratic-tails-the-tangent-entropy-bound-and-linear-digit-readings-ac-sections-h3a-and-h3b-c-2026-12-14)
 - [Round 127: Cauchy transport and the ideal lower bounds, AC section H4 and the end of H3, C, 2026-12-14](#round-127-cauchy-transport-and-the-ideal-lower-bounds-ac-section-h4-and-the-end-of-h3-c-2026-12-14)
+- [Round 128: rank-two transport and the size of a block, AC section H5, C, 2026-12-14](#round-128-rank-two-transport-and-the-size-of-a-block-ac-section-h5-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4357,6 +4358,26 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 5. Kernels of four integral 2 × 2 matrices on (Z/2ᵐ)² are at most |det| and stabilize in m; the transported reading's entropy given the old labels is at least its nats minus log|ker|; dim(V ∩ U⁻¹V) = dim(UV ∩ V) for 100 unimodular U.
 
 **Verdict.** No gap. The frame, `lem:Hshort` (with C₁ fixed independently of k, n, B), (H6)–(H7) and the mode count, the realization order of §H4c, the determinant-one gate and `prop:H-ideal` hold as stated.
+
+## Round 128: rank-two transport and the size of a block, AC section H5, C, 2026-12-14
+
+**Why this target.** §H5 (AC L15050–15245) proves `lem:ranktwo` (used by the finite resolution of §G8) and `prop:Hnorm` (d(y, b_m)² = d(x, b_e)² for either baseline, which is Assertion 3 of Thm H.1, also for complex parameters and near the punctures). Earlier coverage: my round 2 rebuild, round 75 (the hypotheses of `prop:Hnorm` where ZP borrows its proof), and round 82, which checked Astra's exact parity proof of the rank-two displacement and the Γ(4) counts with a script. This round covers the parts no script has touched: the size case split, the equality argument of `prop:Hnorm`, and the near-puncture transfer.
+
+**By hand.**
+1. *Rank two.* With L = d(x, b_e)² and v the size of y, L ≤ d(y, b_m)² ≤ v (cold baseline) or ≤ L − v (hot baseline) forces v = L or v = 0, and comparability gives equality in order with the external component's anchor. The Γ(4) facts (index 24, six cusps of width four, genus 0, torsion-free) and the Gaussian-integral Cayley monodromy were checked in round 82.
+2. *`prop:Hnorm`.* §D8 bounds d(y, cold)² by the size of y and d(y, hot)² by its complement, each with equality exactly for pure y; the step's two squared distances sum to the full length. So the two swap lower bounds force equality, purity and the step's size, exactly as the proof says.
+3. *Near a puncture.* With u₁ = 1 and |u_j| ≤ C₀^j, |u(t)| ≥ |t| − C₀²|t|²/(1 − C₀|t|) ≥ |t|/2 once |t| ≤ e^{−k^{7/10}} and k is large. For a harmonic function on the annulus ρ₀ < |z| < a, Cauchy–Schwarz in the log radius gives (change of circular mean)² ≤ (2π)⁻¹ log(a/ρ₀) ∫|∇u|², which is π⁻¹ log(a/ρ₀) times the energy ½∫|∇u|²; with either convention the paper's bound holds, and c log|z| shows the constant is sharp. With ρ₀ = e^{−C′k}, log(a/ρ₀) = O(k) and O(k)·o(kr) = o(k²r) = o(R²).
+4. *Branched covers.* Pulling back by a degree-d branched cover multiplies the Dirichlet energy by d, so the degree-normalized energy upstairs is the energy on the sphere, as the proof uses.
+
+**Checks (`tools/rank_two_size_check.py`, 10 checks, ALL PASS).**
+1. The case split on a grid of v.
+2. In the width-T anchor model the two §D8 bounds hold (3000 cases), are equalities exactly for pure y, and two lower bounds summing to the full length force purity and the step's size (2000 cases).
+3. The puncture lower bound for random series with |u_j| ≤ C₀^j, C₀ ≤ 50, k ≥ 30 (2000 cases); control: at |t| = 1/(3C₀) it fails.
+4. The circular-mean bound for 300 harmonic functions on annuli with ρ₀ from 10⁻⁶ to 10⁻¹, with equality for c log|z|.
+5. Re(z^d) has d times the energy of Re z on the unit disk, d = 1, 2, 3, 5.
+6. The exponent bookkeeping.
+
+**Verdict.** No gap. `lem:ranktwo` and `prop:Hnorm`, including the passage to the punctures, hold as stated.
 
 ## Disagreements
 
