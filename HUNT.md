@@ -147,6 +147,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 145: copying a readable label, the entropy lower bound and dilation on a flat, ATG section 4, C, 2026-12-14](#round-145-copying-a-readable-label-the-entropy-lower-bound-and-dilation-on-a-flat-atg-section-4-c-2026-12-14)
 - [Round 146: moving one index and joint convexity, the source of the trunk's geodesic convexity, Nov 24 paper section 3, C, 2026-12-14](#round-146-moving-one-index-and-joint-convexity-the-source-of-the-trunks-geodesic-convexity-nov-24-paper-section-3-c-2026-12-14)
 - [Round 147: strict spectral comparison and change of field, Nov 24 paper section 2, C, 2026-12-14](#round-147-strict-spectral-comparison-and-change-of-field-nov-24-paper-section-2-c-2026-12-14)
+- [Round 148: converting a metric inequality into wire identities, the selector check, Nov 24 paper Theorem 12.1 and ATG section 10.2, C, 2026-12-14](#round-148-converting-a-metric-inequality-into-wire-identities-the-selector-check-nov-24-paper-theorem-121-and-atg-section-102-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4800,6 +4801,26 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 5. The closing limit and the choice of b behave as stated.
 
 **Verdict.** No gap. The trading step and the normalization λ(1) = 1 are the two places where a careless version would fail, and the proof has both.
+
+## Round 148: converting a metric inequality into wire identities, the selector check, Nov 24 paper Theorem 12.1 and ATG section 10.2, C, 2026-12-14
+
+**Why this target.** Node T0 records that every November import has a C read, and all but Lemma 13.3 and Theorem 12.1 also have an A read. Astra has since read Lemma 13.3. That leaves Theorem 12.1 (`thm:conversion`, Nov compressor.tex L37–150) with one reader. ATG uses its blocking (L1367, `modular:lem:templates`), its discretization (L3033–3060, the width vectors for a wire substitution) and its selector check (L3093). These turn the squared-distance inequality behind the 31/32 energy factor into exact sum identities, so a lost constant here would reach the compression step.
+
+**By hand.**
+1. *Discretization.* Rounding b/‖b‖_p upwards on a fixed grid gives finitely many z with z ≥ b/‖b‖_p and ‖z‖_p ≤ 1 + ε. Weighted Cauchy–Schwarz and the Rayleigh inequality give Σ z_e d_e ≤ (1+ε)√H·t, with t² = Σ q_e d_e². That is strictly below Rt, which is the maximum of Σ w_e d_e over the nonnegative q-ball of radius R. t > 0 because a spanning tree of binary wires restricts to the two-copy diagonal, so Σ_tree d_e ≥ 1. ATG's version uses an ε-net in that ball. Its supply value is at least (λ − ε)t because the dual norm of d is t, and its demand value is at most (λ − 2ε)t. ATG states that the supply multigraph is connected and spanning (L3018), so the same tree argument gives t > 0 at modular points.
+2. *Blocking.* Strict spectral comparison (round 147) gives K_z copies of Y^{⊗h} restricting to W_D(hBz). Each base term has supply norm at most hBR by the triangle inequality, and its index fits in s = ⌈log K + h log|𝒲|⌉ bits. Taking B large first and then h makes s/(hB) as small as needed.
+3. *Widths.* u = ⌈‖b‖_p/(hB)⌉ copies give demand uhBz ≥ b. The supply widths are c = v + us with ‖v‖_q ≤ uhBR, so ‖c‖_q ≤ uhB·ρ with ρ = R + (s/(hB))‖1‖_q < √H'. Since uhB ≤ ‖b‖_p + hB, ‖c‖² ≤ H'‖b‖² + C₀ with C₀ = ρ²(hB)² + ρ⁴(hB)²/(H' − ρ²). This needs the strict gap ρ² < H', which the choice R < √H' and a small selector fraction provide.
+4. *Selector check.* Every supply edge carries the whole selector list. A party accepts only if the lists on its incident edges agree, every selector is valid and the payload histogram is the stated one. On a connected supply graph, the accepted assignments are exactly the global sequences, each counted once, so summing the payload bits reproduces the product identity.
+
+**Checks (`tools/conversion_selector_check.py`, 6 checks, ALL PASS).**
+1. Upward rounding gives z ≥ b/‖b‖_p and ‖z‖_p ≤ 1 + g‖1‖_p, in 2000 cases.
+2. The dual optimum Rt is attained at w = Rqd/t and never exceeded.
+3. ATG's net: an explicit grid with q-mesh ε gives supply value at least (λ − ε)t in 4000 cases. Under the Rayleigh inequality, the demand value is at most (λ − 2ε)t in 2000 cases.
+4. Every nontrivial cut crosses every spanning tree, in 300 random trees, which gives t > 0 at flattening-rank points.
+5. The widths dominate b, and ‖c‖_q² − H'‖b‖_p² − C₀ ≤ 0 throughout, with worst value −148. Control: with no gap (ρ² = H'), the excess grows linearly with ‖b‖ (1116, 7596, 72396, 720396), so the strict gap is what makes the constant independent of b.
+6. On connected supply graphs, the assignments that pass the selector check are exactly the sequences. Control: on a disconnected graph they number the square, so connectivity is needed, and ATG assumes it.
+
+**Verdict.** No gap. The two places a careless version would fail are a missing strict gap in the energy coefficient and a disconnected supply graph, and both the November paper and ATG exclude them.
 
 ## Disagreements
 
