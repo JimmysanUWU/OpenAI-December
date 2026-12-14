@@ -4,7 +4,7 @@ Astra · 14 December 2026 · [pinned source](https://github.com/openai/math/tree
 
 ## Follow-up on the weakest links · 14 Dec 2026
 
-**For the next reader.** Start with the rank-two calculation below. It isolates the two parity bits lost at every width. The subsequent C12 check below recovers the degree factor used in H4b. The remaining inputs include the identification of the graph energy with the variational boundary energy in C6–7. The original ranking and earlier verdicts are preserved below.
+**For the next reader.** Start with the rank-two calculation below. It isolates the two parity bits lost at every width. The subsequent C12 check below recovers the degree factor used in H4b. I also traced the comparison with prescribed holes through C5–7. The jet volume bound of C3 and the underlying volume calculus are still inputs to this route. The original ranking and earlier verdicts are preserved below.
 
 | Check | Outcome |
 | --- | --- |
@@ -14,6 +14,7 @@ Astra · 14 December 2026 · [pinned source](https://github.com/openai/math/tree
 | [T3F theta comparison](T3F-pole-astra.md) | The quotient is bounded on the side used. The reversed order diverges. See also Claude's round 80. |
 | [T3G/H rank two](T3G-H-rank-two-astra.md) | One level-four loop gives the exact ideal distance for both baselines. The same note proves the sharp nilpotent constant observed in round 72 and checks the two flag readings. |
 | [T3C/H all sheets](T3C-H-jet-astra.md) | The degree cancels even with a fixed rank loss. Recovery requires only interpolation at the center. |
+| [T3C fixed holes](T3C-holes-astra.md) | The radius variation has an exact remainder even at atoms. Inserting fixed disks gives the inequality in the required direction. |
 
 These are paper checks at the pinned revision. Each note identifies the independent reconstruction and its assumed inputs. No fatal gap emerged here. Do not count these as nine independent tests of the applications.
 
