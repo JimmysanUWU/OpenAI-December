@@ -39,6 +39,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `invderiv_random.py` | the same bound, random, s = 2 | 0 failures in 40 |
 | `invderiv_test.py` | shape test of the same bound | control (T > p) fails as it should |
 | `b0_assembly_constants.py` | scale inequalities of the one-target assembly; since 14 Dec every check is a real inequality (three literal `True` checks and one weak check replaced, prime count from the source H^90, width ≤ s^21) | ALL PASS |
+| `sort_compaction_check.py` | round 43: OGeometry length lifting (columnsort) run as written, window bound, level counts; sparse compaction construction with greedy + peeling on random, clustered and crowded active sets; union-bound exponent | ALL PASS |
 | `compress_reports_check.py` | round 42: ATG compression report layer: group-square identity in integers, toy public procedure (all corruptions rejected), histogram partition, size exponents | ALL PASS |
 | `digits_templates_check.py` | round 41: ATG lem:templates and lem:digits: exponent algebra with controls, M independent of accuracies, exact toy split into high and low errors | ALL PASS |
 | `compression_energy_check.py` | round 40: ATG lem:compressor energy: six-point placements keep half, bundling and restoration costs, grouping factors, shear/affine group-square bound by enumeration (with control), halving constants, overhead budgets | ALL PASS |

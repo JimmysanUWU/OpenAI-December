@@ -42,6 +42,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 40: energy halving, repacking and error budget of the compression step, C, 2026-12-14](#round-40-energy-halving-repacking-and-error-budget-of-the-compression-step-c-2026-12-14)
 - [Round 41: the two precision lemmas behind the compression step, C, 2026-12-14](#round-41-the-two-precision-lemmas-behind-the-compression-step-c-2026-12-14)
 - [Round 42: report layer of the compression step, C, 2026-12-14](#round-42-report-layer-of-the-compression-step-c-2026-12-14)
+- [Round 43: sorting and compaction lemmas imported from the November paper, C, 2026-12-14](#round-43-sorting-and-compaction-lemmas-imported-from-the-november-paper-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2611,6 +2612,25 @@ No gap.
    - ΣW_i ≤ X_* + Sh^{−.01} follows from round 40's cut bound.
 
 No gap. With this round, `lem:compressor` has a dedicated pass over every part: energy (40), precision lemmas (41), reports (42) and the verifier (39).
+
+## Round 43: sorting and compaction lemmas imported from the November paper, C, 2026-12-14
+
+**Why this target.** The compression step and its verifier (rounds 39–42) sort long lists with a short sorter and match active records to slots. For these, ATG states two lemmas without proof: `lem:compaction` (L3818–3830, citing OGeometry Lemma 10.2) and `lem:sort-lifting` (L3838–3852, citing OGeometry Lemma 14.2, a form of Leighton's columnsort). This round checks that the citations point at the right statements and rebuilds both proofs.
+
+**Findings** (script `tools/sort_compaction_check.py`).
+1. *The citations point at the right statements.* Counting sections in the November source, width is §10 and exact descent is §14, so Lemma 10.2 is `lem:slack-compaction` and Lemma 14.2 is `lem:sort-lift`. ATG's versions are these statements with the letters renamed. ATG adds one remark, that fixed permutations rearrange at most a constant times the padded volume, and the November proof bears it out.
+2. *Length lifting, run as written* (short sorter of 16 records):
+   - It sorts random inputs stably, up to length 2^13, and random 0-1 inputs.
+   - After the two column passes, the unsorted window for every cut tested is at most k² ≤ b'/2. This is what lets the aligned and half-shifted block passes finish the sort.
+   - The lengths b_{i+1} = 2^{⌊1.25 log b_i⌋} grow with log-ratio at least 8/7 (the minimum is at log b = 7), and k² ≤ b'/2 holds whenever b_i < L ≤ b_{i+1}.
+   - Layers are exactly 4^levels, and calls are at most 8^levels·L/b, with levels ≤ 1 + log_{8/7}(log L/log b). This gives the stated C·u^C bounds. For L ≤ N^c the number of levels is bounded, which is the only case ATG uses.
+3. *Compaction with slack.*
+   - The random construction (12 first-pass choices, 8 reserve choices, greedy then peeling by degree-one targets) matched every one of 180 active sets of size K/2 injectively. The sets were random, clustered, or chosen to crowd one region of targets.
+   - The reserve stage alone matched random sets of up to K/40 slots.
+   - The union-bound base C_1(l/K)^3, with C_1 = e^5·C·16^4, holds against exact binomials.
+   - By hand: more than 4l neighbours with 8l incidences force a degree-one target, and after the greedy pass at least 3K/4 − K/2 ≥ K/5 targets stay free.
+
+No gap.
 
 ## Disagreements
 
