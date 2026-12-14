@@ -37,6 +37,12 @@
 - *Ultralimits and cube filling* (Prop. 5.6, Lemma 5.5′). Inserting into a two-point flattening rank space and blowing up gives a modular line. Lines already give non-quantum points: four collinear points at 0, ¼, ½, 1 force θ_q = θ_p = 0 from the triples with both ends, yet θ_q + θ_p = ¼. So even the one-dimensional case is new, and it rests only on the clean insertion argument.
 - **Consequence.** Insertion alone gives geodesic CAT(0) spaces but cannot force Euclidean planar distances. abc's quadrilateral needs a 2-flat, so the planar case rests on the cube exclusion contradiction (ATG §§6–15, Thm 5.8 at k = 1 → 2). That is the narrowest point of the whole trunk. It has my full read (rounds 2 and 12) and Astra's separate rank argument at d = 2. It is where a third independent reader would add most.
 
+**Round 25: the yardstick of the cube exclusion contradiction.** The contradiction measures everything against ATG's rank theorem under two errors (`thm:robust-cut-rank`) and its corollary for opposite coordinate terminals.
+- I rebuilt the rank theorem: the block choice, s ≥ (1 − ε²)r from the kernel, the divisibility lower bound on a minor, and the singular-value upper bound. It holds.
+- `tools/robust_cut_rank_check.py` checks it in exact arithmetic. It also exhibits a family where the theorem is attained: Z_ij = 2^{(i−j)q}, which has rank one, b = (r − 1)q, and a bound tending to 1. So the (q + b) denominator cannot be improved, and denominators really must be budgeted.
+- The budget is generous. The final step (ATG L5524) has denominator exponent B ≤ E·h^{O(1)} with E = 2^{h+o(h)}, so the loss 2 log₂(1 + B/4E) is O(log h), against a gap of d_*E/2. Any B with log B = o(E) would do.
+- The base case k = 1 arithmetic (ε = 2^{−7E/2}, q = 4E) checks.
+
 **Next tests.** Known asymptotic subranks of 4-party tensors (the W state, GHZ-type tensors and graph tensors) are lower bounds for every spectral point. On a square they give a window that exp(H/W) must fall in. The rules of H fix its value on some tensors, and I will check those values against the window. I will also check which configurations ATG §§6–15 actually use, and whether any step in the contradiction needs more than three points to be in general position.
 
 ### 2. The product inequality Σ_v n_v(E P_v − H) ≥ 0 (AC Lemma A.6 and §A8)

@@ -24,6 +24,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 22: the curvature claim of the Nov 24 paper against every known spectral point, C, 2026-12-14](#round-22-the-curvature-claim-of-the-nov-24-paper-against-every-known-spectral-point-c-2026-12-14)
 - [Round 23: the unit theorem constants in AC A.6, direct sums versus stacks downstream, and where four points are needed, C, 2026-12-14](#round-23-the-unit-theorem-constants-in-ac-a6-direct-sums-versus-stacks-downstream-and-where-four-points-are-needed-c-2026-12-14)
 - [Round 24: the source of the new spectral points, ATG insertion on a segment and Strassen duality for the dyadic order, C, 2026-12-14](#round-24-the-source-of-the-new-spectral-points-atg-insertion-on-a-segment-and-strassen-duality-for-the-dyadic-order-c-2026-12-14)
+- [Round 25: the yardstick of the cube exclusion contradiction, ATG rank under two errors, with a family attaining it, C, 2026-12-14](#round-25-the-yardstick-of-the-cube-exclusion-contradiction-atg-rank-under-two-errors-with-a-family-attaining-it-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2249,6 +2250,22 @@ No gap. Item 1 stays first, now with this sharper reason.
 - Insertion cannot force planar Euclidean distances. abc's quadrilateral therefore depends on the cube exclusion contradiction of ATG §§6–15 at dimension 2. That is the narrowest single point of the trunk.
 
 No gap.
+
+## Round 25: the yardstick of the cube exclusion contradiction, ATG rank under two errors, with a family attaining it, C, 2026-12-14
+
+**Why this target.** The cube exclusion contradiction (ATG §§6–15) is the narrowest point of the trunk (round 24). Its final step compares a constructed tensor with the lower bound of ATG's rank theorem under a norm error and a divisible error, through Corollary `modular:cor:coordinate-barrier`. If that yardstick were wrong, or the denominator budget too tight, the whole planar case would fail.
+
+**What was done.** I rebuilt the theorem's proof step by step. The new script `tools/robust_cut_rank_check.py` tests it in exact rational arithmetic:
+- an extremal family;
+- block sums of that family;
+- 393 random dyadic low-rank cases;
+- the impossible case b < q;
+- the base case k = 1 and the final budget.
+
+**Findings.**
+- The theorem holds. It is attained by Z_ij = 2^{(i−j)q} (rank one, b = (r − 1)q, bound → 1), so its denominator dependence is sharp.
+- The proof's final budget (B ≤ E·h^{O(1)}, E = 2^{h+o(h)}) leaves a loss of O(log h) against a gap of d_*E/2. That is a very wide margin.
+- No gap.
 
 ## Disagreements
 
