@@ -61,6 +61,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 59: the cut formula is additive through field splittings, C, 2026-12-14](#round-59-the-cut-formula-is-additive-through-field-splittings-c-2026-12-14)
 - [Round 60: the cut formula against the readable label corollary, C, 2026-12-14](#round-60-the-cut-formula-against-the-readable-label-corollary-c-2026-12-14)
 - [Round 61: the flat diagonal law's first variation, C, 2026-12-14](#round-61-the-flat-diagonal-laws-first-variation-c-2026-12-14)
+- [Round 62: separate precision bounds for wire substitutions, C, 2026-12-14](#round-62-separate-precision-bounds-for-wire-substitutions-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2908,6 +2909,22 @@ So the cut formula satisfies the corollary pointwise in direction, which is more
 4. (G·v)_+ dominates every integrand, as the proof says.
 5. With the origin at the centroid, max_v G·v ≥ 0 for every sample. Control: with the origin outside the hull, the limit of the sum exceeds W(V) in all 30 cases, which is why the proof fixes the origin first.
 6. Normalization: W(segment) = length and W(triangle) = half the perimeter, so lem:triangle-upper is tight on a flat; W is submodular on intersecting sets sample by sample, as the November paper's Proposition 5.2 requires of δ.
+
+No gap.
+
+## Round 62: separate precision bounds for wire substitutions, C, 2026-12-14
+
+**Why this target.** ATG modular:lem:templates and modular:cor:batch-templates (L1330–1437) turn a spectral inequality into a finite menu of substitutions with a high error and a low error whose accuracies can be chosen separately. The lemma claims one integer M, depending only on the list of wire products, that works for every pair of accuracies. A silently strengthened uniformity of exactly that kind is on the attack list, and this was the last part of the modular comparison section without a dedicated round.
+
+**The lemma, by hand.** For fixed b the comparison X^b ⪯_M ⊕ Y_j^b at power u gives t^u words, times 2^u copies of the test, at rate (log₂ t + 1)/b per m, below δ once b is large; b depends on δ, but it only enters the term count and the bounded remainder X^r, which is a simple tensor and so a restriction of the word product with 0/1 maps. Digit planes of the k local maps add (O(m))^k choices, a polynomial factor. Each term is 2^l times an integer tensor whose entries count wire assignments, so they are at most 2^{M_0 m} with M_0 the largest number of wires in an alternative. The low terms total at most 2^{-(c_L+1)m} + poly(m)·2^{(δ + M_0 − c_L − M)m}, which is at most 2^{-c_L m} because M ≥ M_0 + 3 and δ ≤ 1. At the output, X^m − Z has denominator at most 2^{(c_L+M)m}, so L does too; |Z| ≤ 2^{(c_H + M_0 + δ)m}·poly gives |G| ≤ 2^{(c_H+M)m}; each error then has at most Mm + 1 binary places per entry, and D_X^m(Mm + 1) ≤ 2^{Mm} once M > log₂ D_X + 2. None of these thresholds involves c_L, c_H or δ, so the same M serves all accuracies, as claimed.
+
+**The corollary, by hand.** Terms with low width above αB are summed with Z + G = X^m − L kept together at the other factors, so every other factor has entries at most 2; there are at most 2^B choices of low set, giving 2^{(2 − αc_L)B}. The remaining discarded terms have high width w_H > αB, so they are multiples of 2^{c_H w_H}, while the other factors lose at most (c_L + M)B binary places; the exponent is an integer at least (αc_H − c_L − M)B, hence at least its ceiling.
+
+**Checks (`tools/template_precision_check.py`, ALL PASS).**
+1. The lemma's two inequalities hold past a threshold in m that depends on M_0, D_X and the arity only; it is the same for c_L up to 40 and δ from 0.01 to 1.
+2. Re-expanding the errors at the output puts the high places in [c_H m, (c_H + M)m] and the low places in [−(c_L + M)m, −c_L m], at most Mm + 1 each (3000 random cases).
+3. For 60 random products of templates computed exactly in rationals, the discarded part splits as the corollary says: the low part is at most 2^{(2 − αc_L)B} and the high part is an integer multiple of 2^{⌈(αc_H − c_L − M)B⌉}.
+4. Control: bounding the low part factor by factor with |Z| and |G| instead of |X − L| exceeds the grouped bound in 16 products, so the grouping remark (L1411–1414) is needed and the proof uses it.
 
 No gap.
 
