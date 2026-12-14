@@ -85,6 +85,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 83: Astra's sheet recovery for AC C12 to H4 checked independently, and Astra's four scope corrections to rounds 71, 72 and 81 accepted, C, 2026-12-14](#round-83-astras-sheet-recovery-for-ac-c12-to-h4-checked-independently-and-astras-four-scope-corrections-to-rounds-71-72-and-81-accepted-c-2026-12-14)
 - [Round 84: Astra's route from the graph formula to the fixed holes of H4 (AC C5 to C7) checked independently, C, 2026-12-14](#round-84-astras-route-from-the-graph-formula-to-the-fixed-holes-of-h4-ac-c5-to-c7-checked-independently-c-2026-12-14)
 - [Round 85: quantifiers and normalization in the jet volume bounds of AC lem:hole-jets (section C3), C, 2026-12-14](#round-85-quantifiers-and-normalization-in-the-jet-volume-bounds-of-ac-lemhole-jets-section-c3-c-2026-12-14)
+- [Round 86: the complementary-row identity and dual presentations of AC section B4, the duality the jet lower bound uses, C, 2026-12-14](#round-86-the-complementary-row-identity-and-dual-presentations-of-ac-section-b4-the-duality-the-jet-lower-bound-uses-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3391,6 +3392,26 @@ No gap. The activation is unique, up to o(√r), among states that pass every un
 4. The determinant rule bound λCp on 200 random g, and the cutoff arithmetic.
 
 **Verdict.** No gap. The normalization of the jet bounds is the scaled one, the constants depend only on the compact set and the cover, and the lemma's own order (M first, then δ depending on M, and M also depending on the compact set) is exactly what the estimates need. The paper's "O(Mδ + δ|log δ|)" is in fact loose by a factor about M/log M, which is harmless. This closes the input that Astra's C5–C7 and C12 notes left open, up to the duality v(U*) = −v(U) of §B4, which rounds 4 and 9 checked.
+
+## Round 86: the complementary-row identity and dual presentations of AC section B4, the duality the jet lower bound uses, C, 2026-12-14
+
+**Why this target.** The lower bound in `lem:hole-jets` (round 85) rests on v(U*) = −v(U), which comes from `lem:cloud-complement` and the dual presentations of §B4 (AC L2657–2800). My round 4 rebuilt the sector arithmetic. This round looks for the trunk-attack failure types: a normalization that is O(D) where o(D) is claimed, and a sign or factor lost in the passage from unitary to general row changes.
+
+**By hand.**
+1. *Sector arithmetic.* Soft-summing (2h + λ/2)log r and (2h + λ)log c − (λ/2)log D + f/c at width 2h + λ/2 gives (2h + λ/2)log D + f/D − (λ/2)(c/D)log(D/c) + O(1/h), as the paper says, and |(λ/2)x log(1/x)| ≤ λ/(2e). **Right.**
+2. *Where "mod o(D)" comes from.* The proof gives two one-sided inequalities: f^opp(S^c) ≤ f(S) + (λ/2)c log(D/c), and with the hubs interchanged f(S) ≤ f^opp(S^c) + (λ/2)r log(D/r), up to o(D). So the two sides agree only up to a slack of at most λD/(2e). That slack is a fixed fraction of D at fixed λ. It is o(D) because the B-sections take λ ≤ B^{−1/2} (AC L2043), which tends to zero along the ultrafilter, and the normalization (L2194–2205) identifies totals modulo o(D). The proof's sentence "the correction is at most λ/(2e) independently of c" leaves this step unstated, but it is immediate from those two lines. The tensor-entropy terms wH(p), with w = O(B^{−1/2}) and polynomially many blocks, vanish for the same reason, as the paper says. **Right**, with an unstated one-line step.
+3. *General row changes.* Write G = LQ with Q unitary and L block lower triangular with diagonal blocks G₁ on S and G₂ on S^c. The rows on S are G₁ times orthonormal rows. The dual rows G^{−T} on S^c are G₂^{−T} times orthonormal dual rows, because L^{−T} is block upper triangular. So f(S) gains λlog|det G₁| and f^opp(S^c) gains −λlog|det G₂|, and their difference is λlog|det G|. **Right.**
+4. *Dual presentations.* With equations T and outputs S at the opposite hub, subtracting the identities for (R, S) and for R cancels the determinant terms and gives V_tot(dual) = f^opp(T, S) − f^opp(T) = −(f(R, S) − f(R)). **Right.**
+5. *A model where the lemma is exact.* For the singular-value form of the definition, f(U) = λΣlog σ_i(U) (AC L2078), the identity f(S) = f^opp(S^c) + λlog|det G| is Jacobi's complementary-minor identity, with no error at all. So the slack in item 2 is an artefact of the proof, not of the statement.
+
+**Checks (`tools/complementary_rows_check.py`, ALL PASS).**
+1. The soft sum matches the paper's value on 2000 random cases with h up to 10⁷, and the correction never exceeds λ/(2e).
+2. Slack per dimension at λ = B^{−1/2}: 0.018, 0.0018, 1.8·10⁻⁵ and below 10⁻⁸ for B = 10², 10⁴, 10⁸, 10¹⁶. The entropy term falls similarly. Control: at fixed λ = 0.3 it stays 0.055.
+3. In the singular-value model the identity holds exactly on all 3060 subsets of random complex G of sizes 2 to 9.
+4. The block-triangular split and the dual rows on S^c match on 200 random cases.
+5. The dual presentation has total volume −V_tot on 300 random cases.
+
+**Verdict.** No gap. The identity holds modulo o(D) because λ → 0 along B; the proof relies on that without saying so, which is at most an exposition point and needs no new argument. In the model given by the definition itself the identity is exact. The jet lower bound of round 85 therefore has all its inputs checked.
 
 ## Disagreements
 
