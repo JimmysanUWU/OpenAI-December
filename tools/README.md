@@ -47,6 +47,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `invderiv_random.py` | the same bound, random, s = 2 | 0 failures in 40 |
 | `invderiv_test.py` | shape test of the same bound | control (T > p) fails as it should |
 | `b0_assembly_constants.py` | scale inequalities of the one-target assembly; since 14 Dec every check is a real inequality (three literal `True` checks and one weak check replaced, prime count from the source H^90, width ≤ s^21) | ALL PASS |
+| `hodge_grid_check.py` | round 124: AC section G8; grid from the weight-one path by meets and joins, saturation, Pythagoras at the meet, pasting, conjugation, M3 control, finite-resolution bookkeeping and radius 2 + 12N | ALL PASS |
 | `grid_transverse_check.py` | round 123: AC section G7 with AC's own parameters; harmonic measure of the dyadic grid, reflection, Smith margin, tensorization of centers, (G4) forces meet/join in set and subspace lattices, band restriction | ALL PASS |
 | `path_extension_check.py` | round 122: AC section G6; shift splitting, suprema together, 1/2-Lipschitz from contraction and the partial isometry, Banach path extension both ways, ladder, d² = 2T² equality case, conjugate reversal | ALL PASS |
 | `clamp_heat_check.py` | round 121: AC section G5; clamp in a distributive model, Cayley basis to SU(1,1), dual Cayley coordinates, spectral theorem for unitaries, EVI consequences for convex flows, slow-class exponents | ALL PASS |

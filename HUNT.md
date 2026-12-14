@@ -123,6 +123,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 121: clamping, heating rows and the slow class, AC section G5, C, 2026-12-14](#round-121-clamping-heating-rows-and-the-slow-class-ac-section-g5-c-2026-12-14)
 - [Round 122: extending a path in both directions, AC section G6, C, 2026-12-14](#round-122-extending-a-path-in-both-directions-ac-section-g6-c-2026-12-14)
 - [Round 123: transversality of opposite orientations, AC section G7, C, 2026-12-14](#round-123-transversality-of-opposite-orientations-ac-section-g7-c-2026-12-14)
+- [Round 124: the Hodge grid and its finite resolution, AC section G8, C, 2026-12-14](#round-124-the-hodge-grid-and-its-finite-resolution-ac-section-g8-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4269,6 +4270,27 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 7. If restriction keeps both edge lengths it keeps d(b, c) and the meet-join difference (2000 cases); control: a shortened edge can lose it.
 
 **Verdict.** No gap. The sign table, the dyadic disk, the center calculation, (G4), the lattice step and the band statement hold as stated with AC's own parameters.
+
+## Round 124: the Hodge grid and its finite resolution, AC section G8, C, 2026-12-14
+
+**Why this target.** §G8 (AC L13204–13391) assembles `thm:grid` (nodes W_ij, |i|, |j| ≤ N, forming a lattice grid in macroscopic order with saturated steps of length T, i-steps positive and j-steps negative, conjugation swapping i and j, W₀₁ = A⁻, W₁₀ = A⁺) and `cor:grid-resolution` (restrictions to a band are pure with profiles 2T|I ∩ [0, ∞)| and 2T|I ∩ [−1, ∞)|, and a band of radius 2 + 12N keeps the whole interval [W₋N,₋N, W_N,N]). It states `lem:ranktwo`, proved in §H5. Earlier coverage: round 4 rebuild (HUNT, "AC §G cited results") and Astra's T3G read, both by hand. No trunk-attack round and no script.
+
+**By hand.**
+1. *Grid from the path.* Meets below weight one and joins above. A square at weight zero is a diamond of two adjacent weight-one nodes; the meet's two sides have squared distance at most T² each by (D7) and sum to the 2T² between the middle vertices (§D8 Pythagoras at the meet), so both are T². Passing down a weight, the two upper sides of the next square already have opposite signs, so `lem:grid-transverse` makes their common top the join, and the meet is the bottom by construction. Upward is dual. Pasting w₂₀ ∧ w₀₁ = (w₂₀ ∧ w₁₁) ∧ w₀₁ uses w₀₁ ≤ w₁₁ and associativity only.
+2. *Where the metric is used.* A purely lattice-theoretic version of this construction fails in a modular lattice: with three lines of the plane over F₂ (the lattice M₃) as a weight-one path, the two meets at weight zero coincide and no grid results. What excludes this in AC is (G4) at each square, which the M₃ configuration violates. So the grid really rests on §G7, as the proof says.
+3. *Uniformity in k.* Clamped representatives (§G5), interior slicing (`prop:padslice`) and `lem:padtails` keep uniform localization, and only finitely many operations (bounded by N) are used, so C depends only on the index range and the number of factors.
+4. *Finite resolution.* At radius R ≥ 2 the weight-zero and weight-two profiles are 2TR and 2TR + 2T, so each two-step path gains 2T and, since neither step can gain under restriction, each keeps T. Below weight zero neither index can be N, so both successors and their join stay in the index square; above weight two both predecessors do; every weight-one vertex has a neighbour of each weight. Each step of `lem:grid-transverse` enlarges by ⌈5r/log 2⌉ digits, which is 5 coordinate units plus at most log 2/r, so 6 units with endpoint rounding; at most 2N steps give radius 2 + 12N. The final assertion sums along an increasing path and applies `lem:Dinterval`.
+5. *Path length.* The construction needs the weight-one path from (−N, N + 1) to (N + 1, −N), 2N + 2 nodes; the text's "long enough finite path" covers this.
+
+**Checks (`tools/hodge_grid_check.py`, 17 checks, ALL PASS).** In a two-chain anchor-product model at temperature T:
+1. Built only from the weight-one path, the meet/join recursion reaches every node of the square, reproduces the product grid, has coordinatewise meets and joins, saturated steps of length T with squared distance T², weight-one neighbours at D = T both ways and d² = 2T²; the shortest path that suffices has 2N + 2 nodes (shorter ones miss nodes).
+2. d(a, b)² = d(a, m)² + d(b, m)² at the meet (2000 cases), and each side is at most T².
+3. The pasting identity.
+4. Conjugation (swapping the chains) interchanges i and j.
+5. Control: in M₃ the meets collapse, and (G4) fails there.
+6. Profiles at radius R ≥ 2 with the whole gain on [−1, 0); the index-square boundary claims for N = 1 to 6; 2N enlargements of 6 units give 2 + 12N; ⌈5r/log 2⌉ digits are within 6 units with rounding for k ≥ 4.
+
+**Verdict.** No gap. The grid, its uniformity in k and the finite-resolution corollary hold as stated, given `lem:ranktwo` (§H5).
 
 ## Disagreements
 
