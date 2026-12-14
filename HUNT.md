@@ -145,6 +145,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 143: the flat law for shared labels, Nov 24 paper ew.tex, C, 2026-12-14](#round-143-the-flat-law-for-shared-labels-nov-24-paper-ewtex-c-2026-12-14)
 - [Round 144: the dyadic order, flattening ranks and even radices, ATG section 5.1, C, 2026-12-14](#round-144-the-dyadic-order-flattening-ranks-and-even-radices-atg-section-51-c-2026-12-14)
 - [Round 145: copying a readable label, the entropy lower bound and dilation on a flat, ATG section 4, C, 2026-12-14](#round-145-copying-a-readable-label-the-entropy-lower-bound-and-dilation-on-a-flat-atg-section-4-c-2026-12-14)
+- [Round 146: moving one index and joint convexity, the source of the trunk's geodesic convexity, Nov 24 paper section 3, C, 2026-12-14](#round-146-moving-one-index-and-joint-convexity-the-source-of-the-trunks-geodesic-convexity-nov-24-paper-section-3-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4760,6 +4761,25 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 6. The multinomial rate satisfies h(p) − k log(n+1)/n ≤ (1/n) log L ≤ h(p), with gaps of 0.002 to 0.003 at n in the thousands.
 
 **Verdict.** No gap. The entropy bound is sharp in its two-reader form, and the copying step needs readability, as the control shows.
+
+## Round 146: moving one index and joint convexity, the source of the trunk's geodesic convexity, Nov 24 paper section 3, C, 2026-12-14
+
+**Why this target.** ATG's joint convexity (`spatial:lem:convexity`, L699) is cited from the November paper and drives every geodesic argument in the trunk: translation invariance, homogenization, the flat law, Busemann convexity and CAT(0). Its source is the November paper's Lemma 3.2 (`lem:wire-one-index`) and Proposition 3.3 (`prop:joint-convexity`), prices.tex L407–583. Node T0 read both, and round 56 tested the curvature and cube filling built on them. No round had rebuilt the one-index lemma's exterior-algebra mechanism or the splitting argument that upgrades independent endpoint choices to any coupling.
+
+**By hand.**
+1. *One index.* On ⋀k^Q, D_jL_i + L_iD_j = δ_ij I over Z in the ordered subset basis, so in every characteristic. Summing the marked index j of T^n against this identity, with a fresh index i at C, splits T_C^n ⊗ (R-wire AB) into two arrays. The first is implemented as α (A) →R→ L_i (C) →R₊→ D_j (B), using T_B^n. The second is D_j (A) →R₋→ L_i (C) →R→ β (B), using T_A^n. Comparing values and dividing by R^t gives F(T_C)^n ≤ F_B^n(R₊/R)^{(1−u)t} + F_A^n(R₋/R)^{ut}.
+2. *Choice of level.* The index-moving estimate puts s = t^{−1}log_q(F_A/F_B) in [−1, 1]. The ratios are R₊/R = (Q−b)/(b+1) and R₋/R = b/(Q−b+1), and b = ⌊Q^{1−s}⌋ gives Q^{±s+o(1)}. Then both terms have n-th root F_A^{1−u}F_B^u exactly, since q^{ts} = F_A/F_B.
+3. *Any coupling.* Independent endpoint choices give the product-law mean. For a coupling μ, the proof repeatedly splits T^{⊗n} with the same identity, choosing for each child a cheaper implementation where it helps. That turns the table (N_0, N_1) into (min{N_0, N_1 + c}, N_1) and (N_0, min{N_1, N_0 − c}), whose differences are min(D, c) and max(D, c). With c midway, each split halves the range of D = N_0 − N_1. Entrywise minimum is monotone and commutes with constants, so interval bounds on the other coordinate differences survive. When every coordinate difference varies by at most ε, the table is within rε of an additive function, whose product and μ means agree. Each leaf costs the μ-mean of the original plus 2rε, since child tables only decrease. The depth is fixed for fixed ε, so the subadditivity loss is O(depth/n).
+
+**Checks (`tools/one_index_convexity_check.py`, 6 checks, ALL PASS).**
+1. The exterior identity holds exactly over Z (so also mod 2) for Q = 2 to 6 at every degree, using explicit sign conventions.
+2. The level ratios match the binomials exactly for Q < 60. With b = ⌊Q^{1−s}⌋ the Q-logs reach ±s within 0.002 at Q = 2^640, also at s = 1.
+3. With actual level ratios at Q = q^n, the two-term bound's n-th root is within 0.0024 (log) of F_A^{1−u}F_B^u at n = 320, in 60 random cases. Control: a middle level stays above the geometric mean in 42 cases with |s| > 0.3, so the level choice is what makes the lemma work.
+4. In the splitting game the child range of N_0 − N_1 is at most half the parent's, the children lie entrywise below the parent, and the other coordinates' difference intervals are kept, in 300 random tables.
+5. The telescoping fit is within r times the largest variation of a table, in 500 tables.
+6. End to end, over 200 random tables, couplings and 7498 leaves, every leaf's product-law mean is at most the coupled mean of the original table plus 2rε. Control: for a synchronized wire with no splitting, the product mean is 2t(1−t) > 0, against coupled mean 0. That gap is why the splitting is needed.
+
+**Verdict.** No gap. Joint convexity for every coupling, which ATG uses with the common-fraction coupling, follows as the November paper proves it.
 
 ## Disagreements
 
