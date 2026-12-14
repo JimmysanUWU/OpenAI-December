@@ -241,3 +241,7 @@ Controls: always taking a = 0 loses the point in most trials, and stopping at D^
 - control: the unclosed V = span{L·Y0^(B−1)} holds a base polynomial and still vanishes on the whole line, so the closure is what carries the argument.
 
 The closure property of the actual V (section 8's first paragraph, via admissibility and `low_factor`) is not tested here; it was checked by hand in round 8. No change to the note.
+
+## Round 159 (C, 14 Dec): closure of the actual V, checked in Witt length two
+
+`tools/b0_division_closure_check.py` (ALL PASS) implements the released `pull` and `powX` literally for s = 2 over F_3 and F_5. With an admissible target, pull_c L has x-weight order and base order 0 in every direction, so the orders of L·g equal those of g and those of Y₀·g are at least as large (720 pairs, 284 with positive order). With the target at a marked ratio, closure fails in all 90 cases, so admissibility is what carries it. Every step of this note now has a machine check except Lemma V (classical). No change to the note.
