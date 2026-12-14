@@ -5124,9 +5124,11 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 3. Orders of choices (5 sites). L8686 takes the Laurent cutoff large first and the jet parameter small second, which is the order of Lemma C.2 (M fixed large, then δ → 0, with M allowed to depend on the compact subset). L6362 prescribes the diagrams before choosing embeddings and thermal data, as Theorem B.13 allows (the field is fixed through the B limit and may vary later). L7792 chooses the boundary mesh before n, justified by Theorem C.5's passage to the limit and compactness.
 4. Hypotheses (23 sites). Each named hypothesis is supplied in the citing paragraph: G.4 and G.5 for oriented pairs satisfying the sweep hypotheses, the packet hypotheses of H.1(3) for the straight cusp arc, the caps for D.9 and D.6, the realized hole energies for H.9 at (H6) to (H7). L6245 reads D.6's shear test as an equivalence for displacements of size o(1); in the macroscopic limit the displacement is zero, and D.6's converse applies there.
 
+5. *The other direct links.* Five more papers link straight to a named result elsewhere with a PDF anchor rather than a citation: AC (23 links, to ATG), Schanuel (9, to Monodromy), LP (3), MT (2) and odd zeta values (1). `tools/direct_link_audit.py` finds the page of each anchor in the target PDF and checks that the result the link names is on that page. All 38 land on the right result, including Monodromy's opaque anchors (theorem.102 is Corollary 7.2, the fixed line test; theorem.89 is Theorem 6.1, the orbit estimate; period-orbit is Theorem 7.3).
+
 **Scope.** The content of these AC results was rebuilt in earlier rounds; this round checks the wiring between the papers and the claims made at each junction. Round 74 already covered how Monodromy uses H.1's finite test lists.
 
-**Verdict.** All 368 links into AC resolve to the result they name, and every uniformity, order or hypothesis claimed at a link is given by the AC statement or its proof.
+**Verdict.** All 368 links into AC, and the 38 other direct links between papers, resolve to the result they name, and every uniformity, order or hypothesis claimed at a link is given by the AC statement or its proof.
 
 ## Disagreements
 
