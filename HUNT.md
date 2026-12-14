@@ -19,6 +19,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 17: exact checks of the Witt tangent facts under the B0 line lemma, C, 2026-12-14](#round-17-exact-checks-of-the-witt-tangent-facts-under-the-b0-line-lemma-c-2026-12-14)
 - [Round 18: Frobenius extraction and the nonvanishing step of the B0 line lemma, run exactly, C, 2026-12-14](#round-18-frobenius-extraction-and-the-nonvanishing-step-of-the-b0-line-lemma-run-exactly-c-2026-12-14)
 - [Round 19: the division step of the B0 line lemma on small closed spaces, C, 2026-12-14](#round-19-the-division-step-of-the-b0-line-lemma-on-small-closed-spaces-c-2026-12-14)
+- [Round 20: the Wronskian step of the Witt polynomial bound with real Witt tangents, C, 2026-12-14](#round-20-the-wronskian-step-of-the-witt-polynomial-bound-with-real-witt-tangents-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2175,6 +2176,14 @@ Verdict: no gap. One sentence added to B0-assembly §5.2 saying why the congruen
 **What was done.** New script `tools/division_step_check.py` builds random spaces of weight-B forms in two Witt variables (s = 2) over F_p, closes them under "L·g ∈ V ⇒ Y0·g ∈ V", finds base polynomials in their Base-modules by linear algebra, and tests the conclusion at every point of the line x0 = a·y0, y0 ≠ 0. It also tests the module-closure step directly and runs an unclosed control.
 
 **Findings.** All hold, and the control fails as it should. One slip of mine in the test, not in the note: my first version looked for Y0·F/L one weight too high and reported a false failure; Y0·F/L has the same weight as F, and with that fixed all 169 cases pass. No change to the note.
+
+## Round 20: the Wronskian step of the Witt polynomial bound with real Witt tangents, C, 2026-12-14
+
+**Why this target.** nodes/B0-witt-polynomial-step.md (my proof of Astra's polynomial level step) has no second reader. Its section 2 identities were tested in round 10b for an abstract derivation, but section 1, which says the Wronskians are `Lower`, depends on the specific Witt tangents commuting and on the column order.
+
+**What was done.** New script `tools/wronskian_lower_check.py` runs section 1 with the actual Witt tangents over F_p (one and two Witt variables, s = 2, p ≤ 7, L ≤ 3), picking columns greedily from word values in decreasing length.
+
+**Findings.** Every A_i and B_{i,n} is killed by every upper tangent; A_i is nonzero within the weight bound; the column count is at most N. A control that takes the columns in increasing length gives partial Wronskians that are not `Lower`, so the order in the note matters and is the right one. No change to the note.
 
 ## Disagreements
 

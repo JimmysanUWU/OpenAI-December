@@ -14,6 +14,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `witzero_test.py` | abc `wit:zero`: D^p = d/dY on W₂ over F_p, invariant derivation formula | ALL PASS |
 | `polar_test.py` | abc §5 polarization: sign matrices, commutator identity, Koszul freeness | ALL PASS |
 | `decoder_test.py` | abc §6: central translation, packet ratios, decoder budget | ALL PASS |
+| `wronskian_lower_check.py` | Witt level step (round 20): section 1 with real Witt tangents over F_p; Wronskians A_i and B_(i,n) of greedily chosen word columns are killed by every upper tangent, A_i nonzero with the weight bound; increasing-length control | ALL PASS |
 | `division_step_check.py` | B0 line lemma (round 19): the division step (section 8) on random closed spaces of forms over F_p; nonvanishing on the line whenever the module holds a base polynomial; module-closure step; unclosed control | ALL PASS |
 | `frobenius_extraction_check.py` | B0 line lemma (round 18): Frobenius extraction (F) and the Step 6 nonvanishing step run literally over F_p; kills, weights, p-th power end, Gauss loss bounds, greedy choice of a, point kept nonzero; two negative controls | ALL PASS |
 | `witt_tangent_check.py` | B0 line lemma foundations (round 17): invariant Witt derivatives from ghost components; integrality, triangularity, δ constant terms, D_j^p = D_{j+1}, commutation, ker D_0 = p-th powers, for p ≤ 7 and s ≤ 3 | ALL PASS |

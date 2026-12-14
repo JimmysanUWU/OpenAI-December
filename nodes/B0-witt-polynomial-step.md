@@ -44,3 +44,12 @@ Then `Stable.word_bound` becomes v(word(l)f) ≤ v(f) + 2·length(l)·c, and `St
 
 - The prime threshold changes from (M + 1)(LN + 1) ≤ p to ((N − 1)M + 1)(2L + 1) ≤ p. Both are polynomial in L and N.
 - The certificate prime in `Rational/Certificates.lean` is only required to exist for infinitely many p (`Example.cert` is ∃ᶠ), so the explicit cutoff is unaffected, as Astra says.
+
+## Round 20 (C, 14 Dec): section 1 with real Witt tangents
+
+`tools/witt_wronskian_check.py` (round 10b) tested the identities of section 2 for an abstract derivation. `tools/wronskian_lower_check.py` (ALL PASS) now tests section 1 with the actual Witt tangents over F_p, for one and two Witt variables with s = 2 (δ = D_{0,0}, upper tangents D_{i,1}), p ≤ 7 and L ≤ 3. For random f of weight ≤ L·p it lists the word values by decreasing length, picks the columns greedily by nonvanishing Wronskian, and checks:
+
+- every A_i and every B_{i,n} (n from i − 1 to i + p) is killed by every upper tangent, so both are `Lower`;
+- A_i ≠ 0, its weight is ≤ i·L·p, and the number of columns is ≤ N.
+
+Control: taking the columns in increasing word length instead gives partial Wronskians that the upper tangents do not kill (in 35 of 36 cases), so the ordering by decreasing length, which the argument uses, is what makes them `Lower`. No change to the note.
