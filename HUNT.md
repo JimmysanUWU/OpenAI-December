@@ -33,6 +33,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 31: boundary flux lower bound tested on MDS-code tensors (ATG lem flux), C, 2026-12-14](#round-31-boundary-flux-lower-bound-tested-on-mds-code-tensors-atg-lem-flux-c-2026-12-14)
 - [Round 32: moving indices and copying labels in the flux argument (ATG section 17.1), C, 2026-12-14](#round-32-moving-indices-and-copying-labels-in-the-flux-argument-atg-section-171-c-2026-12-14)
 - [Round 33: proof of the boundary flux lemma (poles, replication, copying), C, 2026-12-14](#round-33-proof-of-the-boundary-flux-lemma-poles-replication-copying-c-2026-12-14)
+- [Round 34: two-error bound for products of shared labels (lattice box), C, 2026-12-14](#round-34-two-error-bound-for-products-of-shared-labels-lattice-box-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2418,6 +2419,42 @@ No gap.
 5. The midpoint step uses the uniform bound at 2x_j, which is 2M by the Lipschitz clause in the definition of a uniform bound.
 
 No gap. The flux chain, from the lower bound with both errors through moving, copying and the flux lemma, now has three passes by C.
+
+## Round 34: two-error bound for products of shared labels (lattice box), C, 2026-12-14
+
+**Why this target.** `modular:thm:modular-hyper` (ATG L2034–2065, proof L2110–2370) is the step between the flux lemma (round 33) and everything downstream. It turns a decomposition Y = Z + L + G of a product of shared labels into the lattice-box contradiction. Its corollary, `thm:hyperedge` (correlation form), and `cor:averaged` (one averaged functional) are what the later papers call. So this is part of the planar trunk point named in rounds 24 to 33.
+
+**Findings** (script `tools/hyperedge_two_error_check.py`, 39 checks).
+1. *Randomized sweep.* Uniform signed permutations on each input leg give E Ṽ*Ṽ = (‖V‖²/d_in)·I. This is exact by enumeration for q = 2, 3. Signs alone or permutations alone fail it (negative controls). A two-step sweep from the identity multiplies the expected squared norm as claimed. Ideal tiles and checks have ratio one.
+2. *Binomial tail.* Σ_{j>ln} C(n,j) ε^j (1+ε)^{n−j} ≤ ((1+3ε)2^{−l})^n holds on 210 cases. The bracket is below one exactly when l > α = log2(1+3ε).
+3. *Divisibility.* With j > un copies of G, the exponent jQ − (n−j)B is at least ⌈(uQ − (1−u)B)n⌉, which is positive exactly when u > β.
+4. *Final comparison.*
+   - The paper's derivative −(1−p_G)log2 p_L − p_G log2 p_G of h(p)/p_Z is right (finite differences) and nonnegative.
+   - On the box [0,l]×[0,u] the ratio peaks at the corner (K_A ≥ 0 by definition).
+   - Cutoffs l > α, u > β with a corner ratio below d exist exactly when d exceeds the theorem's bound.
+5. *Selector and probes.* b(H(J)+H(P₀)) + (2−b)H(P₀) ≤ 2w(P₀) + h(p)(Δ(S)+δ). This uses log2 of the multinomial ≤ t·h(p) (exact for t < 40) and h ≤ log2 3 < 2.
+6. *Lattice-box code.* This was built explicitly for three planar label systems (up to 4 points, 3 labels, R = 2 or 3), at 3000 directions:
+   - the incoming bit count equals Σ(|P|−1)(M − R^r)log2 q in every chamber;
+   - inputs always come from strictly higher projections, so the sweep is acyclic;
+   - over ℤ/q the code projects bijectively onto the incoming legs (rank computation, 7 chambers each);
+   - the flux integral equals N·w to five digits.
+7. *Overheads.* The count-vector term 3R^r log2(t+1)/N falls to zero with t = R³.
+8. *Correlation theorem.*
+   - The sign and permutation average is exactly the orthogonal projection onto Y (enumeration).
+   - The sharpness example has cos² = r/q with equality.
+   - Relative error 1/2 gives cosine ≥ √3/2, as `cor:averaged` uses.
+   - Proves-too-much test on matrices (where the inequality reads rank X ≥ γ²q): 3000 random low-rank and partial-diagonal matrices, no violation, 608 tight.
+9. *Geometry.* Δ(P) ≤ Σ‖x − o‖ (so χ ≥ 0), and χ ≤ diam(S)·log2 D_Y.
+10. *Mod-2 corollary sanity.* Integer matrices ≡ I mod 2 have full rank, and integer 3-tensors ≡ GHZ mod 2 keep every flattening rank ≥ q.
+
+By hand I also checked:
+- the Z = 0 case (ε ≥ 1, so θ < 0, excluded);
+- the singleton reduction (averaging slices, monotonicity in α and Δ);
+- the minimax step in `cor:averaged` (separating a compact convex hull from the orthant gives nonnegative weights).
+
+The probe lemma `lem:transfer-probes` was read at outline level only (dense union, pointed ultralimit, completion containing the flat).
+
+No gap.
 
 ## Disagreements
 

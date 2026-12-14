@@ -102,6 +102,14 @@ Script `tools/move_copy_check.py`.
 
 The divisibility argument (integer maps throughout, convex weights never entering coefficients) holds. No gap.
 
+**Round 34: the two-error bound for products of shared labels** (ATG §hyperedge, L2000–2420: `thm:modular-hyper`, its proof, `thm:hyperedge` and `cor:averaged`). This is the step that feeds the lattice box into the flux lemma. I rebuilt it with a numerical check (`tools/hyperedge_two_error_check.py`):
+- *Norm removal.* Random signed permutations make each tile and check an isometry on average (exact enumeration, with controls), and the binomial tail gives the cutoff exactly at l > α = log2(1 + 3ε).
+- *Divisibility removal.* More than un copies of G gain an exponent that is positive exactly when u > β = B/(B + Q).
+- *The lattice-box code.* On three planar label systems, the incoming bit count matches the formula in every chamber, the sweep is acyclic, the code projects bijectively onto the incoming legs, and the flux equals N·w.
+- *Final comparison.* The paper's derivative formula and the corner maximum hold, so the cutoffs exist exactly when the theorem's bound fails.
+
+No gap.
+
 ### 2. The product inequality Σ_v n_v(E P_v − H) ≥ 0 (AC Lemma A.6 and §A8)
 
 **The claim.** H, which comes from the order over ℚ, is paid for at every place by the local functionals.
