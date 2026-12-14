@@ -63,6 +63,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 61: the flat diagonal law's first variation, C, 2026-12-14](#round-61-the-flat-diagonal-laws-first-variation-c-2026-12-14)
 - [Round 62: separate precision bounds for wire substitutions, C, 2026-12-14](#round-62-separate-precision-bounds-for-wire-substitutions-c-2026-12-14)
 - [Round 63: the symbols Delta and delta in ATG, two definitions of one set function, C, 2026-12-14](#round-63-the-symbols-delta-and-delta-in-atg-two-definitions-of-one-set-function-c-2026-12-14)
+- [Round 64: AC restriction bounds from Smith normal form, C, 2026-12-14](#round-64-ac-restriction-bounds-from-smith-normal-form-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2941,6 +2942,20 @@ No gap.
 **Checks (`tools/delta_symbol_check.py`, ALL PASS).** Cauchy's formula holds on 200 random planar sets, including collinear sets and repeated points (relative error 2e-11); on a line both readings are the diameter and Δ_1 = 2; for a regular tetrahedron the Gaussian width (5.16) differs from half a face perimeter (4.24) and from every planar shadow's half perimeter (at most 4.24), while three points in ℝ³ agree.
 
 No gap. The Δ wording is logged as a presentation point in [ISSUES.md](ISSUES.md).
+
+## Round 64: AC restriction bounds from Smith normal form, C, 2026-12-14
+
+**Why this target.** With the plane's existence proof covered row by row, I turned to the transport half of the trunk (AC Thm H.1, which the Monodromy and Schanuel papers use). Its parts with a single reader are AC §§E7–E9, F1–F14 and G9–G10b. §E8's lem:smithsqueeze (AC L9915) lets a change of basis with dyadic entries cost only p digits at each end of a band, and it allows the matrix, the bands and p to vary with k, the kind of uniformity the attack list targets.
+
+**The proof, by hand.** AC's canonical restriction ρ_I (L8750–8770) keeps the kernel 2^c ℤ/2^b ℤ and then quotients by 2^d ℤ, so it is a subquotient, not digit extraction with carries. An integral unimodular matrix preserves 2^c ℤ^m and 2^d ℤ^m, so it commutes with ρ_I exactly. Since 2^p g and 2^p g^-1 are integral, (2^p g)(2^p g^-1) = 2^{2p} I, so every invariant factor of 2^p g divides 2^{2p}: g = U diag(2^{s_i}) V with U, V unimodular and |s_i| ≤ p. A shift by 2^s maps the band [c, d) onto [c+s, d+s), so pulling a common band I back through the shifts gives subbands of I⁺ = [a−p, b+p), and nesting plus metric contraction gives both inequalities. Nothing in this uses a bound on p, the entries or the bands in terms of k.
+
+**Checks (`tools/smith_squeeze_check.py`, ALL PASS).**
+1. On 300 random g in GL_m(ℤ[1/2]) (m = 2 to 5), the Smith form of 2^p g, computed exactly with p read off from g and g^{-1}, has invariant factors 2^e with 0 ≤ e ≤ 2p, and U·2^p g·V = D exactly.
+2. diag(2^p, 2^{-p}) uses both shifts −p and p, so the margin cannot be shortened at either end.
+3. Unimodular matrices commute with ρ_I on kernel elements (500 cases). Control: 2I is integral but kills the top digit of a band, which is why the factors must be unimodular.
+4. Pullbacks of a common band under shifts with |s| ≤ p lie in I⁺.
+
+No gap.
 
 ## Disagreements
 
