@@ -47,6 +47,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `invderiv_random.py` | the same bound, random, s = 2 | 0 failures in 40 |
 | `invderiv_test.py` | shape test of the same bound | control (T > p) fails as it should |
 | `b0_assembly_constants.py` | scale inequalities of the one-target assembly; since 14 Dec every check is a real inequality (three literal `True` checks and one weak check replaced, prime count from the source H^90, width ≤ s^21) | ALL PASS |
+| `cauchy_transport_check.py` | round 127: AC section H4 and prop:H-ideal; exact Cauchy transport with a trivial and a nontrivial frame (e^{−cD} for fixed C₁, control C₁ = 1), determinant-one gate, mode count, Smith kernels, off-diagonal rank of the inverse | ALL PASS |
 | `swap_geometry_check.py` | round 126: AC sections H3a–H3b; units, tail apartment midpoint, tangent cone monotonicity, random binning bound, four-point step (sphere control), sumset/mutual information bounds for linear digit readings on (Z/2^m)², Neumann robustness | ALL PASS |
 | `recenter_busemann_check.py` | round 125: AC section H2; Busemann error D²/(2t) in the squared convention (Euclidean, hyperbolic, product; sharp), equality only along the ray, subadditivity chain, signed swap from two shears, one borrow per coordinate | ALL PASS |
 | `hodge_grid_check.py` | round 124: AC section G8; grid from the weight-one path by meets and joins, saturation, Pythagoras at the meet, pasting, conjugation, M3 control, finite-resolution bookkeeping and radius 2 + 12N | ALL PASS |

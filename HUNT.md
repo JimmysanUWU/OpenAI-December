@@ -126,6 +126,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 124: the Hodge grid and its finite resolution, AC section G8, C, 2026-12-14](#round-124-the-hodge-grid-and-its-finite-resolution-ac-section-g8-c-2026-12-14)
 - [Round 125: recentering at a finite bottom temperature, AC section H2, C, 2026-12-14](#round-125-recentering-at-a-finite-bottom-temperature-ac-section-h2-c-2026-12-14)
 - [Round 126: quadratic tails, the tangent entropy bound and linear digit readings, AC sections H3a and H3b, C, 2026-12-14](#round-126-quadratic-tails-the-tangent-entropy-bound-and-linear-digit-readings-ac-sections-h3a-and-h3b-c-2026-12-14)
+- [Round 127: Cauchy transport and the ideal lower bounds, AC section H4 and the end of H3, C, 2026-12-14](#round-127-cauchy-transport-and-the-ideal-lower-bounds-ac-section-h4-and-the-end-of-h3-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4336,6 +4337,26 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 6. The Neumann bound (300 cases) and the shift arithmetic, with a control for 2ρ > c.
 
 **Verdict.** No gap. The units, the tail lemma's apartment, (H3), its exactness for linear digit readings and the robustness claim hold as stated.
+
+## Round 127: Cauchy transport and the ideal lower bounds, AC section H4 and the end of H3, C, 2026-12-14
+
+**Why this target.** §H4 (AC L14719–15049) builds the operator T_pq (a global frame F, a meromorphic section with prescribed principal part at p, its Laurent jet read at q) and proves `lem:Hshort` (on a short path T_pq is within C_k e^{−cD} of parallel transport, with C₁ independent of k, n, B), `lem:Hcalibration` ((H6) and the leak bound (H7)), the realization of a finite diagram at a common replica level (§H4c), and the determinant-one gate U for a loop (§H4d). The end of §H3 (L14641–14718) proves `prop:H-ideal`, the 2a² displacement and rectangle lower bounds used in the equality step of §H10. Earlier coverage: my rounds 2 and 3 rebuilds (T3H item 8, HUNT "AC Prop H-ideal") and Astra's T3 and rank-two reads. No trunk-attack round and no script.
+
+**By hand.**
+1. *The frame.* The module of sections is projective over a localization of a polynomial ring in one variable, a principal ideal domain, so it is free; ρ(F_*) has norm at most the sum of the absolute values of the group-algebra coefficients because permutation matrices are unitary, so the bound does not see multiplicities. For the trivial representation F = 1 and T_pq is the identity, with no denominator p − q.
+2. *Short paths.* In a common chart Φ is analytic and [Φ]_{p,D} = P exactly, so T_pq − I is only the Taylor tail at q read back at p: the tail costs 2^{−C₁D} against a Cauchy growth e^{(C + C′)D}, so a fixed C₁ with C₁ log 2 > C + C′ gives e^{−cD}. C₁ cannot be 1: then the read-back amplifies instead.
+3. *Mode count.* With λD in [η√r, 2η√r) and R = k√r, (H7)/R ≤ ε′/η + 2η, and a realization excess u ≤ ηr adds at most 1/k. Letting η → 0 with ε′/η → 0 makes the normalized leak vanish.
+4. *The gate.* The four factors are block unipotent or a block rotation, so det U = 1 identically; the product is (2A − AB′A, AB′ − 1; 1 − B′A, B′), which is diag(A, A⁻¹) when B′ = A⁻¹. Equal normalized log volume then turns a one-sided o(R) leak into a two-sided one.
+5. *Ideal lower bounds.* By Smith normal form an integral matrix of nonzero determinant has kernel on (Z/2ᵐ)^d of size at most |det|, independent of m, so the transported external reading keeps all but O(1) of its nats given the old labels, and (H3) gives 2a². For the inverse, U(V ∩ U⁻¹V) = UV ∩ V, so the off-diagonal ranks agree.
+
+**Checks (`tools/cauchy_transport_check.py`, 10 checks, ALL PASS).**
+1. Trivial frame: T_pq P = P exactly in rationals (20 cases).
+2. Frame F = (1, 1/(1 − 2z/3); 0, 1), p = 0, q = 1/4, a disk of radius 1 about q in the chart, exact rational arithmetic: max entry of T_pq − I at D = 4, 8, 12, 16 is 2.5e−9, 5.5e−16, 1.4e−22, 3.6e−29 for C₁ = 5 and 1.9e−4 down to 1.3e−10 for C₁ = 3; control: for C₁ = 1 it grows from 1.1 to 67.
+3. The gate's product formula, det U = 1, and the inverse case (200 cases, blocks of size 1 to 4).
+4. The mode-count and realization-excess inequalities, and η = √ε′ sends the leak to zero.
+5. Kernels of four integral 2 × 2 matrices on (Z/2ᵐ)² are at most |det| and stabilize in m; the transported reading's entropy given the old labels is at least its nats minus log|ker|; dim(V ∩ U⁻¹V) = dim(UV ∩ V) for 100 unimodular U.
+
+**Verdict.** No gap. The frame, `lem:Hshort` (with C₁ fixed independently of k, n, B), (H6)–(H7) and the mode count, the realization order of §H4c, the determinant-one gate and `prop:H-ideal` hold as stated.
 
 ## Disagreements
 
