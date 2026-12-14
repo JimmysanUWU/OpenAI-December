@@ -53,6 +53,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 51: the routing potential and the routing lemma's volumes, ATG §13, C, 2026-12-14](#round-51-the-routing-potential-and-the-routing-lemmas-volumes-atg-13-c-2026-12-14)
 - [Round 52: AC Theorem A.1(4), uniform increase with extra legs (Astra's third risk), C, 2026-12-14](#round-52-ac-theorem-a14-uniform-increase-with-extra-legs-astras-third-risk-c-2026-12-14)
 - [Round 53: where the upper certificate meets the two-error lower bound, ATG §15, C, 2026-12-14](#round-53-where-the-upper-certificate-meets-the-two-error-lower-bound-atg-15-c-2026-12-14)
+- [Round 54: exporting the planar bound, normalizations and log bases, C, 2026-12-14](#round-54-exporting-the-planar-bound-normalizations-and-log-bases-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2789,6 +2790,17 @@ No gap. The loss is the operator norm that matches each place's coefficient norm
 **Script** `tools/final_interface_check.py`: the exponent chain; the rail tensor built explicitly for E = 1 to 8 (‖W‖_F = 2^{E/2}, the worst Frobenius error, χ = 0 attained only at the origin); θ = (1 + o(1))/(1 + B/(4E)) for every B; and the final inequality at E = 2^h.
 
 No gap. The two sides concern the same tensor, field, precision and class of functionals, with the quantifiers in the right order.
+
+## Round 54: exporting the planar bound, normalizations and log bases, C, 2026-12-14
+
+**Why this target.** After round 53 the last interface on the trunk is the export: ATG's proof of Thm `thm:geometric-cost` (L5540–5557) turns the planar two-error estimate eq:trace-bound into the published Thm 1.1, and AC consumes Thm 1.1 and its neighbours in natural logarithms. A normalization slip here would be invisible to every check inside one paper.
+
+**Checks (by hand, against the source).**
+1. *Log base of Thm 1.1.* The introduction fixes binary logarithms before the theorem (L185: "We use binary logarithms unless otherwise specified"), and Parts I–III repeat it (L616). So α = log₂(1 + 3‖L‖_F/‖Y‖_F), log D_Y and Δ(S) log 3 in eq:geometric-modular-hypothesis are all base two, exactly as in eq:trace-bound. This matters: with a natural-log α the stated estimate would be strictly stronger than what eq:trace-bound gives, because the bound [(α+β)A + c]/(1 − α − β) increases with α. As written, "this is precisely eq:geometric-modular-hypothesis" (L2479) is literally true.
+2. *Field and class.* The proof extends the modular plane's rational evaluations to complex tensors by `spatial:prop:spectral` (field extension preserves joint evaluations), uses compactness for one system on the whole plane, and fixes the normalization by the flat law. eq:trace-bound is applied with k = 2 and F = ℂ, and 𝒫 in Thm 1.1 is the supremum over all such complex systems, the same class.
+3. *AC's conversion.* AC works in natural logarithms (L334) and says so where it imports ATG §3: "multiply the base-two values … by log 2. A binary wire thus contributes |x − y| log 2" (L526–528). Its parity lemma `lem:Alabels` gets M·W(S)·log 2 from the Gaussian cut formula, consistent with that conversion and with round 49's identity W = √(π/2) E(range). The finite-length error of ATG Thm B.1 is restated as nW log(N+1) in natural units (round 46).
+
+No gap. The export keeps the base, the field and the class of functionals. Rounds 21, 36, 37 and 44 already cover the remaining hand-over steps (restatements, LP's use, AC's parity labels, AC's lift and trace).
 
 ## Disagreements
 
