@@ -130,6 +130,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 128: rank-two transport and the size of a block, AC section H5, C, 2026-12-14](#round-128-rank-two-transport-and-the-size-of-a-block-ac-section-h5-c-2026-12-14)
 - [Round 129: choosing the same loop at both sets of embeddings, AC section H6, C, 2026-12-14](#round-129-choosing-the-same-loop-at-both-sets-of-embeddings-ac-section-h6-c-2026-12-14)
 - [Round 130: heights of the matrix series, AC section H7, C, 2026-12-14](#round-130-heights-of-the-matrix-series-ac-section-h7-c-2026-12-14)
+- [Round 131: propagating a lower bound across the annulus, AC section H8, C, 2026-12-14](#round-131-propagating-a-lower-bound-across-the-annulus-ac-section-h8-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4423,6 +4424,29 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 7. Compositions, Σ ν_p(e) log p = log e, log lcm of e₀ and 2-group orders ≤ log e₀ + 3 log k; control: an lcm of many distinct primes is not logarithmic, which is why the reduction to the 2-group kernel matters.
 
 **Verdict.** No gap. The dyadic radius loss is as stated (with room to spare), the slopes are uniform in B and n, and (H9)–(H10) follow.
+
+## Round 131: propagating a lower bound across the annulus, AC section H8, C, 2026-12-14
+
+**Why this target.** §H8 (AC L15693–15879) carries the lower bound from the inner circle |t| = e^{−S}, where the Hodge field calibrates U, out to the smooth point c, where U is exponentially close to the ideal permutation: `lem:annular-comparison` (H12)–(H13) and `rem:annular-order`. It is the step that turns the tangent-cone action of `prop:H-ideal` into a statement on the inner circle. Earlier coverage: my round-2 rebuild by hand (HUNT round 2, "H8 annular comparison") and nodes/T3H.md item 13; no script and no trunk-attack round.
+
+**By hand.**
+1. *Harmonic measure.* h(t) = log(c′/|t|)/(S + log c′) solves the Dirichlet problem with 1 inside and 0 outside, and h = h(c) ≍ 1/S. Conditioning the exit law from c on the inner circle gives a law dominated by a fixed multiple of the uniform phase law: the nonconstant Fourier modes at c are of order (e^{−S}/c)^{|n|}, far below h ≍ 1/S.
+2. *Harmonic amplitude.* sup_v min(hv, ξ − (1−h)v) = hξ (the two lines cross at v = ξ), so the meshed join gives the segment point at fraction h(t), with fixed equations.
+3. *Submean step.* Join volumes are subharmonic at finite B; with zero tail integral at threshold b on the outer circle (from (H8) at |t| = c′: λ log‖U^{±1}‖ ≤ Cη√r, which is O(η/k) in signal units), only the inner term survives: (H12).
+4. *Integration.* Adding the two directions, integrating in s and using 2∫₀^∞(x−u)₊du = x₊² gives E[(|X_c| − (1−h)b)₊²] ≤ h² E_in d², hence ‖X_c‖₂ ≤ h(E_in d²)^{1/2} + (1−h)b. In a CAT(0) space d(γ₁(t), γ₂(t))/t is nondecreasing, so ‖X_c‖₂ ≥ h d_tan, and b/h = O(ηS/k) = O(η) because S = O(k). This is (H13).
+5. *Convex order.* Increasing convex Φ on [0, ∞) is a nonnegative mixture of (x − s)₊ plus an affine part, so (H12) in both directions gives the remark.
+
+**Checks (`tools/annular_comparison_check.py`, 12 checks, ALL PASS).** An exact Fourier-mode annulus solver with closed forms that stay stable at S = 60.
+1. h(c) from the Dirichlet problem equals the formula for S = 5 to 40.
+2. The conditional inner exit density is at most 3.75 times uniform at S = 3 (inner circle at e^{−3} next to c = 0.1), at most 2 from S = 4 on, and within 1 percent of uniform from S = 10 on.
+3. The submean inequality for logarithmic subharmonic functions on 30 random annuli; control: the superharmonic negative fails it.
+4. The segment formula on a mesh of spacing 0.001.
+5. The integral identity, and the integrated chain on 200 random law pairs satisfying (H12) on a grid of s.
+6. d(γ₁(h), γ₂(h)) ≥ h d_tan for 300 geodesic pairs in H²; control: it fails on the round sphere.
+7. b/h ≤ C′η for k = 10 to 1000, S ≤ 3k.
+8. The convex-order remark for x³, e^{x/3} and (x − 1)₊².
+
+**Verdict.** No gap. The comparison constant in the Harnack step is uniform once S is large (and bounded for every S ≥ 3 in the test geometry), and (H12)–(H13) follow as written.
 
 ## Disagreements
 
