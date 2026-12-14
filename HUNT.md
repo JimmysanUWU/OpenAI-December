@@ -161,6 +161,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 159: closure of the space V in my B0 division step, C, 2026-12-14](#round-159-closure-of-the-space-v-in-my-b0-division-step-c-2026-12-14)
 - [Round 160: log bases and height normalizations where the papers cite each other, C, 2026-12-14](#round-160-log-bases-and-height-normalizations-where-the-papers-cite-each-other-c-2026-12-14)
 - [Round 161: cited results used with stronger quantifiers than they state, C, 2026-12-14](#round-161-cited-results-used-with-stronger-quantifiers-than-they-state-c-2026-12-14)
+- [Round 162: limits and order of choices at paper boundaries, C, 2026-12-14](#round-162-limits-and-order-of-choices-at-paper-boundaries-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -5076,6 +5077,23 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 **Scope.** The net only catches passages that say "uniform", "independent of", "effective" or similar. A strengthening made without such words would not be flagged. The trunk imports, the ATG-to-AC hand-over and AC's uses downstream were each read against their sources in earlier rounds (54, 143 to 148, 73 to 75), which covers the citations that carry the most weight.
 
 **Verdict.** No cited result is used with a stronger quantifier than it states. Where a citing paper needs more uniformity, it proves it on the spot.
+
+## Round 162: limits and order of choices at paper boundaries, C, 2026-12-14
+**Why this target.** A swap of limits, or a parameter chosen before another it must follow, is the next failure type in the 01:15 mandate. As with quantifiers (round 161), the likeliest place is a paper boundary, where a result proved with one order of choices is used inside a longer chain.
+
+**Method (`tools/limit_order_audit.py`).** For each of the 123 numbered cross-paper citations the script takes the five-line citing passage and lists those that take a limit, pass to a limit space, or fix an order of choices ("first fix", "then choose", "depending on", and similar). It also marks whether the cited statement itself speaks of limits, largeness or dependence. Seven passages are listed; all were read by hand against the cited statement and the surrounding proof. The script also checks the scale order behind the one limit argument that is new at a boundary (item 6).
+
+**Result.**
+1. ATG L733 uses the Nov24 Theorem 5.3 shared-label formula on whole flats, then passes to convex regions by its own estimate. Checked in rounds 61 and 143; no limit is taken across the citation.
+2. ATG L1139 (adapting Nov24 Theorem 3.1(1)) passes the monotonicity inequalities of lem:modorder to positive rescalings, completions and pointed ultralimits. The inequalities are non-strict and the values on finite lists are defined as limits of values, so they pass. Round 24 checked the insertion lemma itself.
+3. ATG L4280 needs cube exclusion "even in a pointed limit" for the coordinates of Nov24 Lemma 9.5. This is exactly the uniformity across scales settled in round 45.
+4. ZP L4455 "follows the strategy" of Monodromy Prop 8.2 for thm:seed. The limit there is the limiting mixed Hodge structure at a puncture with unipotent local monodromy (required in the definition of a bridge), not an analytic limit, and nothing from Prop 8.2 is used as a black box.
+5. Monodromy L334 uses AC Theorem H.1(1) with the finite list of tests prescribed before the two embeddings are chosen. That is the order H.1(1) states; round 74 checked that the countable lists Monodromy needs come from rerunning AC's H10a selection, not from H.1 itself.
+6. LP L881 and L2008 use ATG Theorem 1.1's two-error bound (LP restates it as price:two-errors). The bound is explicit: (1−α−β)(w(Y)−P(Z)) ≤ (α+β) diam(S) log D_Y + Δ(S) log 3, with no hidden constant, so the only question is the order of the scales. In Lemma price:modular the points are fixed (all copies grouped at the original points, so diam and Δ stay bounded), log D_Y = O(U^101), α comes from a relative error U^(−ω(1)), and β ≤ m/q ≤ D^(−a/2). The setup (L1520) takes every limit with m → ∞ and everything else fixed, with U, R, D, m each beating every power of the one before; prop:basis sets D = y^⌈y^(a/4)⌉ with y = (log M)^ε, which lies in the required window R^(ω(1)) ≤ D ≤ m^(o(1)). So (α+β) log D_Y → 0 and the loss is bounded, as claimed. The script checks the four orderings and β log D_Y → 0 in log-log space for b = k = 1: they all hold from log log m ≈ 1.3·10^11 on. "Eventually" is very far out, which is harmless for a qualitative theorem.
+
+**Scope.** The net only sees passages whose wording mentions a limit or an order of choices near a numbered citation. Limit swaps inside one paper were the subject of the section rounds (for AC, rounds 87 to 142).
+
+**Verdict.** No limit is taken in a different order than the cited result allows, and no parameter is fixed before one it depends on.
 
 ## Disagreements
 
