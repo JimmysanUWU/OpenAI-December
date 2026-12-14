@@ -273,6 +273,7 @@ These AC sections feed Thm H.1, which the Monodromy and Schanuel papers use. Eac
 | §B3 relative laws, cloud metric, CAT(0), joint contraction, row actions | L2347–2656 | 4, 93 | A, [T3B.md](T3B.md) (9daa122) |
 | §B5 interchange and tensor product rule (`prop:cloud-interchange`) | L2801–2887 | 4, 87 | A, [T3B.md](T3B.md) (9daa122) |
 | §B5 tensor product metric and center map (`thm:cloud-center`) | L2905–2990 | 4, 88 | A, [T3B.md](T3B.md) (9daa122) |
+| §B7 cold wire law (`lem:coldwire`) | L3140–3436 | 4, 46, 94 | A, [T3B.md](T3B.md) (9daa122) |
 | §B9 comparison with local functionals, `lem:balanced`, limiting laws | L3675–3784 | 4, 90 | A, [T3B.md](T3B.md) (9daa122) |
 | §B10 thermal equals cold distance (segment through opposite flags) | L3785–3880 | 4, 89 | A, [T3B.md](T3B.md) (9daa122) |
 | §B4 complementary rows and dual presentations (the duality behind the jet lower bound) | L2657–2800 | 4, 86 | A, [T3B.md](T3B.md) (9daa122); the o(D) step needs λ ≤ B^{−1/2} → 0, unstated (round 86) |

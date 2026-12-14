@@ -93,6 +93,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 91: normalized log volume and the negligible increase bound, AC section B1, C, 2026-12-14](#round-91-normalized-log-volume-and-the-negligible-increase-bound-ac-section-b1-c-2026-12-14)
 - [Round 92: the presentation calculus, AC section B2, C, 2026-12-14](#round-92-the-presentation-calculus-ac-section-b2-c-2026-12-14)
 - [Round 93: the cloud metric and its curvature bound, AC section B3, C, 2026-12-14](#round-93-the-cloud-metric-and-its-curvature-bound-ac-section-b3-c-2026-12-14)
+- [Round 94: the cold wire law, AC section B7, C, 2026-12-14](#round-94-the-cold-wire-law-ac-section-b7-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3569,6 +3570,28 @@ No gap. The activation is unique, up to o(√r), among states that pass every un
 8. The row action bound for λ down to 0.003 and the 2r count (control: more than r move).
 
 **Verdict.** No gap. The metric, its curvature bound and the row action statements hold as written; the one implicit step (Cauchy–Schwarz for the o(d) moved singular values) uses only the hypothesis stated in the same paragraph.
+
+## Round 94: the cold wire law, AC section B7, C, 2026-12-14
+
+**Why this target.** §B7 (AC L3140–3436) computes the switch volume between two wires in the cold model, `lem:coldwire`: E max_i(s_i + t_iG_c) with G_c ~ N(0, c). This gives the wire law N(0, c(t − u)²) of `thm:templates` part 1, and every apartment distance comes from it. Round 46 checked the finite-length error of the scored exterior power (uniform in the scores). Round 4 rederived the logistic identities and the scale mixture. This round checks the quantitative steps of the proof: the sector expansion, the error budget against μ, the block sign, and the conditioned mixture.
+
+**By hand.**
+1. *Order of limits.* Blocks first (error 3W log(ld + 1)/l → 0 at fixed B, h), then the hub h → ∞, then λ → 0, then B. The cold model sends λ to 0 at fixed B, so the step of round 86 that needed λ ≤ B^{−1/2} → 0 holds a fortiori. **Right.**
+2. *First expansion.* d·E max(hZ_x, −ha + M) = hd log(1 + e^{−a}) + μE[M | Z_x < −a] + o_h(1), since d/dε E max(Z_x, −a + ε) = Pr(Z_x < −a) = p. Z_x and Z_y are projections of one vector, so the conditioning changes the law of Z_y; that is the point of the construction. **Right.**
+3. *Second expansion.* Sector k has hub dimension C(d,k) and score −hak. The leading weights are q_k = C(d,k)e^{−ak}, which sum to (1 + e^{−a})^d and are proportional to the binomial p_k. Then the B1 direct-sum expansion gives Σp_kv_k + w𝓗(p_•). **Right.**
+4. *Error budget.* There are three errors. The tag-and-sign error is C g(z)/√B, with z → μ. The entropy term is w𝓗 ≤ w·g(μ), because the geometric law maximizes entropy at fixed mean. The higher sectors give |μ^{−1}Σp_kv_k − v_1| ≤ 2C√B·d(d−1)p²/μ ≤ 2C√Bμ: here μ − p_1 ≤ d(d−1)p², the second factorial moment, and |v_k| ≤ Ck√B with k ≤ k(k − 1) for k ≥ 2. With μ = B^{−4}, g(μ)/μ ~ 4 log B + 1, so all three are o(1) after division by μ. **Right.**
+5. *Block sign.* The permutation from column order to block order has sign (−1)^ν with ν = Σ_{b<b′, i>i′}k_{bi}k_{b′i′}. The degree lists number at most C(l + zl, l) ≤ e^{l g(z)}, so copying them between cloud points costs O(g(z)/√B) per block. **Right.**
+6. *Scale mixture.* S = 2E₁ + R with E e^{R/2} = Π_{j≥2}(1 − 1/j²)^{−1} = 2, so f_S(s) ≤ e^{−s/2}. With Pr(Z_x < −a) = 1/(1 + e^a), the conditional density is at most C′exp(−(s − a)²/(2s)) exactly. Outside |s − a| ≤ εa this is at most C′e^{−c_ε(s+a)} with c_ε = ε²/(2(1 + ε)(2 + ε)). And a = log d + 4 log B + log(1 − μ/d), so a/B → c. **Right.**
+
+**Checks (`tools/cold_wire_check.py`, ALL PASS).**
+1. Pr(Z < −a) = p and E max(Z, −a) = log(1 + e^{−a}) for p down to 10⁻⁸.
+2. The sector soft maximum matches its expansion with error O(1/h) (30 random cases).
+3. 𝓗(Binomial) ≤ g(μ), the second factorial moment and the bound on μ − p₁ (200 cases), and C(l + zl, l) ≤ e^{l g(z)}. The errors divided by μ fall like log B/√B: 1.9, 0.38, 0.0075 for B = 10², 10⁴, 10⁸.
+4. The block sign is (−1)^ν on 300 degree tables (brute-force permutation sign).
+5. The mixture reproduces the logistic tail 1/(1 + e^a) for a = 5 to 300 within 3%, f_S ≤ e^{−s/2}, and E[S/a | Z_x < −a] = 1.41, 1.10, 1.025, 1.007 for a = 5, 20, 80, 300.
+6. E max(t₁G, t₂G − s) equals the tail integral of N(0, c(t₁ − t₂)²).
+
+**Verdict.** No gap. The cold wire law holds with the stated error orders, and the choice μ = B^{−4} leaves every error o(1) after division by μ.
 
 ## Disagreements
 
