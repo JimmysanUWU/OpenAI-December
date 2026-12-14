@@ -59,6 +59,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 57: the Gaussian cut formula for codes against every spectral rule, C, 2026-12-14](#round-57-the-gaussian-cut-formula-for-codes-against-every-spectral-rule-c-2026-12-14)
 - [Round 58: ATG §13 discrepancy thresholds, Astra's compact-cover remark, C, 2026-12-14](#round-58-atg-13-discrepancy-thresholds-astras-compact-cover-remark-c-2026-12-14)
 - [Round 59: the cut formula is additive through field splittings, C, 2026-12-14](#round-59-the-cut-formula-is-additive-through-field-splittings-c-2026-12-14)
+- [Round 60: the cut formula against the readable label corollary, C, 2026-12-14](#round-60-the-cut-formula-against-the-readable-label-corollary-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2879,6 +2880,19 @@ No gap.
 5. For even n (6 and 12) the blocks are local of dimensions 2^k times the odd factor degrees, which matches the formula's multiplicativity with the 2-part from round 57.
 
 So the formula sums correctly through these splittings, including blocks such as F_16 that are not codes. No gap.
+
+## Round 60: the cut formula against the readable label corollary, C, 2026-12-14
+
+**Why this target.** Round 59 noted that on codes, rank and subrank bounds can never catch a wrong value from the Gaussian cut formula, because the formula is a weighted geometric mean of flattening ranks. ATG has one rule that is not of that kind and that it uses on codes: Corollary spatial:cor:partial-label-entropy (ATG L750), whose copy bound eq:read-copy is restated for codes as eq:code-copy (L7079) inside the code-cut appendix. The corollary also has a lower bound, eq:read-entropy, in terms of the blocks. Both hold in every spectral space, so the cut formula has to satisfy both, and nothing about cut ranks makes that automatic.
+
+**The test.** For a group code C with a label λ(c) = c_j mod q that agrees at every point of a set A, the blocks are the cosets of the kernel C_0, each a translate of C_0 and so of equal value. With p uniform on the q' = |λ(C)| blocks, eq:read-entropy reads H(T_C) ≥ δ(A) log q' + H(T_C0), and eq:read-copy reads H(T_C^+_B) ≤ H(T_C) + (δ(A∪B) − δ(A)) log q'. The cut formula is a Gaussian average over directions g, and δ is the same average of the projected range (normalization √(2π) E h_K matches), so I tested both inequalities one direction at a time, which is stronger than on average.
+
+**Results (`tools/code_cut_label_check.py`, ALL PASS).**
+1. The lower bound held in all 4360 directions over random codes on 4 to 6 planar points with labels mod 2 and 3, and was tight in 3503 of them.
+2. The copy bound held in every direction and was tight in 3504.
+3. Control: when the label does not agree across A, the lower bound fails for 87 codes, so the test can detect a violation.
+
+So the cut formula satisfies the corollary pointwise in direction, which is more than ATG needs. No gap.
 
 ## Disagreements
 
