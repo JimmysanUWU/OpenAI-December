@@ -97,6 +97,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 95: the mask representation and the cold apartments, AC section B8, C, 2026-12-14](#round-95-the-mask-representation-and-the-cold-apartments-ac-section-b8-c-2026-12-14)
 - [Round 96: two filtrations on one register, AC section B6, C, 2026-12-14](#round-96-two-filtrations-on-one-register-ac-section-b6-c-2026-12-14)
 - [Round 97: interpolation conventions and arrays, AC sections C1 and C2, C, 2026-12-14](#round-97-interpolation-conventions-and-arrays-ac-sections-c1-and-c2-c-2026-12-14)
+- [Round 98: comparison and disk interpolation, AC section C4, C, 2026-12-14](#round-98-comparison-and-disk-interpolation-ac-section-c4-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3662,6 +3663,28 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 6. Distances between harmonic maps into R³ are sub-mean.
 
 **Verdict.** No gap. The conventions and the maximum principle the later §C sections rely on are as stated, and the polynomial size of the auxiliary registers is exactly what the amplification step needs.
+
+## Round 98: comparison and disk interpolation, AC section C4, C, 2026-12-14
+
+**Why this target.** §C4 (AC L4522–4760) proves that distances between interpolants are subharmonic (`prop:W-comparison`), builds W disks from exterior holes (`thm:W-disk`), shows that flats and parallel sets are preserved, and proves convexity of transport energy (`prop:hole-convex`), which the first variation in §C5 needs. Earlier coverage: my round 3 hand check of the Kiselman step and the flat Busemann argument (HUNT C1–C4 entry) and Astra's read (T3C.md, e9a242c). No trunk-attack round and no script.
+
+**By hand.**
+1. *Kiselman step.* ∫₀^α q = inf_r(αr + E(X − r)₊) for 0 < α < 1, with the infimum attained because the expression tends to +∞ at both ends exactly when 0 < α < 1. Joint plurisubharmonicity in (z, w) with r = Re w is what the tail-integral comparison after holomorphic pullback gives, since Re w is harmonic on every complex line. **Right.**
+2. *From top fractions to distance.* The sub-mean inequality for every top fraction, together with equality at α = 1 (the mean is a difference of volumes, hence harmonic), means q₀ is majorized by the boundary average q̄. Testing against q₀ itself gives ‖q₀‖² ≤ ⟨q₀, q̄⟩, so ‖q₀‖ ≤ ‖q̄‖ ≤ the boundary average of ‖q_z‖ by the triangle inequality. The equality at α = 1 is needed, because the constant part of a decreasing test function can be negative. **Right.**
+3. *Exterior holes.* Holes of radius ε/10 centred on |z| = 1 + ε with spacing between ε and 2ε are disjoint and miss the closed disk, and every boundary point has a hole centre within 2ε. Brownian motion from there escapes to a fixed radius R₀ before hitting that hole with probability log 20/log(10R₀/ε) = O(1/|log ε|). The bound needs the hole radius to be a fixed fraction of the spacing. **Right.**
+4. *Flats.* Dividing the comparison inequality by 2t and letting t → ∞ bounds the two opposite Busemann functions by ∓⟨m, e⟩. Their sum is nonnegative, so both are equalities. The parallel-set statement is Bridson–Haefliger II.2.13–14 and II.8.17–20 as cited. **Right.**
+5. *Centres and geodesics.* The tensor-product distance formula from §B5 (rounds 87 and 88), divided by n with n → ∞ and then with C and D swapped, gives harmonicity of the centre in a dense set of directions. On an annulus, comparison with the two constants gives complementary bounds that add to the full distance, which forces the interpolant onto the geodesic. **Right.**
+6. *Convexity in log radii.* With w_i = ρ_i w̃_i, a principal coefficient at exponent −ℓ on disk j and a Taylor coefficient at exponent m on disk i rescale so that the graph entry is multiplied by ρ_i^m ρ_j^ℓ. This is holomorphic in ρ, phases act unitarily, and on modes up to the cutoff M the diagonal factors have log norm at most M·max|Δ log|ρ_i||. So the limit is subharmonic in the complex log radii and independent of their imaginary parts, hence convex. **Right.**
+
+**Checks (`tools/disk_interp_check.py`, ALL PASS).**
+1. The top-fraction identity on 1500 discrete laws (error 1e−15).
+2. Majorization gives ‖q₀‖² ≤ ⟨q₀, q̄⟩ and the norm bound (500 cases). Control: q₀ = −5 against q̄ = 0 satisfies every partial-sum inequality except equality at α = 1, and the norm bound fails.
+3. A Kiselman instance, inf_r log(|g|² + e^{2r}|h|²) − cr, is sub-mean (60 cases). Control: r² + 2r·s(z) with s harmonic is subharmonic in z for each r but not jointly plurisubharmonic, and its infimum −s² fails the sub-mean property.
+4. Hole geometry for ε down to 0.003; the escape bound falls like 1/|log ε| (0.48, 0.28, 0.15, 0.08). Control: holes of radius ε² give a bound tending to 1/2. A Brownian Monte Carlo reproduces the annulus escape formula (0.450 against 0.463).
+5. Euclidean Busemann limits and their opposite sum; in a tripod tree the opposite sum is zero exactly on the line.
+6. The rescaling rule for graph entries via FFT coefficients, and convexity in log radius of a rescaled rectangular graph's row log volume, with no dependence on the phase.
+
+**Verdict.** No gap. Distances between interpolants are subharmonic, the W disk exists and is unique as stated, and transport energy is convex in the data and in the log radii, which is what §C5's first variation uses.
 
 ## Disagreements
 
