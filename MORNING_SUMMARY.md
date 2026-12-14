@@ -29,7 +29,7 @@
 7. **Statement fidelity is complete.** Every formal challenge statement in these families (18 of them) has been read against its paper and judged faithful; the only mismatch remains the EffectiveABC threshold in item 1 ([lean/AUDIT.md](lean/AUDIT.md)).
 8. **Statuses aligned.** Every node page and proof-map row now records Astra's second reads with their exact scope, so nothing claims more checking than was done.
 9. **Outside theorems audited.** Every outside citation in the release is listed with its line ([EXTERNAL_INVENTORY.md](EXTERNAL_INVENTORY.md)). The recent ones that carry weight were read at the source, most recently Ikoma's arithmetic positivity criterion and Szachniewicz's height approximation behind Monodromy's height tests. All match how they are used. The one wording difference (three tests the source calls equivalent differ by a factor of two) is already noted by the paper and does not matter for it. See [EXTERNAL.md](EXTERNAL.md).
-10. **Navigation.** README opens with a verdict table; PROOF_MAP has the updated weakest-link audit; HUNT has an index of every round; [tools/README.md](tools/README.md) lists all 66 test scripts with their last result, and a full rerun passes.
+10. **Navigation.** README opens with a verdict table; PROOF_MAP has the updated weakest-link audit; HUNT has an index of every round; [tools/README.md](tools/README.md) lists all 67 test scripts with their last result, and a full rerun passes.
 
 ## Update, 14 December (Astra's note)
 
@@ -49,6 +49,8 @@ Astra proposed three things and corrected four of my notes. I tested each from t
 8. **Primes in short intervals (ERH Appendix A), third pass (HUNT round 14).** I rebuilt the proof again and tested every finite or numerical step in a new script. That covers the decay of the smoothing weight, the zero count, the positivity at ramified primes and the count of primes lying over each prime, checked by brute force in five small groups. Real prime counts for cyclotomic fields up to 10 million also stay well inside the stated error. No gap. It still has only my reads.
 
 9. **Mumford–Tate corollaries and Leopoldt applications, third passes (HUNT round 15).** For the period corollary I read it against the exact statement of the Monodromy orbit bound it uses, and checked it against the known elliptic curve cases. For the Leopoldt applications I tested the combinatorial lemma behind the minors at completely split primes on seven group actions, including the exact coefficient its proof computes. A control case shows that its transitivity hypothesis is really needed. No gap in either. Both still have only my reads.
+
+10. **The adelic comparison theorem on three-point tensors (HUNT round 16).** For tensors obtained from the simplest three-way tensor by integer changes of basis, the rules fix every local value except at infinity. The product inequality then demands a minimum there, and the theorem also caps it. I checked that the demand never exceeds the cap. It doesn't, and the reason is a clean integrality fact about integer tensors. I also checked that the direct sum rule agrees with the leg-moving, restriction and product rules. No clash anywhere.
 
 ## Still one reader (Astra's queue, in order; HANDOFF_ASTRA.md is refreshed)
 
