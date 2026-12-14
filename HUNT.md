@@ -58,6 +58,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 56: Nov 24 curvature step and rectangle filling, C, 2026-12-14](#round-56-nov-24-curvature-step-and-rectangle-filling-c-2026-12-14)
 - [Round 57: the Gaussian cut formula for codes against every spectral rule, C, 2026-12-14](#round-57-the-gaussian-cut-formula-for-codes-against-every-spectral-rule-c-2026-12-14)
 - [Round 58: ATG §13 discrepancy thresholds, Astra's compact-cover remark, C, 2026-12-14](#round-58-atg-13-discrepancy-thresholds-astras-compact-cover-remark-c-2026-12-14)
+- [Round 59: the cut formula is additive through field splittings, C, 2026-12-14](#round-59-the-cut-formula-is-additive-through-field-splittings-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2863,6 +2864,21 @@ No gap.
 So the cover never has to reach zero discrepancy: below κ the probes take over. Astra's remark describes the paper correctly, and it is not a gap. My round 51 checked the constants of both decreases; this round checks that their domains meet.
 
 No gap.
+
+## Round 59: the cut formula is additive through field splittings, C, 2026-12-14
+
+**Why this target.** Round 57 found that additivity under direct sums is the only spectral rule the Gaussian cut formula does not satisfy automatically, and that any refutation would need a code tensor equivalent to a direct sum that the formula sums wrongly. Over F_2 there is a natural family of such decompositions that are not combinatorial, so I tested it.
+
+**The family.** For odd n, the code C_n = {(x, y, x+y)} in Z_n³ gives the structure tensor of the group algebra F_2[Z_n]. Its primitive idempotents split it into a product of fields F_{2^d}, one for each irreducible factor of xⁿ − 1, so T_C is equivalent to a direct sum of the field multiplication tensors M_d. For every spectral point over F_2, M_d ⊗ M_d is equivalent to d copies of M_d (because F_{2^d} ⊗ F_{2^d} ≅ F_{2^d}^d), so φ(M_d)² = d·φ(M_d) and φ(M_d) = d. Additivity therefore forces φ(T_C) = Σ d_i = n. The cut formula gives n at every placement, since every cut has rank n.
+
+**Checks (`tools/code_cut_additivity_check.py`, ALL PASS).**
+1. For n = 3, 5, 7, 9 and 15 the primitive idempotents are orthogonal and sum to 1, and the block dimensions equal the factor degrees ([1, 2], [1, 4], [1, 3, 3], [1, 2, 6], [1, 2, 4, 4, 4]).
+2. Every block is a field, and the structure tensor has no constant across blocks.
+3. F_{2^d} ⊗ F_{2^d} has exactly 2^d idempotents for d = 2, 3, 4, so it is F_{2^d}^d.
+4. Every cut of T_C has rank n over F_2, so the formula's value n equals Σ d_i.
+5. For even n (6 and 12) the blocks are local of dimensions 2^k times the odd factor degrees, which matches the formula's multiplicativity with the 2-part from round 57.
+
+So the formula sums correctly through these splittings, including blocks such as F_16 that are not codes. No gap.
 
 ## Disagreements
 
