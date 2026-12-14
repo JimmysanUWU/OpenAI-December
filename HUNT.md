@@ -111,6 +111,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 109: real linear action by limits of permutations, AC section E3, C, 2026-12-14](#round-109-real-linear-action-by-limits-of-permutations-ac-section-e3-c-2026-12-14)
 - [Round 110: coordinate flags, slicing, tail estimates, defects and Maxwell speed, AC sections E4 to E6, C, 2026-12-14](#round-110-coordinate-flags-slicing-tail-estimates-defects-and-maxwell-speed-ac-sections-e4-to-e6-c-2026-12-14)
 - [Round 111: holomorphic gates and matched drift, AC section F1, C, 2026-12-14](#round-111-holomorphic-gates-and-matched-drift-ac-section-f1-c-2026-12-14)
+- [Round 112: phase displacement at a reading and the cyclic crossing, AC sections F3 and F4, C, 2026-12-14](#round-112-phase-displacement-at-a-reading-and-the-cyclic-crossing-ac-sections-f3-and-f4-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3985,6 +3986,28 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 5. s ↦ g^s p is a geodesic of constant speed at a point fixed by the imaginary powers (50 cases).
 
 **Verdict.** No gap. Drift, the holomorphic action and matched drift hold as stated, and both lemmas carry the varying-sequence hypotheses their proofs need.
+
+## Round 112: phase displacement at a reading and the cyclic crossing, AC sections F3 and F4, C, 2026-12-14
+
+**Why this target.** §F3 (AC L10521–10664) bounds the displacement of the phase Φ_z(w) = exp(kwz(X)): (F2) for exponentially small z uniformly in the list size, and the entropy bounds drift + C√H(T) and drift + C√H(T | S) (`lem:Fphase`), then `lem:Fshift` (bound C after flowing toward the reading of T). §F4 (L10665–10723) proves the cyclic crossing geodesics (`lem:Fcross`) that move a quantum translation onto a classical register. Both are inputs to the phase-test lower bound of §F5. Earlier coverage: my round 4 rebuild, T3F items, and the round 9 adversarial pass on F4. No trunk-attack round and no script.
+
+**By hand.**
+1. *Phase drift.* log|entries| = k Re(wz), and after normalization the RMS of the centred values is at most ‖wz‖₂; with the √2/k unit factor the drift is at most √2‖wz‖₂. **Right.**
+2. *Continuity and (F2).* Unitary conjugates of off-diagonal units span the trace-zero matrices, so a determinant-one gate near the identity factors holomorphically into elementary ones. One pair is isolated from replicated bit operations by conjugating the unwanted pairs by signs and composing with half coefficients. For uniformity in the list size the frequencies are paired as w, −w, each coefficient expands as Σ b_j(w)(kz)^j with |b_j| ≤ C₁^j, and b_j/C₁^j is a sum of two unit complex numbers implemented by diagonal unitary conjugations, so each term costs two applications of (F1) with coefficient (C₁ke^{−ak})^j ≤ e^{−ajk/2}. **Right.**
+3. *Entropy bounds.* Compressing T to a balanced coordinate of rate H(T), trimming entries to one on a vanishing fraction changes the mean by ‖X_B‖₂√ε_B and leaves a rank o(d) quotient acting trivially; moving the coordinate to temperature l costs C√H(T), and matched drift applies there. The conditional version refines the reading of S by T at distance (u − l)√H(T | S). **Right.**
+4. *Fshift.* Commutators of unitaries supported on {Y = y} and {Y + X = y + x₀} are supported on the single pair (x₀, y), and SU is perfect, so every conditional special unitary on the ghost is available at temperature l. Paired blocks are positive diagonals with opposite log entries in [−Ck, Ck], all reachable by inserting special unitaries between two fixed diagonals, which matched drift bounds. Along the flow displacement is convex and bounded (rays to the same end stay a bounded distance apart), hence nonincreasing. **Right.**
+5. *Cyclic crossing.* For bitwise addition the apartment rule gives both paths; for cyclic subtraction the borrow into each bit is a function of the lower bits, and the small temperature offsets (strictly larger on less significant bits in the first path, smaller in the second) make every lower bit available while the target bit moves, so all borrow corrections are triangular compositions of permitted controlled permutations, the perturbed path is locally geodesic hence geodesic, and the offsets go to zero. **Right.**
+
+**Checks (`tools/phase_crossing_check.py`, ALL PASS).**
+1. Phase drift at most √2‖wz‖₂ (300 random frequency lists, symmetric about zero).
+2. Unitary conjugates of off-diagonal matrix units span sl_n over R for n = 2, 3, 4.
+3. Sign conjugation with half coefficients gives E(c) on the chosen pair and the identity on the other four (50 cases).
+4. Every complex number of modulus at most 2 is a sum of two unit complex numbers (1000 cases); (C₁ke^{−ak})^j ≤ e^{−ajk/2} from k = 38 on for C₁ = 7, a = 0.3.
+5. The commutator of unitaries supported on {Y = y} and {Y + X = y + x₀} is the identity off the pair (x₀, y), on all 64 pairs of Z₈ × Z₈ (30 cases).
+6. Inserting a rotation between two fixed diagonals with log entries ±3 sweeps the larger log singular value continuously from 6 to 0.
+7. Exhaustively for n = 3, 5: cyclic subtraction equals bitwise xor corrected bit by bit by a borrow that depends only on lower bits; simultaneous translation fixes Y − X.
+
+**Verdict.** No gap. The phase estimates, the shift lemma and the cyclic crossing hold as stated.
 
 ## Disagreements
 
