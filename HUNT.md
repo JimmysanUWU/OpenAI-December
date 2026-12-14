@@ -27,6 +27,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 25: the yardstick of the cube exclusion contradiction, ATG rank under two errors, with a family attaining it, C, 2026-12-14](#round-25-the-yardstick-of-the-cube-exclusion-contradiction-atg-rank-under-two-errors-with-a-family-attaining-it-c-2026-12-14)
 - [Round 26: what cube exclusion is used for, the six-point motif inequality, and only the planar flat is load-bearing, C, 2026-12-14](#round-26-what-cube-exclusion-is-used-for-the-six-point-motif-inequality-and-only-the-planar-flat-is-load-bearing-c-2026-12-14)
 - [Round 27: the address-shortening use of cube exclusion (ATG thm activation, Nov 24 local flattening), C, 2026-12-14](#round-27-the-address-shortening-use-of-cube-exclusion-atg-thm-activation-nov-24-local-flattening-c-2026-12-14)
+- [Round 28: how Monodromy prop P34mean spends the comparison theorem, and the subrank window test, C, 2026-12-14](#round-28-how-monodromy-prop-p34mean-spends-the-comparison-theorem-and-the-subrank-window-test-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2305,6 +2306,27 @@ No gap.
 4. Script `tools/activation_constants_check.py` checks all of the above. It also tests the tail estimate 0 ≤ E_r − E_M ≤ D²/(2r) in the Euclidean and hyperbolic planes, and runs a hyperbolic control showing that the √2 r cross-axis cap forces flatness.
 
 No gap. Both uses of cube exclusion in the planar step have now been checked against their sources.
+
+## Round 28: how Monodromy prop P34mean spends the comparison theorem, and the subrank window test, C, 2026-12-14
+
+**Why this target.** This was the last planned item of the trunk attack. The comparison theorem promises agreement only for a *prescribed finite list* of measurements. The question is whether its main downstream user, Monodromy's mean order bound `prop:P34mean` (Monodromy L3046), stays inside that promise or quietly uses a list that grows with k, an unbounded number of packets, or choices made after the embeddings.
+
+**Findings.**
+1. *Instructions vary with k, but that is allowed.* The rows e_i, the translates g_i reduced mod 2^j and the subband depth j ≤ m = ⌊ε log₂ k⌋ all change with k.
+   - Monodromy `thm:availability` (L2633) explicitly allows bands and wire instructions to vary with k, provided the number of operations and the ranges of band endpoints stay bounded.
+   - AC §H1c (AC L13932) says the same for its tests: "Both the field and the tests may vary with k."
+   - In P34mean the number of packets (q + 1, with q constant on the chosen subsequence), the number of subbands (a fixed number above 2R/ε) and the pushforward sizes per subband are all bounded.
+2. *Units.* A band [−R, R] is 2R log₂ k digits, because AC's finite-band convention gives log₂ k bits length one. So a fixed number n_J > 2R/ε of subbands gives at most m digits each, for all large k. The script records when rounding stops mattering: up to about 10⁵ for ε = 0.01, R = 10.
+3. *Order of choices.* The measurements are prescribed before embeddings, thermal data and grids are chosen. The theorem's proof selects the exponent from a countable dense list through `thm:specialization`. That theorem, not AC H.1(1) directly, supplies one embedding per packet that works for all packets at once. AC H.1 itself compares two packets.
+4. *Heights.* (M1) with β > α gives (H1). The marking depth keeps height over packet mass at k^(α₀ + ε r₀²) < k^α.
+5. *Ultrafilter.* The contradiction passes to a subsequence and uses macroscopic limits there. Any nonprincipal ultrafilter containing that subsequence serves. This is a reading point, not a gap.
+6. *The 4-party subrank window test is vacuous where H can be computed.*
+   - On hypergraph tensors, H/W is a geometric mean of flattening ranks, so it lies between the asymptotic subrank and rank automatically.
+   - For example, EPR_AC ⊗ EPR_BD on the unit square gets 2^√2 ≈ 2.67. Every quantum functional gives 2, and the window is [1, 4].
+   - Off free tensors, H is given only by existence.
+   - So this test cannot refute H, and I dropped it.
+
+Script `tools/monodromy_p34_list_check.py` covers items 2 and 4 and the mass bound. No gap.
 
 ## Disagreements
 

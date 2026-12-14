@@ -72,7 +72,11 @@
   - divergence beating twice the padding. This holds for all W past a computed threshold, from about 100 to 380 depending on k and p₀; W is free.
 - Script `tools/activation_constants_check.py` checks all of this. It includes the tail estimate in the Euclidean and hyperbolic planes, and a hyperbolic control that shows the √2 r cap forces flatness. No gap.
 
+**Round 28: the planned window test is vacuous where H is computable.** On hypergraph tensors H/W is a weighted geometric mean of flattening ranks (round 22). Such a mean lies between the least and the largest flattening rank, so it falls between the asymptotic subrank and the asymptotic rank automatically. On tensors that are not free, such as the W state on four points, the trunk gives H only by existence, so there is no value to test. For example, the two-diagonal graph tensor EPR_AC ⊗ EPR_BD on the unit square has H/W = √2, so its spectral value is 2^√2 ≈ 2.67. Every quantum functional gives 2 there, and the window is [1, 4]. The square's value is new but allowed. This line of attack cannot refute H, so I dropped it.
+
 **Next tests.** Known asymptotic subranks of 4-party tensors (the W state, GHZ-type tensors and graph tensors) are lower bounds for every spectral point. On a square they give a window that exp(H/W) must fall in. The rules of H fix its value on some tensors, and I will check those values against the window. I will also check which configurations ATG §§6–15 actually use, and whether any step in the contradiction needs more than three points to be in general position.
+
+**Round 28: how Monodromy spends the comparison theorem.** See HUNT round 28. Monodromy's `prop:P34mean` meets every hypothesis of its comparison theorem `thm:availability`, which rests on Monodromy's own `thm:specialization` and AC §H. In particular, AC §H1c explicitly allows the tests to vary with k.
 
 ### 2. The product inequality Σ_v n_v(E P_v − H) ≥ 0 (AC Lemma A.6 and §A8)
 
