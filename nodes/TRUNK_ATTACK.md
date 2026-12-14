@@ -236,7 +236,7 @@ Each row is one part of the chain from the November paper to the finished planar
 | Part | Lines (ATG unless noted) | C rounds | A verdict |
 |---|---|---|---|
 | Nov 24 crossing identity, norm rigidity, CAT(0), rectangle and cube filling | Nov curvature.tex L21–241 | 22, 47, 48, 56 | used as input (§5 note) |
-| §5 imports: insertion, Strassen duality, square filling, rescaling | L616–1437 | 24, 45 | §5 note, no gap |
+| §§3–5 spectral points, copying, modular comparison and flats (incl. §5 imports: insertion, Strassen duality, square filling, rescaling) | L583–1437 | 24, 45 | §5 note, no gap |
 | §6 lower bound at high precision | L1438–1699 (`thm:diagonals` L1483, `lem:diagonal-lift` L1571) | 30 | §6, no gap |
 | §7 boundary flux | L1700–1999 (`lem:flux` L1741) | 31, 32, 33 | §7, no gap |
 | §8 two-error bound, probes, coordinate barrier | L2000–2527 | 34, 35, 36 | §8, no gap |
@@ -248,8 +248,8 @@ Each row is one part of the chain from the November paper to the finished planar
 | §14 iterating the compression | L4778–5101 | 50, 55 | §14, no gap |
 | §15 controller and final contradiction | L5102–5557 | 53 | §15, no gap (independent endpoint check) |
 | Thm 1.1 and export to AC | L2474–2484, L5538–5555; AC L330–334, L525–528 | 36, 54 | §§7–8 export note, no gap |
-| App A Gaussian cut formula | L6991–7400 | 57, 59 | not read |
-| App B scored exterior powers | Part IV | 46 | not read |
+| App A Gaussian cut formula | L6991–7398 | 57, 59 | second read in [T1b.md](T1b.md) |
+| App B scored exterior powers | L7399 on | 46 | second read (T1d, checked:2 in PROOF_MAP) |
 | AC Thm A.1(4) with extra legs | AC L325–383, L1503–1892 | 52 | T2 note, no gap |
 
 ## Single most likely failure mode per trunk node
