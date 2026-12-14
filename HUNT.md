@@ -101,6 +101,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 99: gluing, reflection and the local primitive, AC section C8, C, 2026-12-14](#round-99-gluing-reflection-and-the-local-primitive-ac-section-c8-c-2026-12-14)
 - [Round 100: stability, symmetric comparison and local minimality, AC section C9, C, 2026-12-14](#round-100-stability-symmetric-comparison-and-local-minimality-ac-section-c9-c-2026-12-14)
 - [Round 101: heat flow and the disk walk, AC section C10, C, 2026-12-14](#round-101-heat-flow-and-the-disk-walk-ac-section-c10-c-2026-12-14)
+- [Round 102: transport energy density of an orbit, AC section C11, C, 2026-12-14](#round-102-transport-energy-density-of-an-orbit-ac-section-c11-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3757,6 +3758,26 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 8. The exit-probability arithmetic in the corollary.
 
 **Verdict.** No gap. The flow's time normalization is right, the walk approximates it with the stated error, and the homogeneous-field bound follows.
+
+## Round 102: transport energy density of an orbit, AC section C11, C, 2026-12-14
+
+**Why this target.** §C11 (AC L7055–7144, `prop:C-orbit`) computes the energy density of f = gx along a group orbit as ½(p(U)² + p(V)²) + b(U, V) with p quadratic and b alternating. §G2's two-dimensional matrix actions use it, and it is what makes `cor:C-homogeneous` computable. Earlier coverage: my round 3/4 rebuild and Astra's T3C.md. No trunk-attack round and no script. With this round every §C subsection has one.
+
+**By hand.**
+1. *Speed.* Kirchheim's metric differential exists a.e. and left translation is an isometry on the orbit, so it exists everywhere and is independent of the base point in left coordinates; it is a Euclidean seminorm, so p² is quadratic, with kernel containing the stabilizer's Lie algebra. **Right.**
+2. *Flat and translation invariance.* In the rescaled ultralimit the isometries exp(hV) act by translation by V up to the O(h²) product remainder, which is negligible after dividing distances by h. The primitive integrates to zero on closed surfaces in the flat because W disks there are harmonic and reflection makes the orientation term vanish. **Right.**
+3. *Bilinearity.* P(v, w) and v + P(v′, w) together differ from P(v + v′, w) by two oppositely oriented translates of the triangle (0, v, v + v′), which cancel modulo a closed surface. Interchanging edges reverses orientation. Additivity plus the area bound gives continuity, hence a real alternating bilinear form with |b| ≤ 1 on orthonormal pairs. **Right.**
+4. *Density and uniqueness.* Rescaled squares converge strongly to the linear map g(z)⁻¹dg_z, so §C9 stability identifies the limit; prescribing both first derivatives of g at a point recovers b. The density is invariant under rotating the oriented frame and b changes sign with orientation. Positive semidefiniteness follows from nonnegativity of the local energy and is also implied by the area bound. **Right.**
+
+**Checks (`tools/orbit_density_check.py`, ALL PASS).**
+1. For SL₂(ℝ) acting on the upper half plane, d(x, exp(hU)x)²/h² satisfies the parallelogram law (200 cases); the rotation about i has speed 0 at i; conjugated generators have the same speed at the translated point.
+2. The product remainder ‖exp(hU)exp(hV) − exp(h(U+V))‖/h² is constant (1.66) as h → 0.
+3. The parallelogram decomposition by signed areas, with the two triangles cancelling.
+4. The area bound |b(v, w)| ≤ |v|_p|w|_p makes the density form PSD (500 cases). Control: scaling b 20% past the bound breaks PSD every time.
+5. Frame rotation invariance and the sign change of b under orientation reversal.
+6. b is recovered from densities on basis pairs.
+
+**Verdict.** No gap. The orbit density has the stated form. Every subsection of the comparison paper's interpolation section now has its own trunk-attack round.
 
 ## Disagreements
 

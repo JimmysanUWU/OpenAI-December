@@ -284,6 +284,7 @@ These AC sections feed Thm H.1, which the Monodromy and Schanuel papers use. Eac
 | §C8 gluing estimate (`lem:Czip`), reflection (`thm:Creflection`), comparison with a flat (`lem:Cflat`), local primitive (`prop:Cprimitive`) | L5812–6216 | 3, 4, 99 | A, [T3C.md](T3C.md) (e9a242c) |
 | §C9 strong approximation, stability (`prop:Cstability`), symmetric comparison (`prop:Csymmetric`), local minimality (`prop:Cmin`), gauge rule (`prop:Cgauge`) | L6216–6594 | 3, 4, 100 | A, [T3C.md](T3C.md) (e9a242c) |
 | §C10 heat flow (`prop:C-heat`), heat inequality (`lem:C-subcaloric`), regularity (`prop:C-regular`), disk walk (`thm:C-walk`), homogeneous fields | L6594–7055 | 3, 4, 101 | A, [T3C.md](T3C.md) (e9a242c) |
+| §C11 orbit density (`prop:C-orbit`) | L7055–7144 | 3, 4, 102 | A, [T3C.md](T3C.md) (e9a242c) |
 | §C3 jet estimates (`lem:hole-jets`), the input behind Astra's C5–C7 and C12 notes | L4313–4458 | 4, 85 | A, [T3C.md](T3C.md) (e9a242c); Astra's C5–C7 and C12 notes checked in rounds 83–84 |
 
 ## Single most likely failure mode per trunk node
