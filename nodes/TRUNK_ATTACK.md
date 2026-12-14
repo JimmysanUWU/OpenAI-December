@@ -79,7 +79,7 @@
 
 **Round 28: how Monodromy spends the comparison theorem.** See HUNT round 28. Monodromy's `prop:P34mean` meets every hypothesis of its comparison theorem `thm:availability`, which rests on Monodromy's own `thm:specialization` and AC §H. In particular, AC §H1c explicitly allows the tests to vary with k.
 
-**Round 30: the lower bound with both errors** (ATG `thm:diagonals` and `lem:diagonal-lift`, L1484–1698). This is the wire bound that the cube exclusion contradiction finally violates. A third pass by C found no gap. The other side of the definitions holds too: the bound is proved against *ordinary* spectral points over ℝ or ℂ but contradicts the *modular* functional H_*. The bridge between them is the lemma's realification and dyadic rounding, which preserve both error types. Script `tools/diagonal_lift_check.py`.
+**Round 30: the lower bound with both errors** (ATG `thm:diagonals` and `lem:diagonal-lift`, L1484–1698). This is the general-k wire bound; for the step that builds the plane (k = 1) the contradiction can use the matrix case of `thm:robust-cut-rank` alone (ATG L2557–2566), and §§6–8 supply the planar estimate after construction (corrected in round 76, after Astra). A third pass by C found no gap. The other side of the definitions holds too: the bound is proved against *ordinary* spectral points over ℝ or ℂ but contradicts the *modular* functional H_*. The bridge between them is the lemma's realification and dyadic rounding, which preserve both error types. Script `tools/diagonal_lift_check.py`.
 
 **Round 31: boundary flux, a proves-too-much test** (ATG `lem:flux`, L1752). The flux is the trunk's general lower-bound mechanism for boundary tensors that do not factor into shared labels. MDS-code tensors (any κ legs determine the rest) are the natural test case.
 - *The test.* In the flat each such tensor is a restriction of a product of GHZ tensors, one for each information set. So the flux must never exceed the cheapest such product, or the flat's own values would be inconsistent.
@@ -127,7 +127,7 @@ Map of trunk imports: AC adapts ATG §8.2 and the proof of Cor 8.4 rather than c
 **Rounds 39–40: the plane's compression step** (ATG `lem:compressor` and `lem:speed`, L2935–3990). This is the half of the plane argument that turns the two-error bound into a speedup, and it was the last part of ATG §§6–15 without a dedicated pass. Round 39 checked that its verifier accepts exactly the right traces, each once (`tools/trace_verification_check.py`). Round 40 checked its energy argument (`tools/compression_energy_check.py`):
 - the six-point substitution keeps at most half the energy;
 - degree restoration costs a factor independent of the degree reached;
-- the shear makes each group's load square at most 2t a_v, so corrections cannot pile up on long wires;
+- the shear makes the expected centered square of each group's load, averaged over the low coordinates, at most 2t a_v, so corrections cannot pile up on long wires on average; there is no pointwise bound per group, and the proof uses only the expectation (corrected in round 76, after Astra);
 - the order of constant choices that halves the load has no circularity;
 - every overhead is o(X_*).
 
@@ -214,7 +214,7 @@ The restriction from E to F keeps integrality and norms. Choosing one witness at
 - the shift λ/2 at infinity only;
 - W(S) as half the perimeter of the convex hull (a segment counted twice), with the Gaussian normalization √(2π)·E max⟨x, g⟩.
 
-abc and ERH recompute this normalization themselves and agree. Vojta's sum rule exp(H(ΣY_j)/w) ≤ Σ exp(H(Y_j)/w) for ordinary sums follows from the direct sum rule by folding the blocks at every point. At finite places the folding map has operator norm 1. At infinity it has norm √q, which is where the λ/2 shift comes from.
+abc and ERH recompute this normalization themselves and agree. Vojta's sum rule exp(H(ΣY_j)/w) ≤ Σ exp(H(Y_j)/w) for ordinary sums follows from the direct sum rule by folding the blocks at every point. At finite places the folding map has operator norm 1. At infinity its √q cost per point enters the ordinary sum bound (AC L1856–1868). The λ/2 shift itself comes from shared-label saturation and type grouping in the direct sum rule (AC L1809–1838), not from the folding (corrected in round 76, after Astra).
 
 ### 7. Two comparison relations: ATG's modular order and AC's blocked order (round 29)
 

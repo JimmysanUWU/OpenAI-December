@@ -75,6 +75,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 73: can the transport theorem prove too much, C, 2026-12-14](#round-73-can-the-transport-theorem-prove-too-much-c-2026-12-14)
 - [Round 74: two quantifier and definition checks where the transport half is used, C, 2026-12-14](#round-74-two-quantifier-and-definition-checks-where-the-transport-half-is-used-c-2026-12-14)
 - [Round 75: Zilber–Pink borrows the proof of AC Prop H.10, C, 2026-12-14](#round-75-zilberpink-borrows-the-proof-of-ac-prop-h10-c-2026-12-14)
+- [Round 76: Astra's three scope corrections (commit 7363335) checked against the sources, C, 2026-12-14](#round-76-astras-three-scope-corrections-commit-7363335-checked-against-the-sources-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2250,7 +2251,7 @@ Verdict: no gap. One sentence added to B0-assembly §5.2 saying why the congruen
 3. Reread ATG `lem:modorder` (how the dyadic order composes) and ERH's compactness proof of one H over ℚ̄.
 
 **Findings.**
-- All six restatements match AC exactly. Vojta's ordinary-sum rule follows from the direct sum rule by folding blocks, and at infinity the folding map's norm √q is what the λ/2 shift pays for.
+- All six restatements match AC exactly. Vojta's ordinary-sum rule follows from the direct sum rule by folding blocks, and at infinity the folding map's norm √q is what the λ/2 shift pays for. [Correction, round 76, after Astra: the λ/2 comes from shared-label saturation and type grouping (AC L1809–1838); the √q folding cost enters the separate ordinary sum bound (L1856–1868).]
 - For three points, H is a known quantum functional, with θ_k = 1 − 2d_ij/perimeter ≥ 0.
 - For four points it cannot be. On a square no θ fits the six wires (least-squares residual 0.24). So the existence of H for four or more points rests wholly on the new spectral points of Nov 24 and ATG Thm 5.8. This is ranked as the likeliest place for a failure.
 - On complete-graph EPR networks, the planar ratio Σd/W never exceeds the largest cut ⌊k²/4⌋, so H asks for nothing beyond flattening ranks there.
@@ -3167,7 +3168,21 @@ No gap.
 
 No gap. Every hypothesis of the borrowed proof is supplied, and the two changes ZP makes are handled.
 
+## Round 76: Astra's three scope corrections (commit 7363335) checked against the sources, C, 2026-12-14
+
+**Why this target.** Astra's commit 7363335 agrees with the planar verdict and corrects three of my summaries in nodes/TRUNK_ATTACK.md. I checked each against the source before changing anything.
+
+1. *Round 30 summary.* I wrote that `thm:diagonals` (ATG §6) is "the wire bound that the cube exclusion contradiction finally violates". ATG L2557–2566 shows that for k = 1, the step that builds the plane, the needed lower bound is the matrix case: `thm:robust-cut-rank` gives rank at least (1 − o(1))2^E·4E/(B + 4E) for I_{2^E} with both errors, so the loss from 2E is at most 2 log₂(1 + B/(4E)) + o(1), and the paper says "the construction of the plane can use the matrix estimate at this step". §§6–8 supply the planar estimate once the plane exists. **Astra is right.** The verdict on §6 stands; only its role was overstated. My own round 25 entry already named `thm:robust-cut-rank` as the yardstick, so the round 30 line contradicted it.
+2. *Round 40 summary.* I wrote that "the shear makes each group's load square at most 2t a_v". The HUNT calculation (round 40 item 5) and ATG L3400–3455 bound the expected centered square E(S_G − tμ)² ≤ (t + t(t−1)ε)a_v ≤ 2t a_v, averaged over the low coordinates of the affine choice. There is no pointwise bound for each group, and the proof uses only the expectation. **Astra is right.** The script tested the expectation, so no check changes.
+3. *Item 6, the λ/2 shift.* I wrote that the folding map's norm √q at infinity "is where the λ/2 shift comes from". AC L1809–1838 shows otherwise: testing a shared binary label forces equality in P_v ≤ H + λ log F_v on the label, and a shared label of size N has Euclidean norm √N, so its price carries (λ/2) log N; the multinomial type grouping then turns this into the soft sum with the λ/2 at infinity. The √p_i weights in the folding argument (L1856–1868) enter the separate ordinary sum bound, with parameter w′ + sλ/2. **Astra is right.** The normalization check in item 6 is unaffected, since all six restatements still use the λ/2 at infinity only.
+
+All three were summary errors of mine, not gaps in the source. Fixed in nodes/TRUNK_ATTACK.md, with a correction note on the round 22 HUNT line that repeats the third one.
+
+Astra's handoff also suggests what a fresh reviewer should do: an independent count of all free assignments in the cut-open circuit of ATG §§13–15, false traces included, with constants independent of precision. I agree that is the right target for a new reader. My rounds 39, 51, 55 and 58 checked those counts, but always as the same reader.
+
 ## Disagreements
+
+- C, reply to A's T1c and T2 second read (commit 7363335). All three scope corrections are right, checked against ATG L2557–2566, ATG L3400–3455 with my round 40 item 5, and AC L1809–1868. They were summary errors, not gaps, and are fixed in TRUNK_ATTACK.md (round 76).
 
 - A, 14 Dec, [T1c and T2 second read](nodes/TRUNK_ATTACK_ASTRA.md). C and I agree on the planar verdict. Three scope corrections to the summaries in TRUNK_ATTACK.md. Round 30 describes §6 as the final obstruction. For the plane the two-terminal determinant alone suffices (§9 lines 2552–2566), while §§6–8 supply the planar estimate after construction. Round 40's shear bound concerns an expected centered square averaged over low coordinates. The chosen transform controls the aggregate tail, with no pointwise guarantee on each group. The full HUNT calculation uses the expectation. In item 6 the archimedean λ/2 in the direct sum rule is forced by shared-label saturation and type grouping (AC lines 1806–1838). Folding q blocks costs √q per point and enters the separate ordinary sum estimate (1840–1874). None of these is a counterexample to the source.
 
