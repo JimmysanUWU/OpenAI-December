@@ -67,6 +67,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 65: AC transport energy on finite bands, C, 2026-12-14](#round-65-ac-transport-energy-on-finite-bands-c-2026-12-14)
 - [Round 66: AC construction of Maxwell states, C, 2026-12-14](#round-66-ac-construction-of-maxwell-states-c-2026-12-14)
 - [Round 67: AC thermal bit estimate, C, 2026-12-14](#round-67-ac-thermal-bit-estimate-c-2026-12-14)
+- [Round 68: AC cusp energy after correction, C, 2026-12-14](#round-68-ac-cusp-energy-after-correction-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3016,6 +3017,24 @@ No gap.
 4. The mean highest weight stays below 2E|W| for B = 1 to 5, and 2E|W|/√B tends to √(4/π) ≈ 1.128 up to B = 4000.
 5. On the highest-weight-s summand exp(zE+) has norm at most e^{s√ε}, and the damped gate is contractive.
 6. to 9. The analytic steps: E(Z)_+ = log 2, the gain integral and its tail cut, the choice of h with the Hölder interpolation, the commutator identity and the two-term decomposition.
+
+No gap.
+
+## Round 68: AC cusp energy after correction, C, 2026-12-14
+
+**Why this target.** AC prop:Fcheap (L11591–11713, single reader) bounds the transport energy of the corrected field by C/k + C(H)/k² with constants independent of N, M and D. The risky point is M: the distance between the two inputs grows like √(log M), and the paper itself notes that the obvious bound on the Busemann difference would grow with M. I rebuilt the metric steps and the bookkeeping that removes M.
+
+**The proof, by hand.**
+1. *Reference field.* The cusp ray of speed a ≤ C/k extends holomorphically after replacing the multipliers by e(−τv_j)exp(−2πHv_j), since diagonal phases fix I_*. On the collars d(ψ_*, O_*) ≤ C(H)/k. The sine-square interpolation (C3) costs at most ∫d²|∇θ|² = C(H)/k², minimality on the W tails gives J(U) ≥ J(ψ_*), so J(V) ≤ C(H)/k². The gauge difference rule then gives J(V) ≥ J(ψ_*) − C/k², because the truncated reference input has energy C/k². The sum of lifted cusp widths over the covering degree equals the base width, so nothing depends on the cover.
+2. *Busemann step.* The ray starts at I_*, so the point at fraction t = L/T of the segment from I_* to r(T) is r(L). The CN inequality there gives d(I,r(L))² − a²L² ≤ (1 − t)d(I,I_*)² + t(d(I,r(T))² − a²T²), and the last term tends to 2aLβ(I). Dividing by 2L gives the displayed inequality with b_* = aβ, b_*(I_*) = 0 and the error d(I,I_*)²/(2L). A constant-speed path of length ℓ over height L has energy ℓ²/(2L) per unit width, which matches the left side.
+3. *Removing M.* d(I,I_*)² = 2 log M, so L = k log M makes the error 1/k; L depends on the levels but not on D. For the Busemann difference the four-point bound applied to x, y, r(T), r'(T), divided by 2T, gives |(b_* − b')(x) − (b_* − b')(y)| ≤ |v − v'| d(x,y), because both rays start at I_* in the same flat so d(r(T), r'(T)) = T|v − v'|. Changing digit j moves along a factor in which the approximating ray has zero speed, so b' does not change. Each digit change has length √(2 log 2), and these squared lengths add up to 2 log M. The digit-j rate change O(2^{−j}) then gives an increment O(2^{−j}/k), and the geometric sum is C/k for every M.
+
+**Checks (`tools/cusp_energy_check.py`, ALL PASS).**
+1. In the hyperbolic plane the CN step along the ray, its limit aβ and the per-width bound hold for 400 random configurations, with geodesics computed exactly in the hyperboloid model.
+2. The four-point bound holds on 3000 random quadruples in the space of positive definite 3×3 matrices and 3000 in the hyperbolic plane.
+3. For diagonal rays from one point of a flat in that matrix space, the rays separate at rate exactly |v − v'|, and the four-point sum divided by 2T stays below |v − v'| d(x,y) up to T = 30.
+4. In a product with a zero-speed factor the scaled Busemann function does not change along that factor. The per-digit squared lengths sum to 2 log M, the geometric sum does not depend on M, and L = k log M gives 1/k.
+5. The sine-square cutoff inequality (C3) holds for curves in R³ (100 cases) and in the hyperbolic plane (25 cases). Control: a constant offset gives exactly half the right side, so the constant is sharp up to that factor.
 
 No gap.
 
