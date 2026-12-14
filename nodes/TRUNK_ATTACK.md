@@ -43,6 +43,17 @@
 - The budget is generous. The final step (ATG L5524) has denominator exponent B ≤ E·h^{O(1)} with E = 2^{h+o(h)}, so the loss 2 log₂(1 + B/4E) is O(log h), against a gap of d_*E/2. Any B with log B = o(E) would do.
 - The base case k = 1 arithmetic (ε = 2^{−7E/2}, q = 4E) checks.
 
+**Round 26: what cube exclusion is used for, and only the plane matters.**
+- *Only dimension 2 is load-bearing.* Every downstream paper (abc, Vojta, ZP, p-adic Schanuel, ERH, Monodromy via AC) places tensors in the plane. ATG's planar theorem (`thm:geometric-cost`) uses Thm 5.8 only up to a 2-flat. So the one induction step that matters is k = 1 → 2, and the class of spaces there is complete geodesic CAT(0) spaces that uniformly exclude the unit *square* at every scale.
+- *Cube exclusion is used in exactly two places.* Restoring the degree (ATG L3233–3275, via Nov 24 Prop. 11.2) needs bounded-degree graphs with a Poincaré inequality for squared distances that is uniform over the whole class. Address shortening (L4087, L4284) uses it again.
+  - Context, checked at a source this time: whether any bounded-degree family is an expander for *every* Hadamard (CAT(0)) space is an open question. The trunk proves something weaker and new, namely a uniform family for each class that excludes a cube.
+  - The mechanism is a Grassmannian gap B_b ≤ (b − ε)B_1 from cube exclusion, then sparse matrices, a barycentric lazy walk and a replacement product. It needs α < m, which fails exactly when no cube is excluded. So it does not claim the open case.
+  - C and A had already rebuilt this step line by line ([T0](T0.md), 13 Dec). No gap.
+- *The six-point motif inequality* (`eq:motif-metric`, J = 31/16) is proved for all CAT(0) spaces in Nov 24 Lemma 12.2 (rebuilt in [T0](T0.md)). New script `tools/motif_cat0_check.py` checks the following.
+  - In Euclidean space the ratio is exactly 1, so the inequality is tight there and 31/16 cannot be lowered.
+  - On metric trees, the hyperbolic plane, stars and products of two stars, the ratio never exceeds 1.
+  - Control: a four-cycle graph metric, which is not CAT(0), gives 8/7.
+
 **Next tests.** Known asymptotic subranks of 4-party tensors (the W state, GHZ-type tensors and graph tensors) are lower bounds for every spectral point. On a square they give a window that exp(H/W) must fall in. The rules of H fix its value on some tensors, and I will check those values against the window. I will also check which configurations ATG §§6–15 actually use, and whether any step in the contradiction needs more than three points to be in general position.
 
 ### 2. The product inequality Σ_v n_v(E P_v − H) ≥ 0 (AC Lemma A.6 and §A8)
