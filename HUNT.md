@@ -66,6 +66,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 64: AC restriction bounds from Smith normal form, C, 2026-12-14](#round-64-ac-restriction-bounds-from-smith-normal-form-c-2026-12-14)
 - [Round 65: AC transport energy on finite bands, C, 2026-12-14](#round-65-ac-transport-energy-on-finite-bands-c-2026-12-14)
 - [Round 66: AC construction of Maxwell states, C, 2026-12-14](#round-66-ac-construction-of-maxwell-states-c-2026-12-14)
+- [Round 67: AC thermal bit estimate, C, 2026-12-14](#round-67-ac-thermal-bit-estimate-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2991,6 +2992,30 @@ No gap.
 1. The entropy inequality holds with C = log(π coth π − 1) ≈ 0.767 on 3000 random integer laws (light, heavy, one- and two-sided), with worst slack below 10^{−3}, so the constant is close to sharp.
 2. For random orthogonal G in dimensions 2, 4 and 8, the mean square correction per coordinate is at most 1/3 and block changes at scales 2^2 to 2^{10} stay below the paper's split bound. Control: a map of norm 8 pushes the mean square above 4, so orthogonality is what keeps the bound independent of n.
 3. The fine-label arithmetic holds for all R, i < 40, including the uniform bound on the coding cost.
+
+No gap.
+
+## Round 67: AC thermal bit estimate, C, 2026-12-14
+
+**Why this target.** AC lem:Fthermal (L10313–10520, single reader) gives the §F1 displacement bound disp ≤ C e^{−ca} with constants free of k and of the number B of bits. Two places could hide a silently strengthened uniformity: the size of the highest weights the shear meets (which grows with B), and the passage from the exterior-algebra units of the proof to the §D2 units of the statement (which carries a factor depending on k).
+
+**The proof, by hand.**
+1. *sl2 structure.* On the fermionic Fock space of B two-mode bits, E+ = Σ c†_{l,i} c_{u,i}, E− its adjoint and H0 = [E+, E−] satisfy the sl2 relations. The Casimir splits the space into highest-weight summands with the usual string relation, so exp(zE+) acts on the highest-weight-s summand with norm at most e^{s|z|}.
+2. *Size of the highest weight.* The mean highest weight is at most 2E|W|, where W is the difference of two independent Binomial(B, 1/2) counts. This is O(√B), and the √B is exactly cancelled by the λ = B^{−1/2} scaling in the drift of §F1, so nothing depends on B.
+3. *Damping.* On |z| = √ε the damped gate exp(zE+)exp(−2√ε H') is a contraction on each summand, so the shear can be applied without amplifying the state.
+4. *Gain term.* The x-integral of (A − h|x|)_+ is A²/h. With |D| ≤ Ck/√B and threshold ak/(2√B), only |y| ≥ a/(2C) contributes to the y-integral, giving C k² e^{−ca}/(Bh).
+5. *Logistic term.* For the logistic law E(Z)_+ = log 2, so each colour contributes 2h log 2.
+6. *Choice of h and interpolation.* h = k e^{−ca/2} balances the two terms and gives C k e^{−c'a}. Hölder's ‖X‖₂ ≤ ‖X‖₁^{1/3}‖X‖₄^{2/3} with ‖X‖₄ = O(k) converts the L¹ bound to L².
+7. *Units.* §F1 (L10193) says distances carry the factor √2/k relative to §B. This factor removes the remaining k, which is why (F1) holds with constants free of k. The statement and the proof use the same units once this conversion is made; there is no normalization mismatch.
+8. *Transfer to one bit.* The commutator [I + xE12, I + yE23] = I + xyE13 moves the exterior shear onto one controlled bit, and every coefficient of modulus at most 2m is a sum of two of modulus m, so the decomposition into unit-size gates is valid.
+
+**Checks (`tools/thermal_sl2_check.py`, ALL PASS).**
+1. The sl2 relations hold exactly on the exterior algebra for B = 1 to 5.
+2. The Casimir is symmetric with spectrum s(s+2), its multiplicities match (Λℂ²)^{⊗B}, and its spectral projections are orthogonal.
+3. The string relation and E−^{s+1}ξ = 0 hold on 49 highest-weight vectors.
+4. The mean highest weight stays below 2E|W| for B = 1 to 5, and 2E|W|/√B tends to √(4/π) ≈ 1.128 up to B = 4000.
+5. On the highest-weight-s summand exp(zE+) has norm at most e^{s√ε}, and the damped gate is contractive.
+6. to 9. The analytic steps: E(Z)_+ = log 2, the gain integral and its tail cut, the choice of h with the Hölder interpolation, the commutator identity and the two-term decomposition.
 
 No gap.
 

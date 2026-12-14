@@ -41,6 +41,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `invderiv_random.py` | the same bound, random, s = 2 | 0 failures in 40 |
 | `invderiv_test.py` | shape test of the same bound | control (T > p) fails as it should |
 | `b0_assembly_constants.py` | scale inequalities of the one-target assembly; since 14 Dec every check is a real inequality (three literal `True` checks and one weak check replaced, prime count from the source H^90, width ≤ s^21) | ALL PASS |
+| `thermal_sl2_check.py` | round 67: AC lem:Fthermal; sl2 and Casimir on the exterior algebra for B = 1..5, mean highest weight O(sqrt B), damped shear contractive, gain integral, logistic E(Z)_+ = log 2, Holder interpolation, commutator transfer | ALL PASS |
 | `maxwell_entropy_check.py` | round 66: AC thm:maxwellconstruct; entropy of a sparse integer correction with C = ln(pi coth pi - 1), coarse-label block changes under orthogonal maps (control: norm-8 map), fine-label arithmetic uniform in R | ALL PASS |
 | `padenergy_check.py` | round 65: AC thm:padenergy; Folner bound for the invariant mean over dilations, unimodular diagonal blocks of integral block triangular monodromy (bijective on bands) with a rational control, comparison action on differences | ALL PASS |
 | `smith_squeeze_check.py` | round 64: AC lem:smithsqueeze; exact Smith normal form of 2^p g (invariant factors 2^e, 0 <= e <= 2p), sharpness of the margin p, unimodular commutation with canonical restriction (subquotient), band pullbacks inside I+ | ALL PASS |
