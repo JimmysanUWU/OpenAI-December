@@ -136,6 +136,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 134: the bridge inequality, AC section A10, C, 2026-12-14](#round-134-the-bridge-inequality-ac-section-a10-c-2026-12-14)
 - [Round 135: continuity, stationarity and plurisubharmonicity, AC section A9, C, 2026-12-14](#round-135-continuity-stationarity-and-plurisubharmonicity-ac-section-a9-c-2026-12-14)
 - [Round 136: shared labels and the parity network, AC section A8, C, 2026-12-14](#round-136-shared-labels-and-the-parity-network-ac-section-a8-c-2026-12-14)
+- [Round 137: the envelope of local functionals, AC section A7, C, 2026-12-14](#round-137-the-envelope-of-local-functionals-ac-section-a7-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4555,6 +4556,25 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 5. Signs kill cross terms in the squared norm; without them the value differs.
 
 **Verdict.** No gap. The parity network preserves H exactly at every cut, not just on average, and halves the squared norm per interior check, as `lem:Alabels` needs.
+
+## Round 137: the envelope of local functionals, AC section A7, C, 2026-12-14
+
+**Why this target.** §A7 (AC L1503–1654) builds the envelope p_v from c(T) = H(T) + λ log F_v(T) by decompositions and powers, proves short decompositions and inheritance, and shows in `lem:Aenvelope` that p_v is the pointwise maximum of local functionals additive on all products. The maximizing functional comes from gradients of a sublinear function of the exponents, and the ordinary sum bound from an entropy maximization. Earlier coverage: round 3 by hand and round 52 (inheritance with extra legs); no script.
+
+**By hand.**
+1. *Parameter w.* Adding M terms of equal value and norm raises H by at most W(S) log M and the norm term by λ log M, and soft_w of M equal values is the value plus w log M, so w = W(S) + λ covers both.
+2. *Short decompositions.* Types of a fixed decomposition are polynomially many; within a type of multiplicity M, e^{b/w} ≥ M e^{a/w}, so each type sum costs at most w log M over one word, which is within the soft sum.
+3. *Sum inequality by entropy.* Expanding (A + B)^n by types, log multiplicity ≤ n h(k/n), and the deficit is at most log(n + 1), which vanishes after scaling. At a differentiability point, max_t{ta + (1−t)b + w h(t)} = soft_w(a, b), attained at t = e^{a/w}/(e^{a/w} + e^{b/w}), which is the ordinary sum bound for the gradient coordinates.
+4. *Values on rays.* Homogeneity gives ∇p(x)·x = p(x) and sublinearity gives coordinates ≤ p_v of each tensor; with bounded gradients, the coordinate for a tensor tends to its value under p_v along differentiability points approaching its ray, even where the ray is a kink.
+
+**Checks (`tools/envelope_check.py`, 5 checks, ALL PASS).**
+1. The entropy maximization equals the soft sum, with the stated maximizer (200 cases, grid 5·10⁻⁶).
+2. n h(k/n) − log(n+1) ≤ log binom(n, k) ≤ n h(k/n) for n up to 5000.
+3. soft_w of M equal values.
+4. Euler's identity and the coordinate bound for a homogeneous convex function (a quadratic norm plus a maximum of linear forms).
+5. At a kink containing the ray, the ray coordinate of the gradient equals the value on the ray from both sides.
+
+**Verdict.** No gap. The envelope lemma's derivative step gives exactly the ordinary sum bound with parameter w.
 
 ## Disagreements
 

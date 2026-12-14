@@ -173,6 +173,7 @@ No gap.
 | AC §A part | Lines | Rounds | Verdict |
 |---|---|---|---|
 | §A10 bridge inequality (`prop:Abridge`) | L1908–2010 | 3, 134 | no gap |
+| §A7 envelope p_v, short decompositions, inheritance, `lem:Aenvelope` | L1503–1654 | 3, 52, 137 | no gap |
 | §A8 envelope product inequality, `lem:Alabels` parity network, simultaneous selection, direct sum rule | L1655–1839 | 3, 76, 136 | no gap |
 | §A9 continuity, local sum bound, invariant law, maximum principle, plurisubharmonicity | L1840–1907 | 3, 52, 135 | no gap |
 
