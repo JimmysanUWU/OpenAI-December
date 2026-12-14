@@ -270,6 +270,7 @@ These AC sections feed Thm H.1, which the Monodromy and Schanuel papers use. Eac
 | §§H3c–H3d swap square and rectangle reading, §H10 selection and equality (proof of H.1 Assertions 1–2) | L14487–14640, L16326–16525 | 2, 79 | none |
 | §B5 interchange and tensor product rule (`prop:cloud-interchange`) | L2801–2887 | 4, 87 | A, [T3B.md](T3B.md) (9daa122) |
 | §B5 tensor product metric and center map (`thm:cloud-center`) | L2905–2990 | 4, 88 | A, [T3B.md](T3B.md) (9daa122) |
+| §B9 comparison with local functionals, `lem:balanced`, limiting laws | L3675–3784 | 4, 90 | A, [T3B.md](T3B.md) (9daa122) |
 | §B10 thermal equals cold distance (segment through opposite flags) | L3785–3880 | 4, 89 | A, [T3B.md](T3B.md) (9daa122) |
 | §B4 complementary rows and dual presentations (the duality behind the jet lower bound) | L2657–2800 | 4, 86 | A, [T3B.md](T3B.md) (9daa122); the o(D) step needs λ ≤ B^{−1/2} → 0, unstated (round 86) |
 | §C3 jet estimates (`lem:hole-jets`), the input behind Astra's C5–C7 and C12 notes | L4313–4458 | 4, 85 | A, [T3C.md](T3C.md) (e9a242c); Astra's C5–C7 and C12 notes checked in rounds 83–84 |

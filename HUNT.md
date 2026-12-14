@@ -89,6 +89,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 87: the interchange and tensor product rule for volumes, AC prop:cloud-interchange (section B5), C, 2026-12-14](#round-87-the-interchange-and-tensor-product-rule-for-volumes-ac-propcloud-interchange-section-b5-c-2026-12-14)
 - [Round 88: the tensor product metric and the center map, AC thm:cloud-center (section B5), C, 2026-12-14](#round-88-the-tensor-product-metric-and-the-center-map-ac-thmcloud-center-section-b5-c-2026-12-14)
 - [Round 89: the segment through opposite flags in AC section B10, equality of thermal and cold distances, C, 2026-12-14](#round-89-the-segment-through-opposite-flags-in-ac-section-b10-equality-of-thermal-and-cold-distances-c-2026-12-14)
+- [Round 90: comparison with local functionals and balanced switches, AC section B9, C, 2026-12-14](#round-90-comparison-with-local-functionals-and-balanced-switches-ac-section-b9-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3477,6 +3478,25 @@ No gap. The activation is unique, up to o(√r), among states that pass every un
 5. The O(√n) endpoint move.
 
 **Verdict.** No gap. The B-limit is taken at fixed n before n grows, the step law is independent of n, and the flags are opposite for every strict top order.
+
+## Round 90: comparison with local functionals and balanced switches, AC section B9, C, 2026-12-14
+
+**Why this target.** §B9 (AC L3675–3784) bounds thermal tail integrals above by cold ones for every choice of local functionals, and `lem:balanced` gives the reverse bound up to C√(log D/B), which §B10 (round 89) turns into C′√n. It also says how a limiting law is realized by choices along the ultrafilter. Earlier coverage: my round 4 (the bridge margin) and Astra's 13 Dec read (T3B.md, 9daa122). This round checks the error scales and the realization argument.
+
+**By hand.**
+1. *Upper comparison.* Two branches of Frobenius norm √D give at most λlog√(2D). After the hub subtraction of (λ/2)log D the error is (λ/2)log 2, which vanishes because λ = B^{−1/2}. The same dependence on λ → 0 as in round 86, and here the paper says it ("leaving an error of only (λ/2)log 2"). **Right.**
+2. *Bridge margin.* logcosh x ≤ x²/2 gives g·log₂D·logcosh(λlog 2/g) ≤ λ²log D·log 2/(2g). The total O(g + λ²log D/g) is smallest at g = λ√(log D), where it equals 2√(log D/B), the lemma's C√(log D/B). A fixed g would leave an error of order g. **Right.**
+3. *Into §B10.* With n registers of bit width b(B) ≤ cB, √(log D/B) ≤ √(cn log 2) for every B. That is the √n growth §B10 integrates, uniform in B as it needs. **Right.**
+4. *Realization of the support.* For a support point x of the limiting law, each 1/m-neighbourhood has positive limiting mass, so by weak convergence (portmanteau) it has positive mass on an ultrafilter-large set of B. Choosing the largest feasible m ≤ B then gives m → ∞ along the ultrafilter, so every support tuple is a limit of actual choices. **Right.**
+5. *Passing expectations.* The tail integrals are nonnegative and bounded on an ultrafilter-large set by the finite-B upper comparison, so expectations pass to the limit law. **Right.**
+
+**Checks (`tools/balanced_switch_check.py`, ALL PASS).**
+1. The hub-subtracted upper error equals (λ/2)log 2 and falls 3.5·10⁻², 3.5·10⁻³, 3.5·10⁻⁵ for B = 10², 10⁴, 10⁸.
+2. The logcosh margin bound on 3000 random cases; g = λ√(log D) is optimal among nearby choices and gives exactly 2√(log D/B). Control: fixed g = 0.1 stalls at 0.1.
+3. The √n scaling, uniform in B.
+4. A simulation of the realization step, with an ordinary limit standing in for the ultrafilter: the largest feasible m grows without bound.
+
+**Verdict.** No gap. The balanced-switch error has the right scale for §B10, and the realization of limiting laws by choices along the ultrafilter is sound.
 
 ## Disagreements
 
