@@ -68,6 +68,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 66: AC construction of Maxwell states, C, 2026-12-14](#round-66-ac-construction-of-maxwell-states-c-2026-12-14)
 - [Round 67: AC thermal bit estimate, C, 2026-12-14](#round-67-ac-thermal-bit-estimate-c-2026-12-14)
 - [Round 68: AC cusp energy after correction, C, 2026-12-14](#round-68-ac-cusp-energy-after-correction-c-2026-12-14)
+- [Round 69: AC mask lemma and descent to classical registers, C, 2026-12-14](#round-69-ac-mask-lemma-and-descent-to-classical-registers-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3035,6 +3036,25 @@ No gap.
 3. For diagonal rays from one point of a flat in that matrix space, the rays separate at rate exactly |v − v'|, and the four-point sum divided by 2T stays below |v − v'| d(x,y) up to T = 30.
 4. In a product with a zero-speed factor the scaled Busemann function does not change along that factor. The per-digit squared lengths sum to 2 log M, the geometric sum does not depend on M, and L = k log M gives 1/k.
 5. The sine-square cutoff inequality (C3) holds for curves in R³ (100 cases) and in the hyperbolic plane (25 cases). Control: a constant offset gives exactly half the right side, so the constant is sharp up to that factor.
+
+No gap.
+
+## Round 69: AC mask lemma and descent to classical registers, C, 2026-12-14
+
+**Why this target.** AC lem:Fmask and the paragraph after it (L11876–12015, single reader) move every quantum knot to a classical knot in one direction that works for the whole boundary and every sheet, then pass D → ∞ and average over deck translates. Three things could go wrong: the direction could secretly depend on the boundary parameter, the continuation past the meeting point could fail to be a geodesic line, or the averaging could cost energy.
+
+**The proof, by hand.**
+1. *One direction for everything.* The mask b′ has the alphabet of a and the interval of f, so the shift n(f) cancels in a − b′. With Y = a + n(f) and X = Ub′ + n(f) − α(f), the end reads Y − X = a + α(f) − Ub′. The coordinate change is a bijection for each f because U is invertible mod N, and f controls the mask, so both prescriptions are preserved. In a local monodromy frame a′ = La + t(f), and L(a − b′) = a′ − t(f) − Lb′ has the same level sets as a − b′, so it has the same bottom end and the lemma applies on every sheet.
+2. *Fourier property.* With x = 2^{d−1}b + x′ and y = ε + 2y′, xy/2^d = bε/2 + by′ + x′ε/2^d + x′y′/2^{d−1}, which gives the paper's identity. Iterating produces a Hadamard on the highest input bit and a diagonal phase at each stage, the lowest frequency bit first and a bit reversal at the end. The reversal can be moved to the right by relabeling, and the diagonal phases act trivially between meetings because all intervals contain the fixed top. So the continued path is locally geodesic, hence geodesic, and the opposite end does not depend on n.
+3. *Exact transport of centers.* The knots lie in one parallel set, where translation along the line factor commutes with W centers (§C4, already checked by both readers).
+4. *Units.* The motion has speed √(log|range Z|). Since f has two coordinates mod M, log|range f| = 2 log M, which matches d(I,I_*)² = 2 log M in §F10. This also makes precise the digit count of round 68: each digit depth covers both coordinates and has squared length 2 log 2, and the depths add up to 2 log M.
+5. *Averaging.* The barycenter of the deck translates is equivariant, and the Jensen inequality d(bar x, bar y)² ≤ mean d(x_i, y_i)² in a CAT(0) space is what lets the energy bound and the core comparison survive the averaging.
+
+**Checks (`tools/mask_fourier_check.py`, ALL PASS).**
+1. The exponential identity holds for every x, y and d = 1 to 7, and the factored product equals the unitary cyclic Fourier matrix for both signs with exactly d Hadamards. The reversal moves to the right after relabeling.
+2. On 400 random cases with N up to 12, the mask coordinate change is a bijection exactly when U is invertible mod N, Y − X = a + α − Ub′, the shift cancels, and relabeling by L keeps the level sets. Control: singular U mod N is not a bijection.
+3. The units agree: log|range f| = 2 log M = sum of 2 log 2 over the digit depths.
+4. In the hyperbolic plane the barycenter of a rotation orbit is fixed by the group, and the Jensen inequality holds in 150 random cases.
 
 No gap.
 
