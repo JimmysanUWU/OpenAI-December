@@ -164,6 +164,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 162: limits and order of choices at paper boundaries, C, 2026-12-14](#round-162-limits-and-order-of-choices-at-paper-boundaries-c-2026-12-14)
 - [Round 163: terms defined in more than one paper, C, 2026-12-14](#round-163-terms-defined-in-more-than-one-paper-c-2026-12-14)
 - [Round 164: the Monodromy paper's direct links into AC, C, 2026-12-14](#round-164-the-monodromy-papers-direct-links-into-ac-c-2026-12-14)
+- [Round 165: every abstract claim against the statement that carries it, C, 2026-12-14](#round-165-every-abstract-claim-against-the-statement-that-carries-it-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -5129,6 +5130,25 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 **Scope.** The content of these AC results was rebuilt in earlier rounds; this round checks the wiring between the papers and the claims made at each junction. Round 74 already covered how Monodromy uses H.1's finite test lists.
 
 **Verdict.** All 368 links into AC, and the 38 other direct links between papers, resolve to the result they name, and every uniformity, order or hypothesis claimed at a link is given by the AC statement or its proof.
+
+## Round 165: every abstract claim against the statement that carries it, C, 2026-12-14
+**Why this target.** The abstracts are what readers will quote, and an abstract can claim more than its theorem states: a wider field, a real parameter where the theorem takes rationals, "explicit" where the theorem gives "computable", "every prime" where the proof covers one. Earlier rounds checked the main theorems line by line, but no round had compared the abstracts with them. I read all 13 abstracts and matched each claim to the formal statement that carries it.
+
+**Method (`tools/abstract_audit.py`).** A table of 33 claims, each with its paper, the label of the statement and the phrases the statement must contain (hypotheses and quantifiers). The script extracts the abstract and the statement environment and checks both; `SHOW=1` prints the statement next to the claim. Nov24's main.tex is split into files, so the script inlines them.
+
+**Result.** Every claim is carried by a statement whose hypotheses are no stronger than the abstract says. The points worth recording:
+1. AC's abstract says a nonzero matrix at two points a unit distance apart has global value the logarithm of its rank. Thm A.1 does not write this, but it follows in two lines from A.1(1): a nonzero scalar has value 0 (scalar invariance and additivity on products), soft₁ of r zeros is log r (soft_w(a_j) = w log Σ e^{a_j/w}, L359, and W = 1 for a unit segment), and a rank r matrix and I_r are restrictions of each other.
+2. abc: the explicit bound is for every real ε > 0 (N = 1 + ⌈1/ε⌉), and the least constant is computable for rational ε, exactly as the abstract separates them. "abc over every fixed number field" is thm:binary with r = 3, uniform over fields of degree at most d.
+3. Vojta: "Lang's geometric conjecture over an algebraically closed field of characteristic zero" is thm:geometric-bound, stated for any such field k, with E(X,D) proper and closed and compatible with every algebraically closed extension. The explicit bound for integer triples is App A (thm:tower), checked in rounds 6 and 9.
+4. Mumford–Tate: "at every prime" is thm:mt for every ℓ; "1-motives over finitely generated subfields of ℂ" is cor:finitegen (thm:mixed itself is over number fields); the period claim trdeg = dim MT(A) is the unlabeled display at L1296, with the lower bound from Monodromy Thm 7.3 at ℓ = 2 and the upper bound from Deligne's absolute Hodge cycles.
+5. Leopoldt paper: the p-adic four exponentials needs |x_i y_j|_p < p^{−1/(p−1)} for all i, j, which is the abstract's "disc of convergence". Gross's leading term formula uses Dasgupta–Kakde–Ventullo, checked at the source in round 9.
+6. p-adic Schanuel: "transcendence degree is the sum of two dimensions" is thm:main with prop:germ (trdeg = r(z) + δ(z)); the finiteness claim is thm:finite for a fixed V over ℚ̄ of dimension D.
+7. Zilber–Pink: the degree bound is for irreducible locally closed Y; the listing is for possibly reducible X given over a number field, which is the abstract's "over the algebraic numbers".
+8. Schanuel: the decidability corollary's axiomatization was matched to Berarducci–Gallinaro in LITERATURE.md; the strong four exponentials is the ℚ̄-span form of Waldschmidt's conjecture.
+
+**Side scans, not kept as tools.** I also tried two automatic scans, and both found nothing, but their coverage is too thin to count as checks: (a) arithmetic steps written in the text, sampled over random parameter values (58 steps extracted; the 4 that fail for generic values all hold under the stated thresholds, for example Vojta L2870 needs H ≥ e^{4000X} and the proof has H > e^{10000X}); (b) cycles in stated constant dependencies (140 edges extracted, no cycle).
+
+**Verdict.** No abstract claims more than its paper's theorems state.
 
 ## Disagreements
 

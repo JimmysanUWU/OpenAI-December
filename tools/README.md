@@ -51,6 +51,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `invderiv_random.py` | the same bound, random, s = 2 | 0 failures in 40 |
 | `invderiv_test.py` | shape test of the same bound | control (T > p) fails as it should |
 | `b0_assembly_constants.py` | scale inequalities of the one-target assembly; since 14 Dec every check is a real inequality (three literal `True` checks and one weak check replaced, prime count from the source H^90, width ≤ s^21) | ALL PASS |
+| `abstract_audit.py` | round 165: 33 claims from the 13 abstracts, each matched to its statement label with the hypothesis and quantifier phrases it must contain (`SHOW=1` prints the statements) | ALL PASS |
 | `direct_link_audit.py` | round 164: the 38 other direct PDF links between papers (AC, Schanuel, LP, MT, ZV): each anchor's page in the target PDF shows the result the link names | ALL PASS |
 | `adelicref_audit.py` | round 164: Monodromy's 355 `\AdelicRef` and 13 `\AdelicEq` links into AC (missed by `citeall.py`): every target exists in AC's PDF, labels and kinds match, equation anchors in tag order; lists the 48 links near quantifier, limit, order or hypothesis words (`--list` adds the AC statement) | ALL PASS |
 | `term_audit.py` | round 163: terms introduced in a defining sentence in two or more of the twelve papers (81 of 438), one passage per paper, read in HUNT | report |
