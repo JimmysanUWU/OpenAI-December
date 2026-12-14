@@ -90,6 +90,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 88: the tensor product metric and the center map, AC thm:cloud-center (section B5), C, 2026-12-14](#round-88-the-tensor-product-metric-and-the-center-map-ac-thmcloud-center-section-b5-c-2026-12-14)
 - [Round 89: the segment through opposite flags in AC section B10, equality of thermal and cold distances, C, 2026-12-14](#round-89-the-segment-through-opposite-flags-in-ac-section-b10-equality-of-thermal-and-cold-distances-c-2026-12-14)
 - [Round 90: comparison with local functionals and balanced switches, AC section B9, C, 2026-12-14](#round-90-comparison-with-local-functionals-and-balanced-switches-ac-section-b9-c-2026-12-14)
+- [Round 91: normalized log volume and the negligible increase bound, AC section B1, C, 2026-12-14](#round-91-normalized-log-volume-and-the-negligible-increase-bound-ac-section-b1-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3497,6 +3498,29 @@ No gap. The activation is unique, up to o(√r), among states that pass every un
 4. A simulation of the realization step, with an ordinary limit standing in for the ultrafilter: the largest feasible m grows without bound.
 
 **Verdict.** No gap. The balanced-switch error has the right scale for §B10, and the realization of limiting laws by choices along the ultrafilter is sound.
+
+## Round 91: normalized log volume and the negligible increase bound, AC section B1, C, 2026-12-14
+
+**Why this target.** §B1 (AC L2035–2143) defines the normalized log volume v(T) that every later volume in the comparison paper uses, proves `lem:cloud-volume` (plurisubharmonicity, the determinant rule, the direct sum rule with its entropy term) and gives the negligible increase bound O(B^{−1/2}log m) + λlog L for operations on cloud legs. Earlier coverage: my round 4 rebuild (HUNT, "AC §B ... rebuilt", B1 bullet) and Astra's 13 Dec read (T3B.md, 9daa122). No trunk-attack round had looked at it; rounds 85 and 86 used the determinant rule.
+
+**By hand.**
+1. *The subtraction is a wire.* The width W(S) = √(2π)E max⟨x,g⟩ is half the perimeter of the convex hull (it gives a segment its length), so a wire from the origin to the hub (h,0) has value (h + λ/2)log d by the direct sum rule at infinity. v(T) is P(T) minus that. Moving the hub leg (dimension d) outward by Δ raises P by at most Δ log d, so the difference is nonincreasing in h and the limit exists in [−∞, ∞). **Right.**
+2. *Moving cloud legs to the origin* costs at most Σ|t_k|B^{−1/2}log q_k in either direction, a bound that depends on the leg dimensions and temperatures but not on the coefficients. So it is uniform over g acting on the register, which is what the determinant rule needs. **Right.**
+3. *Matrix model.* By SVD and unitary invariance the matrix is a direct sum of the scalars σ_i on {origin, hub}, value soft at width H₀ = h + λ/2 of λlog σ_i. Expanding gives (λ/d)Σlog σ_i with error O(1/H₀); at rank r < d the leading term is H₀log r, so v = −∞. **Right.**
+4. *Determinant rule.* v(gT) − (λ/d)log|det g| is plurisubharmonic on GL_d (the subtracted term is pluriharmonic) and bounded above uniformly in g by items 2 and 3, because in the matrix model Σlog σ_i(gM) = log|det g| + Σlog σ_i(M) exactly. On the complex line from g₀ to g₁, det is a nonzero polynomial, so only finitely many points leave GL_d; they are removable for a subharmonic function bounded above, and a subharmonic function on C bounded above is constant. GL_d is joined by such lines. **Right.**
+5. *Direct sum.* The hub and cloud points (0, a) to (0, b) span a triangle, whose half perimeter is h + (b − a)/2 + O(1/h). This needs no cloud point at height 0. So the tagged direct sum is soft at width H₀ + w + o(1) with w = (max t − min t)/(2√B), and the paper's expansion gives Σp_iv(T_i) + w𝓗(p). **Right.**
+6. *Negligible increase.* A shared label D_S(m) on the k cloud points costs (W(S) + λ/2)log m with W(S) = (max t − min t)/√B. Contracting it with the row map e_j ⊗ v ↦ A_j^x v at each point gives Σ_j ⊗_x A_j^x exactly. Each row of m contractions has norm at most √m, and the scale L can be put on one fixed point for every j. The total is (W(S) + λ/2 + kλ/2)log m + λlog L = O(B^{−1/2}log m) + λlog L, with the constant depending on the temperature bound and the number of points, both bounded within a calculation as the definition of a generator requires. Summation over a label of size m has norm √m, giving λlog√m per copy. **Right.**
+7. *Vertical displacement of the hub.* Comparing hubs at (h, y) and (2h, 0) costs √(h² + y²) − h = O(1/h) per unit log d, so the limit does not change. **Right.**
+
+**Checks (`tools/cloud_volume_check.py`, ALL PASS).**
+1. The Gaussian width equals the half perimeter, h + (b − a)/2 + O(1/h) for the hub triangle, and b − a for the cloud points alone.
+2. Matrix model: H₀ times the error stays at 0.0024 for H₀ = 10² to 10⁵; at rank 4 of 6 the value tracks H₀log(4/6).
+3. The determinant rule holds exactly in the matrix model (200 complex cases).
+4. The direct sum gives Σp_iv_i + w𝓗(p) (50 cases). Control: width H₀ without w gives no entropy term.
+5. Rows of m contractions have norm at most √m (attained by identities and by summation), and contracting a shared label with row maps gives Σ_j(A_j ⊗ B_j)T exactly.
+6. The hub displacement costs O(1/h).
+
+**Verdict.** No gap. The normalized log volume, the determinant rule and the direct sum rule hold as stated, and the negligible increase constant depends only on quantities the definition keeps bounded.
 
 ## Disagreements
 

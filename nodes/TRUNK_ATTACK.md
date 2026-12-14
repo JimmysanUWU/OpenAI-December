@@ -268,6 +268,7 @@ These AC sections feed Thm H.1, which the Monodromy and Schanuel papers use. Eac
 | §§F13–F14 classical readings, heat comparison | L12016–12185 | 4, 9, 71, 72 | A, [T3F-pole-astra.md](T3F-pole-astra.md) (d9d367a), checked in round 80 |
 | §§G9–G10b Schwarz, field of a variation, two flags | L13392–13781 | 4, 9, 72 | A, [T3G-H-rank-two-astra.md](T3G-H-rank-two-astra.md) (f561b51), checked in round 82 |
 | §§H3c–H3d swap square and rectangle reading, §H10 selection and equality (proof of H.1 Assertions 1–2) | L14487–14640, L16326–16525 | 2, 79 | none |
+| §B1 normalized log volume, `lem:cloud-volume`, negligible increase | L2035–2143 | 4, 91 | A, [T3B.md](T3B.md) (9daa122) |
 | §B5 interchange and tensor product rule (`prop:cloud-interchange`) | L2801–2887 | 4, 87 | A, [T3B.md](T3B.md) (9daa122) |
 | §B5 tensor product metric and center map (`thm:cloud-center`) | L2905–2990 | 4, 88 | A, [T3B.md](T3B.md) (9daa122) |
 | §B9 comparison with local functionals, `lem:balanced`, limiting laws | L3675–3784 | 4, 90 | A, [T3B.md](T3B.md) (9daa122) |
