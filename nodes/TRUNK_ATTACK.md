@@ -86,6 +86,15 @@
 - *The square at κ = 2.* The flux is 2√2 log p and the product bound is (2 + √2) log p. At the spectral point 2^{H/W}, that means a value of at least p^{√2}, while every quantum functional gives p. This is another explicit instance of the non-quantum point, and it is consistent.
 - The normalization of σ and translation invariance also check out. Script `tools/flux_mds_check.py`.
 
+**Round 32: moving indices and copying labels** (ATG §17.1, L1786–1910). These are the two operations the flux argument uses to turn a boundary tensor into a diagonal. Both must act integrally, even on entries where the readings disagree. I rebuilt both and found no gap:
+- the exterior-algebra identity D_j L_i + L_i D_j = [i = j]·I;
+- the choice of exterior degree d = ⌈p/(1 + 2^c)⌉ and its two ratio bounds;
+- the copy equations. When the readings agree they force g = i and equal fresh values, and nothing else;
+- the Vandermonde zero indicator;
+- the bisection excess.
+
+Script `tools/move_copy_check.py`.
+
 ### 2. The product inequality Σ_v n_v(E P_v − H) ≥ 0 (AC Lemma A.6 and §A8)
 
 **The claim.** H, which comes from the order over ℚ, is paid for at every place by the local functionals.

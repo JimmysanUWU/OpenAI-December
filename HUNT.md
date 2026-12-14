@@ -31,6 +31,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 29: ATG's modular order versus AC's blocked order, where the flat is handed over, C, 2026-12-14](#round-29-atgs-modular-order-versus-acs-blocked-order-where-the-flat-is-handed-over-c-2026-12-14)
 - [Round 30: third pass on the lower bound with both errors (ATG thm diagonals, lem diagonal-lift), C, 2026-12-14](#round-30-third-pass-on-the-lower-bound-with-both-errors-atg-thm-diagonals-lem-diagonal-lift-c-2026-12-14)
 - [Round 31: boundary flux lower bound tested on MDS-code tensors (ATG lem flux), C, 2026-12-14](#round-31-boundary-flux-lower-bound-tested-on-mds-code-tensors-atg-lem-flux-c-2026-12-14)
+- [Round 32: moving indices and copying labels in the flux argument (ATG section 17.1), C, 2026-12-14](#round-32-moving-indices-and-copying-labels-in-the-flux-argument-atg-section-171-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2387,6 +2388,22 @@ Script `tools/diagonal_lift_check.py`. No gap.
 4. On the unit square with κ = 2, the flux is 2√2 log p and the product bound is (2 + √2) log p. So the spectral point 2^(H/W) gives this tensor at least p^√2, while every quantum functional gives p. This is one more explicit sign that the square needs the new spectral point. It is consistent with everything else.
 
 No gap, and no proves-too-much.
+
+## Round 32: moving indices and copying labels in the flux argument (ATG section 17.1), C, 2026-12-14
+
+**Why this target.** The flux lower bound (round 31) is proved by moving boundary indices along segments and copying the labels they determine, until a large diagonal appears (ATG §17.1, L1786–1910). These operations have to stay integral, and stay defined, on approximants whose readings disagree. A definition that worked only on consistent inputs would break the transfer of errors.
+
+**Findings** (script `tools/move_copy_check.py`).
+1. *Exterior algebra.* D_j L_i + L_i D_j = [i = j]·I holds exactly on the whole exterior algebra for p ≤ 5. So the two branches of each split transfer the symbol and, summed, return an independent wire of dimension R_d.
+2. *Degree choice.* For p = 2^h and every real c in [0, h], d = ⌈p/(1 + 2^c)⌉ satisfies 1 ≤ d < p. It also gives (p − d)/(d + 1) ≤ 2^c and d/(p − d + 1) ≤ 2^(1−c), so the adjusted bounds are c and −c up to O(1), as claimed. Checked for h ≤ 14.
+3. *Copying.* With g = i + X and X = Σ_{j≥2} v_j − (s − 1)v_1:
+   - the first block-summed test has summand X², and the second, once X = 0, has summand Σ (v_j − v_1)²;
+   - an exhaustive count for small h, s and block numbers shows that the two zero-sum tests leave exactly the solutions g = i with all v_j equal;
+   - both tests are sums of local quantities, so they make sense on inconsistent entries too.
+4. *Zero indicator.* 1[t = 0] = Σ a_ν r_ν^t with 2B + 1 distinct positive r_ν. This is exact, so the tests cost O(log N) bits.
+5. *Bisection.* The excess per bit is 2^(−s) + s/h, which vanishes when s is chosen first and then h.
+
+No gap.
 
 ## Disagreements
 

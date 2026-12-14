@@ -39,6 +39,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `invderiv_random.py` | the same bound, random, s = 2 | 0 failures in 40 |
 | `invderiv_test.py` | shape test of the same bound | control (T > p) fails as it should |
 | `b0_assembly_constants.py` | scale inequalities of the one-target assembly; since 14 Dec every check is a real inequality (three literal `True` checks and one weak check replaced, prime count from the source H^90, width ≤ s^21) | ALL PASS |
+| `move_copy_check.py` | round 32: ATG section 17.1: exterior algebra anticommutator, degree choice bounds, copy equations exhaustive, Vandermonde zero indicator, bisection excess | ALL PASS |
 | `flux_mds_check.py` | round 31: ATG lem:flux on MDS-code tensors: flux never exceeds the best GHZ-product bound (1009 placements), equality cases, square kappa=2 gives p^sqrt2 | ALL PASS |
 | `diagonal_lift_check.py` | round 30: ATG thm:diagonals / lem:diagonal-lift constants (threshold R, r; lattice landing; generations; description length) and the exact rank-one denominator example | ALL PASS |
 | `blocked_to_modular_check.py` | round 29: AC lem:Apreorder projection from blocked comparison over K to ATG modular comparison over Q, exact in Q(i) and Q(zeta_8) | ALL PASS |
