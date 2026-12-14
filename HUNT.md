@@ -28,6 +28,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 26: what cube exclusion is used for, the six-point motif inequality, and only the planar flat is load-bearing, C, 2026-12-14](#round-26-what-cube-exclusion-is-used-for-the-six-point-motif-inequality-and-only-the-planar-flat-is-load-bearing-c-2026-12-14)
 - [Round 27: the address-shortening use of cube exclusion (ATG thm activation, Nov 24 local flattening), C, 2026-12-14](#round-27-the-address-shortening-use-of-cube-exclusion-atg-thm-activation-nov-24-local-flattening-c-2026-12-14)
 - [Round 28: how Monodromy prop P34mean spends the comparison theorem, and the subrank window test, C, 2026-12-14](#round-28-how-monodromy-prop-p34mean-spends-the-comparison-theorem-and-the-subrank-window-test-c-2026-12-14)
+- [Round 29: ATG's modular order versus AC's blocked order, where the flat is handed over, C, 2026-12-14](#round-29-atgs-modular-order-versus-acs-blocked-order-where-the-flat-is-handed-over-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2327,6 +2328,24 @@ No gap. Both uses of cube exclusion in the planar step have now been checked aga
    - So this test cannot refute H, and I dropped it.
 
 Script `tools/monodromy_p34_list_check.py` covers items 2 and 4 and the mass bound. No gap.
+
+## Round 29: ATG's modular order versus AC's blocked order, where the flat is handed over, C, 2026-12-14
+
+**Why this target.** This is a definition-level check, as Jimmy asked. ATG builds its flat for one comparison relation: the modular order over ℚ, with a 2-adic error and an archimedean error (ATG Def `modular:def:modorder`). AC Thm A.1 works with another: the blocked order over K (AC Def `def:Ablocked`), whose maps act on boundedly many copies at a time. If AC needed the implication in the other direction, the flat would not transfer.
+
+**Findings.**
+1. AC needs exactly the direction it proves. AC `lem:Apreorder` shows that blocked comparison of rational tensors over K implies modular comparison over ℚ. So a rational modular point (ATG's flat) is monotone for every blocked comparison between rational tensors.
+2. `lem:Acomparison` extends such a point to a modular point over K.
+   - If no extension existed, Stone–Weierstrass on the functions (log φ(C) − log φ(D))/m would separate the point from the compact image of the K-spectrum. Max and min come from direct sums of large powers, and constants from integers.
+   - The separating rational pair would satisfy C ⪯ D over K, hence C ⪯_M D over ℚ. That contradicts monotonicity.
+   - I checked each step, including that the spectrum topology makes these functions continuous and separating.
+3. The projection step in `lem:Apreorder` works as claimed. I rebuilt it exactly in ℚ(i) and ℚ(ζ₈) (script `tools/blocked_to_modular_check.py`):
+   - products of basis elements have integer first coordinates, so the term count grows only by [K:ℚ]^p;
+   - 2^{cn}O_K projects into 2^{cn}ℤ;
+   - the first coordinate is at most the largest archimedean size.
+4. The extension keeps values on rational tensors, so it keeps distances and GHZ widths. `lem:Aplane` needs nothing more. Its minimal functional then comes from compactness, as already checked in T2.
+
+No gap. The two relations are linked in the direction the hand-over requires.
 
 ## Disagreements
 

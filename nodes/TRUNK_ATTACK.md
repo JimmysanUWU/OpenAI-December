@@ -138,6 +138,19 @@
 
 abc and ERH recompute this normalization themselves and agree. Vojta's sum rule exp(H(ΣY_j)/w) ≤ Σ exp(H(Y_j)/w) for ordinary sums follows from the direct sum rule by folding the blocks at every point. At finite places the folding map has operator norm 1. At infinity it has norm √q, which is where the λ/2 shift comes from.
 
+### 7. Two comparison relations: ATG's modular order and AC's blocked order (round 29)
+
+**The question.** ATG proves its flat for the *modular* order over ℚ. That order allows a 2-adic error in 2^{cn}ℤ and an archimedean error of size at most 2^{−cn}. AC needs functionals that are monotone for a *blocked* order over K, whose maps act on boundedly many copies at a time so that their entries can be lifted one by one. Do the two words "modular" mean the same thing where the flat is handed over?
+
+**Answer: yes, with the direction of implication the hand-over needs.**
+- AC `lem:Apreorder` shows that blocked comparison over K, restricted to rational tensors, implies ATG's modular comparison. The proof projects onto the first rational coordinate of an integral basis of O_K that contains 1. I rebuilt it:
+  - the coefficients are integers, so the term count grows only by [K:ℚ]^p for p points;
+  - 2^{cn}O_K projects into 2^{cn}ℤ;
+  - the low error changes by a constant factor.
+- So every rational modular point is monotone for blocked comparisons between rational tensors. `lem:Acomparison` then extends such a point to a modular point over K. It separates by Stone–Weierstrass on log-ratios: a separating rational pair would give a blocked comparison over K, and therefore a modular one over ℚ, which contradicts monotonicity.
+- The extension keeps the values on rational tensors, so wire distances and GHZ widths are kept. That is what `lem:Aplane` uses.
+- Script `tools/blocked_to_modular_check.py` checks the projection exactly in ℚ(i) and ℚ(ζ₈). No gap.
+
 ## Single most likely failure mode per trunk node
 
 | Node | What it gives | Most likely failure mode | Tried |
