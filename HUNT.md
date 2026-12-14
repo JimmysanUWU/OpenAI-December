@@ -107,6 +107,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 105: projection onto products, graded states and the comparator, AC sections D5 and D6, C, 2026-12-14](#round-105-projection-onto-products-graded-states-and-the-comparator-ac-sections-d5-and-d6-c-2026-12-14)
 - [Round 106: objects, the order and the lattice of objects, AC section D7, C, 2026-12-14](#round-106-objects-the-order-and-the-lattice-of-objects-ac-section-d7-c-2026-12-14)
 - [Round 107: metric formula, saturation, clips and purity, AC sections D8 and D9, C, 2026-12-14](#round-107-metric-formula-saturation-clips-and-purity-ac-sections-d8-and-d9-c-2026-12-14)
+- [Round 108: the pad, localization and Reynolds markers, AC sections E1 and E2, C, 2026-12-14](#round-108-the-pad-localization-and-reynolds-markers-ac-sections-e1-and-e2-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3895,6 +3896,27 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 8. A residue keeping the length difference of [a, b] keeps every defect D(x − s, y) inside it; control: a residue that loses length changes defects.
 
 **Verdict.** No gap. Every subsection of the finite-group section now has its own trunk-attack round.
+
+## Round 108: the pad, localization and Reynolds markers, AC sections E1 and E2, C, 2026-12-14
+
+**Why this target.** §E1 (AC L8729–8889) builds the pad: digit bands, the ambient inductive limit, canonical restriction (grade off low digits, quotient by high ones), localization, the subtracted length ℓ(x) = lim (ℓ(ρ_n x) − ℓ(ρ_n p)), and the one-sided tail estimates. §E2 (L8889–8965) shows the step p fails the upper cap and repairs it by the Reynolds projection (`lem:padreynolds`), giving the marker against which every later length is measured. Every §§E3–H estimate runs on the pad. Earlier coverage: my rounds 3 and 4 rebuild of all of §E, Astra's T3E items 1–2 (and its independent check of E.3–E.6). No trunk-attack round and no script (tools/ac_e_check.py covers §§E7–E9 only).
+
+**By hand.**
+1. *Canonical restriction.* Grading in fixed coordinates is nonexpansive, tensorizes and fixes products already split in those coordinates, so product tails added in digit coordinates stay separate tensor factors through both gradings whatever the carries; ρ_I is therefore defined on the whole ambient pad without assuming caps on the enlarged group or nesting of restrictions (nesting is recovered later in §E8, as the paper says). **Right.**
+2. *Localization and length.* Restrictions of pad points are capped by the cap theorem and closure; for a localized point the restriction approximates with at most twice the error (contraction against an approximant it fixes). Extending to the next band leaves the subtracted length unchanged, and replacing the extension by the next restriction costs O(√(n + 1))·Ce^{−cn}, so length converges exponentially and inherits continuity, affinity, additivity and harmonicity from the finite bands. **Right.**
+3. *One-sided estimates.* The three observations (swap test gives splitting; restriction to a smaller band keeps the error; two ends combine with doubled error using the capped graded remainder) and the bounds ℓ(x) ≥ ℓ(p_j) − O(1), ℓ(x) ≤ ℓ(p_j) + O(1), d(x, p_j) = O(1) follow; the last uses that a capped state on a register of log cardinality L is within O(T√L) of an extreme anchor, via (D3) and the signed swap. The counterexample with c_v at digit j shows the caps are needed. **Right.**
+4. *Step fails the cap; Reynolds markers.* One low unit turns the reading of B into a reading of A ⊕ B; these are independent, so the readings are 2T² log 2 apart in squared distance and the step is not invariant under a constant translation, which an upper cap would force. In `lem:padreynolds` bands differing by one digit are compared with a common hot pool and coupled translations; the two statistics differ only by a carry crossing the band edge (probability O(2^{R−n}) for a new low digit, O(2^{−n}) for a new high digit), and by (D1) and a Fano-type bound the distance is at most the binary entropy of that probability plus that probability times O(n), which is summable for n ≥ C(R + 1). The estimate holds on the whole hull and passes to barycenters and the Reynolds limit. **Right.**
+
+**Checks (`tools/pad_localization_check.py`, ALL PASS).**
+1. Step lengths ℓ(p_j) = −mTj log 2 with the step subtracted (m = 1, 3; j from −4 to 4).
+2. The cap counterexample: both tails unchanged, length moved by (v − u) log 2.
+3. Capped states lie within T√L of both extreme anchors (500 cases, product model).
+4. Exhaustive check on two bits: one low unit makes the reading see A ⊕ B, and B, A ⊕ B are independent, giving 2T² log 2.
+5. Carry probabilities by exact integer arithmetic on random labels: a new low digit affects the digits at or above −R with probability about 2^{R−n}/4 (and halving with each extra digit of separation), below the bound 2^{R−n}; the carry into a new high digit is determined by the digits down to −n except in a boundary cell of probability at most 3·2^{−n}, and is never misjudged outside it.
+6. Fano's inequality on 300 joint laws, and h(p) + p·n log 2 for p = 2^{3−n} falling geometrically (10⁻¹, 2·10⁻⁴, 3·10⁻⁷, 4·10⁻¹⁰ at n = 10, 20, 30, 40).
+7. The length corrections O(√(n + 1))e^{−cn} have exponentially small tail sums.
+
+**Verdict.** No gap. The pad, canonical restriction, the subtracted length, the tail estimates and the Reynolds markers hold as stated.
 
 ## Disagreements
 
