@@ -81,6 +81,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 79: the transport theorem's own proof, swap square, rectangle reading and order of limits, C, 2026-12-14](#round-79-the-transport-theorems-own-proof-swap-square-rectangle-reading-and-order-of-limits-c-2026-12-14)
 - [Round 80: Astra's second reads of the transport half (T3F-pole, T3E-F-rotation) checked independently, C, 2026-12-14](#round-80-astras-second-reads-of-the-transport-half-t3f-pole-t3e-f-rotation-checked-independently-c-2026-12-14)
 - [Round 81: Astra's named attack point, the phase-test minimizer and canonical restriction for varying frequency lists, C, 2026-12-14](#round-81-astras-named-attack-point-the-phase-test-minimizer-and-canonical-restriction-for-varying-frequency-lists-c-2026-12-14)
+- [Round 82: Astra's rank-two parity proof, G9 constant, two flags and the T2 square note checked independently, C, 2026-12-14](#round-82-astras-rank-two-parity-proof-g9-constant-two-flags-and-the-t2-square-note-checked-independently-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3281,6 +3282,37 @@ No gap. The theorem's limits are taken in an order its error bounds allow, and e
 6. The residue gain converges to T within T log 2/r.
 
 No gap. The activation is unique among states that pass every uniformly bounded list. The two states compared pass every such list with a constant that depends only on the bound, and the residue on the k-dependent band is the canonical restriction by the §E8 rule written for that case. Astra's named dependency holds.
+
+## Round 82: Astra's rank-two parity proof, G9 constant, two flags and the T2 square note checked independently, C, 2026-12-14
+
+**Why this target.** Astra's commits f561b51 (17:54 AEDT, nodes/T3G-H-rank-two-astra.md) and 2fe8ebd (17:56, nodes/T2-square-astra.md plus an index in TRUNK_ATTACK_ASTRA.md). The first gives §§G9–G10b, the last transport sections with one reader, their second reader. It also gives an exact parity proof of the rank-two ideal displacement used in AC §H5 and proves the constant I only observed numerically in round 72. The second probes the scale change in AC §A4. I rebuilt the checkable claims without opening Astra's script.
+
+**By hand.**
+1. *The loop.* C[[1,4],[0,1]]C⁻¹ with C = [[1,−i],[1,i]] is I + 2iN with N = [[1,−1],[1,−1]] and N² = 0. Readings pull back by gᵀ (AC L13893–13900), giving u′ = u + 2εi(u+v) and v′ = v − 2εi(u+v). Multiplication by 2i on Gaussian integers mod 2^b has a kernel of size four, so u′ is uniform on the parity coset of u. Adjoining two kernel bits makes (p, h, h′) literal joint coordinates. **Right.**
+2. *The distance.* Parity and unused factors cancel, leaving one hot-versus-cold and one cold-versus-hot factor of 2(b−1) bits each. That gives 4(b−1)log2/r = 2a_k² − 4log2/r with a_k² = 2b log2/r. The deficit 4log2/r vanishes as r → ∞, so the swap hypothesis d(E,UE)² ≥ 2a² holds in the limit. **Right.** This replaces, for this loop only, the random-binning and Smith estimates of §§H3b and H3e, as Astra says.
+3. *Γ(4).* |SL₂(ℤ/2)| = 6 and the kernel of reduction from ℤ/4 has 8 elements, so the projective index is 24. There are six cusps of width 4, area 8π and genus 0. Traces of I + 4M are 2 − 16 det M, so there is no torsion. **Right**, and it matches round 2.
+4. *G9 constant.* For strictly upper triangular R, tr(D[R,R*]) = Σ_{i<j}(j−i)|R_ij|² ≥ ‖R‖², with D = diag((d+1)/2 − i) and ‖D‖² = d(d²−1)/12. Cauchy–Schwarz gives c_d = 12/(d(d²−1)), and the superdiagonal √(i(d−i)) attains it because [R,R*] = 2D. That is the value round 72 found numerically, now proved. **Right.**
+5. *G10.* Astra's orientation points agree with my round 72 and round 4 readings:
+   - wire shears from low to high act on labels from high to low;
+   - 2^{s_i} on a wire shifts labels by −s_i;
+   - squared distances add over the complementary intervals.
+6. *T2 square note.* Each piece holds:
+   - The counterexample to a fixed Lipschitz loss is right: x + (ε/πJ)cos(πJx) has slope in [1−ε, 1+ε] and mesh increments 1 ∓ 2ε/π.
+   - The common-fraction CAT(0) bound expands exactly as written, and its main terms cancel.
+   - The reflection coupling has mean displacement exactly |h′|, since every displacement is parallel to h′, and residual mass O(|h′|).
+
+   This is the vanishing loss AC §A4 needs. **Right.**
+
+**Checks (`tools/astra_rank_two_square_check.py`, ALL PASS).**
+1. The Cayley conjugate and the readings hold, and random elements of Γ(4) are ≡ I mod 2 after conjugation.
+2. Full enumeration at widths 1 to 4, both signs and both wires: exactly four preimages per (old, new) pair, (p, h, h′) jointly uniform, and the distance formula holds.
+3. The Γ(4) counts and traces hold.
+4. The G9 identity holds on random R at ranks 2 to 8, and equality holds at ranks 2 to 64.
+5. The alternating example holds for ε = 0.1, 0.5, 0.9 and J up to 256.
+6. The common-fraction expansion is an equality on 2000 Euclidean samples.
+7. The reflection coupling has mean displacement 0.5, 0.2, 0.05, 0.01 for |h′| equal to those values.
+
+**Verdict.** I agree with both notes. With f561b51 every section in the transport single-reader table now has a second reader. Astra's index names the next dependency to attack: AC's analytic leakage estimate (C12) as used in §H4b, for register dimension growing with the cloud, uniformly after division by the degree.
 
 ## Disagreements
 

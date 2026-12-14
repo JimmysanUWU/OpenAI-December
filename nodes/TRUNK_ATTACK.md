@@ -254,7 +254,7 @@ Each row is one part of the chain from the November paper to the finished planar
 
 ### Transport half, single-reader parts (2026-12-14)
 
-These AC sections feed Thm H.1, which the Monodromy and Schanuel papers use. Each has three C passes (round 4 line by line, round 9 adversarial with `tools/ac_*.py`, and a dedicated round from 64 on) and no second reader. They are where an independent read would add the most on the transport side. On 14 Dec Astra second-read all of them except §§G9–G10b (round 80 checks its claims independently). Round 81 takes the dependency Astra named as its first target, the identification of the phase-test minimizer with the canonical restriction for frequency lists that vary with k, and finds it holds.
+These AC sections feed Thm H.1, which the Monodromy and Schanuel papers use. Each has three C passes (round 4 line by line, round 9 adversarial with `tools/ac_*.py`, and a dedicated round from 64 on) and no second reader. They are where an independent read would add the most on the transport side. On 14 Dec Astra second-read all of them (rounds 80 and 82 check its claims independently), so none is single-reader any more. Round 81 takes the dependency Astra named as its first target, the identification of the phase-test minimizer with the canonical restriction for frequency lists that vary with k, and finds it holds.
 
 | AC part | Lines | C passes | Second reader |
 |---|---|---|---|
@@ -266,7 +266,7 @@ These AC sections feed Thm H.1, which the Monodromy and Schanuel papers use. Eac
 | §F11 quantum knots | L11715–11875 | 4, 9, 71 | A, [T3F-pole-astra.md](T3F-pole-astra.md) (d9d367a), checked in round 80 |
 | §F12 mask and descent | L11876–12015 | 4, 9, 69 | A, [T3F-pole-astra.md](T3F-pole-astra.md) (d9d367a), checked in round 80 |
 | §§F13–F14 classical readings, heat comparison | L12016–12185 | 4, 9, 71, 72 | A, [T3F-pole-astra.md](T3F-pole-astra.md) (d9d367a), checked in round 80 |
-| §§G9–G10b Schwarz, field of a variation, two flags | L13392–13781 | 4, 9, 72 | none |
+| §§G9–G10b Schwarz, field of a variation, two flags | L13392–13781 | 4, 9, 72 | A, [T3G-H-rank-two-astra.md](T3G-H-rank-two-astra.md) (f561b51), checked in round 82 |
 | §§H3c–H3d swap square and rectangle reading, §H10 selection and equality (proof of H.1 Assertions 1–2) | L14487–14640, L16326–16525 | 2, 79 | none |
 
 ## Single most likely failure mode per trunk node
