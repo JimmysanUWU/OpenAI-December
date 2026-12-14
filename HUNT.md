@@ -35,6 +35,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 33: proof of the boundary flux lemma (poles, replication, copying), C, 2026-12-14](#round-33-proof-of-the-boundary-flux-lemma-poles-replication-copying-c-2026-12-14)
 - [Round 34: two-error bound for products of shared labels (lattice box), C, 2026-12-14](#round-34-two-error-bound-for-products-of-shared-labels-lattice-box-c-2026-12-14)
 - [Round 35: probe lemma, trace two-error bound and coordinate barrier, C, 2026-12-14](#round-35-probe-lemma-trace-two-error-bound-and-coordinate-barrier-c-2026-12-14)
+- [Round 36: hand-over of the two-error bound from ATG Part II to Thm 1.1 and LP, C, 2026-12-14](#round-36-hand-over-of-the-two-error-bound-from-atg-part-ii-to-thm-11-and-lp-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2478,6 +2479,20 @@ No gap.
 5. *Below the threshold.* When B < 4E the tiny part must vanish, so Z is an integer matrix ≡ I mod 2 and has full rank.
 
 No gap.
+
+## Round 36: hand-over of the two-error bound from ATG Part II to Thm 1.1 and LP, C, 2026-12-14
+
+**Why this target.** This is the mandate's question in its purest form: does the statement that ATG proves mean what the downstream paper uses it for? ATG Thm 1.1 (`thm:geometric-cost`, eq:geometric-modular-hypothesis, L234–270) is proved at L5539 from eq:trace-bound (L2470), which comes from `thm:modular-hyper` (round 34). A search of all ten other papers finds a single direct user: LP §price (L2008, L2095, L2511–2580). The others use it only through AC.
+
+**Findings (by hand).**
+1. *`thm:modular-hyper` → eq:trace-bound.* Set D = 2, B = b and Q = q. K_L and K_G are at most χ, which is at most diam(S) log2 D_Y, and h ≤ log2 3. This gives exactly (1−α−β)(w − 𝒫(Z)) ≤ (α+β) diam(S) log D_Y + Δ(S) log 3.
+2. *Classes of functionals.* ATG Part II's 𝒫_k is a supremum over ordinary systems on the whole flat. Thm 1.1's 𝒫 is a supremum over all compatible complex planar systems with wire value equal to length, with no homogeneity required (L220–233). The proof at L5539 builds one such system from the modular plane, and every system in the larger class takes the value w(Y) on Y. Making the class larger can only raise 𝒫(Z), so the bound transfers in the needed direction. The error bounds are geometric (moving every index to one point), so they hold for every system.
+3. *Extra points and labels.* Trivial points leave D_Y unchanged and can only enlarge diam and Δ, which weakens the right side. Singleton labels go through the pinning argument (round 34).
+4. *`cor:no-saving`.* Divide by n. α_n → 0 because ‖Y^{⊗n}‖ = ‖Y‖^n, and β_n → 0 because b_n/q_n → 0. The sum rule then bounds a sum of 2^{o(n)} wire networks by its largest member plus o(n).
+5. *LP's restatement* (L2511–2535) is ATG eq. (1.1) with G renamed A and L renamed E. LP's 𝒫 (L2091–2109) is defined as exactly the supremum in ATG Thm 1.1. LP also notes, correctly, that this supremum is homogeneous: assigning the original spectral point to the dilated set gives a valid system with values scaled by the dilation factor.
+6. *LP's application* (`price:modular`, L2558–2580). It uses b′ = m and q = ⌈mD^{a/2}⌉, so β ≤ D^{−a/2}, which is smaller than any power of U. With log D_Y = O(U^{101}) and a relative error of U^{−ω(1)}, both (α+β) log D_Y → 0 and α+β < 1 eventually. Z ≠ 0 because the relative error is below one. The drop is therefore at most Δ(S) log 3 + o(1) = O(1), as stated.
+
+No gap. No script this round: every step is a renaming or a one-line inequality.
 
 ## Disagreements
 

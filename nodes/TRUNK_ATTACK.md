@@ -117,6 +117,8 @@ No gap.
 
 So the denominator exponent B must stay well below 2^{cE}: at B of order E·2^E the value really can drop by the whole 2E. The induction step's actual budget, B ≤ e·h^{O(1)} = E^{1+o(1)} (ATG L2652, L5524), loses only O(log h) against a gap of d_*E/2, so it has a wide margin. (Corrected the same day: the first version of this note said the budget had no slack.) No gap.
 
+**Round 36: the hand-over of the two-error bound** (ATG `thm:modular-hyper` → eq:trace-bound → ATG Thm 1.1 → LP `price:two-errors`, by hand). LP is the only downstream paper that cites ATG Thm 1.1 directly; the others go through AC. At each step the statement matches with only the letters renamed, and the classes of functionals sit the right way round. Its corollary (no saving per copy) and LP's use of it hold. No gap.
+
 ### 2. The product inequality Σ_v n_v(E P_v − H) ≥ 0 (AC Lemma A.6 and §A8)
 
 **The claim.** H, which comes from the order over ℚ, is paid for at every place by the local functionals.
