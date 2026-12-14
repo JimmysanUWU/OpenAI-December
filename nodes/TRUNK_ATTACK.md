@@ -54,6 +54,24 @@
   - On metric trees, the hyperbolic plane, stars and products of two stars, the ratio never exceeds 1.
   - Control: a four-cycle graph metric, which is not CAT(0), gives 8/7.
 
+**Round 27: the second use of cube exclusion (shortening addresses) holds.**
+- *What ATG claims.* The proof of `modular:thm:activation` (ATG L4253–4330) takes common coordinates from Nov 24 Lemma 9.5 (`lem:protocol-local`, protocol.tex L352) and says that lemma needs only three things: extension to complete geodesic CAT(0) spaces, exclusion of a unit (k+1)-cube even in a pointed limit, and compactness for a fixed bounded ball pattern.
+- *Does the cited proof use anything else?* I read the Nov 24 proof line by line. Besides those three properties it uses four more inputs, and each is present in the modular setting:
+  - The layout's own links: centre to end of length M, ends of different axes at most ⌈√2 M⌉ apart, and tile links of length one in every layer. ATG's core graph (L4134–4141) has exactly these. They make same-axis lines at neighbouring columns parallel, and make two axes at one column span a flat plane, by the squared midpoint inequality and flat quadrilateral rigidity.
+  - The splitting theorem for parallel sets (Bridson–Haefliger II.2.14). This is pure CAT(0) geometry.
+  - Closure of the class under rescaling, completion and pointed ultralimits. ATG states this for modular spaces at L1136, because the monotonicity inequalities are homogeneous and closed.
+  - A tail estimate that turns the distance to the far end of a long segment into a Busemann function. This is pure CAT(0) geometry.
+- *Quantifiers.* η = T₀/(100k) is fixed by t and k. Then M is fixed. Then a discrepancy threshold ε_M is fixed. Then g → ∞, and consistency puts all but o(n) balls below ε_M. This is the order Nov 24 proves (for every η there is M₀, and for each M ≥ M₀ there is ε_M).
+- *The step from a line to a plane* (k = 1) is the simplest case. There are no cross-axis links, and cube exclusion is square exclusion, applied to the product ℝ × Y.
+- *Counting and constants.* I rebuilt them all:
+  - the excess bounds in both regimes of s;
+  - the mean data distance bound (it needs W ≥ 6);
+  - the marking count and the sampler budget;
+  - the telescoping projection H₀(T₀/(4√k) − η) > 1 + η;
+  - the divergence of (u − M)₊²;
+  - divergence beating twice the padding. This holds for all W past a computed threshold, from about 100 to 380 depending on k and p₀; W is free.
+- Script `tools/activation_constants_check.py` checks all of this. It includes the tail estimate in the Euclidean and hyperbolic planes, and a hyperbolic control that shows the √2 r cap forces flatness. No gap.
+
 **Next tests.** Known asymptotic subranks of 4-party tensors (the W state, GHZ-type tensors and graph tensors) are lower bounds for every spectral point. On a square they give a window that exp(H/W) must fall in. The rules of H fix its value on some tensors, and I will check those values against the window. I will also check which configurations ATG §§6–15 actually use, and whether any step in the contradiction needs more than three points to be in general position.
 
 ### 2. The product inequality Σ_v n_v(E P_v − H) ≥ 0 (AC Lemma A.6 and §A8)

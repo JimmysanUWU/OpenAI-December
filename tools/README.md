@@ -39,6 +39,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `invderiv_random.py` | the same bound, random, s = 2 | 0 failures in 40 |
 | `invderiv_test.py` | shape test of the same bound | control (T > p) fails as it should |
 | `b0_assembly_constants.py` | scale inequalities of the one-target assembly; since 14 Dec every check is a real inequality (three literal `True` checks and one weak check replaced, prime count from the source H^90, width ≤ s^21) | ALL PASS |
+| `activation_constants_check.py` | round 27: ATG address shortening via Nov 24 local flattening: tail estimate (Euclidean, hyperbolic), sqrt(2) r cap forces flatness, chain/excess/data/marking/divergence constants, padding threshold | ALL PASS |
 | `motif_cat0_check.py` | round 26: six-point motif inequality (J = 31/16) exact in Euclidean space, searched on trees, hyperbolic plane, stars, star products; non-CAT(0) control 8/7 | ALL PASS |
 | `robust_cut_rank_check.py` | round 25: ATG rank theorem under a norm error and a divisible error, exact; extremal family Z_ij = 2^{(i-j)q} attains it; random dyadic cases; k = 1 barrier and denominator budget | ALL PASS |
 | `trunk_cat0_check.py` | round 22: the Nov 24 four-point curvature inequality on every quantum functional (k = 4..7, all groupings) and every flattening rank, Euclidean placements, failing control, the paper's square example, Crofton identity on hypergraph tensors | ALL PASS |

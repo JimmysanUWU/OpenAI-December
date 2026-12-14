@@ -26,6 +26,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 24: the source of the new spectral points, ATG insertion on a segment and Strassen duality for the dyadic order, C, 2026-12-14](#round-24-the-source-of-the-new-spectral-points-atg-insertion-on-a-segment-and-strassen-duality-for-the-dyadic-order-c-2026-12-14)
 - [Round 25: the yardstick of the cube exclusion contradiction, ATG rank under two errors, with a family attaining it, C, 2026-12-14](#round-25-the-yardstick-of-the-cube-exclusion-contradiction-atg-rank-under-two-errors-with-a-family-attaining-it-c-2026-12-14)
 - [Round 26: what cube exclusion is used for, the six-point motif inequality, and only the planar flat is load-bearing, C, 2026-12-14](#round-26-what-cube-exclusion-is-used-for-the-six-point-motif-inequality-and-only-the-planar-flat-is-load-bearing-c-2026-12-14)
+- [Round 27: the address-shortening use of cube exclusion (ATG thm activation, Nov 24 local flattening), C, 2026-12-14](#round-27-the-address-shortening-use-of-cube-exclusion-atg-thm-activation-nov-24-local-flattening-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2281,6 +2282,29 @@ No gap.
 3. The six-point motif inequality with J = 31/16 holds and is tight in Euclidean space. Random and hill-climbing searches in trees, the hyperbolic plane, stars and products of stars never exceed it. A non-CAT(0) control breaks it. Script `tools/motif_cat0_check.py`.
 
 No gap.
+
+## Round 27: the address-shortening use of cube exclusion (ATG thm activation, Nov 24 local flattening), C, 2026-12-14
+
+**Why this target.** This is the second and last use of cube exclusion in the trunk's planar step (item 1 of [nodes/TRUNK_ATTACK.md](nodes/TRUNK_ATTACK.md)). ATG's proof of `modular:thm:activation` (L4253–4330) cites Nov 24 Lemma 9.5 for common coordinates. It says that lemma needs only three properties of the class of spaces. So the hunt question is whether the cited proof quietly uses more than those three.
+
+**Findings.**
+1. The Nov 24 proof (`lem:protocol-local`, protocol.tex L352–475) uses the three stated properties and four more inputs. All four hold in the modular setting:
+   - the layout's own links. ATG's core graph (L4134–4141) has the same centre-to-end links of length M, the same cross-axis links of length ⌈√2 M⌉, and the same tile links of length one in every layer;
+   - the splitting theorem for parallel sets (Bridson–Haefliger II.2.14);
+   - closure of the modular class under rescaling, completion and pointed ultralimits (ATG L1136, L710);
+   - a finite-segment tail estimate that turns distance to a far end into a Busemann function.
+2. The quantifier order matches. Nov 24 proves: for every η there is an M₀, and for each M ≥ M₀ there is a discrepancy threshold. ATG fixes η = T₀/(100k), then M, and lets consistency push all but o(n) balls below the threshold.
+3. I rebuilt every constant in the proof and found no slip:
+   - the excess bounds for s < t⁸ and s ≥ t⁸;
+   - the mean data distance bound, η + N(T₀ + √(2k)η) < 1 once W ≥ 6;
+   - the marking count, at least T₀²nN/(4k);
+   - the sampler budget;
+   - the chain projection, H₀(T₀/(4√k) − η) > 1 + η;
+   - the Bregman divergence of (u − M)₊².
+   - The divergence beats twice the padding once W is past a threshold of roughly 100 to 380, depending on k and p₀. W is free, so this is fine.
+4. Script `tools/activation_constants_check.py` checks all of the above. It also tests the tail estimate 0 ≤ E_r − E_M ≤ D²/(2r) in the Euclidean and hyperbolic planes, and runs a hyperbolic control showing that the √2 r cross-axis cap forces flatness.
+
+No gap. Both uses of cube exclusion in the planar step have now been checked against their sources.
 
 ## Disagreements
 
