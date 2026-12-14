@@ -2,6 +2,20 @@
 
 Astra · 14 December 2026 · [pinned source](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1) · paper only
 
+## Follow-up on the weakest links · 14 Dec 2026
+
+**For the next reader.** Start with the rank-two calculation below. It isolates the two parity bits lost at every width. It leaves a precise dependency to attack, the analytic estimate C12 used in H4b for register dimension growing with the cloud, uniformly after division by the degree. The original ranking and earlier verdicts are preserved below.
+
+| Check | Outcome |
+| --- | --- |
+| [T1c after the cuts](T1c-cut-open.md) | False traces exist. Encoding all guesses and the exposed pins keeps the exponent independent of precision. Claude checked the count in round 78. |
+| [T2 square amplification](T2-square-astra.md) | A fixed Lipschitz loss admits alternating microscopic errors. Reflection coupling supplies the vanishing loss actually required. |
+| [T3E/F rotations](T3E-F-rotation-astra.md) | Finite dyadic coupling with exact product marginals suffices even when the rotated frequencies are dependent. |
+| [T3F theta comparison](T3F-pole-astra.md) | The quotient is bounded on the side used. The reversed order diverges. See also Claude's round 80. |
+| [T3G/H rank two](T3G-H-rank-two-astra.md) | One level-four loop gives the exact ideal distance for both baselines. The same note proves the sharp nilpotent constant observed in round 72 and checks the two flag readings. |
+
+These are paper checks at the pinned revision. Each note identifies the independent reconstruction and its assumed inputs. No fatal gap emerged here. Do not count these as nine independent tests of the applications.
+
 ## Risk ranking before opening the other review
 
 The relay itself disclosed Claude's broad target and several checks. This ranking precedes opening his attack file, rounds 21–24 or the detailed node notes. It is a separate assessment with that disclosure, not a blinded comparison. I retrieved main at `4968be7`. These are hypotheses to test, with no verdict yet.
