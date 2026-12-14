@@ -47,6 +47,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 45: cube exclusion at every scale and the flat diagonal law's convexity, C, 2026-12-14](#round-45-cube-exclusion-at-every-scale-and-the-flat-diagonal-laws-convexity-c-2026-12-14)
 - [Round 46: scored exterior powers, the error is uniform in the scores, C, 2026-12-14](#round-46-scored-exterior-powers-the-error-is-uniform-in-the-scores-c-2026-12-14)
 - [Round 47: the crossing identity behind nonpositive curvature, computed exactly, C, 2026-12-14](#round-47-the-crossing-identity-behind-nonpositive-curvature-computed-exactly-c-2026-12-14)
+- [Round 48: norm rigidity, from the crossing identity to the parallelogram law, C, 2026-12-14](#round-48-norm-rigidity-from-the-crossing-identity-to-the-parallelogram-law-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2694,6 +2695,21 @@ No gap. The T1d failure mode does not arise.
 5. *Counting.* log₂D(H)/√H rises towards c = 2√A/ln 2 = 2.6168 (2.58 at H = 20000), with A = π²/12 checked numerically. With H = (nt/c)², E = (nu/c)² and s = δn²/c², this gives the ranks 2^{n√(S±δ)+o(n)}.
 
 No gap. The algebraic source of nonpositive curvature is now machine-checked at every step that can be computed at finite size.
+
+## Round 48: norm rigidity, from the crossing identity to the parallelogram law, C, 2026-12-14
+
+**Why this target.** Round 47 machine-checked the crossing identity. The next link is `lem:norm` in the November paper (curvature.tex L94–168). It turns the identity into the parallelogram law for every normed plane that spectral wire metrics realize. If its cost bookkeeping were off, the identity would not force Euclidean flats, and the CAT(0) step behind it would lose its base case.
+
+**What the proof claims.** Let x, y be smooth unit vectors with norm derivatives f, g. Suppose ‖tf+ug‖*² + ‖tf−ug‖*² > 2(t²+u²). Then some shift δ makes both summands of the crossing cheaper than the two original wires. Each summand is placed with its centres at ±εz_±, and both savings A_± − √(S±δ) are positive.
+
+**Findings** (script `tools/norm_rigidity_check.py`, ℓ_p planes for p = 1.3, 1.5, 3, 4, 8).
+1. On about 20000 samples, A_±² ≤ (t+u)² ≤ 2S, so the δ window lies inside (−S, S) as the proof needs.
+2. The dual inequality fails on 12742 samples, so the lemma does real work in every non-Euclidean ℓ_p plane tested. At every failure, the midpoint δ of the window gives two positive savings.
+3. I evaluated the proof's placement costs t‖x−εz_+‖ + u‖y−εz_+‖ + ε√(S+δ), and its mirror with −y, z_− and −δ, exactly and without expanding. For each of the 12487 failures with savings rates above 10⁻⁶, some ε makes both costs strictly below t + u. The saving per unit ε converges to the predicted rate. This matches the proof's order: ε is fixed for the instance first, and only then does n grow.
+4. The norm derivative at −y is −g, which the second cut uses.
+5. In the Euclidean plane, S − A_−² equals A_+² − S on every sample. The δ window is empty, so the argument correctly cannot refute an inner-product norm.
+
+No gap. Together with round 47, the chain from the integral identity to Euclidean normed planes is now computed at each finite step.
 
 ## Disagreements
 
