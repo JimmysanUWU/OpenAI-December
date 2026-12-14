@@ -153,6 +153,8 @@ No gap.
 - The finitely-many-lifts remark is what feeds Cor. A.sim (fixed finite lists over K).
 - No gap.
 
+**Round 44: the probabilistic steps around it** (`tools/ac_trace_moment_check.py`). With independent centred lifts, cross terms vanish exactly. Reusing one lift at two points breaks this, so the paper's independence per chunk and per map is needed, and it is there. The Chebyshev and union-bound arithmetic closes with room to spare. The distinguished-embedding tail closes because B' is chosen after θ. A toy unit computation in ℚ(√2) shows the rounding constant depends only on the field. No gap.
+
 ### 3. One H for all number fields (ERH Thm `r:input`, compactness)
 
 **The claim.** ERH replaces AC's field-by-field H_E by one H over ℚ̄, using Tychonoff on all values of H and of witness functionals, so that H does not change when roots are adjoined.

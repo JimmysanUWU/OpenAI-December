@@ -43,6 +43,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 41: the two precision lemmas behind the compression step, C, 2026-12-14](#round-41-the-two-precision-lemmas-behind-the-compression-step-c-2026-12-14)
 - [Round 42: report layer of the compression step, C, 2026-12-14](#round-42-report-layer-of-the-compression-step-c-2026-12-14)
 - [Round 43: sorting and compaction lemmas imported from the November paper, C, 2026-12-14](#round-43-sorting-and-compaction-lemmas-imported-from-the-november-paper-c-2026-12-14)
+- [Round 44: lift-and-trace step of the product inequality, third pass, C, 2026-12-14](#round-44-lift-and-trace-step-of-the-product-inequality-third-pass-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2629,6 +2630,18 @@ No gap. With this round, `lem:compressor` has a dedicated pass over every part: 
    - The reserve stage alone matched random sets of up to K/40 slots.
    - The union-bound base C_1(l/K)^3, with C_1 = e^5·C·16^4, holds against exact binomials.
    - By hand: more than 4l neighbours with 8l incidences force a degree-one target, and after the greedy pass at least 3K/4 − K/2 ≥ K/5 targets stay free.
+
+No gap.
+
+## Round 44: lift-and-trace step of the product inequality, third pass, C, 2026-12-14
+
+**Why this target.** TRUNK_ATTACK item 2, the product inequality (AC §A6, L1302–1500), is where the archimedean and nonarchimedean sides meet. Round 23 checked its unit theorem step by hand. This round tests the three probabilistic and asymptotic claims around it.
+
+**Findings** (script `tools/ac_trace_moment_check.py`).
+1. *Second moment at the non-distinguished embeddings.* With independent centred lifts, every cross term vanishes and E|out|² = ‖T‖²·∏σ². This holds exactly for Rademacher entries (full enumeration) and by Monte Carlo for Gaussian entries. Control: reusing one random lift at two points breaks the formula (gap up to 8.5). So the independence per chunk and per map that the paper takes (round 23) is genuinely needed, and it is there.
+2. *Union bound.* The rms bound e^{−10J²n}e^{C'θn}e^{(s+1)δn}, with C'θ + (s+1)δ < J², gives a negative failure rate on a parameter grid. The argument sums at most e^{2τn} terms by the L² triangle inequality, applies Chebyshev at e^{−3J²n}, and takes a union bound over e^{J²n/100} entries and finitely many embeddings. It works for any τ up to about 2.7J², and the paper's τ is a small rate. No independence between expanded terms is needed, as the paper says.
+3. *Distinguished embeddings.* Keep the chunk-difference patterns of total length at most θn. The discarded tail is at most 2^{n/d}e^{(−B'+c)θn}, which is below 2^{−2hn} once B' is taken large after θ, in the paper's order. Also, 3^{n/d} ≤ e^{τn} once d ≥ ln 3/τ.
+4. *The unit step on a toy field.* In ℚ(√2) the units (1+√2)^k have norm ±1 and are tiny at the second embedding. Randomized rounding in the basis {1, √2} is unbiased, and its error at every embedding is bounded by the basis size, whatever the target. So the constant depends only on the field, which round 23 needed.
 
 No gap.
 
