@@ -99,6 +99,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 97: interpolation conventions and arrays, AC sections C1 and C2, C, 2026-12-14](#round-97-interpolation-conventions-and-arrays-ac-sections-c1-and-c2-c-2026-12-14)
 - [Round 98: comparison and disk interpolation, AC section C4, C, 2026-12-14](#round-98-comparison-and-disk-interpolation-ac-section-c4-c-2026-12-14)
 - [Round 99: gluing, reflection and the local primitive, AC section C8, C, 2026-12-14](#round-99-gluing-reflection-and-the-local-primitive-ac-section-c8-c-2026-12-14)
+- [Round 100: stability, symmetric comparison and local minimality, AC section C9, C, 2026-12-14](#round-100-stability-symmetric-comparison-and-local-minimality-ac-section-c9-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3709,6 +3710,28 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 6. The support function of the area box is Σ|n_T|area(T).
 
 **Verdict.** No gap. The gluing estimate's constant does not depend on the number of layers, the reflection identity has the consequences claimed, and the primitive exists with the stated bound.
+
+## Round 100: stability, symmetric comparison and local minimality, AC section C9, C, 2026-12-14
+
+**Why this target.** §C9 (AC L6216–6594) passes primitives to ultralimits (`prop:Cstability`) through strong approximation, proves the symmetric comparison (C2)–(C3) (`prop:Csymmetric`), local minimality of W maps (`prop:Cmin`), the filling and approximation results and the gauge difference rule (`prop:Cgauge`). The heat flow of §C10 and every later energy comparison use these. Earlier coverage: my round 3 hand checks of the AKP step, the strip double, (C2)→(C3) and midpoint convexity (HUNT C-entries) and Astra's T3C.md. No trunk-attack round and no script.
+
+**By hand.**
+1. *Strong approximation.* The nonexpansive extension step follows Alexander–Kapovitch–Petrunin: Σp_i d(b,y_i)² ≤ ½Σp_ip_j d(y_i,y_j)² ≤ ½Σp_ip_j|a_i − a_j|² ≤ Σp_i|a − a_i|², the first by averaging the variance inequality and the last by the Euclidean identity Σp_i|a − a_i|² = |a − ā|² + ½Σp_ip_j|a_i − a_j|². Separation then gives inf_y max_i u_i(y) ≤ 0, attained by strong convexity. The Gram form of each affine piece is fixed by the three squared edge lengths. Domination of q_f by a weak-star limit plus equal trace integrals forces equality a.e. **Right.**
+2. *Stability.* The strips cost ½ε L² + δ²/(2ε) per unit length with δ the boundary discrepancy, which vanishes in the ultralimit first, so the strips are O(ε). The double has β_cl = 0, which gives the stated inequality and, with both approximations strong, independence. **Right.**
+3. *Symmetric comparison.* For scalar fields (C2) is an identity with the signed separation w = g − f, because E(a + b) + E(a − b) = 2E(a) + 2E(b), and E((1 − 2t)w) = E((1 − 2t)|w|) a.e. (C3) follows from |∇(d cos 2θ)|² ≤ |∇d|² + 4d²|∇θ|² by Cauchy–Schwarz. The reduction from t to min(t, 1 − t) only swaps the outputs where t > ½. **Right.**
+4. *Local minimality.* (C2) at fraction ½ makes s ↦ J(f_s) − s²ℰ(d) midpoint convex, hence convex, and the chord inequality with J(f_s) ≥ J(f) gives J(g) − J(f) ≥ (1 − s)ℰ(d) for every s in (0, 1). In the scalar case with f harmonic the inequality is an equality. **Right.**
+5. *Filling and gauge rule.* The ring of holes of spacing δ uses the same annulus barrier as round 98, with escape probability O(1/|log δ|). The gauge rule compares solutions with the isometry frozen at each hole centre; the discrepancy is exp(−b/√h) on O(h⁻²) holes, so the sum tends to zero. **Right.**
+
+**Checks (`tools/stability_symmetric_check.py`, ALL PASS).**
+1. The AKP chain in the hyperbolic plane for nonexpansive data (150 cases) and existence of an image point (sampled minimax ≤ 0). Control: three equatorial points of the sphere at 120° with a Euclidean equilateral triangle as domain have no nonexpansive extension (best 1.575 against 1.209).
+2. The Gram form from squared edge lengths matches the affine map (300 cases).
+3. Strip energy tends to ε/2 per unit length once the discrepancy vanishes.
+4. Domination plus equal trace forces equality.
+5. (C2) is an identity for scalar fields with the signed separation; (C3) holds on 40 random fields; the pointwise inequality behind it (20000 cases, ratio up to 0.9999, so sharp).
+6. Some rotation of the sampling grid has mean at most the boundary integral.
+7. Local minimality in the scalar case: E(f + w) − E(f) = E(w) for a discrete harmonic f and compactly supported w (100 cases). Control: for a non-harmonic f, moving along the discrete Laplacian lowers the energy below E(f) + E(w).
+
+**Verdict.** No gap. Primitives pass to ultralimits, (C2) and (C3) hold with the stated constants (sharp in the scalar case), and W maps are local minimizers with the Dirichlet energy of the displacement as the margin.
 
 ## Disagreements
 
