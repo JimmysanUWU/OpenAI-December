@@ -60,6 +60,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 58: ATG §13 discrepancy thresholds, Astra's compact-cover remark, C, 2026-12-14](#round-58-atg-13-discrepancy-thresholds-astras-compact-cover-remark-c-2026-12-14)
 - [Round 59: the cut formula is additive through field splittings, C, 2026-12-14](#round-59-the-cut-formula-is-additive-through-field-splittings-c-2026-12-14)
 - [Round 60: the cut formula against the readable label corollary, C, 2026-12-14](#round-60-the-cut-formula-against-the-readable-label-corollary-c-2026-12-14)
+- [Round 61: the flat diagonal law's first variation, C, 2026-12-14](#round-61-the-flat-diagonal-laws-first-variation-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2893,6 +2894,22 @@ So the formula sums correctly through these splittings, including blocks such as
 3. Control: when the label does not agree across A, the lower bound fails for 87 codes, so the test can detect a violation.
 
 So the cut formula satisfies the corollary pointwise in direction, which is more than ATG needs. No gap.
+
+## Round 61: the flat diagonal law's first variation, C, 2026-12-14
+
+**Why this target.** The coverage map showed §§3–5 (850 lines) with only two dedicated rounds, and the flat diagonal law spatial:thm:flatlaw (ATG L819) is the statement that gives the flat its values: δ = W, the Gaussian mean width. Its upper bound is a limit argument with two parameters, so it is exposed to the order-of-limits and normalization failures on the attack list. Round 60 already tested the copying corollary it uses; this round tests the argument's own steps.
+
+**The proof's steps, by hand.** Put the origin in the relative interior of hull V. For 0 < t < 1 and each v, set y = tv and E = t(V − v), which contains 0. With M fixed and hM ≤ 1, the points y + hME = (1 − hM)y + hM·tV are convex combinations, so they lie in hull(tV) and adjoining them leaves δ unchanged. Copying the label to (t+h)v from those points alone costs, by eq:read-copy and the first-variation limit applied to the two fixed finite sets ME ∪ {v} and ME, at most h(W(ME ∪ {v}) − W(ME)) + o(h). That difference equals √(2π) E(G·v − M max_e G·e)_+, because max(a, b) − b = (a − b)_+. Deleting the old and auxiliary points is a contraction, so it can only lower the value. Summing over v bounds the right derivative of δ(tV) at fixed M. Letting M → ∞ leaves only the maximizer of G·v in each direction, which contributes (G·v*)_+ = G·v* because the maximum is nonnegative when the origin is in the hull. The limits are taken in the right order: h → 0 first at fixed M, then M → ∞.
+
+**Checks (`tools/flat_law_variation_check.py`, ALL PASS).**
+1. y + hM(tV − y) stays in hull(tV) whenever hM ≤ 1, and leaves it in 136 cases at hM = 1.7, so the order of limits is needed and the paper uses the right one.
+2. The increment identity holds sample by sample.
+3. For every M the sum over v is at least W(V), decreases in M, and tends to W(V) at rate 1/M, so the bound is approached from above and never undershoots.
+4. (G·v)_+ dominates every integrand, as the proof says.
+5. With the origin at the centroid, max_v G·v ≥ 0 for every sample. Control: with the origin outside the hull, the limit of the sum exceeds W(V) in all 30 cases, which is why the proof fixes the origin first.
+6. Normalization: W(segment) = length and W(triangle) = half the perimeter, so lem:triangle-upper is tight on a flat; W is submodular on intersecting sets sample by sample, as the November paper's Proposition 5.2 requires of δ.
+
+No gap.
 
 ## Disagreements
 
