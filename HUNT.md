@@ -62,6 +62,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 60: the cut formula against the readable label corollary, C, 2026-12-14](#round-60-the-cut-formula-against-the-readable-label-corollary-c-2026-12-14)
 - [Round 61: the flat diagonal law's first variation, C, 2026-12-14](#round-61-the-flat-diagonal-laws-first-variation-c-2026-12-14)
 - [Round 62: separate precision bounds for wire substitutions, C, 2026-12-14](#round-62-separate-precision-bounds-for-wire-substitutions-c-2026-12-14)
+- [Round 63: the symbols Delta and delta in ATG, two definitions of one set function, C, 2026-12-14](#round-63-the-symbols-delta-and-delta-in-atg-two-definitions-of-one-set-function-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2927,6 +2928,19 @@ No gap.
 4. Control: bounding the low part factor by factor with |Z| and |G| instead of |X − L| exceeds the grouped bound in 16 products, so the grouping remark (L1411–1414) is needed and the proof uses it.
 
 No gap.
+
+## Round 63: the symbols Delta and delta in ATG, two definitions of one set function, C, 2026-12-14
+
+**Why this target.** The first failure type on the attack list is a definition used in two senses. ATG uses one Greek letter in several roles, so I audited every occurrence of δ and Δ.
+
+**Findings.**
+1. **Δ as a set function has two definitions.** The introduction (L175) defines Δ(I) as half the perimeter of the convex hull of a planar set; the rank-bound section (L536) defines it as the normalized Gaussian width √(2π) E max g·x, also for a planar set. Parts I–III then use Δ(P) for P in ℝ^k (§6 L1467 in t_f, §7 L1873, §9 L2547 with Δ_k = Δ(S_k)), and the flat law (L823) states δ = Δ = W in every dimension without a third definition. In the plane the two definitions agree by Cauchy's formula, and on a line both are the diameter. For k ≥ 3 and four or more points the half-perimeter wording has no meaning, and only the Gaussian reading fits the flat law and the normalization t_f. Since three points are always coplanar, the readings also agree for |P| ≤ 3 in every dimension. The planar step, the only load-bearing one, works in a line (k = 1), where every reading gives the diameter. So this is a wording issue for k ≥ 3, not a gap: the reader should take L536's formula in ℝ^k, as L823 does.
+2. **Δ as a tensor.** L603 also writes Δ_S(q) for the diagonal tensor D_S(q); it occurs only there, and the number Δ_k = Δ(S_k) used later always has a single subscript and no argument.
+3. **The function δ(·)** (diagonal value) occurs only in §§3–5, once in §6, twice in Part IV §B and in App A. Every scalar δ elsewhere is a local small parameter with its own quantifier: the rate in lem:templates (L1349), the truncation fraction in §6 (L1618–1666), the sampler density in §12 (L4142, L4211), the correction cutoff in §13 (L4666), the gain 2E − δE in §9 and §14 (L2570, L4809, L4981), and a slack in §8 (L2307). I checked the two places where different scalar δ's could meet: §13's cutoff is chosen independently of precision and never enters §14's gain, which comes from U_i/(2ML_0 q) against O_k(E/L_0²). No conflation.
+
+**Checks (`tools/delta_symbol_check.py`, ALL PASS).** Cauchy's formula holds on 200 random planar sets, including collinear sets and repeated points (relative error 2e-11); on a line both readings are the diameter and Δ_1 = 2; for a regular tetrahedron the Gaussian width (5.16) differs from half a face perimeter (4.24) and from every planar shadow's half perimeter (at most 4.24), while three points in ℝ³ agree.
+
+No gap. The Δ wording is logged as a presentation point in [ISSUES.md](ISSUES.md).
 
 ## Disagreements
 
