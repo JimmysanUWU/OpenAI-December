@@ -65,6 +65,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 63: the symbols Delta and delta in ATG, two definitions of one set function, C, 2026-12-14](#round-63-the-symbols-delta-and-delta-in-atg-two-definitions-of-one-set-function-c-2026-12-14)
 - [Round 64: AC restriction bounds from Smith normal form, C, 2026-12-14](#round-64-ac-restriction-bounds-from-smith-normal-form-c-2026-12-14)
 - [Round 65: AC transport energy on finite bands, C, 2026-12-14](#round-65-ac-transport-energy-on-finite-bands-c-2026-12-14)
+- [Round 66: AC construction of Maxwell states, C, 2026-12-14](#round-66-ac-construction-of-maxwell-states-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2972,6 +2973,24 @@ No gap.
 1. The Følner bound 2‖f‖/N holds exactly on 200 random bounded functions, including multiplicatively dependent scalars; a step function attains it.
 2. On 300 random integral unimodular block triangular matrices, both diagonal blocks have determinant ±1 and act bijectively on bands of width 1 to 4. Control: a rational block triangular matrix of determinant 1 with blocks 2 and 1/2 is not integral, and the block 2 is not injective on a band, which is why the paper needs the integral frame.
 3. The common action on two copies preserves the diagonal and acts by g on the difference.
+
+No gap.
+
+## Round 66: AC construction of Maxwell states, C, 2026-12-14
+
+**Why this target.** AC thm:maxwellconstruct (L9661–9833, single reader) builds the states on which §§E8–G measure energy, with tail bounds that must be uniform in the number n of replicas. Uniformity in n is the property most likely to be silently strengthened, so I rebuilt every quantitative step.
+
+**The proof, by hand.**
+1. *Order of limits.* The band radius N → ∞ at fixed n, and every bound in the limit superior is independent of n. Squared distances and entropies carry the factor 1/n.
+2. *Coarse labels.* Predicting Y = GX from the lower corner of X's unit cube errs by at most √(mn) in Euclidean norm because G is orthogonal, so the mean square correction per coordinate is bounded independently of n even though the largest error grows. Block indices of side 2^i change with probability at most E D²/2^i (displacement beyond 2^{i/2}, by Chebyshev) plus 2·2^{−i/2} (output within 2^{i/2} of a block boundary).
+3. *From moments to entropy.* For integer Z with E Z² ≤ A and P(Z ≠ 0) = q, H(Z) = H_bin(q) + q H(Z | Z ≠ 0), and the information inequality against the law ∝ (1 + j²)^{−1} plus Jensen gives H(Z | Z ≠ 0) ≤ C + log(1 + A/q) with C = log(π coth π − 1). With q = O(2^{−i/2}) this is O(i 2^{−i/2}) ≤ C e^{−ci}.
+4. *Fine labels.* With RMS difference 2^{−2R−i}, threshold 2^{−R−(R+i)/2} and blocks of side 2^{−R}, Chebyshev gives 2^{−R−i} and boundary proximity 2·2^{−(R+i)/2}; resending O(R) bits per affected copy costs O(R 2^{−(R+i)/2}), bounded by C e^{−ci} uniformly in R.
+5. *Invariants.* The Haar barycenter of an orbit is the projection onto the fixed set (Sturm, Props 4.3–4.4). The nested groups have bounded orbit, so the fixed sets are nonempty (circumcenter), and projections onto the decreasing closed convex fixed sets form a Cauchy sequence by the CN inequality, since the midpoint of two projections lies in the larger set; the limit is the projection onto the intersection. Maxwell invariance for independent copies follows because the displacement of a^{⊗j} divided by √j tends to zero and does not depend on the insertion position.
+
+**Checks (`tools/maxwell_entropy_check.py`, ALL PASS).**
+1. The entropy inequality holds with C = log(π coth π − 1) ≈ 0.767 on 3000 random integer laws (light, heavy, one- and two-sided), with worst slack below 10^{−3}, so the constant is close to sharp.
+2. For random orthogonal G in dimensions 2, 4 and 8, the mean square correction per coordinate is at most 1/3 and block changes at scales 2^2 to 2^{10} stay below the paper's split bound. Control: a map of norm 8 pushes the mean square above 4, so orthogonality is what keeps the bound independent of n.
+3. The fine-label arithmetic holds for all R, i < 40, including the uniform bound on the coding cost.
 
 No gap.
 
