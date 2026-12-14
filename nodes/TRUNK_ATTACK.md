@@ -254,7 +254,7 @@ Each row is one part of the chain from the November paper to the finished planar
 
 ### Transport half, single-reader parts (2026-12-14)
 
-These AC sections feed Thm H.1, which the Monodromy and Schanuel papers use. Each has three C passes (round 4 line by line, round 9 adversarial with `tools/ac_*.py`, and a dedicated round from 64 on) and no second reader. They are where an independent read would add the most on the transport side. On 14 Dec Astra second-read all of them except §§G9–G10b (round 80 checks its claims independently).
+These AC sections feed Thm H.1, which the Monodromy and Schanuel papers use. Each has three C passes (round 4 line by line, round 9 adversarial with `tools/ac_*.py`, and a dedicated round from 64 on) and no second reader. They are where an independent read would add the most on the transport side. On 14 Dec Astra second-read all of them except §§G9–G10b (round 80 checks its claims independently). Round 81 takes the dependency Astra named as its first target, the identification of the phase-test minimizer with the canonical restriction for frequency lists that vary with k, and finds it holds.
 
 | AC part | Lines | C passes | Second reader |
 |---|---|---|---|
