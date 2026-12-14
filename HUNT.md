@@ -128,6 +128,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 126: quadratic tails, the tangent entropy bound and linear digit readings, AC sections H3a and H3b, C, 2026-12-14](#round-126-quadratic-tails-the-tangent-entropy-bound-and-linear-digit-readings-ac-sections-h3a-and-h3b-c-2026-12-14)
 - [Round 127: Cauchy transport and the ideal lower bounds, AC section H4 and the end of H3, C, 2026-12-14](#round-127-cauchy-transport-and-the-ideal-lower-bounds-ac-section-h4-and-the-end-of-h3-c-2026-12-14)
 - [Round 128: rank-two transport and the size of a block, AC section H5, C, 2026-12-14](#round-128-rank-two-transport-and-the-size-of-a-block-ac-section-h5-c-2026-12-14)
+- [Round 129: choosing the same loop at both sets of embeddings, AC section H6, C, 2026-12-14](#round-129-choosing-the-same-loop-at-both-sets-of-embeddings-ac-section-h6-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4378,6 +4379,29 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 6. The exponent bookkeeping.
 
 **Verdict.** No gap. `lem:ranktwo` and `prop:Hnorm`, including the passage to the punctures, hold as stated.
+
+## Round 129: choosing the same loop at both sets of embeddings, AC section H6, C, 2026-12-14
+
+**Why this target.** §H6 (AC L15246–15400) builds the single arithmetic matrix U(t) used at both packets: the path choice over Q(i) (§H6a, a support-point argument along the ultrafilter), the descent to one number field per k (§H6b, Puiseux), inertia equivariance U(τt) = P_τ U(t) P_τ⁻¹, relabeling to integral Betti coordinates, and `lem:Hanalyticgrowth`, the bound (H8) log⁺‖U^{±1}‖ ≤ C(1+s)D + O_k(1)(1+s) on |t| = e^{−s}. Earlier coverage: my first read (nodes/T3H.md item 11) and the rebuild in nodes/T3.md; no script had touched this section, and no trunk-attack round had.
+
+**By hand.**
+1. *Uniformity (§H6a).* For an open set O and weak convergence, liminf μ_n(O) ≥ μ(O) > 0 when O is a neighbourhood of a support point. Every condition imposed is open (distinct limits of consecutive vertices, avoiding punctures and forbidden coincidences, short steps, a fixed homotopy class), so a fixed fraction of each packet survives. The argument needs openness: a closed condition can lose all its mass in the limit.
+2. *Descent (§H6b).* A finite étale cover of the punctured formal disk in characteristic zero splits after a finite constant extension and a root of the parameter; with finitely many covers and vertices at each k, one field serves for all B, n.
+3. *Inertia.* Along the loop each step is written in fiber coordinates at its two ends; a change of coordinates at an intermediate vertex cancels between consecutive steps, and the change at the common endpoint conjugates U.
+4. *Relabeling.* Permutations preserve Q, displacements and the property that g is a permutation, so both experiments are unchanged. This needs permutations: a unimodular shear would change Q.
+5. *(H8).* The entries of T_pq are polynomials in Taylor coefficients of F, F⁻¹ of order < C₁D and in binomials of p − q, with no denominator p − q (so T_pp = I and coincident vertices are harmless). At a moving vertex at distance ≍ |t| from a pole, Cauchy on a disk of radius c|t| gives log|a_j| ≤ log M + j(s + log 1/c), with log M = O_k(1)(1+s) from the bounded pole order. Order ≤ C₁D times (1+s) is the exponent; the constant C is proportional to C₁, which `lem:Hshort` fixes independently of k, n, B. The inverse is the reverse loop with inverse shears, so it has the same factor norms; this matters, since a determinant-one matrix in growing dimension can have ‖B⁻¹‖ of order ‖B‖^{dim−1}.
+
+**Checks (`tools/same_loop_check.py`, 18 checks, ALL PASS).** Exact rationals for T_pq with the frame [[1, 1/(z−e)],[0,1]].
+1. T_pp = I exactly for D = 3, 6, 9 at distance 1/64 from the pole; T_{p,p+2⁻³⁰} is within 7e−80 of I; (e − q)^{C₁D} times an entry is a polynomial in q.
+2. log‖T_pq‖/((1+s)D) ≤ 1.91 for s = 2 to 10 bits, D = 4 to 12, both directions (C₁ = 2). The bound is sharp in s: the slope d log‖T‖/ds is 24.1 for fixed to moving (C₁D = 24) and 11.0 for moving to fixed (D = 12).
+3. The Cauchy chain for 1/(z − ε) at radius c ε, c = 1/4, 1/2.
+4. Inertia: intermediate relabelings cancel and the endpoint conjugates; control: changing one end only does not.
+5. Permutation relabeling keeps Q and distances; control: a shear does not keep Q.
+6. y = z√(1+z²) solves y² = t(1+t), t = z², to order 40 over Q; control: y³ = 2t needs Q(2^{1/3}).
+7. The reverse loop inverts U with the same factor norms; control: the det-one matrix with ‖B⁻¹‖ ≫ ‖B‖².
+8. Portmanteau for an open neighbourhood; control: a closed condition loses its mass.
+
+**Verdict.** No gap. The same arithmetic loop works at both packets, U is equivariant for inertia, and (H8) holds with C depending only on the fixed C₁ and the cover data at k.
 
 ## Disagreements
 
