@@ -142,6 +142,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 140: the height estimate setup, AC section A3, C, 2026-12-14](#round-140-the-height-estimate-setup-ac-section-a3-c-2026-12-14)
 - [Round 141: blocked comparison and the minimal plane, AC section A2, C, 2026-12-14](#round-141-blocked-comparison-and-the-minimal-plane-ac-section-a2-c-2026-12-14)
 - [Round 142: normalizations and examples of the comparison theorem, AC section A1, C, 2026-12-14](#round-142-normalizations-and-examples-of-the-comparison-theorem-ac-section-a1-c-2026-12-14)
+- [Round 143: the flat law for shared labels, Nov 24 paper ew.tex, C, 2026-12-14](#round-143-the-flat-law-for-shared-labels-nov-24-paper-ewtex-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4691,6 +4692,30 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 5. The wire has zero gap at every place, the diag(1, p^m) gap increases strictly with m, and a scalar gives sum zero.
 
 **Verdict.** No gap. With this round every subsection of AC §A has a trunk-attack round.
+
+## Round 143: the flat law for shared labels, Nov 24 paper ew.tex, C, 2026-12-14
+
+**Why this target.** With every subsection of the comparison paper covered, I looked for trunk inputs that are cited often but had no attack round of their own. The Nov 24 flat law (ew.tex, `thm:flatlaw`, cited as OGeometry Thm 5.3, with `lem:submod` and `lem:triangle-density`) is the most cited import in the release: ATG and AC cite Thm 5.3 more than ten times, and it is where mean width enters every shared-label value. The node nodes/T0.md checked it by hand in the first pass, and round 21 tested its consequences, but no script had rebuilt the copying construction.
+
+**By hand.**
+1. *Coefficient extraction.* With exponents q − 1 − h + (r − 1)v₁ at site 1, q − 1 − v_j at site j and g at z, every exponent is a nonnegative integer and the total is r(q − 1) exactly when g = h + Σ_{j≥2} v_j − (r − 1)v₁. The degree is at most 2r(q − 1), so 2r(q − 1) + 1 evaluations at a common point give the coefficient, which the supplied diagonal provides.
+2. *First degeneration.* On that support, (g − h)² = g² + (−h² + 2(r − 1)hv₁) + Σ_j(−2hv_j), a sum of weights local to z, site 1 and the sites j, using the copy of h at each site. The total is nonnegative, so the specialization keeps exactly g = h.
+3. *Second degeneration.* On Σ_j v_j = (r − 1)v₁, Σ_j v_j² − (r − 1)v₁² = Σ_j(v_j − v₁)², so all v_j agree, and the survivors are T′ ⊗ Δ_I(q). The overhead log(2r(q^m − 1) + 1)/m tends to log q.
+4. *Triangles.* With B free of three-term progressions, the conditions j − i ∈ B, k − j ∈ B, k − i ∈ 2B force equal differences, each surviving triple is fixed by any one of its pairs, and there are at least ⌊n/3⌋|B| of them, so 2δ(abz) ≤ the perimeter. On a flat this is an equality (W is half the perimeter).
+5. *Additivity.* Segment additivity, Minkowski additivity of W, and T + (−T) = [0, e₁] + [0, e₂] + [0, e₃] (since Σe_i = 0, Σ⟨e_i, u⟩₊ = ½Σ|⟨e_i, u⟩|) give δ(K + T) = δ(K) + W(T). Submodularity needs the sets to intersect: two far-apart segments break it.
+6. *Density.* b(a) = E|G + a| has b″(a) = √(2/π)e^{−a²/2}, and its even derivatives at 0 are nonzero because He_{2k}(0) = (−1)^k(2k − 1)!!, as the proof needs.
+
+**Checks (`tools/nov_flat_law_check.py`, 8 checks, ALL PASS).**
+1. Coefficient extraction on all 436 label tuples for five (r, q).
+2. Exact Vandermonde solution: 2r(q − 1) + 1 evaluations extract the coefficient.
+3. Both degenerations have nonnegative local weights and keep exactly {g = h, all v_j equal}, that is T′ ⊗ Δ_I(q), for four (r, q).
+4. The interpolation overhead per copy vanishes.
+5. The progression-free restriction for n = 12, 24, 45: equal differences, triples fixed by each pair, and at least ⌊n/3⌋|B| triples.
+6. Submodularity of W on 1000 random intersecting pairs, with a disjoint control that breaks it.
+7. Segment and Minkowski additivity, the triangle half perimeter, and T + (−T) as a sum of edge segments (300 cases).
+8. Least squares by support functions of random triangles approximates a square's support function with error 0.25, 0.09, then 0.004 as triangles are added; b″ matches.
+
+**Verdict.** No gap. The copying construction is exact in every characteristic, as the paper says, because all exponents and weights are integers and nonnegative on the support.
 
 ## Disagreements
 
