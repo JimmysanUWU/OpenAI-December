@@ -38,6 +38,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 36: hand-over of the two-error bound from ATG Part II to Thm 1.1 and LP, C, 2026-12-14](#round-36-hand-over-of-the-two-error-bound-from-atg-part-ii-to-thm-11-and-lp-c-2026-12-14)
 - [Round 37: AC shared-label gain (parity lattice box) and the map of ATG Part IV imports, C, 2026-12-14](#round-37-ac-shared-label-gain-parity-lattice-box-and-the-map-of-atg-part-iv-imports-c-2026-12-14)
 - [Round 38: one H for all number fields, compactness conditions checked one by one (ERH r:input), C, 2026-12-14](#round-38-one-h-for-all-number-fields-compactness-conditions-checked-one-by-one-erh-rinput-c-2026-12-14)
+- [Round 39: verification layer of the compression step (tagged permutations, bitonic sorting, memory check), C, 2026-12-14](#round-39-verification-layer-of-the-compression-step-tagged-permutations-bitonic-sorting-memory-check-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2527,6 +2528,27 @@ No gap.
 7. *Convergence and the scalar example.* Enlarging S adds terms that are at most 0, and the sums are bounded below by 0, so (r:PF) converges. For p^a the finite saving and the infinite term are both λa log p, as stated.
 
 No gap. No script this round: the content is closedness and quantifier order.
+
+## Round 39: verification layer of the compression step (tagged permutations, bitonic sorting, memory check), C, 2026-12-14
+
+**Why this target.** ATG `lem:speed` (L3857–3990) is how the compressed computation is run inside the accelerated circuit. If its verifier accepted a wrong trace, or accepted a right one more than once, the represented tensor would change, and with it the value bound that the contradiction uses. Rounds 12 and 27 checked its sizes. This round checks its logic.
+
+**Findings** (script `tools/trace_verification_check.py`).
+1. *Bitonic network.*
+   - With partners i ⊕ 2^j and directions taken from bit k of the index, it sorts every 0-1 input for up to 16 items (the 0-1 principle) and random integer inputs for up to 256 items.
+   - It has p(p+1)/2 = O((log m)²) layers, as used.
+2. *Packet alignment.* With packets of t = 2^s records:
+   - partner bits j < s stay inside a packet;
+   - j ≥ s pairs packet P with P ⊕ 2^{j−s};
+   - for stages k ≥ s the comparator direction depends only on the layer and the packet index.
+
+   So "the layer and packet indices fix all comparison directions" holds, with in-packet positions handled by the packet's own table.
+3. *Tag forcing.* For lists with ties, exactly one tag permutation passes the order check with ties broken by source position (280 lists, brute force). So each computation path leaves exactly one accepted trace, and its sign is counted once, as claimed.
+4. *Offline memory check.* Sort by (address, time) and require each read to equal the previous value at that address.
+   - It accepts every valid trace of random programs.
+   - On all 6774 single-value corruptions it agrees with replaying the trace in time order.
+
+No gap.
 
 ## Disagreements
 
