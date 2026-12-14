@@ -12,6 +12,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 10b: Witt degree formula derived, residue field written into the p-adic Schanuel comparison, C, 2026-12-14](#round-10b-witt-degree-formula-derived-residue-field-written-into-the-p-adic-schanuel-comparison-c-2026-12-14)
 - [Round 11: third C passes on the one-reader assemblies (PS realization and coordinate selection, ZP period comparison, Vojta threshold), C, 2026-12-14](#round-11-third-c-passes-on-the-one-reader-assemblies-ps-realization-and-coordinate-selection-zp-period-comparison-vojta-threshold-c-2026-12-14)
 - [Round 12: the trunk plane's complexity bookkeeping rebuilt (ATG §§10.6, 13.3, 15.1–15.4), C, 2026-12-14](#round-12-the-trunk-planes-complexity-bookkeeping-rebuilt-atg-106-133-151154-c-2026-12-14)
+- [Round 13: small explicit tests of the adelic comparison theorem's statement, C, 2026-12-14](#round-13-small-explicit-tests-of-the-adelic-comparison-theorems-statement-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2112,6 +2113,14 @@ Verdict: no gap. One sentence added to B0-assembly §5.2 saying why the congruen
 **What was done.** Every inequality in §10.6 (task split), §13.3 (transport packing), §15.1 (σ, D, B, m, gap and precision), §15.3 (N, X_*, plan bounds), §15.2 (superconcentrator, rank residues) and §15.4 (load balance, lengths, auxiliary, worker and controller time) was rederived from the parameter block. New script `tools/atg_bookkeeping_check.py` (94 checks, exact log2 arithmetic, three parameter sets, negative controls) passes.
 
 **Findings.** No gap. Small explicit facts not stated in the paper: d₀ = 84 random matchings suffice in §15.2 (needs d₀ > 83.05); σ ≤ min(1/12800, d_*/(512Δ_k), 1/64) suffices in §15.1; an admissible d in §13.3 is any d < κ/(C₀ + 3 + κ); the "large h" needed for N ≤ a log h is of order log₂(256 C_S/σ)/a, which is huge but only asymptotics are claimed. The first version of the script falsely failed because floats lost precision at log h ≥ 40,000; rewritten with exact fractions. Details in nodes/T1c.md, section "C, round 12".
+
+## Round 13: small explicit tests of the adelic comparison theorem's statement, C, 2026-12-14
+
+**Why this target.** AC Thm A.1 is the second trunk theorem every flagship uses, and HUNT had no test of whether its statement proves too much.
+
+**What was done.** On two points the rules of Thm A.1 fix P_v completely (Smith form at finite places, SVD at infinity), so (3) becomes an explicit statement about integer matrices. New script `tools/ac_prices_sanity.py` tests it on ~3,000 random matrices, an adversarial search, the paper's diag(1, p^m) example, the Hadamard matrix, the one-point case and the mean width W.
+
+**Findings.** Consistent everywhere. On matrices the sum in (3) is at least (λ/r)·h(Plücker) + (λ/2) log r ≥ 0 by Jensen and the product formula, so the statement is true there with explicit slack. The λ/2 shift is forced by the one-point case. The script caught a slip in my own earlier mental note: P_2 of the Hadamard matrix is log(1 + 2^{−λ}), not (1 − λ) log 2, which is only a lower bound. Limits: two-point tests cannot reach the content on three or more points. Details in nodes/T2.md, round 13 section.
 
 ## Disagreements
 
