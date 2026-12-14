@@ -124,6 +124,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 122: extending a path in both directions, AC section G6, C, 2026-12-14](#round-122-extending-a-path-in-both-directions-ac-section-g6-c-2026-12-14)
 - [Round 123: transversality of opposite orientations, AC section G7, C, 2026-12-14](#round-123-transversality-of-opposite-orientations-ac-section-g7-c-2026-12-14)
 - [Round 124: the Hodge grid and its finite resolution, AC section G8, C, 2026-12-14](#round-124-the-hodge-grid-and-its-finite-resolution-ac-section-g8-c-2026-12-14)
+- [Round 125: recentering at a finite bottom temperature, AC section H2, C, 2026-12-14](#round-125-recentering-at-a-finite-bottom-temperature-ac-section-h2-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4291,6 +4292,27 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 6. Profiles at radius R ≥ 2 with the whole gain on [−1, 0); the index-square boundary claims for N = 1 to 6; 2N enlargements of 6 units give 2 + 12N; ⌈5r/log 2⌉ digits are within 6 units with rounding for k ≥ 4.
 
 **Verdict.** No gap. The grid, its uniformity in k and the finite-resolution corollary hold as stated, given `lem:ranktwo` (§H5).
+
+## Round 125: recentering at a finite bottom temperature, AC section H2, C, 2026-12-14
+
+**Why this target.** §H2 (AC L14011–14220) proves `lem:H-recenter`: the contraction that moves the grid's templates from a bottom at −∞ to the ordinary identity wire Q is isometric on capped states, takes X(c) to Y[0, c], lets group isomorphisms act on the finite-bottom labels alone, recovers the reading step from Q up to O(1), and does not raise transport energies. The arithmetic estimates of §§H4–H9 all run in this recentered system. Earlier coverage: my round 2 rebuild (T3H item 1) and Astra's T3 read. No trunk-attack round and no script.
+
+**By hand.**
+1. *Busemann evaluation.* In the squared convention of §D3, h_t(x) = (d(x, r_t)² − t²L)/(2t). The CAT(0) comparison for the triangle x, r₀, r_T with T → ∞ gives d(x, r_t)² ≤ d(x, r₀)² + 2t h(x) + t²L, so 0 ≤ h_t(x) − h(x) ≤ d(x, r₀)²/(2t): exactly the paper's D²/(2t) for a ball about the ray's base point (about another center the radius just grows by a fixed amount). This is what lets Busemann evaluations commute with the pointed limit.
+2. *b⁻(z) ≤ 0.* Subadditivity for the coordinates X and X′ − X, the symmetry taking X′ − X to −X (same ray as X), and the product rule with X′ at its reference give 2b⁺(X) ≥ b⁺(X), so b⁺(X) ≥ 0; the two opposite Busemann values on the parallel set sum to zero.
+3. *b⁻(z) ≥ 0 and isometry.* Φ cannot raise the negative Busemann value, and its output follows a path whose X factor is exactly X(T − s), so the input value is zero. Along z_s the tested value is at most −sL and, by the √L-Lipschitz bound over a path of length s√L, falls by at most sL; equality pins the path to the directed ray. Then d(x₁, x₂) = d(Φz₁,ₛ, Φz₂,ₛ) ≤ d(z₁,ₛ, z₂,ₛ) ≤ d(x₁, x₂).
+4. *Spectator.* The shears X ← X + X′ and X′ ← X′ − X compose to the signed swap (x, x′) ↦ (x′, −x), and conjugating a permutation of the fresh copy X′ by it gives the same permutation of X, so spectator permutations act trivially.
+5. *The step.* Subtraction modulo 2ᵐ and subtraction in the product of the lower and upper digit groups differ by at most one borrow per coordinate, so each reading determines the other up to log 2, and (D1) turns the common start into an O(1) distance that common ray movement cannot increase.
+
+**Checks (`tools/recenter_busemann_check.py`, 14 checks, ALL PASS).**
+1. 0 ≤ h_t − h ≤ D²/(2t) in Euclidean space, the hyperbolic plane and R × H² with an oblique ray (3000, 3000 and 2000 cases); a perpendicular point attains D²/(2t), so the constant is sharp.
+2. In the hyperbolic plane the scaled Busemann drop along the ray is exactly sL and 400 random paths of the same length never beat it; bent paths fall strictly short.
+3. The subadditivity chain for Shannon entropy on Z/8 with X′ at its reference (500 cases).
+4. The two shears give the signed swap on Z/8, and conjugation moves permutations to the spectator.
+5. The one-borrow property on Z/64 split at two digits, and conditional entropy between the two readings at most log 2 (200 random laws); control: it is not always zero.
+6. The isometry sandwich.
+
+**Verdict.** No gap. The Busemann error bound is exact with the stated constant, and the recentering lemma's four assertions hold as stated.
 
 ## Disagreements
 

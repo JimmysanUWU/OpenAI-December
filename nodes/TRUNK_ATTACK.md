@@ -281,6 +281,7 @@ These AC sections feed Thm H.1, which the Monodromy and Schanuel papers use. Eac
 | §G7 sign table, `lem:grid-transverse`, dyadic disk, band restriction | L13053–13203 | 4, 9, 123 | A, [T3G.md](T3G.md) |
 | §G8 `thm:grid`, `cor:grid-resolution` (radius 2 + 12N) | L13204–13391 | 4, 124 | A, [T3G.md](T3G.md) |
 | §§G9–G10b Schwarz, field of a variation, two flags | L13392–13781 | 4, 9, 72 | A, [T3G-H-rank-two-astra.md](T3G-H-rank-two-astra.md) (f561b51), checked in round 82 |
+| §H2 recentering (`lem:H-recenter`): Busemann values, isometry, spectator, step | L14011–14220 | 2, 125 | A, [T3.md](T3.md) |
 | §§H3c–H3d swap square and rectangle reading, §H10 selection and equality (proof of H.1 Assertions 1–2) | L14487–14640, L16326–16525 | 2, 79 | none |
 | §B1 normalized log volume, `lem:cloud-volume`, negligible increase | L2035–2143 | 4, 91 | A, [T3B.md](T3B.md) (9daa122) |
 | §B2 presented lattices, `prop:cloud-lattice`, generator comparisons | L2143–2347 | 4, 92 | A, [T3B.md](T3B.md) (9daa122); lattice laws hold mod o(D) only, since E ∨ E ~ E costs (λ/2)log 2 per dimension (round 92) |
