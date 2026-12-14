@@ -29,6 +29,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 27: the address-shortening use of cube exclusion (ATG thm activation, Nov 24 local flattening), C, 2026-12-14](#round-27-the-address-shortening-use-of-cube-exclusion-atg-thm-activation-nov-24-local-flattening-c-2026-12-14)
 - [Round 28: how Monodromy prop P34mean spends the comparison theorem, and the subrank window test, C, 2026-12-14](#round-28-how-monodromy-prop-p34mean-spends-the-comparison-theorem-and-the-subrank-window-test-c-2026-12-14)
 - [Round 29: ATG's modular order versus AC's blocked order, where the flat is handed over, C, 2026-12-14](#round-29-atgs-modular-order-versus-acs-blocked-order-where-the-flat-is-handed-over-c-2026-12-14)
+- [Round 30: third pass on the lower bound with both errors (ATG thm diagonals, lem diagonal-lift), C, 2026-12-14](#round-30-third-pass-on-the-lower-bound-with-both-errors-atg-thm-diagonals-lem-diagonal-lift-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2346,6 +2347,31 @@ Script `tools/monodromy_p34_list_check.py` covers items 2 and 4 and the mass bou
 4. The extension keeps values on rational tensors, so it keeps distances and GHZ widths. `lem:Aplane` needs nothing more. Its minimal functional then comes from compactness, as already checked in T2.
 
 No gap. The two relations are linked in the direction the hand-over requires.
+
+## Round 30: third pass on the lower bound with both errors (ATG thm diagonals, lem diagonal-lift), C, 2026-12-14
+
+**Why this target.** The cube exclusion contradiction ends by producing a tensor that violates this lower bound (ATG L1484–1698), so the bound is the other end of the trunk's narrowest point. It also mixes the two kinds of spectral point:
+- the hypothesis is stated at *ordinary* points over ℝ or ℂ;
+- the contradiction is with the *modular* functional H_*.
+
+So it is a natural place for a definition to change meaning partway through.
+
+**Findings.**
+1. *The bridge between ordinary and modular holds.*
+   - Strassen duality (`spatial:prop:spectral`) gives exact restrictions over F from the ordinary inequalities.
+   - Batching gives map entries that grow exponentially in the number of batches.
+   - Taking real parts and rounding to O_n(b) binary digits then gives dyadic maps.
+   - None of these steps touches the integral lattice terms, so H_* sees a genuine modular comparison T ⪯_M X ⊗ D_S(2^(k₀)).
+2. *The divisible-error expansion is rebuilt.* The constants all check out:
+   - with R = ⌈4 + 4h/n + 4/δ⌉ and r = ⌈b/R⌉, we get h(r − 1) < nb/4;
+   - so case-3 words keep at least ⌈Mnb⌉ powers of D and land in the lattice;
+   - there are at most R + 1 generations;
+   - survivors have fewer than δb/2 positions using P, and discarded branches are exponentially small;
+   - the description length is at most b log₂(2 + h_n) + O_δ(b);
+   - δ depends only on η, so the O_δ(1)/n excess per copy vanishes as n grows, and k₀ = ⌈h(ℓ + ξ)⌉ covers it.
+3. *The paper's example is exact.* A_ij = L^(i−j), with L = D^(m²) and J = 2^m, is rank one. Its errors are exactly as stated. It needs h = m²(J − 1) exactly, and log₂(2 + h) = m + O(log m) is the whole leading term. So the denominator price cannot be dropped.
+
+Script `tools/diagonal_lift_check.py`. No gap.
 
 ## Disagreements
 

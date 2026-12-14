@@ -78,6 +78,8 @@
 
 **Round 28: how Monodromy spends the comparison theorem.** See HUNT round 28. Monodromy's `prop:P34mean` meets every hypothesis of its comparison theorem `thm:availability`, which rests on Monodromy's own `thm:specialization` and AC §H. In particular, AC §H1c explicitly allows the tests to vary with k.
 
+**Round 30: the lower bound with both errors** (ATG `thm:diagonals` and `lem:diagonal-lift`, L1484–1698). This is the wire bound that the cube exclusion contradiction finally violates. A third pass by C found no gap. The other side of the definitions holds too: the bound is proved against *ordinary* spectral points over ℝ or ℂ but contradicts the *modular* functional H_*. The bridge between them is the lemma's realification and dyadic rounding, which preserve both error types. Script `tools/diagonal_lift_check.py`.
+
 ### 2. The product inequality Σ_v n_v(E P_v − H) ≥ 0 (AC Lemma A.6 and §A8)
 
 **The claim.** H, which comes from the order over ℚ, is paid for at every place by the local functionals.
