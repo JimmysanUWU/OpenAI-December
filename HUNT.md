@@ -94,6 +94,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 92: the presentation calculus, AC section B2, C, 2026-12-14](#round-92-the-presentation-calculus-ac-section-b2-c-2026-12-14)
 - [Round 93: the cloud metric and its curvature bound, AC section B3, C, 2026-12-14](#round-93-the-cloud-metric-and-its-curvature-bound-ac-section-b3-c-2026-12-14)
 - [Round 94: the cold wire law, AC section B7, C, 2026-12-14](#round-94-the-cold-wire-law-ac-section-b7-c-2026-12-14)
+- [Round 95: the mask representation and the cold apartments, AC section B8, C, 2026-12-14](#round-95-the-mask-representation-and-the-cold-apartments-ac-section-b8-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3592,6 +3593,30 @@ No gap. The activation is unique, up to o(√r), among states that pass every un
 6. E max(t₁G, t₂G − s) equals the tail integral of N(0, c(t₁ − t₂)²).
 
 **Verdict.** No gap. The cold wire law holds with the stated error orders, and the choice μ = B^{−4} leaves every error o(1) after division by μ.
+
+## Round 95: the mask representation and the cold apartments, AC section B8, C, 2026-12-14
+
+**Why this target.** §B8 (AC L3436–3675) gives one tensor for a template product that stays valid when a top and a bottom temperature cross (the mask generator, `lem:padvolume`). It then proves interpolation and finite distance, and determines the quadratic form (c/2 per coordinate) of `thm:templates` part 3 in the cold model. Earlier coverage: my round 4 (mask volume, per-coordinate construction, mixed coefficient) and Astra's 13 Dec read (T3B.md, 9daa122). This round checks the cut-rank count behind the volume by brute force and the four-line apartment over GF(4).
+
+**By hand.**
+1. *Cut ranks.* For a threshold cut, the side away from the hub holds complete pairs of one basis only: f-pairs above (both legs above u exactly when t_i > u, since M > u) or g-pairs below. So their readings are independent and log_d rank = straddling pairs + complete pairs. For a general cut with complete f- and g-pairs this fails, which is why the paper says the readings "come from just one basis". The two hub sides have complete counts n − #{t_i < u} and n − #{b_i > u}, which average to (2n − j)/2. **Right.**
+2. *Volume.* The collapsed cloud contributes n per unit of threshold on the far side of 0 only, an average n/2 over [−M, M]. The difference integrates to 2Mn + (Σb − Σt)/2 in units log d/√B. **Right.**
+3. *Lattice identification.* The shared-label construction gives 2M + b − t for t ≥ b and 2M for t < b, plus the GHZ |t − b|/2, so 2M + (b − t)/2 per coordinate in both cases. The contragredient change is block triangular, so a top frequency at t uses only frequencies at temperatures ≤ t, whose labels cover [t, M]. Summing out a GHZ tap costs λ log√d → 0 because λ → 0 first at fixed B. A cloud-only label against the scalar origin costs W log 2 = O(B^{−1/2}). **Right.**
+4. *Interpolation.* Joint convexity of the join volume along the segment from (A, threshold 0) to (C, threshold s) gives F_AE(us) ≤ uF_AC(s), and integrating gives d(A,E) ≤ u·d(A,C). **Right.**
+5. *Four lines.* GF(2^m)² has 2^m + 1 lines, so four distinct ones need m ≥ 2 (GF(2)² has three), as the paper assumes. The common adapted basis is the higher top line and the lower bottom line, and it pairs the ordered tops with the ordered bottoms by ascending rank in every chamber. So on both permutation subspaces {t = b} and {t = b swapped} the pairs are diagonal, giving wire products. Their sum is the hyperplane t₁ + t₂ = b₁ + b₂ (dimensions 2 + 2 − 1), and p = q₁ + q₂ is the midpoint of 2q₁ and 2q₂. **Right.**
+6. *Quadratic form.* One form across the two pairing chambers forces the mixed coefficient to 0. The diagonal speed c and the Walsh exchange symmetry then give c/2 for each coordinate. **Right.**
+
+**Checks (`tools/mask_apartment_check.py`, ALL PASS).**
+1. The mask code over GF(2)^m (n = 2, m = 1 and n = 1, m = 2) is enumerated exactly, with ranks computed as |π_S||π_{S^c}|/|C|. On all 64 threshold cuts the count is straddling + complete. The hub-side average is n + j/2, and the integral is 2Mn + (Σb − Σt)/2. Control: a cut holding complete f- and g-pairs with f = g has rank 1, below the naive 2.
+2. The per-coordinate total 2M + (b − t)/2 in both cases.
+3. The contragredient frequencies use only lower temperatures (300 GF(2) cases with ties).
+4. Over GF(4)², four distinct lines pair by ascending rank in every chamber, and the permutation subspaces give wires (200 cases). P₁ + P₂ is the hyperplane, with the midpoint representation. Control: GF(2)² has only three lines.
+5. The quadratic form solve gives mixed coefficient 0 and α = c/2.
+6. Interpolation bounds (function model), and the cloud-only switch cost.
+
+A first version of test 1 added numpy booleans (which add as "or") and miscounted j; the rank data were right, and with integer counts every cut matches.
+
+**Verdict.** No gap. The mask volume, the lattice identification and the quadratic form c/2 hold; the paper's m ≥ 2 assumption is exactly what the four-line apartment needs.
 
 ## Disagreements
 
