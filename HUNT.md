@@ -125,6 +125,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 123: transversality of opposite orientations, AC section G7, C, 2026-12-14](#round-123-transversality-of-opposite-orientations-ac-section-g7-c-2026-12-14)
 - [Round 124: the Hodge grid and its finite resolution, AC section G8, C, 2026-12-14](#round-124-the-hodge-grid-and-its-finite-resolution-ac-section-g8-c-2026-12-14)
 - [Round 125: recentering at a finite bottom temperature, AC section H2, C, 2026-12-14](#round-125-recentering-at-a-finite-bottom-temperature-ac-section-h2-c-2026-12-14)
+- [Round 126: quadratic tails, the tangent entropy bound and linear digit readings, AC sections H3a and H3b, C, 2026-12-14](#round-126-quadratic-tails-the-tangent-entropy-bound-and-linear-digit-readings-ac-sections-h3a-and-h3b-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4313,6 +4314,28 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 6. The isometry sandwich.
 
 **Verdict.** No gap. The Busemann error bound is exact with the stated constant, and the recentering lemma's four assertions hold as stated.
+
+## Round 126: quadratic tails, the tangent entropy bound and linear digit readings, AC sections H3a and H3b, C, 2026-12-14
+
+**Why this target.** §§H3a–H3b (AC L14221–14486) set the units of the swap experiment (λ = L*^{−1/2}, R = k√r, R₀ = TR/√2), prove `lem:H-tails` (no loss of second moment at large thresholds), `lem:H-tangent` ((H3): the tangent distance at Q is at least the symmetric conditional entropy over r), `cor:H-box` (for linear digit readings both sides of (H3) and the endpoint distance have the same limit), and the robustness of tangent actions under e^{−c/λ} matrix errors. These are the metric inputs of the swap square checked in round 79. Earlier coverage: my round 2 rebuild (T3H items 2–4) and Astra's rank-two read, which replaces the H3b extraction in its own route. No trunk-attack round and no script.
+
+**By hand.**
+1. *Units.* nR₀² = n(Tk)²r/2 is the squared-distance divisor of §G10, as stated. In `lem:H-tails` the apartment point ((a, b), (0, a + b)) is the midpoint of ((0, 2b), (0, 2b)) and ((2a, 0), (0, 2a)), whose top and bottom lists agree up to order, so both endpoints are products of wires Q up to a permutation; laws on segments scale by the fraction, so tails pass to the midpoint.
+2. *Tangent cone.* For two geodesics from Q, d(γ₁(f), γ₂(f))/f is nondecreasing in f by CAT(0) comparison, so its limit at f → 0 exists and is at most the endpoint distance, as the text says.
+3. *Binning.* For each bin E|Z_j − Σp/M| ≤ (Var Z_j)^{1/2} = (Σp_i²(1/M)(1 − 1/M))^{1/2}, and summing over M bins gives at most (MΣp_i²)^{1/2}. With p_i ≤ e^{−L*(H(S|S′) − ε)} and log M/L* below H(S|S′) − ε this tends to zero.
+4. *Four-point step.* With C a coarsening of A (Pythagoras), C′ of A′, and the cross pairs independent (orthogonal), the pairing equals d(Q, C)² + d(Q, C′)² = d(C, C′)², and the CAT(0) four-point bound gives d(A, A′) ≥ d(C, C′). Dividing by the common fraction and letting it go to zero gives (H3).
+5. *Linear digit readings.* The covering argument gives an index K with H(K|S) + H(K|S′) = O(1) and H(K) ≥ log(|Γ|/|2U|); the injection (a_u + i, b_u − i) ↦ (u, i) gives |A ∩ B′||U| ≤ |2A||2B′|; together I(S; S′) ≤ H(K) + O(1). The CAT(0) diagonal inequality then gives the matching upper bound.
+6. *Robustness.* By the Neumann series ‖(I + E)^{−1} − I‖ ≤ ε/(1 − ε), and an error e^{−c/λ} carries scale e^{ρ/λ} to at most e^{−ρ/λ} when 2ρ ≤ c, so the perturbed matrix fixes every bounded presentation between Q[ρ] and Q[−ρ], hence the tangent vectors.
+
+**Checks (`tools/swap_geometry_check.py`, 17 checks, ALL PASS).**
+1. The unit identity and the apartment midpoint.
+2. In the hyperbolic plane d(γ₁(f), γ₂(f))/f is nondecreasing (300 cases) and tends to the Euclidean law of cosines, at most the endpoint distance.
+3. The binning bound (60 laws, 300 random assignments each; worst ratio below 1).
+4. The apartment identity and d(A, A′) ≥ d(C, C′) (500 cases); the four-point bound in the hyperbolic plane (5000 quadruples); control: it fails on the sphere.
+5. On (Z/2ᵐ)², m = 5, 6, 7, with S reading upper digits in standard coordinates and S′ in the unimodular coordinates (1 1; 1 2): the sumset inequality, I(S; S′) ≤ log(|Γ||A ∩ B′|/(|C||D|)), the index K from a greedy maximal disjoint family of translates of U, H(K) ≥ log(|Γ|/|2U|); I grows by log 4 per digit while H(K|S) + H(K|S′) stays at about 0.51 and I − H(K) at about 1.6 to 2.0.
+6. The Neumann bound (300 cases) and the shift arithmetic, with a control for 2ρ > c.
+
+**Verdict.** No gap. The units, the tail lemma's apartment, (H3), its exactness for linear digit readings and the robustness claim hold as stated.
 
 ## Disagreements
 
