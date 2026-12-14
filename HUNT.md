@@ -98,6 +98,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 96: two filtrations on one register, AC section B6, C, 2026-12-14](#round-96-two-filtrations-on-one-register-ac-section-b6-c-2026-12-14)
 - [Round 97: interpolation conventions and arrays, AC sections C1 and C2, C, 2026-12-14](#round-97-interpolation-conventions-and-arrays-ac-sections-c1-and-c2-c-2026-12-14)
 - [Round 98: comparison and disk interpolation, AC section C4, C, 2026-12-14](#round-98-comparison-and-disk-interpolation-ac-section-c4-c-2026-12-14)
+- [Round 99: gluing, reflection and the local primitive, AC section C8, C, 2026-12-14](#round-99-gluing-reflection-and-the-local-primitive-ac-section-c8-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3685,6 +3686,29 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 6. The rescaling rule for graph entries via FFT coefficients, and convexity in log radius of a rescaled rectangular graph's row log volume, with no dependence on the phase.
 
 **Verdict.** No gap. Distances between interpolants are subharmonic, the W disk exists and is unique as stated, and transport energy is convex in the data and in the log radii, which is what §C5's first variation uses.
+
+## Round 99: gluing, reflection and the local primitive, AC section C8, C, 2026-12-14
+
+**Why this target.** §C8 (AC L5812–6216) proves the reflection formula J_{g₁}(f) + J_{g₂}(f⁻) = ℰ_{g₁}(f) + ℰ_{g₂}(f⁻) (`thm:Creflection`) through the gluing estimate (`lem:Czip`) and the comparison with a flat (`lem:Cflat`), then builds the local primitive β (`prop:Cprimitive`). Every later localization of transport energy rests on these. Earlier coverage: my round 3 hand checks of the layer sum and the Farkas step (HUNT C-entries) and Astra's T3C.md items 13 and the `lem:Czip` note. No trunk-attack round and no script.
+
+**By hand.**
+1. *Layers.* Widths r_j = ε′h/(1 + j)² add to ε′h(π²/6 − 1), so all layers fit in the band [εh, 2εh] once ε′ ≤ ε/(π²/6 − 1). Layer j needs O((h/r_j)²) = O((1 + j)⁴) holes, each adding O((Lh p^{j−1})²) by scale invariance, so the total is C_c L²h² Σ(1 + j)⁴p^{2(j−1)}, finite and independent of the number of layers. The square in r_j is what makes the widths summable; widths 1/(1 + j) would not fit. **Right.**
+2. *Crossing probability.* The chance of hitting an auxiliary hole on first reaching a middle level is the same at every scale, because the net and the disks are fixed fractions of r_j. So k completed layers are crossed without a hit with probability at most p^k. **Right.**
+3. *Switch counts.* Re-pairing on m² subtriangles uses O(m) switches of cost O(L²/m²), total O(L²/m). Separating tiles of side Ah uses O(1/(Ah²)) switches of cost L²h², total O(L²/A). **Right.**
+4. *Euclidean bounds on a tile.* A cutoff from the linearization to its centre value on a ball of radius ρ = O(c^{α′}/A) costs a fixed multiple of L²ρ², hence O(L²c^{2α′}) per unit tile with A² holes. The lower bound uses weak lower semicontinuity with uniformly converging coefficients and the change of variables |d(v∘Φ)|²_g √det g = |∇v|²(Φ)|det DΦ| for conformal Φ. **Right.**
+5. *Consequences of reflection.* Fixing g₂ and varying g₁ shows J_g(f) − ℰ_g(f) is independent of g; swapping the roles shows it is odd. Finiteness follows from J ≥ 0. **Right.**
+6. *Area bound.* For g = q_f + εg₀ the energy density is ½(μ₁/(μ₁+ε) + μ₂/(μ₂+ε))√((μ₁+ε)(μ₂+ε)), bounded for 0 < ε ≤ 1, never below √(μ₁μ₂), with limit √(μ₁μ₂) also at rank ≤ 1. With |β_cl| ≤ ℰ_g for every permitted g this gives |β_cl| ≤ area(f). **Right.**
+7. *Primitive.* Feasibility is Farkas for a box: the right side must satisfy |Σ n·β_cl| ≤ Σ|n_T|area(T), the box's support function, which cancelling opposite triangles by re-pairing (each isolated double has β_cl = 0 by reflection) supplies. Tychonoff compactness passes from finite systems to all triangles. Nonnegativity of J = ℰ + β uses area ≤ ℰ. **Right.**
+
+**Checks (`tools/reflection_gluing_check.py`, ALL PASS).**
+1. The layers fit; the layer sum converges for p = 0.5, 0.9, 0.99; control: widths 1/(1 + j) diverge. A Brownian Monte Carlo gives the same hit probability before leaving the subband at scales 1 and 10⁻³ (0.620 and 0.630).
+2. Switch totals 2/A for A = 4, 8, 16 and O(1/m) for re-pairing.
+3. The cutoff energy divided by ρ² is the same constant (12.13) at ρ = 1, 0.1, 0.01.
+4. The density formula equals ½|df|²_g√det g for g = q_f + εg₀ (500 cases), is bounded, never below the area density, and tends to it, also at rank ≤ 1 (2000 cases).
+5. Box Farkas on 60 small systems: feasible exactly when no functional separates, with the separating functional read off the residual of a projected least-squares solve.
+6. The support function of the area box is Σ|n_T|area(T).
+
+**Verdict.** No gap. The gluing estimate's constant does not depend on the number of layers, the reflection identity has the consequences claimed, and the primitive exists with the stated bound.
 
 ## Disagreements
 
