@@ -143,6 +143,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 141: blocked comparison and the minimal plane, AC section A2, C, 2026-12-14](#round-141-blocked-comparison-and-the-minimal-plane-ac-section-a2-c-2026-12-14)
 - [Round 142: normalizations and examples of the comparison theorem, AC section A1, C, 2026-12-14](#round-142-normalizations-and-examples-of-the-comparison-theorem-ac-section-a1-c-2026-12-14)
 - [Round 143: the flat law for shared labels, Nov 24 paper ew.tex, C, 2026-12-14](#round-143-the-flat-law-for-shared-labels-nov-24-paper-ewtex-c-2026-12-14)
+- [Round 144: the dyadic order, flattening ranks and even radices, ATG section 5.1, C, 2026-12-14](#round-144-the-dyadic-order-flattening-ranks-and-even-radices-atg-section-51-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4716,6 +4717,28 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 8. Least squares by support functions of random triangles approximates a square's support function with error 0.25, 0.09, then 0.004 as triangles are added; b″ matches.
 
 **Verdict.** No gap. The copying construction is exact in every characteristic, as the paper says, because all exponents and weights are integers and nonnegative on the support.
+
+## Round 144: the dyadic order, flattening ranks and even radices, ATG section 5.1, C, 2026-12-14
+
+**Why this target.** ATG §5.1 (L925–1119) defines the dyadic order ⪯_M that the whole flat construction uses, and proves that it is a semiring preorder monotone for flattening ranks (`modular:lem:modorder`), that modular points detect it (`modular:lem:strict`), and that any even radix gives the same order (`modular:lem:radix`). Round 24 tested the Strassen duality step, but the flattening-rank argument and the radix lemma had no attack round, and the flattening-rank argument has a constant, "c > 1 + log r", whose meaning depends on the base of the logarithm.
+
+**By hand.**
+1. *Odd determinant.* For M = A^{⊗n} + 2^{cn}N with c > v₂(det A), the entries of (A^{−1})^{⊗n} have 2-adic denominators at most 2^{n v₂(det A)}, so (A^{−1})^{⊗n}M ≡ I mod 2 over Z₍₂₎. Its determinant is a 2-adic unit, so det M is a nonzero integer.
+2. *Singular values.* Within entrywise 2^{−cn} of a matrix of rank at most 2^{εn}s^n, Weyl's inequality puts all but that many singular values below r^n 2^{−cn}, and the rest are at most 2^{Bn}. Then log₂|det M| ≤ n r^n[ρ_n B + (1 − ρ_n)(log₂ r − c)] with ρ_n = (2^ε s/r)^n → 0, which is negative for large n when c > log₂ r.
+3. *The base of the logarithm.* ATG says that logarithms in Parts I–III are to base two (L616), so "c > 1 + log r" means c > 1 + log₂ r, which is enough. Read with natural logarithms it would not be: for r = 100, c just above 1 + ln r ≈ 5.6 is below log₂ r ≈ 6.6, and the bound on the small singular values grows. So the convention matters here, and the paper states it.
+4. *Addition and batching.* A primitive integral Y supplies the unit through a Bézout combination of entries selected by covectors, so a fixed multiple RY supplies any integral X. Words with j < θn factors Y cost R^{θn}, within the copy bound for θ ≤ ε/(2 log₂ R). In `lem:strict`, n = jt + r with log₂ K_j < εj/3 keeps the copies within 2^{2εjt/3}, and the leftover is a bounded exact restriction.
+5. *Even radices.* For even D, D^{(c+1)n}Z ⊆ 2^{(c+1)n}Z, so the high error stays dyadic; for odd D it would not. Rounding map entries of size D^{O(n)} to O(n) binary places changes each of 2^{O(n)} products by at most k(D^{an} + 1)^{k−1}2^{−b}, which is below 2^{−(c+1)n} for b linear in n, and the change joins the low error.
+
+**Checks (`tools/atg_modorder_check.py`, 7 checks, ALL PASS).**
+1. Exact rational arithmetic on 40 random integer matrices A (sizes up to 9 after tensor powers): (A^{−1})^{⊗n}M ≡ I mod 2 over Z₍₂₎ and det M is a nonzero integer.
+2. Weyl's bound on 300 random low-rank-plus-noise matrices.
+3. The determinant bound becomes negative for large n with base-two logarithms, for r = 2, 5, 100, 1000.
+4. Control: with natural logarithms the stated constant would fail for r = 100 and 1000.
+5. Bézout units from 300 random primitive integer vectors.
+6. The batching and θ copy budgets.
+7. Even radices keep the high error dyadic (odd radices fail), and O(n) binary places absorb rounding, with exact fractions.
+
+**Verdict.** No gap. The constant c > 1 + log r is right because ATG works with base-two logarithms in this part, as it says at L616.
 
 ## Disagreements
 

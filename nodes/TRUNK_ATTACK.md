@@ -252,6 +252,7 @@ Each row is one part of the chain from the November paper to the finished planar
 | Nov 24 crossing identity, norm rigidity, CAT(0), rectangle and cube filling | Nov curvature.tex L21–241 | 22, 47, 48, 56 | used as input (§5 note) |
 | Nov 24 flat law (`thm:flatlaw`, cited as OGeometry Thm 5.3), copying a common label (`lem:submod`), triangle density | Nov ew.tex L1–295 | T0, 21, 143 | T0 note |
 | §§3–5 spectral points, copying, modular comparison and flats (incl. §5 imports: insertion, Strassen duality, square filling, rescaling) | L583–1437 | 24, 45, 60, 61, 62 | §5 note, no gap |
+| §5.1 dyadic order: `modular:lem:modorder` (semiring, flattening ranks), `modular:lem:strict`, `modular:lem:radix` | L925–1119 | 24, 144 | §5 note, no gap; base-two logs needed for c > 1 + log r |
 | §6 lower bound at high precision | L1438–1699 (`thm:diagonals` L1483, `lem:diagonal-lift` L1571) | 30 | §6, no gap |
 | §7 boundary flux | L1700–1999 (`lem:flux` L1741) | 31, 32, 33 | §7, no gap |
 | §8 two-error bound, probes, coordinate barrier | L2000–2527 | 34, 35, 36 | §8, no gap |
