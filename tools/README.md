@@ -51,6 +51,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `invderiv_random.py` | the same bound, random, s = 2 | 0 failures in 40 |
 | `invderiv_test.py` | shape test of the same bound | control (T > p) fails as it should |
 | `b0_assembly_constants.py` | scale inequalities of the one-target assembly; since 14 Dec every check is a real inequality (three literal `True` checks and one weak check replaced, prime count from the source H^90, width ≤ s^21) | ALL PASS |
+| `ps_three_flags_check.py` | round 153: PS seeds:flags; increments and two-flag reductions, the C^2 example, shears in moving coordinates (marker-raising control), block triangular frames (rotation control), isogenies, genericity | ALL PASS |
 | `ps_matched_radii_check.py` | round 152: PS 8.1-8.2; convolution slope and offset (no-slope control), weighted sums and bad-place mass, excess inside and outside the cutoff (bad-place control), arc inequality, matched radii, bridge error | ALL PASS |
 | `ps_selection_borrow_check.py` | round 151: PS 8.5; borrow corrections for quotient readings (lift control), generator counts of subquotients, a finite model of lem:limits-phase with an all-levels control, weak-* null set, double Markov bound | ALL PASS |
 | `ps_increments_pivot_check.py` | round 150: PS 8.4; template table, slot moving, mesh and clipping (l-infinity control), pivots fixed before evaluation, chain bounds, increment calculus | ALL PASS |

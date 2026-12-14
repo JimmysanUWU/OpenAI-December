@@ -152,6 +152,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 150: from log volumes to increments, common wires, clipping and pivots, p-adic Schanuel section 8.4, C, 2026-12-14](#round-150-from-log-volumes-to-increments-common-wires-clipping-and-pivots-p-adic-schanuel-section-84-c-2026-12-14)
 - [Round 151: simultaneous choice of replica levels and realization at the receivers, p-adic Schanuel section 8.5, C, 2026-12-14](#round-151-simultaneous-choice-of-replica-levels-and-realization-at-the-receivers-p-adic-schanuel-section-85-c-2026-12-14)
 - [Round 152: matched radii, series bounds and the upper bound, p-adic Schanuel sections 8.1 and 8.2, C, 2026-12-14](#round-152-matched-radii-series-bounds-and-the-upper-bound-p-adic-schanuel-sections-81-and-82-c-2026-12-14)
+- [Round 153: flags at two scales, the three-factor split, p-adic Schanuel Proposition seeds:flags, C, 2026-12-14](#round-153-flags-at-two-scales-the-three-factor-split-p-adic-schanuel-proposition-seedsflags-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4909,6 +4910,27 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 6. The movement expansion holds, and the bridge error divided by A√r_* stays between 0.5 and 4 as k grows to 10⁸, so it is O(A/k) in signal units.
 
 **Verdict.** No gap. Every subsection of the Schanuel paper's comparison section now has a scripted attack round (149 to 152).
+
+## Round 153: flags at two scales, the three-factor split, p-adic Schanuel Proposition seeds:flags, C, 2026-12-14
+
+**Why this target.** HANDOFF_ASTRA names `seeds:flags` (PS L7922–8232) as one of the three Schanuel steps where my checks are thinnest: it adapts the two-flag Theorem 5.2 of the Monodromy paper to three flags. Round 9 compared it with its source line by line. This round attacks what the adaptation adds: the nested split, the size formula, the example, maps, residues along chains and the genericity of the exponents. The three lattice facts it imports (Monodromy Lemmas 9.1 to 9.3) were checked with their source earlier and are taken as given.
+
+**By hand.**
+1. *Nested split.* u_s < u_a gives I_s ≤ I_a and K_a ≤ K_s. Splitting at a and then restricting the s split to [A, I_a] gives [A, I_s] × [A, I_a ∧ K_s] × [A, K_a], and because every projection is a meet with a fixed element the increments η_s, η_a − η_s and 1 − η_a add to one. The lower bound η_s ≥ η_*(s_+) uses only the nodes W₀₀ and W₁₁ and the uniformity of AC Prop F.15 for log(1/u_s) ≤ k^{s_+}, so it does not depend on the grid range.
+2. *Frames per factor.* The middle factor inherits the common-frame identity at a (it lies under I_a) and stability at s (it lies under K_s). That is exactly the frame bound exp(O(k^a)) and the tolerance exp(−ck^s) in the table, and it is why the middle factor is needed at all: neither two-flag split alone gives both.
+3. *Size.* The two orientations contribute index sums times increments, and the reference on wire i sits at −d_i log L/r_* → m_i, which gives 2Σ(J − m_i) plus the flag terms. Repeating a flag in either pair recovers the two-flag formula at a or at s.
+4. *Maps and residues.* In moving coordinates an entry from marker m to marker m′ ≤ m is scaled by about k^{m′−m} ≤ O(1), so a weight-respecting shear stays tempered and is integral unimodular in lattice coordinates. For general V′, the isogeny to a sublattice of subpower index changes sizes by log(index)/r_* → 0, and the two residues dominate the pushforwards with the same total, so both inequalities are equalities. For chains, block triangular frames keep the bounds on their diagonal blocks and inverse blocks.
+5. *Genericity.* The excluded exponents are the jumps of a monotone limiting length function, so there are countably many for each grid, and a countable union over the grids used is still countable.
+
+**Checks (`tools/ps_three_flags_check.py`, 8 checks, ALL PASS).**
+1. The increments add to one, repeated flags give the two-flag formulas, and a single flag gives a value independent of both splits, in 5000 cases.
+2. In the C² example the frame inverse grows like exp(k^s), the line has size 2J + 2 − w, and dropping the small entry everywhere adds exactly w.
+3. Weight-respecting entries stay O(1) in moving coordinates. Control: an entry that raises the marker grows like a power of k (874 cases).
+4. Diagonal blocks of block triangular frames keep the frame bounds. Control: a well-conditioned frame that is not block triangular can have a nearly singular diagonal block.
+5. Subpower isogenies have normalized log order tending to zero (0.067 at k = 10⁹⁶, decreasing).
+6. A random exponent avoids a countable dense set of jumps.
+
+**Verdict.** No gap. The three-flag adaptation adds only the nested split and its bookkeeping, and both are right. The step still has one reader, since round 9 was also mine.
 
 ## Disagreements
 
