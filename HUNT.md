@@ -74,6 +74,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 72: quantifiers in AC §F13 and §§G9–G10b, C, 2026-12-14](#round-72-quantifiers-in-ac-f13-and-g9g10b-c-2026-12-14)
 - [Round 73: can the transport theorem prove too much, C, 2026-12-14](#round-73-can-the-transport-theorem-prove-too-much-c-2026-12-14)
 - [Round 74: two quantifier and definition checks where the transport half is used, C, 2026-12-14](#round-74-two-quantifier-and-definition-checks-where-the-transport-half-is-used-c-2026-12-14)
+- [Round 75: Zilber–Pink borrows the proof of AC Prop H.10, C, 2026-12-14](#round-75-zilberpink-borrows-the-proof-of-ac-prop-h10-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3147,6 +3148,24 @@ No gap. The statement cannot force a displacement larger than the anchors allow,
 2. *Relations of z against relations of e^z.* In Schanuel's equality paragraph (L424–447) only integral rows u with uz = 0 are discarded as redundant. A row with uz ∈ 2πiℤ, not zero, also gives Y^u = 1 on V, so one might expect it to be redundant too. It is not, and the paper is right to keep it: then uZ is not constant on V (2πi is transcendental, so uZ − 2πim is no relation over Q̄), and the u-combination of the graph equations is uZ − uz on V, whose differential is w(uz) = m·d(2πi) ≠ 0. That matches Thm `diff`, whose rank counts Q-relations of z itself, so the rank of the graph equations is rk_Q z and the codimension dim V − rk_Q z stands. Sanity cases: z = (iπ) gives trdeg Q(iπ) = 1 = rk; z = (log 2, log 4) has the relation (2, −1) and Y₁²/Y₂ = 1, discarded correctly. **Holds.**
 
 No gap.
+
+## Round 75: Zilber–Pink borrows the proof of AC Prop H.10, C, 2026-12-14
+
+**Why this target.** ZP `lem:seed-profile` (ZP L8075–8200) says "We use the proof of [AC, Proposition H.10]" rather than citing its statement. Borrowing a proof is where a hypothesis can be lost without anyone noticing. Earlier coverage: round 8/9 item 14 checked the lemma's two-hole energy and final transfer (HUNT "Seed profile and extraction"), but not the list of hypotheses the borrowed proof needs. AC Prop H.10 is `prop:Hnorm` (AC L15129).
+
+**What the borrowed proof needs, and where ZP supplies it.**
+1. *Spanning Hodge vectors and covectors.* AC keeps "the spanning Hodge vectors and covectors" of §H1. ZP's seed definition (ZP §G4, L4459–4466) requires integral Hodge vectors at the checkpoint whose monodromy translates along shuttle loops span the rational fiber. Covectors come from the polarization: Q(v,·) is Hodge of type (0,0) in the dual, integral after a fixed multiple, and spans because Q is nondegenerate. **Supplied.**
+2. *Bounded frames and inverses.* AC needs them on a compact patch for the flag rule of §G10. ZP works at the fixed checkpoint, where §G7 bounds them. **Supplied.**
+3. *Full-rank integral shears with bounded Smith divisors, and a bounded number of path steps with distinct consecutive vertices.* The seed, its vectors and its finitely many shuttle loops do not depend on k, so the Smith divisors are fixed and the number of legs is bounded. ZP states the distinct-endpoint subdivision on fixed charts. **Supplied.**
+4. *Energy bound (H6).* AC gets it from bounded hyperbolic area. ZP gets o(r/k) from G.12 and a bounded number of punctures, then uses `eq:seed-cost` per leg. **Supplied.**
+5. *The two differences ZP names.* Several shuttles: handled because at every change of line the checkpoint wire and state are the same. Moving punctures: ZP calibrates only at the fixed checkpoint and moves to the bridge point by a scalar argument, which is exactly the kind of transfer AC's own puncture paragraph uses. The disk of fixed radius a about w contains the puncture 0 when |w| = e^{−Ck}, but the scalar function has finite energy there and a point has zero capacity, so the trace and Poincaré step is unaffected; the hole radius e^{−C′k} with C′ > C misses the puncture. **Holds.**
+6. *Equality for each baseline.* Both papers close with the same squeeze: the two lower bounds sum to the hot size, and §D8 bounds the left sides by size and cosize. **Same argument.**
+
+**Checks (`tools/borrowed_proof_check.py`, ALL PASS).**
+1. Polarization covectors on 200 random integral cases: full rank, integral, and Smith divisors controlled by those of the vectors and of Q. Control: a degenerate form drops rank.
+2. The mean change in log radius, |m(a) − m(ρ₀)|² ≤ log(a/ρ₀)·E/2π, on 60 random functions (largest ratio 0.971), with log|z| as the equality case. Control: the ratio to the energy alone grows like log(a/ρ₀) (1.6, 6.4, 25.5), so the logarithm is needed, and O(k)·o(1/k) → 0 is what makes it harmless.
+
+No gap. Every hypothesis of the borrowed proof is supplied, and the two changes ZP makes are handled.
 
 ## Disagreements
 
