@@ -39,6 +39,7 @@ All scripts are self-written, use only the Python standard library and numpy, an
 | `invderiv_random.py` | the same bound, random, s = 2 | 0 failures in 40 |
 | `invderiv_test.py` | shape test of the same bound | control (T > p) fails as it should |
 | `b0_assembly_constants.py` | scale inequalities of the one-target assembly; since 14 Dec every check is a real inequality (three literal `True` checks and one weak check replaced, prime count from the source H^90, width ≤ s^21) | ALL PASS |
+| `cube_scale_check.py` | round 45: ATG prop:geometry at every scale: homogeneity of the axioms under rescaling, Grassmannian pair counts and B_(r+s) <= B_r + B_s (CAT(0) targets, l1 control), equality step gives Hamming distances, exact cube filling in products of trees (l1 control), relative square gap s(sqrt2-1)/2 in trees | ALL PASS |
 | `ac_trace_moment_check.py` | round 44: AC sec:A6 lift-and-trace: exact second moments with independent lifts (reuse control), union-bound rates, distinguished-embedding tail order, toy unit rounding in Q(sqrt2) | ALL PASS |
 | `sort_compaction_check.py` | round 43: OGeometry length lifting (columnsort) run as written, window bound, level counts; sparse compaction construction with greedy + peeling on random, clustered and crowded active sets; union-bound exponent | ALL PASS |
 | `compress_reports_check.py` | round 42: ATG compression report layer: group-square identity in integers, toy public procedure (all corruptions rejected), histogram partition, size exponents | ALL PASS |

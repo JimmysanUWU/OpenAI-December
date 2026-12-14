@@ -132,6 +132,8 @@ Map of trunk imports: AC adapts ATG §8.2 and the proof of Cor 8.4 rather than c
 
 Round 41 checked the two precision lemmas it relies on (`lem:templates`, `lem:digits`; `tools/digits_templates_check.py`). The order of constant choices is not circular, because the template constant M does not depend on the requested accuracies. An exact toy instance splits its change into a multiple of 2^z plus a part of size at most 2^{−z}, exactly as the proof says. Round 42 checked the report layer (`tools/compress_reports_check.py`). Every announced quantity has a task that recomputes it, so a wrong report counts zero, and each surviving term is counted once. Round 43 rebuilt the two routing lemmas imported from the November paper, sparse compaction and length lifting of a sort (`tools/sort_compaction_check.py`), and confirmed that the citations point at them.
 
+**Round 45: cube exclusion at every scale** (`tools/cube_scale_check.py`). This tests the failure mode named above. Positive rescaling keeps a space in the class, because H = δ(S) log φ_S and rescaling changes δ but not φ_S, and modular monotonicity is a condition on φ alone. The gap of `modular:prop:geometry` is relative: in metric trees (no 2-flat) the square array stays exactly s·(√2−1)/2 away at scale s, so an absolute gap would vanish at shrinking scales. Every use normalizes the scale first: B_1 = 1 in the Grassmannian gap, a unit cube in a pointed limit for address shortening. The cube filling (`lem:central-flat`) checks exactly in products of trees (9000 grid pairs) and fails in ℓ1, so CAT(0) is what it needs. The uniformity question is closed.
+
 No gap.
 
 ### 2. The product inequality Σ_v n_v(E P_v − H) ≥ 0 (AC Lemma A.6 and §A8)
@@ -222,9 +224,9 @@ abc and ERH recompute this normalization themselves and agree. Vojta's sum rule 
 |---|---|---|---|
 | T0 (Nov 24 Thm 1.1, Thm 5.3) | GHZ value = mean width × log q on a Euclidean flat | Euclidean flats exist only for three points (quantum functionals); four-point configurations need new spectral points | Graph tensor and tree tests consistent; square shows that four points need non-quantum points |
 | T1 (ATG two-error bound) | Wire cost ≥ n·w(1 − o(1)) for dyadic approximations with a 2q-divisible error | Dyadic denominators in the maps erode the divisibility exponent cn faster than the definition allows | `lem:modorder` reread: rates are raised to absorb denominators, by composition; consistent |
-| T1a | Flat diagonal law on convex regions | Convexity used where only star-shapedness holds | Not yet |
+| T1a | Flat diagonal law on convex regions | Convexity used where only star-shapedness holds | Convexity is really used (hull points, blow-up at relative interior points), and every application is on a whole flat or plane (round 45) |
 | T1b (Gaussian cut formula) | Value on abelian code tensors = Gaussian average of log cut ranks | Applied to tensors that are not abelian codes (a direct sum of codes is not a code) | A ⊕ B with two wires: the cut average (about 1.79) exceeds the soft rule (1.73), so the formula must not be applied to it, and AC applies it only to codes (Lemma A.11 parity network) |
-| T1c (ATG Thm 5.8) | Modular spectral d-flats for every d | Uniformity over a shrinking family of configurations in §§6–15 | Bookkeeping rebuilt (round 12); the uniformity question is open |
+| T1c (ATG Thm 5.8) | Modular spectral d-flats for every d | Uniformity over a shrinking family of configurations in §§6–15 | Bookkeeping rebuilt (round 12); uniformity closed (round 45): rescaling keeps the class, the gap is relative and every use normalizes the scale first |
 | T1d (scored exterior powers) | Logistic formula for M_n/n | Limit order between n and the scores | Checked:2 |
 | T2 (AC Thm A.1) | H, P_v and the product inequality | Unit theorem constants depending on L (item 2) | Statement tests consistent (rounds 13, 16) |
 | T2a | Scalars reduce to the product formula | None found | Checked |
