@@ -138,6 +138,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 136: shared labels and the parity network, AC section A8, C, 2026-12-14](#round-136-shared-labels-and-the-parity-network-ac-section-a8-c-2026-12-14)
 - [Round 137: the envelope of local functionals, AC section A7, C, 2026-12-14](#round-137-the-envelope-of-local-functionals-ac-section-a7-c-2026-12-14)
 - [Round 138: chunks, closures and simulation on blocks, AC section A5, C, 2026-12-14](#round-138-chunks-closures-and-simulation-on-blocks-ac-section-a5-c-2026-12-14)
+- [Round 139: amplification on a square, AC section A4, C, 2026-12-14](#round-139-amplification-on-a-square-ac-section-a4-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4599,6 +4600,28 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 7. Tile count / J² → 1; the scaffold has O(J^{3/2}) labels with O(J) touching B.
 
 **Verdict.** No gap. The step that carries the section is linearity in the Z fraction: it makes the split independent of chunks and lets both §A3 inequalities apply on average.
+
+## Round 139: amplification on a square, AC section A4, C, 2026-12-14
+
+**Why this target.** §A4 (AC L919–1173) proves `lem:Asquare`: a lower bound p(G_J) ≥ (N − 1)J at every modular full extension near H|_B, and an ordinary extension with scaffold ≤ (2A + 1)J and tile errors of mean at most one. It rests on three analytic steps (microscopic values of nearly nonexpanding maps, smoothing by barycenters, and the line-excess argument). Round 3 redid the CAT(0) bound and the lower-bound bookkeeping by hand (HUNT lines on A4); no trunk-attack round had tested them.
+
+**By hand.**
+1. *Increment averaging.* For a map with Lipschitz constant 1 + o(1), D(x) = J(f(x) − f(x + w/J)) ≤ (1 + o(1))|w|, and its box integral telescopes to the strips, of area O(1/J). So the mean of D tends to the directional derivative of |x − b − δw|, which is close to |w| on small boxes. An upper bound plus the right mean gives convergence in measure.
+2. *CAT(0) step.* With G = g(x), P = g(x + w/J) and Q at fraction t = 1/(Jδ) toward y, d(P, Q)² ≤ (1 − t)d(P, G)² + t d(P, y)² − t(1 − t)d(G, y)². Putting d(P, y) = f − D/J and d(G, y) = f and multiplying by J² gives exactly the paper's (1 − t)(1 + o(1))|w|² − 2fD/δ + tD² + f²/δ², with limit |w|² − 2|w|² + |w|² = 0.
+3. *Barycenter Lipschitz bound.* For a radial nonincreasing kernel at x and x + h, the residual of the first kernel lies on the side of the bisector nearer x. Reflection sends it onto the residual of the second and moves each point by a nonnegative multiple of h. The centers of mass differ by h and the common part does not move, so the mean displacement is exactly |h|, with residual mass O(|h|).
+4. *Line excess.* For z in piece k, d(a, z) + d(z, b) ≤ Σ diam + diam_k, so the triangle excess at z is at most the line excess plus diam_k. Pieces have about √J points, so the point-average of diam_k is O(J^{−1/2}) Σ diam.
+5. *Bookkeeping.* If p(G_J) < (N − 1)J and the scaffold is at least (2A − o(1))J, then the mean line excess is at most (H(T) − 1 + o(1))/(2A), which tends to 0 as A → ∞. With |Q| close to one, |Q|H(T) > H(T) − 1 then gives p(G_J) ≥ (N − 1)J, a contradiction. For the upper bound, a homothety ratio r gives limits rH(L) ≤ H(L), and the scaffold is at most 2(J + 1)A(1 + O(1 − r)) ≤ (2A + 1)J once 1 − r is small at fixed A.
+
+**Checks (`tools/square_amplification_check.py`, 7 checks, ALL PASS).**
+1. A folded map near the identity with Lipschitz constant 1/(1 − 2ρ): the box mean of D tends to |w| (error 0.001 at J = 10⁵), and the set of bad scaled increments shrinks (0.019, then 0.005).
+2. The CAT(0) comparison inequality on 4000 random triples in the hyperbolic plane, with equality in the Euclidean plane.
+3. The paper's displacement expression is J² times the comparison bound on 2000 random parameter sets, and its limit is 0.
+4. Reflection coupling for a cone kernel and a smooth bump kernel at three shifts: the residual lies on the near side, its mass is O(|h|), and the mean displacement equals |h| to within 2%.
+5. Triangle excess at every point of hyperbolic chains with J up to 1600 is below line excess plus piece diameter; the mean piece diameter times √J over the sum stays bounded.
+6. The lower-estimate bookkeeping for four values of H(T) and three values of A.
+7. The upper-estimate bookkeeping for the homothety ratio.
+
+**Verdict.** No gap. Every quantitative step of the square estimates holds in these models, including in negative curvature, where the CAT(0) inequality is strict.
 
 ## Disagreements
 
