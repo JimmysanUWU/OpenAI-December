@@ -40,6 +40,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 38: one H for all number fields, compactness conditions checked one by one (ERH r:input), C, 2026-12-14](#round-38-one-h-for-all-number-fields-compactness-conditions-checked-one-by-one-erh-rinput-c-2026-12-14)
 - [Round 39: verification layer of the compression step (tagged permutations, bitonic sorting, memory check), C, 2026-12-14](#round-39-verification-layer-of-the-compression-step-tagged-permutations-bitonic-sorting-memory-check-c-2026-12-14)
 - [Round 40: energy halving, repacking and error budget of the compression step, C, 2026-12-14](#round-40-energy-halving-repacking-and-error-budget-of-the-compression-step-c-2026-12-14)
+- [Round 41: the two precision lemmas behind the compression step, C, 2026-12-14](#round-41-the-two-precision-lemmas-behind-the-compression-step-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2577,6 +2578,23 @@ No gap.
    - |j'| ≤ O(S) + O(Sh^{.05}) ≤ Sh.
 
 No gap. The energy decrease survives the corrections because the repacking bounds Σf² by the total correction count plus a term that shrinks with R, which is the mechanism the paper describes.
+
+## Round 41: the two precision lemmas behind the compression step, C, 2026-12-14
+
+**Why this target.** The compression step (round 40) keeps both error bounds, a multiple of 2^z plus something of size at most 2^{−z}, only through ATG `lem:templates` (L1344–1410), `cor:batch-templates` (L1420–1435) and `lem:digits` (L2776–2850). If the template constant M depended on the requested accuracies, or the order of constant choices in `lem:digits` were circular, the halving in round 40 would not close.
+
+**Findings** (script `tools/digits_templates_check.py`).
+1. *`lem:digits` exponent algebra*, over integer grids b ≤ 6, U ≤ 24, 1 ≤ z ≤ bU:
+   - settings below the window contribute at most 2^{−z−1};
+   - with c_Lδ/q_* ≥ 5b+1, the discarded low-excess sum is at most 2^{−z−1};
+   - with c_Hδ/q_* ≥ (c_L+M)b + 3b + 2, a high-excess term at the bottom of the window is a multiple of 2^{2bU−z} ⊂ 2^zℤ.
+
+   Weakening either constant by a step fails somewhere on the grid, so the stated thresholds are the ones needed.
+2. *`lem:templates` exponent algebra.* With M > max(M_0+3, log₂D_X+2) and δ ≤ 1, the low error is at most 2^{−c_Lm}, the high error at most 2^{(c_H+M)m}, and D_X^m(Mm+1) ≤ 2^{Mm} digit tensors suffice, for all large m. M depends only on the list of alternatives, not on c_L or c_H, which is what lets `lem:digits` fix c_L before c_H. By hand: re-expanding both errors at the output, rather than counting discarded digit planes, is what removes the dependence on the heights of the maps, as the proof says.
+3. *Toy instance with exact rationals.* Scalar blocks split as Z + G + L with the lemma's divisibility, size and denominator properties, several settings with integer weights and dyadic scalars, two motif weights q = 1, 2. Applying the window and then the two weighted cutoffs in the paper's order changes the sum by a multiple of 2^z plus a part of size at most 2^{−z}, and the two parts are exactly the ones the proof names (169 instances, 129 with low and 108 with high discards; worst low part 0.031·2^{−z}).
+4. *Hand-over to the compression step.* The compression step applies `lem:digits` at reference load X with requested exponent 2z and a common b ≥ 2c_z. So 2z ≤ 2c_zX_* ≤ bX, as the lemma requires. The O(log h) substeps give total low error O(log h)2^{−2z} ≤ 2^{−z}, since z ≥ h. `cor:batch-templates` gives the same two bounds as `lem:digits` with the cutoff written as αB.
+
+No gap.
 
 ## Disagreements
 
