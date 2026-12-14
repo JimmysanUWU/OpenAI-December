@@ -4259,7 +4259,7 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 4. *Lattice step.* For outgoing pure saturated edges the left side of (G4) is T(ℓ(b) + ℓ(c) − 2ℓ(a)) and (D7) bounds the right side by T(ℓ(b) + ℓ(c) − 2ℓ(b ∧ c)), so ℓ(b ∧ c) ≤ ℓ(a) ≤ ℓ(b ∧ c), and strict monotonicity of length on a modular lattice forces b ∧ c = a. Only modularity is used, not distributivity.
 5. *Band restriction.* The dyadic shear 1/2 + iy and its inverse have denominators dividing 2ᵖ ≤ k⁴ = e^{4r}, so p ≤ 4r/log 2, inside the ⌈5r/log 2⌉ enlargement of `lem:smithsqueeze`. Directional defects can only drop under restriction and their sum is pinned by (G4), so both survive, and the restricted meet and join, bracketed by the restrictions of the original ones, keep the full difference.
 
-**Checks (`tools/grid_transverse_check.py`, 24 checks, ALL PASS).**
+**Checks (`tools/grid_transverse_check.py`, 20 checks, ALL PASS).**
 1. Harmonic measure with AC's parameters at k = 4, 8, 16 (2ᵖ = 256, 4096, 65536): the average u of log|z − ζ| over the grid is −0.56 at zero for every k, at least −1.70 on the holes, and at least log(R − 1) on the outer circle; the outer harmonic measure is at most 0.287 (R = 10) and 0.180 (R = 100), the same for every k and decreasing in R. The nearest hole costs O(k^{3/2}/k⁴); control: holes of radius e^{−k⁴} would not be negligible.
 2. Reflection z ↦ 1 − z̄ fixes the grid and keeps both parameters near the same grid point; control off the line Re z = 1/2.
 3. Denominators and the Smith margin p ≤ 4r/log 2 < ⌈5r/log 2⌉ for k up to 10⁶; control: denominators k⁶ would exceed it.
