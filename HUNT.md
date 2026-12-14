@@ -32,6 +32,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 30: third pass on the lower bound with both errors (ATG thm diagonals, lem diagonal-lift), C, 2026-12-14](#round-30-third-pass-on-the-lower-bound-with-both-errors-atg-thm-diagonals-lem-diagonal-lift-c-2026-12-14)
 - [Round 31: boundary flux lower bound tested on MDS-code tensors (ATG lem flux), C, 2026-12-14](#round-31-boundary-flux-lower-bound-tested-on-mds-code-tensors-atg-lem-flux-c-2026-12-14)
 - [Round 32: moving indices and copying labels in the flux argument (ATG section 17.1), C, 2026-12-14](#round-32-moving-indices-and-copying-labels-in-the-flux-argument-atg-section-171-c-2026-12-14)
+- [Round 33: proof of the boundary flux lemma (poles, replication, copying), C, 2026-12-14](#round-33-proof-of-the-boundary-flux-lemma-poles-replication-copying-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2404,6 +2405,19 @@ No gap, and no proves-too-much.
 5. *Bisection.* The excess per bit is 2^(−s) + s/h, which vanishes when s is chosen first and then h.
 
 No gap.
+
+## Round 33: proof of the boundary flux lemma (poles, replication, copying), C, 2026-12-14
+
+**Why this target.** This completes the flux chain (rounds 30 to 32). The flux lemma (ATG L1910–1995) is what turns the boundary tensor of the lattice-box contraction into a lower bound, so it is part of the trunk's narrowest point.
+
+**Findings** (script `tools/flux_poles_check.py`, on planar MDS-code tensors with the arrangement of all perpendiculars to leg differences plus the axes).
+1. *Poles.* The signed sum of the arrangement normals gives each chamber a unique maximizing pole, with v·g ≥ Σ|g_i| ≥ 1, as claimed. The incoming set I_g is constant on chambers.
+2. *Copying increments.* Σ_j r_j(Δ(A_j ∪ C_j) − Δ(A_j)), with A_j = HP + x_j and C_j = (H+1){v : j ∈ I(v)}, tends to Δ(P)a − F_B. Across six random configurations the error at H = 10², 10³, 10⁴ falls by a factor of 10 each time. This matches the paper's limit "(v − x_j)·g on the maximizing chamber, 0 elsewhere", with dominated convergence near the walls.
+3. *Bookkeeping.* The outer diagonal value (H+1)Δ(P)a, minus the adjusted bound HΔ(P)a + M + (Δ(P)a − F_B), is exactly F_B − M.
+4. *Divisibility.* Every map in the construction has integer entries: exterior maps, zero-one Vandermonde tests, duplication, erasure and signed decoding. The convex weights only choose implementations. So the final discrepancy is an integer map of the input discrepancy, as claimed.
+5. The midpoint step uses the uniform bound at 2x_j, which is 2M by the Lipschitz clause in the definition of a uniform bound.
+
+No gap. The flux chain, from the lower bound with both errors through moving, copying and the flux lemma, now has three passes by C.
 
 ## Disagreements
 

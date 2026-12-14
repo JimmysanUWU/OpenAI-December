@@ -95,6 +95,13 @@
 
 Script `tools/move_copy_check.py`.
 
+**Round 33: the proof of the flux lemma itself** (ATG L1910–1995). I rebuilt the three steps with a numerical check (`tools/flux_poles_check.py`):
+- *The poles.* Each chamber gets a unique maximizing pole with v·g ≥ 1.
+- *The copying increments.* Σ_j r_j(Δ(A_j ∪ C_j) − Δ(A_j)) tends to Δ(P)a − F_B. The error falls like 1/H.
+- *The final bookkeeping.* It leaves exactly F_B − M.
+
+The divisibility argument (integer maps throughout, convex weights never entering coefficients) holds. No gap.
+
 ### 2. The product inequality Σ_v n_v(E P_v − H) ≥ 0 (AC Lemma A.6 and §A8)
 
 **The claim.** H, which comes from the order over ℚ, is paid for at every place by the local functionals.
