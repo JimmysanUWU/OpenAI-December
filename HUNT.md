@@ -37,6 +37,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 35: probe lemma, trace two-error bound and coordinate barrier, C, 2026-12-14](#round-35-probe-lemma-trace-two-error-bound-and-coordinate-barrier-c-2026-12-14)
 - [Round 36: hand-over of the two-error bound from ATG Part II to Thm 1.1 and LP, C, 2026-12-14](#round-36-hand-over-of-the-two-error-bound-from-atg-part-ii-to-thm-11-and-lp-c-2026-12-14)
 - [Round 37: AC shared-label gain (parity lattice box) and the map of ATG Part IV imports, C, 2026-12-14](#round-37-ac-shared-label-gain-parity-lattice-box-and-the-map-of-atg-part-iv-imports-c-2026-12-14)
+- [Round 38: one H for all number fields, compactness conditions checked one by one (ERH r:input), C, 2026-12-14](#round-38-one-h-for-all-number-fields-compactness-conditions-checked-one-by-one-erh-rinput-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2511,6 +2512,21 @@ No gap. No script this round: every step is a renaming or a one-line inequality.
 4. *Per copy.* The log2 multiplier per copy tends to −1 per label as R grows (−0.94 at R = 32 for a wire). Boundary checks are o_R(M), as claimed. This gives the ½λ log 2 per bit after taking square roots and λ log F_v.
 
 No gap.
+
+## Round 38: one H for all number fields, compactness conditions checked one by one (ERH r:input), C, 2026-12-14
+
+**Why this target.** TRUNK_ATTACK item 3 had only a reread. This is a restatement with a new quantifier: one H chosen before the field. That is the kind of strengthening between papers that the mandate asks about.
+
+**Findings (by hand, ERH L2361–2477 against AC L386–421).**
+1. *Coordinates.* Each coordinate is the value of H, or of one witness P_v, on one nonzero placed tensor over Q̄. Witnesses are indexed by (F, λ, T, S, v), so the existential quantifier in (∗) becomes extra coordinates.
+2. *Compact intervals.* At coincident points the values are fixed (0 for H, λ log F_v for P_v). Moving legs out and back bounds every value on both sides by the moving cost, so each coordinate lies in a fixed closed interval.
+3. *Closed conditions.* The rules for H are monotonicity under one map, additivity on one product, the soft direct sum rule (a continuous equation), and homogeneity for one dilation. The rules for P_v and (r:pupper) for one tensor are of the same kind, and so is (∗) for one tuple. Each is closed and involves finitely many coordinates.
+4. *Finite satisfiability.* A finite list involves finitely many fields and coefficients. Adjoining them to ℚ(i) gives one totally imaginary E, and AC Thm A.1 over E gives one H_E for every λ, so a finite list with several λ is fine.
+5. *Restriction to F.* For w | v, F_w(T) = F_v(T) with the usual absolute values. Maps that are integral at v stay integral at w. Σ_{w|v} n_w = n_v, so some witness in the support is at least the weighted average.
+6. *Places dropped and places at infinity.* Places outside S where T is integral have F_v ≤ 1, so their terms are at most 0 and can be dropped. At infinity, AC (3) gives P_w ≤ H + λ log F_w with no λ/2 shift. The shift lives only in the direct sum rule, and D_S(q) meets the bound with equality: (W + λ/2) log q = W log q + λ log √q. So ERH's use of "only the upper bound at infinity" is exactly what AC supplies.
+7. *Convergence and the scalar example.* Enlarging S adds terms that are at most 0, and the sums are bounded below by 0, so (r:PF) converges. For p^a the finite saving and the infinite term are both λa log p, as stated.
+
+No gap. No script this round: the content is closedness and quantifier order.
 
 ## Disagreements
 

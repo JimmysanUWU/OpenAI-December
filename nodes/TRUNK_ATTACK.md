@@ -152,6 +152,13 @@ Map of trunk imports: AC adapts ATG §8.2 and the proof of Cor 8.4 rather than c
 
 **Status.** I read the proof again this round. Each condition involves finitely many fields, the values at coincident points pin the coordinates to compact intervals, and the rules are closed. The proof keeps only the finite places plus the upper bound at infinity, and ERH uses only that. No problem found.
 
+**Round 38: a closer look at the compactness** (ERH `r:input`, L2361–2477, against AC Thm A.1(1)–(3), L386–421). I checked each condition in the Tychonoff argument for closedness and for finiteness:
+- The existential witnesses for each inequality are coordinates of their own.
+- Every rule involves finitely many tensors and maps, so a finite list of conditions lives over one totally imaginary E.
+- The coordinates are confined to compact intervals from both sides by moving legs.
+
+The restriction from E to F keeps integrality and norms. Choosing one witness at least as large as the average over w | v is valid. AC's archimedean upper bound has no λ/2 shift (the shift sits only in the direct sum rule), and D_S(q) meets the bound with equality, so ERH's use of "the upper bound at infinity" matches. No gap.
+
 ### 4. Direct sum versus stack (abc §9, Vojta §2, ZP §T)
 
 **The claim.** The soft rule applies to a direct sum, where every summand has its own block at every point of S. abc and Vojta also use a "stack", where blocks are separate only at one point M, and "recording the summand at one point", which abc warns is a different operation.
