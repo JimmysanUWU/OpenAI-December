@@ -17,8 +17,9 @@ Checks
    b/2 has atoms) the m needed grows like 1/c, so no m works without noise.
  3 Subadditivity used for coupled sums: for commuting unitary phases,
    d(phi psi x, x) <= d(phi x, x) + d(psi x, x) (random diagonal phases).
- 4 Knot entropy in Prop F.knots: log sum_{j in Z^2} exp(-|j|^2/k) + 1
-   = log k + log pi + 1 + o(1), so r + O(1).
+ 4 Discrete Gaussian entropy, the upper bound for the knot entropy in Prop F.knots:
+   log sum_{j in Z^2} exp(-|j|^2/k) + 1 = log k + log pi + 1 + o(1), so r + O(1).
+   (The knot law itself only satisfies the upper bound log k + O(1); round 83.)
  5 Lower bound and uniqueness algebra of Theorem F.test: sqrt(L) d >= T L - e r
    gives d^2 >= s T^2 r - 2 s T e r; the CAT(0) midpoint inequality with the
    bound applied to the midpoint gives d(a,b)^2 <= 4 (excess) (Euclidean and

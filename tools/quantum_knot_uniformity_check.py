@@ -8,7 +8,7 @@ grid of Section F9 and the time window of thm:Ftheta (Section F14).
   and that P(|zeta - z_0| > A sqrt k) decays in A at the same rate for every k.
   Control: disks of radius e^{-k^2} (not e^{-Ck}) make the ratio grow with k.
 2 The grid avoids the half-lattice: with b = (N/3, 0) and M a power of two, the
-  f-mesh (1/3 + Z/M) x (Z/M) never meets (1/2)Z^2, its distance to it is at
+  f-mesh (1/3 + Z/M) x (Z/M) (or 2/3 + Z/M, as N mod 3 varies; symmetric, round 83) never meets (1/2)Z^2, its distance to it is at
   least 1/(3M), and the root mean square of log(1/dist(z_f, (1/2)Lambda)) over
   the grid stays bounded as M grows although the maximum grows like log M.
   So the log singular value bound of lem:Fgate can be uniform in M only as an
