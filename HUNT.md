@@ -115,6 +115,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 113: the phase-test lower bound and the digit residue, AC section F5, C, 2026-12-14](#round-113-the-phase-test-lower-bound-and-the-digit-residue-ac-section-f5-c-2026-12-14)
 - [Round 114: the exit estimate and the knot state, AC section F6, C, 2026-12-14](#round-114-the-exit-estimate-and-the-knot-state-ac-section-f6-c-2026-12-14)
 - [Round 115: passing the phase test after averaging over rotations, AC section F7, C, 2026-12-14](#round-115-passing-the-phase-test-after-averaging-over-rotations-ac-section-f7-c-2026-12-14)
+- [Round 116: the diamond of conjugate activations and the detection of small shears, AC section F8, C, 2026-12-14](#round-116-the-diamond-of-conjugate-activations-and-the-detection-of-small-shears-ac-section-f8-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4084,6 +4085,30 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 8. The transformed query pulls back to x + iy for 300 random frames of determinant ±1.
 
 **Verdict.** No gap. Every constant in `prop:Frotation` is free of the number of copies, and `cor:Fframe` holds as stated.
+
+## Round 116: the diamond of conjugate activations and the detection of small shears, AC section F8, C, 2026-12-14
+
+**Why this target.** §F8 (AC L11139–11296) is where the phase test turns into order: `thm:Fdiamond` shows each activation is pure with gain T over its marker, that the real activation keeps its whole gain on the residue band, and that A⁺ ∨ A⁻ = R⊗², A⁺ ∧ A⁻ = m⊗² (F4); `prop:Fshear` shows a shear with coefficient as small as exp(−O(k^β)) still moves the real activation by a multiple of √log k. The first square of the Hodge grid is (F4). Earlier coverage: round 9 item 2 (`tools/ac_f78_check.py`) and round 81 (the minimizer quantifier). This round checks each order step and the constants of the maximum-principle argument.
+
+**By hand.**
+1. *Saturation.* Ftest gives d(a, m₀)² ≥ T² in macroscopic units (the marker is a bounded unscaled distance from the step), the chord bound (D7) gives d² ≤ T·gain, and §F6 gives gain ≤ T. The slack T·gain − d² is Σ L·gap·(T − gap), so equality forces every gap into {0, T}, which is purity (§D9). **Right.**
+2. *Order uniqueness.* Two pure objects above a common pure marker that pass the same tests and attain the same bound are at zero macroscopic distance (Ftest), interleaved by every positive shift (D8), and then equal in order by the last purity property of §D9. **Right.**
+3. *Passing moves up.* For b ≥ a, adding b's label into a's is the shear of (D3) with x = b, y = a, whose bound 2T·e(b → a) vanishes because a ≤ b. Conjugating a's test by it and cancelling leaves b's test times the phase of the carry vector, which takes at most four values for a complex pair and is removed by `lem:Fshift`. **Right.**
+4. *The square.* The join passes the tests for x ± iy, hence for x = (z⁺ + z⁻)/2 and y = (z⁺ − z⁻)/(2i), which are tests on two disjoint single wires, so Ftest applies with s = 2; this is why the proof passes to the separate real tests rather than using x ± iy, which sit on the same pair of wires. Valuation gives gain ≤ 2T, saturation gives equality and purity, R⊗² passes and attains, and order uniqueness gives the join. The meet lies above m⊗² with the same length; length is a strictly monotone valuation, so they are equal. **Right.**
+5. *Clipping.* Clipping a pure activation at the top is geodesic interpolation with the cold anchor; interpolating the ghost alongside keeps the displacement convex and bounded at the cold end by `lem:Fmatched`, so passing persists. **Right.**
+6. *Small shears.* On the disk |q − 1| ≤ t/(4K²), |log q| ≤ 2|q − 1|, so the frequencies Km′log q/(kt) are symmetric with modulus at most 1/(4k), and exp(kw·tj/K) = q^{jm′}. The harmonic function (K²/k)(2 log(8K²|q − 1|/t) − log|q|) is about 2 log 2 > 0 on the disk's boundary, grows with slope one in |log|q|| at 0 and ∞, and is at most (K²/k)·2 log(16K²/t) on the unit circle. With K² ≍ k^{1−β} and log(1/t) = O(k^β) that is O(1). Reflecting the leading block j ↦ K − 1 − j cancels the finer digits exactly, and log K/r → (1 − β)/2 > 0 gives the contradiction with the entropy inequality of Ftest. The maximum principle is applied only outside the small disk, where the majorant is harmonic. **Right.**
+
+**Checks (`tools/diamond_shear_check.py`, 14 checks, ALL PASS).**
+1. Chord bound d² ≤ T·gain in the anchor-product model, equality for pure gaps; the slack identity Σ L·gap·(T − gap).
+2. In the exact Shannon model on F₂², the valuation identity on all pairs, strict monotonicity of length, and the diamond of two lines (meet 0, join everything).
+3. Passing for x ± iy gives x and y with bounded coefficients, and scaled symmetric lists stay symmetric.
+4. The carry vector of a complex pair is integral and takes exactly four values.
+5. On the small disk: |log q| ≤ 2|q − 1|, the frequencies are symmetric with |w| ≤ 1/(4k), and the phase is q^{jm′} (2000 cases).
+6. The majorant is positive on the disk's boundary, has slope one at 0 and ∞, and is at most 2 log(16K²/t) on the unit circle.
+7. (K²/k) log(16K²/t) stays below 2.1 for β = 1/2 and log(1/t) = k^β, and log K/log k tends to 1/4; control: log(1/t) of order k makes it unbounded.
+8. For P₃ and g = diag(q^e), D(q) = d(X, gXg*) is subharmonic (mean value on 60 circles), obeys the growth bound with constant 2‖e‖, and on the unit circle outside the small disk stays below the disk supremum plus M times the majorant with M just above the growth constant. A first version of this check used ‖e‖ for the growth constant and also sampled points inside the small disk; both were my errors, not the paper's.
+
+**Verdict.** No gap. The complementary activations, (F4), the clipping assertion and the detection of small shears hold as stated.
 
 ## Disagreements
 
