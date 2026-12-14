@@ -229,6 +229,29 @@ abc and ERH recompute this normalization themselves and agree. Vojta's sum rule 
 - The extension keeps the values on rational tensors, so wire distances and GHZ widths are kept. That is what `lem:Aplane` uses.
 - Script `tools/blocked_to_modular_check.py` checks the projection exactly in ℚ(i) and ℚ(ζ₈). No gap.
 
+## Coverage map of the plane's existence proof (2026-12-14)
+
+Each row is one part of the chain from the November paper to the finished planar bound and its export. "C rounds" are dedicated passes in [HUNT.md](../HUNT.md) (most with a script in [tools/](../tools/README.md)); "A verdict" points to Astra's hand verdicts in [TRUNK_ATTACK_ASTRA.md](TRUNK_ATTACK_ASTRA.md). Earlier line-by-line passes are in [T0.md](T0.md), [T1b.md](T1b.md) and [T1c.md](T1c.md). No row has an open gap.
+
+| Part | Lines (ATG unless noted) | C rounds | A verdict |
+|---|---|---|---|
+| Nov 24 crossing identity, norm rigidity, CAT(0), rectangle and cube filling | Nov curvature.tex L21–241 | 22, 47, 48, 56 | used as input (§5 note) |
+| §5 imports: insertion, Strassen duality, square filling, rescaling | L616–1437 | 24, 45 | §5 note, no gap |
+| §6 lower bound at high precision | L1438–1699 (`thm:diagonals` L1483, `lem:diagonal-lift` L1571) | 30 | §6, no gap |
+| §7 boundary flux | L1700–1999 (`lem:flux` L1741) | 31, 32, 33 | §7, no gap |
+| §8 two-error bound, probes, coordinate barrier | L2000–2527 | 34, 35, 36 | §8, no gap |
+| §9 induction on dimension | L2528–2865 | 25, 26 | §9, no gap |
+| §10 compression | L2866–3856 (`lem:compressor` L2935) | 40, 41, 42, 43 | §10 (two parts), no gap |
+| §11 exact permutation calls | L3857–4088 (`lem:speed` L3910) | 39 | §11, no gap |
+| §12 local distance tests, probes | L4089–4362 (`thm:activation` L4253) | 27 | §12, no gap |
+| §13 routing | L4363–4777 | 51, 58 | §13, no gap (route verifier read at gate level) |
+| §14 iterating the compression | L4778–5101 | 50, 55 | §14, no gap |
+| §15 controller and final contradiction | L5102–5557 | 53 | §15, no gap (independent endpoint check) |
+| Thm 1.1 and export to AC | L2474–2484, L5538–5555; AC L330–334, L525–528 | 36, 54 | §§7–8 export note, no gap |
+| App A Gaussian cut formula | L6991–7400 | 57, 59 | not read |
+| App B scored exterior powers | Part IV | 46 | not read |
+| AC Thm A.1(4) with extra legs | AC L325–383, L1503–1892 | 52 | T2 note, no gap |
+
 ## Single most likely failure mode per trunk node
 
 | Node | What it gives | Most likely failure mode | Tried |
