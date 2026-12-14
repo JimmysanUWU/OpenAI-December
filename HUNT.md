@@ -121,6 +121,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 119: the first variation at a diagonal pair, AC section G3, C, 2026-12-14](#round-119-the-first-variation-at-a-diagonal-pair-ac-section-g3-c-2026-12-14)
 - [Round 120: conservation of length by sweeping, AC section G4, C, 2026-12-14](#round-120-conservation-of-length-by-sweeping-ac-section-g4-c-2026-12-14)
 - [Round 121: clamping, heating rows and the slow class, AC section G5, C, 2026-12-14](#round-121-clamping-heating-rows-and-the-slow-class-ac-section-g5-c-2026-12-14)
+- [Round 122: extending a path in both directions, AC section G6, C, 2026-12-14](#round-122-extending-a-path-in-both-directions-ac-section-g6-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4221,6 +4222,30 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 6. The exponent arithmetic: (o(r^{3/4}))²/(kr^{3/5}) and r/t are o(r/k), and t = o(kr).
 
 **Verdict.** No gap. Clamping, `lem:parallel-energy`, the elliptic pair estimate and the preservation of the slow class hold as stated.
+
+## Round 122: extending a path in both directions, AC section G6, C, 2026-12-14
+
+**Why this target.** §G6 (AC L12923–13052) turns the operation 𝓡 of §G5 into paths of low-energy edges as long as desired in both directions. It defines the metric ρ = δ(a,b) + δ(b,a) with δ = sup over positive shifts s of the ultralimit of D_s/r, proves `lem:heat-paths` (completeness of 𝓟, closedness of realizable tuples, edges as an isometric partial bijection, 𝓡 with 1/2-Lipschitz components), builds the ladder, extends a path by a Banach fixed point y_j = 𝓡₂(x_j, y_j), and then slices to the interior interval to get D(a,b) = D(b,a) = T and d² = 2T² for consecutive pairs. Earlier coverage: round 4 rebuild and Astra's T3G read. No trunk-attack round and no script.
+
+**By hand.**
+1. *The metric.* Splitting a positive shift s into two halves gives D_s(a,c) ≤ D_{s/2}(a,b) + D_{s/2}(b,c) up to o(r) (§E6), so δ satisfies the triangle inequality after the ultralimit and the supremum. Halving matters: with the full shift on both legs the inequality is false.
+2. *Suprema together.* D_s is nondecreasing as s decreases, so each supremum is the limit as s ↓ 0, and the supremum of a sum of two such terms is the sum of the suprema. This is what the proof of the 1/2 factor uses ("the suprema can be taken together").
+3. *Completeness and closedness.* The diagonal argument lets the tuple index grow slowly with k; at stage n only finitely many requirements (slowness, energy, the first n shift tests within 1/n) are imposed, each holding on an ultrafilter set, so their intersection is in the ultrafilter. Monotonicity in s turns the finitely many rational shifts into all shifts. Correct.
+4. *The 1/2 factor.* 𝓡 contracts the sum of the two ρ distances, and its outputs form a realizable edge; by the partial isometry the two output distances are equal, so each is at most half the input sum. Both ingredients are needed.
+5. *Extension.* For fixed x, y ↦ 𝓡₂(x, y) is 1/2-Lipschitz on the complete space of realizable paths (closed by the lemma, preserved by the ladder, nonempty since x itself is one). At the distinguished position the individual fixed point is unique and 𝓡 fixes S, so y_i = x_{i+1}; then 𝓡₁(x_i, y_i) = x_i, and successors along the first output path and along x agree by the partial bijection, so the first output path is x and y_j = x_{j+1} for j < n. Backward extension is the mirror argument with the target position. The text correctly keeps the ladder's own representatives at the new vertex instead of identifying representatives that only agree in 𝓟.
+6. *Order equality.* On the width-T slice, d² ≤ T(D(a,b) + D(b,a)) in the product model, with equality exactly for pure pairs (every coordinate gap 0 or T); D = T in both directions with purity gives d² = 2T², matching the diamond formulas of §§D8 and F8.
+
+**Checks (`tools/path_extension_check.py`, 23 checks, ALL PASS).** In an anchor-product toy with weighted shifted defects, translation edges and an averaging (clamped) heat map that fixes S:
+1. Shift splitting gives the triangle inequality (4000 cases); control: the full shift on both legs fails.
+2. D_s is monotone in s, self-defects vanish at positive shift, and suprema add (500 cases); control: non-monotone functions do not.
+3. 𝓡 contracts the sum metric, its outputs form an edge, and each component is 1/2-Lipschitz (3000 cases); control: without the edge condition the two halves differ.
+4. The Banach iteration contracts by 1/2 in the sup metric, gives y_i = x_{i+1} at S, reproduces x as the first output path, gives y_j = x_{j+1} and a new last vertex, and the backward version gives a new first vertex.
+5. Ladder outputs at shared positions coincide.
+6. A pure pair has D = T both ways and d² = 2T²; the chord bound holds on the slice (2000 cases); control: an impure pair is strictly below equality.
+7. ρ ≤ √(total weight)·d, so vanishing CAT(0) distance gives identification.
+8. Reflection about S maps x_j to x_{2i+1−j} and reverses edge direction.
+
+**Verdict.** No gap. The metric, `lem:heat-paths`, the ladder, the fixed-point extension and the passage to order equality hold as stated.
 
 ## Disagreements
 
