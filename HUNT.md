@@ -87,6 +87,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 85: quantifiers and normalization in the jet volume bounds of AC lem:hole-jets (section C3), C, 2026-12-14](#round-85-quantifiers-and-normalization-in-the-jet-volume-bounds-of-ac-lemhole-jets-section-c3-c-2026-12-14)
 - [Round 86: the complementary-row identity and dual presentations of AC section B4, the duality the jet lower bound uses, C, 2026-12-14](#round-86-the-complementary-row-identity-and-dual-presentations-of-ac-section-b4-the-duality-the-jet-lower-bound-uses-c-2026-12-14)
 - [Round 87: the interchange and tensor product rule for volumes, AC prop:cloud-interchange (section B5), C, 2026-12-14](#round-87-the-interchange-and-tensor-product-rule-for-volumes-ac-propcloud-interchange-section-b5-c-2026-12-14)
+- [Round 88: the tensor product metric and the center map, AC thm:cloud-center (section B5), C, 2026-12-14](#round-88-the-tensor-product-metric-and-the-center-map-ac-thmcloud-center-section-b5-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3435,6 +3436,26 @@ No gap. The activation is unique, up to o(√r), among states that pass every un
 6. the determinant identity.
 
 **Verdict.** No gap. The interchange rests only on the complement identity of round 86 and on submodularity, and its errors stay at the product's own scale.
+
+## Round 88: the tensor product metric and the center map, AC thm:cloud-center (section B5), C, 2026-12-14
+
+**Why this target.** `thm:cloud-center` (AC L2905–2990) identifies the cross term in the squared distance of tensor products with an inner product of centers. Centered points are where squared distances of factors add, which the comparison theorem uses throughout. Earlier coverage: my round 4 and Astra's 13 Dec read (T3B.md, 9daa122). This round tests the limit argument and its constants.
+
+**By hand.**
+1. *Box seminorm.* Writing x = θy + (1 − θ)z and moving y by (t/θ)v, joint convexity of distance in a CAT(0) space bounds the speed at x by that at y, and reversal gives equality. Constant speeds give a seminorm, and the midpoint inequality applied to both diagonals makes it Euclidean. **Right.**
+2. *Faces.* Tensoring by a fixed factor is isometric (separate isometry with associativity), so every two-dimensional face carries b of its two pairs, including faces between two copies of the same pair. **Right.**
+3. *Quadruple bound.* Reshetnyak's inequality |d(x₁,y₃)² + d(x₂,y₂)² − d(x₁,y₂)² − d(x₂,y₃)²| ≤ 2d(x₁,x₂)d(y₂,y₃), with d(x₁,x₂) = d(A₁,A₂) and d(y₂,y₃) = d(A₂,A₃) by separate isometry. The paper's derivation by subdivision gives inf over integers p, q of qa²/p + pb²/q, which is 2ab as an infimum along rationals q/p → b/a. **Right.**
+4. *Additivity.* For x_i = A_i ⊗ C^{⊗n} and y_j = A_j ⊗ C′^{⊗n}, the box expansion is d(A_i,A_j)² + n·d(C,C′)² + n(n − 1)b(CC′;CC′) + 2n·b(A_iA_j;CC′). In the combination (1,3) + (2,2) − (1,2) − (2,3) every term internal to the copies cancels, b₂₂ = 0, and what remains is the A-only terms plus 2n(b₁₃ − b₁₂ − b₂₃). Dividing by 2n and letting n → ∞ gives additivity. **Right.**
+5. *Positivity.* With n|m_i| copies of pair i, reversed when m_i < 0, the squared distance divided by n² is Σm_im_jb_ij + Σ|m_i|(d_i² − b_ii)/n. It is nonnegative, so b is positive semidefinite. **Right.**
+6. *Lipschitz.* |b| ≤ product of lengths, so ‖cen(A′) − cen(A)‖² = b(AA′;AA′) ≤ d(A,A′)². **Right.**
+
+**Checks (`tools/tensor_metric_check.py`, ALL PASS).**
+1. The integer subdivision infimum approaches 2ab and never undercuts it (200 random a, b).
+2. Reshetnyak's inequality holds on 5000 random quadruples in the hyperbolic plane and 5000 in a random metric tree. Control: it fails on 1411 of 5000 quadruples on the round sphere.
+3. The n-copy combination identity in exact rationals for n = 1, 2, 10, 1000.
+4. The positivity limit with its exact error term Σ|m_i|(d_i² − b_ii)/n.
+
+**Verdict.** No gap. Every step uses only CAT(0) comparison and separate isometry, both established earlier in §B, and the limit in n is taken after the bound that is uniform in n.
 
 ## Disagreements
 
