@@ -92,6 +92,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 90: comparison with local functionals and balanced switches, AC section B9, C, 2026-12-14](#round-90-comparison-with-local-functionals-and-balanced-switches-ac-section-b9-c-2026-12-14)
 - [Round 91: normalized log volume and the negligible increase bound, AC section B1, C, 2026-12-14](#round-91-normalized-log-volume-and-the-negligible-increase-bound-ac-section-b1-c-2026-12-14)
 - [Round 92: the presentation calculus, AC section B2, C, 2026-12-14](#round-92-the-presentation-calculus-ac-section-b2-c-2026-12-14)
+- [Round 93: the cloud metric and its curvature bound, AC section B3, C, 2026-12-14](#round-93-the-cloud-metric-and-its-curvature-bound-ac-section-b3-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3543,6 +3544,31 @@ No gap. The activation is unique, up to o(√r), among states that pass every un
 5. A[s] adds s; the √2 bound and (λ/2)log 2 per dimension for L(O) ⊂ O[s]; hub shear equals cloud relabeling exactly (control: relabeling at one cloud point fails); entropy correction per dimension → 0.
 
 **Verdict.** No gap. The lattice laws hold modulo o(D) as stated; idempotence of the join costs (λ/2)log 2 per dimension, so they are limit statements, which is how the paper's normalization paragraph frames them.
+
+## Round 93: the cloud metric and its curvature bound, AC section B3, C, 2026-12-14
+
+**Why this target.** §B3 (AC L2347–2656) turns the presentation calculus into a metric: relative laws X_AC through tail integrals, `lem:cloud-distance` (metric, W₂ continuity), `lem:cloud-chains` (two chains behave like functions), `thm:cloud-metric` (CAT(0), geodesics), `lem:cloud-equality`, `prop:cloud-contraction`, unbounded presentations and row actions. Earlier coverage: my round 4 (reflection, CAT(0) integral identity, submodularity of l, joint contraction, row Gram) and Astra's 13 Dec read (T3B.md, 9daa122). Round 88 used the curvature comparison. This round checks the parts round 4 took on trust: the convex order step, the two-chain lattice step and the quantitative conditions.
+
+**By hand.**
+1. *Tail integrals.* Slopes in [−1, 0] and convexity come from join contraction (round 92), so they hold modulo o(D), which is all the definition needs after the limit. Reflection and ½d² = ∫₀^∞(F_AC + F_CA) are identities of the law. **Right.**
+2. *Triangle inequality.* For the quantile coupling the infimum over s + t = a of the two tail integrals is exactly the tail integral of X + Y at a (for an independent coupling it is not). With equal means this gives X_AE ≤ X + Y in convex order, then Minkowski. The truncated bound ‖(|X_AE| − s)₊‖₂ ≤ ‖(|X_AC| − s)₊‖₂ + d(C,E) follows from the convex function ((|x| − s)₊)² and (|x + y| − s)₊ ≤ (|x| − s)₊ + |y|. **Right.**
+3. *Two chains.* Adding a cell (i,j) to a downset of the grid of a_i ∧ c_j, its meet with the earlier join is (a_{i−1} ∧ c_j) ∨ (a_i ∧ c_{j−1}). The upper bound a_{i−1} ∨ c_{j−1} and two modular laws give this; it is where the Birkhoff–Dedekind distributivity of two chains enters, and it fails for three general elements. **Right.**
+4. *Geodesic and curvature.* sup over (1 − u)s + ut = 0 of min(s, ξ + t) is uξ at s = uξ. The mixture quantile is s + uξ on the middle half of the ranks once L > 4 max|ξ|. ∫_{−L}^{L} l(D[s])ds = L(v(Z) − v(A)) + ½(d(D,Z)² − d(D,A)²), and substituting d(I_u, A) = u·d(A,C) turns the sorting inequality into the CN inequality with −u(1 − u)d² exactly. **Right.**
+5. *Joint contraction.* From (A∧B′) ∨ (X∧Y) ≤ (A∨X) ∧ (B′∨Y) and valuation. **Right.**
+6. *Unbounded presentations.* Transitivity by F_AE(s) ≤ F_AC(s/2) + F_CE(s/2), integrable because ∫F(s/2) = 2∫F. Clipping (A ∧ O[R]) ∨ O[−R] → A is truncation of a square-integrable variable. **Right.**
+7. *Row actions.* The Gram matrix I + e^{−2s/λ}gg* factors over singular values, and (λ/2)log(1 + e^{2x/λ}) − x₊ lies in [0, (λ/2)log 2]. For rank(g − I) = r at most 2r singular values move (more than r can), so o(d) moved values. Their total λ|log σ| is at most √(2r/d)·√(second moment)·d = o(d) by Cauchy–Schwarz, using the uniform second-moment bound the paragraph assumes. That is what makes λlog|det g| = o(d) and gO = O. The paper leaves this Cauchy–Schwarz step implicit; the bound it needs is the one stated just before. **Right.**
+
+**Checks (`tools/cloud_metric_check.py`, ALL PASS).**
+1. Reflection and the half-squared-distance formula (100 laws).
+2. Infimal convolution equals the comonotone tail integral (420 cases). Control: the independent coupling is strictly smaller somewhere.
+3. Convex order gives the second-moment bound and the truncated tail bound (100 mean-preserving contractions).
+4. The two-chain cell identity in the subspace lattice of GF(5)⁶, exact, 318 cases. Control: three lines in a plane break distributivity.
+5. The geodesic formulas and the mixture quantile.
+6. The ∫l identity and the exact CN substitution.
+7. Joint contraction pointwise and for tail integrals (function model).
+8. The row action bound for λ down to 0.003 and the 2r count (control: more than r move).
+
+**Verdict.** No gap. The metric, its curvature bound and the row action statements hold as written; the one implicit step (Cauchy–Schwarz for the o(d) moved singular values) uses only the hypothesis stated in the same paragraph.
 
 ## Disagreements
 
