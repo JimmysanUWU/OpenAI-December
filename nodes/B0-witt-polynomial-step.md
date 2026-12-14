@@ -52,4 +52,4 @@ Then `Stable.word_bound` becomes v(word(l)f) ≤ v(f) + 2·length(l)·c, and `St
 - every A_i and every B_{i,n} (n from i − 1 to i + p) is killed by every upper tangent, so both are `Lower`;
 - A_i ≠ 0, its weight is ≤ i·L·p, and the number of columns is ≤ N.
 
-Control: taking the columns in increasing word length instead gives partial Wronskians that the upper tangents do not kill (in 35 of 36 cases), so the ordering by decreasing length, which the argument uses, is what makes them `Lower`. No change to the note.
+Control: taking the columns in increasing word length instead gives partial Wronskians that the upper tangents do not kill (in 38 of 39 cases), so the ordering by decreasing length, which the argument uses, is what makes them `Lower`. No change to the note.
