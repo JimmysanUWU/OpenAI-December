@@ -116,6 +116,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 114: the exit estimate and the knot state, AC section F6, C, 2026-12-14](#round-114-the-exit-estimate-and-the-knot-state-ac-section-f6-c-2026-12-14)
 - [Round 115: passing the phase test after averaging over rotations, AC section F7, C, 2026-12-14](#round-115-passing-the-phase-test-after-averaging-over-rotations-ac-section-f7-c-2026-12-14)
 - [Round 116: the diamond of conjugate activations and the detection of small shears, AC section F8, C, 2026-12-14](#round-116-the-diamond-of-conjugate-activations-and-the-detection-of-small-shears-ac-section-f8-c-2026-12-14)
+- [Round 117: the elliptic field set-up and the theta matrix at the cusps, AC section F9, C, 2026-12-14](#round-117-the-elliptic-field-set-up-and-the-theta-matrix-at-the-cusps-ac-section-f9-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4109,6 +4110,26 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 8. For P₃ and g = diag(q^e), D(q) = d(X, gXg*) is subharmonic (mean value on 60 circles), obeys the growth bound with constant 2‖e‖, and on the unit circle outside the small disk stays below the disk supremum plus M times the majorant with M just above the growth constant. A first version of this check used ‖e‖ for the growth constant and also sampled points inside the small disk; both were my errors, not the paper's.
 
 **Verdict.** No gap. The complementary activations, (F4), the clipping assertion and the detection of small shears hold as stated.
+
+## Round 117: the elliptic field set-up and the theta matrix at the cusps, AC section F9, C, 2026-12-14
+
+**Why this target.** §F9 (AC L11297–11565) sets up the homogeneous field A(τ) = gA⁺ on the upper half-plane, states `thm:Ftheta` (the heat flow moves a homogeneous field near (A⁺)^{⊗m} by o(√r) and drives its energy to o(r/t)), and proves `lem:Fgate`: the theta matrix is holomorphic and invertible, has finite monodromy, has log singular values with bounded root mean square, and has column orders v_j at each cusp after whose removal it extends invertibly. Earlier coverage: round 9 (`tools/ac_f9_theta_check.py`, 16 checks of the theta identities and multipliers) and round 71 (the grid sits about 1/(3M) from the half-lattice, so only the RMS bound is uniform). Not yet checked by machine: the cusp argument itself, the homogeneity rule, the choice of g, and the finiteness of the bit group.
+
+**By hand.**
+1. *Homogeneity.* With L_γ = diag(1, −1)γ diag(1, −1), (1, γτ)L_γ = (1, τ)/(γ₂₁τ + γ₂₂), and L is multiplicative, so A(γτ) = L_γA(τ) is a consistent action. Two choices of g differ by a real determinant-one matrix keeping (1, i) up to a scalar, which is a rotation and fixes A⁺. **Right.**
+2. *Column orders.* An entry of row σ, column j has lowest formal exponent D(f₂ + σw₂ + j/2)² − D(f₂ + 1/2)² + 1/24 (the 1/24 is the η left over from R/S²). Since D(x + 1/2) = 1/2 − D(x), the two column minima sit in opposite rows, so their sum is the lowest formal exponent of the determinant, whose leading coefficient is a product of leading coefficients of θ(2z_f) and θ(2z_w), nonzero because 2f, 2w ∉ ℤ². Actual column orders are at least the formal minima and add up to at most the determinant's order, so they equal v_j. This also covers entries that vanish identically. **Right.**
+3. *Finite monodromy.* The bit matrices are generated, up to roots of unity of bounded order, by the binary Fourier matrix, diag(1, i) and the Paulis, which generate the single-qubit Clifford group: finite modulo scalars, with finitely many determinants. **Right.**
+4. *Uniform estimates.* The log singular values are bounded by C(1 + log⁺1/dist(2f, ℤ²) + log⁺1/dist(p, ℤ²)). With b = (N/3, 0) and M a power of two, 2f₁ = (2M + 6i)/(3M) is never an integer, so dist(2f, ℤ²) ≥ 1/(3M); the proportion within s is O(s²) above the mesh. So every fixed moment is bounded independently of N and M, though the maximum grows like log M, as round 71 recorded. **Right.**
+
+**Checks (`tools/theta_cusp_order_check.py`, 29 checks, ALL PASS).**
+1. Exact q-series in rational exponents: S(f) has order D(f₂ + 1/2)²/2 off ℤ², and its tied lowest terms cancel exactly at integral f.
+2. On 340 random rational blocks (denominators up to 12, 96 with tied rows, 2 with an identically zero entry), the computed column orders equal v_j exactly and the determinant has order v₀ + v₁ with a nonzero leading coefficient; v_j is bounded and Lipschitz in f₂; D(x + 1/2) = 1/2 − D(x).
+3. (1, γτ)L_γ = (1, τ)/(γ₂₁τ + γ₂₂) for 500 random γ, and L is multiplicative.
+4. A real determinant-one matrix keeps (1, i) up to a scalar exactly when it is a rotation.
+5. The binary Fourier matrix, diag(1, i), X and Z generate 24 elements modulo scalars; control: adding diag(1, e^{iπ/4}) gives a group that keeps growing.
+6. dist(2f, ℤ²) ≥ 1/(3M) on the shifted grid for M = 8 to 512 and both residues of N mod 3; the RMS of log⁺ of the inverse distances stays between 1.10 and 1.18 for both f and p; control: the maximum grows by about log 64 over the same range.
+
+**Verdict.** No gap. The theta matrix has the stated invertibility, finite monodromy, uniform RMS bound and cusp column orders.
 
 ## Disagreements
 
