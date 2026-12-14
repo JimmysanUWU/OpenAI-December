@@ -140,6 +140,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 138: chunks, closures and simulation on blocks, AC section A5, C, 2026-12-14](#round-138-chunks-closures-and-simulation-on-blocks-ac-section-a5-c-2026-12-14)
 - [Round 139: amplification on a square, AC section A4, C, 2026-12-14](#round-139-amplification-on-a-square-ac-section-a4-c-2026-12-14)
 - [Round 140: the height estimate setup, AC section A3, C, 2026-12-14](#round-140-the-height-estimate-setup-ac-section-a3-c-2026-12-14)
+- [Round 141: blocked comparison and the minimal plane, AC section A2, C, 2026-12-14](#round-141-blocked-comparison-and-the-minimal-plane-ac-section-a2-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4644,6 +4645,31 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 6. Control: the strict inequality cannot be relaxed.
 
 **Verdict.** No gap. The constants are chosen in the right order: η and C, then α, then the fixed widths, then m.
+
+## Round 141: blocked comparison and the minimal plane, AC section A2, C, 2026-12-14
+
+**Why this target.** §A2 (AC L504–835) defines the blocked comparison (`def:Ablocked`) and proves that it is a semiring preorder (`lem:Apreorder`), that it is detected by modular points (`lem:Acomparison`), and that a minimal homogeneous modular plane exists (`lem:Aplane`). Round 29 tested the step from blocked to rational modular comparison, and round 3 followed the rest by hand. The counting in the direct-sum step, the Strassen batching, the Stone–Weierstrass maxima and the numbers in the midpoint insertion had no test.
+
+**By hand.**
+1. *Direct sums.* Seeds of size at most b ≤ d are accumulated until a group reaches d, so a group has fewer than d + b ≤ 2d positions, and a final remainder below d joined to its predecessor keeps every group below 3d. Count patterns number at most (3d + 1)^{n/d}, whose rate log(3d + 1)/d tends to 0. Patterns with j ≥ θn use the comparison at length j with seeds of size at most 3d, which the definition allows because it quantifies over every b. Patterns with j < θn cost at most r^j ≤ e^{θn log r}.
+2. *Y = 0.* A nonzero algebraic integer that is small at every archimedean place has norm of absolute value below 1, so it is 0. Then x^n ∈ 2^{cn}𝒪_K for every c is impossible for x ≠ 0, so X = 0.
+3. *Strassen batching.* Units of j seeds of equal size leave at most Σ_{s ≤ b} s(j − 1) positions, a bounded number, and l_j choices per unit cost log l_j / j < ε/3 per copy.
+4. *Stone–Weierstrass.* (1/N) log(a^N + b^N) lies between max(log a, log b) and that plus (log 2)/N, so direct sums of large powers give lattice maxima.
+5. *Midpoint insertion.* With (1 + σ)^e > 8s, doubling a test whose evaluation is too large or dropping one that is too small multiplies the ratio by at least (1 + σ)^e. The lower multiplicity bound then gives r_iφ(T_i) > rφ(T). Replacing u + v half wires by ⌈(u + v)/2⌉ wires ab leaves f(T) exact (u + v = 2e) and multiplies each f(T_i) by at most √2 ≤ 2. So the right side is below 2s · 2 · rf(T)/(4s) = rf(T), the contradiction.
+6. *Completion and shrinking.* In CAT(0), the midpoint map is 1/2-Lipschitz in each pair of endpoints, so it extends to the completion. Convexity from the coincident configuration (value 0) makes p(tx)/t nondecreasing in t, so the shrink limit exists and is homogeneous.
+
+**Checks (`tools/blocked_comparison_check.py`, 10 checks, ALL PASS).**
+1. Group sizes lie in [d, 3d] and pattern counts are at most (3d + 1)^{n/d} on 3000 random seed partitions; log(3d + 1)/d tends to 0.
+2. Count patterns partition all 2^n words, with multinomial sizes (brute force).
+3. No nonzero integer of Q(√2) is below 0.9 at both real places, and v₂(x^n) < cn once c > v₂(x).
+4. Batching leaves a bounded remainder on 500 random seed lists, and a subexponential l_j has some j with log l_j / j < ε/3.
+5. Scaled logs of direct sums of large powers approximate the maximum within (log 2)/N.
+6. The multiplicity bounds hold and some variant beats T at every point that has one bad test (3000 cases).
+7. After the wire replacement f(T) is exact, each f(T_i) grows by at most 2, and the right side drops below rf(T).
+8. Midpoints in the hyperbolic plane satisfy d(m₁, m₂) ≤ (d(a₁, a₂) + d(b₁, b₂))/2 (3000 cases).
+9. p(tx)/t is monotone for convex p with value 0 at the coincident configuration.
+
+**Verdict.** No gap. With rounds 3, 29 and this one, every part of §A2 has been tested.
 
 ## Disagreements
 
