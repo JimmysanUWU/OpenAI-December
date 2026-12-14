@@ -151,6 +151,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 149: coefficients from torus values, Puiseux sheets and the archimedean mean, p-adic Schanuel section 8.3, C, 2026-12-14](#round-149-coefficients-from-torus-values-puiseux-sheets-and-the-archimedean-mean-p-adic-schanuel-section-83-c-2026-12-14)
 - [Round 150: from log volumes to increments, common wires, clipping and pivots, p-adic Schanuel section 8.4, C, 2026-12-14](#round-150-from-log-volumes-to-increments-common-wires-clipping-and-pivots-p-adic-schanuel-section-84-c-2026-12-14)
 - [Round 151: simultaneous choice of replica levels and realization at the receivers, p-adic Schanuel section 8.5, C, 2026-12-14](#round-151-simultaneous-choice-of-replica-levels-and-realization-at-the-receivers-p-adic-schanuel-section-85-c-2026-12-14)
+- [Round 152: matched radii, series bounds and the upper bound, p-adic Schanuel sections 8.1 and 8.2, C, 2026-12-14](#round-152-matched-radii-series-bounds-and-the-upper-bound-p-adic-schanuel-sections-81-and-82-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4887,6 +4888,27 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 5. The double Markov bound holds in simulation (largest excess of frequency over the bound 0.000), and the realization budget leaves good phases of measure above 3/4 that meet the row successes.
 
 **Verdict.** No gap. The angles ϑ are fixed before the cloud indices, levels are chosen after the B limit and need only be infinitely many, the private angle is chosen last on a set of positive measure, and the quotient readings cost at most m log 2 with m bounded.
+
+## Round 152: matched radii, series bounds and the upper bound, p-adic Schanuel sections 8.1 and 8.2, C, 2026-12-14
+
+**Why this target.** With rounds 149 to 151, sections 8.3 to 8.5 have scripted attack rounds. This round covers the first two subsections (PS L6026–6637): the matched radii, the coefficient bounds (comparison-coeff), the weighted sum δ, the convolution rule, and the upper bound (comparison-upper) including the specialized arc. Round 9 item 3 checked the excess and the arc inequality by hand, and `tools/ps_exponents.py` checks the exponent ranges; this round tests the remaining arithmetic with controls.
+
+**By hand.**
+1. *Matched radii.* With β = Aλ and radii exp(−S_j/A), the radial term of Z^I is −λS·I for every parameter, so all places share one target E_∞. The arc parameter at A = k^a has matched radius exp(−c_*), and t_* with T_* > c_* lies strictly inside.
+2. *Convolution.* Writing each count of terms as a geometric sum, |(AB)_K| ≤ exp(b₁ + b₂ + (h + 1)(K + m₁ + m₂)) · (1 − e^{−1/e})^{−1} per variable, so a product raises the slope by one and the offset by log(1 − e^{−1/e})^{−1}. The offset enters only as λb/R_* and vanishes as B → ∞; the slope increase is the ι_v term in δ.
+3. *Target and cutoff.* Moving the cloud legs to (R_*, 0) costs (R_* + O((λk)²/R_*))(log d + O(1)) per copy, and rank at most d_*^l leaves −R_* log q + O(R_*) after the hub subtraction. The pivot sector at I = 0 with balanced counts recovers h log d_* per copy because its log word count is l log q − o(l) and the width is at least h. Moving the hub right by u adds at most u log d_*, so E_h is nonincreasing. Together these give the cutoff (λ/l)ΣS_j|I_j| = O(R_*).
+4. *Upper bound.* Inside the cutoff the excess is at most C₀R_*η_v plus R_*η_v from the poles, at τ = 0 and on the smaller archimedean torus (τ = 1, A = 1). Outside, goodness (Ah_{j,v}/S_j < 1/2) leaves at least a third of the radial decay, so the exponentiated sum over sectors and mesh exponents is a convergent product independent of l, and the summation error is O(κ log(l + 1)) = o(l). At the arc, h_t ≤ T_* − c_* gives h_t(I + lm_t) − (T_* − c_*)I ≤ (T_* − c_*)lm_t, an error λ_p(T_* − c_*)m_t = o(R_*) per copy.
+5. *Deficit.* Σ_v n_vη_v = Aδ, so places that are not good have mass at most 2Aδ. The bridge error is β² log d/g_br = O(A√r_*) because λ² log d = O(r_*) and g_br = A√r_*, which is O(A/k) after dividing by R_* = k√r_*, matching eq:comparison-deficit.
+
+**Checks (`tools/ps_matched_radii_check.py`, 8 checks, ALL PASS).**
+1. The convolution bound holds with every coefficient at its bound, for meshes 1/e with e from 1 to 100 (largest log excess −0.46). Control: without the unit slope increase it fails in 100 of 100 cases.
+2. Σn_vη_v = Aδ exactly, and the mass of places that are not good is at most 2Aδ, in 2000 cases.
+3. The excess inside the cutoff is O(R_*(η_v + e^{−k})) at both tori in 4000 cases, and goodness keeps a third of the radial decay outside it. Control: at places that are not good the decay can be lost entirely (805 cases).
+4. The arc inequality holds in 5000 cases. Control: a slope above T_* − c_* fails in all 5000.
+5. The radial term is the same at every parameter, and the arc point lies inside its matched disk.
+6. The movement expansion holds, and the bridge error divided by A√r_* stays between 0.5 and 4 as k grows to 10⁸, so it is O(A/k) in signal units.
+
+**Verdict.** No gap. Every subsection of the Schanuel paper's comparison section now has a scripted attack round (149 to 152).
 
 ## Disagreements
 
