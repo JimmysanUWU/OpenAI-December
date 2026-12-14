@@ -41,6 +41,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 39: verification layer of the compression step (tagged permutations, bitonic sorting, memory check), C, 2026-12-14](#round-39-verification-layer-of-the-compression-step-tagged-permutations-bitonic-sorting-memory-check-c-2026-12-14)
 - [Round 40: energy halving, repacking and error budget of the compression step, C, 2026-12-14](#round-40-energy-halving-repacking-and-error-budget-of-the-compression-step-c-2026-12-14)
 - [Round 41: the two precision lemmas behind the compression step, C, 2026-12-14](#round-41-the-two-precision-lemmas-behind-the-compression-step-c-2026-12-14)
+- [Round 42: report layer of the compression step, C, 2026-12-14](#round-42-report-layer-of-the-compression-step-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2595,6 +2596,21 @@ No gap. The energy decrease survives the corrections because the repacking bound
 4. *Hand-over to the compression step.* The compression step applies `lem:digits` at reference load X with requested exponent 2z and a common b ≥ 2c_z. So 2z ≤ 2c_zX_* ≤ bX, as the lemma requires. The O(log h) substeps give total low error O(log h)2^{−2z} ≤ 2^{−z}, since z ≥ h. `cor:batch-templates` gives the same two bounds as `lem:digits` with the cutoff written as αB.
 
 No gap.
+
+## Round 42: report layer of the compression step, C, 2026-12-14
+
+**Why this target.** In the compression step, global decisions are made before any task reads its lanes: the shared transform, the exceptional bases, which placement to use, the correction counts. These decisions come from announced reports (ATG §subsec:compress-tasks, L3640–3810). The path bound needs two things: a wrong report must contribute zero, and each surviving term must have exactly one accepted extension. Round 12 checked only the sizes here.
+
+**Findings** (script `tools/compress_reports_check.py`, plus a read by hand).
+1. *The group-square report.* The identity the tasks use, L·Σ_G(S_G − tμ)² = L·ΣS_G² − t(Σℓ)², holds exactly in integers. Multiplying by L clears the only denominator, so word-size arithmetic suffices.
+2. *Who checks what.* Every announced quantity is either recomputed by the task that holds its lanes ("check each public report against the corresponding local calculation"), or is a sum of such quantities that the public procedure adds itself. Decisions use only public data, so a report that differs from the recomputation makes that task reject, and the path counts zero. In a toy version of the procedure (several bases, three candidate transforms, first passing transform, exceptional slices), the honest report vector is accepted and all 10,632 single-field corruptions are rejected. This check is close to trivial once every field has an owner; the by-hand part is confirming that the paper gives every field an owner, and it does.
+3. *Counting once.* Each ordered selector sequence is counted once when summing over histograms (exhaustive check). The paper's argument holds: given the exterior setting, the histograms and digit levels fix all reports and records, so each surviving assignment has a unique extension with its sign.
+4. *Sizes.*
+   - The metadata exponent is γ − κ_0 + max(2β, 4γ) = −0.148, below −0.07.
+   - Dictionary keys need about h^{0.254} bits, below h^{.8}, and the dictionary has 2^{O(h^{.8})} = V^{o(1)} bits since V = 2^h (L2638).
+   - ΣW_i ≤ X_* + Sh^{−.01} follows from round 40's cut bound.
+
+No gap. With this round, `lem:compressor` has a dedicated pass over every part: energy (40), precision lemmas (41), reports (42) and the verifier (39).
 
 ## Disagreements
 

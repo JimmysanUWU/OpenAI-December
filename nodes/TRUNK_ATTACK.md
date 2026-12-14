@@ -130,7 +130,7 @@ Map of trunk imports: AC adapts ATG §8.2 and the proof of Cor 8.4 rather than c
 - the order of constant choices that halves the load has no circularity;
 - every overhead is o(X_*).
 
-Round 41 checked the two precision lemmas it relies on (`lem:templates`, `lem:digits`; `tools/digits_templates_check.py`). The order of constant choices is not circular, because the template constant M does not depend on the requested accuracies. An exact toy instance splits its change into a multiple of 2^z plus a part of size at most 2^{−z}, exactly as the proof says.
+Round 41 checked the two precision lemmas it relies on (`lem:templates`, `lem:digits`; `tools/digits_templates_check.py`). The order of constant choices is not circular, because the template constant M does not depend on the requested accuracies. An exact toy instance splits its change into a multiple of 2^z plus a part of size at most 2^{−z}, exactly as the proof says. Round 42 checked the report layer (`tools/compress_reports_check.py`). Every announced quantity has a task that recomputes it, so a wrong report counts zero, and each surviving term is counted once.
 
 No gap.
 
