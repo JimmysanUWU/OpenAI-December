@@ -219,3 +219,15 @@ This note is my own proof and has only my reads, so its foundations got an indep
 - the Frobenius-root fact exactly as stated (with D_0 alone): on all polynomials with exponents below 2p, ker D_0 is the span of the p-th powers, compared by dimension mod p.
 
 The single-variable case covers the two-variable statements, because the derivatives in different Witt variables act on disjoint coordinates. No change to the note.
+
+## Round 18 (C, 14 Dec): Frobenius extraction and the nonvanishing step, checked in exact arithmetic
+
+`tools/frobenius_extraction_check.py` (ALL PASS) runs the extraction (F) of section 6 literally over F_p, for (p, r, s) = (2,1,2), (2,1,3), (3,1,2), (3,1,3), (5,1,2), (2,2,2), (3,2,2), (5,2,2), on random lowers of every level k ≤ s (sums of polynomials in slots below k times p-th powers). It checks:
+
+- D_{i,j}X_{i,j} = 1 exactly, so the identity (n+1)D^n g = D^{n+1}(gX) − D^{n+1}(g)X used to choose a holds with no correction terms;
+- each step D_{i,j'}^{p−1}(f·X_{i,j'}^a) is nonzero, is killed by D_{i,j'}, and keeps every earlier kill;
+- weights never increase, and the end result is y^p with wt(y) ≤ wt(f)/p;
+- for monomial Gauss norms w with w(X_{i,j}) ≤ p^j t (radii of both signs), each step loses at most (p−1)p^{j'}t, w(f) ≤ p·w(y) + r p^k t, and the chain read off the identity produces a valid a at every step;
+- Step 6: at random points where f is nonzero, the extraction keeps the value nonzero and ends at a p-th power.
+
+Controls: always taking a = 0 loses the point in most trials, and stopping at D^{p−2} leaves the tangent alive, so the test can see both failure modes. No change to the note.
