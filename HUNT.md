@@ -153,6 +153,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 151: simultaneous choice of replica levels and realization at the receivers, p-adic Schanuel section 8.5, C, 2026-12-14](#round-151-simultaneous-choice-of-replica-levels-and-realization-at-the-receivers-p-adic-schanuel-section-85-c-2026-12-14)
 - [Round 152: matched radii, series bounds and the upper bound, p-adic Schanuel sections 8.1 and 8.2, C, 2026-12-14](#round-152-matched-radii-series-bounds-and-the-upper-bound-p-adic-schanuel-sections-81-and-82-c-2026-12-14)
 - [Round 153: flags at two scales, the three-factor split, p-adic Schanuel Proposition seeds:flags, C, 2026-12-14](#round-153-flags-at-two-scales-the-three-factor-split-p-adic-schanuel-proposition-seedsflags-c-2026-12-14)
+- [Round 154: selection of independent coordinates and analytic sections, p-adic Schanuel section 6.1, C, 2026-12-14](#round-154-selection-of-independent-coordinates-and-analytic-sections-p-adic-schanuel-section-61-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4931,6 +4932,30 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 6. A random exponent avoids a countable dense set of jumps.
 
 **Verdict.** No gap. The three-flag adaptation adds only the nested split and its bookkeeping, and both are right. The step still has one reader, since round 9 was also mine.
+
+## Round 154: selection of independent coordinates and analytic sections, p-adic Schanuel section 6.1, C, 2026-12-14
+
+**Why this target.** The selection of independent coordinates (PS L3023–3189) feeds Proposition approx:packets, on which the whole conjugate count rests. It had two hand passes, both mine (round 9 and round 11), and only its exponent arithmetic was scripted (`ps_approx_check.py`, check 1). This round scripts every estimate in it.
+
+**By hand.**
+1. *The designated coordinate.* The coordinates of x lie in a finite extension of Q_p but need not lie in the unit disk. The root step still works. Write |P(u)| = |l| ∏|u − α_i|. A factor with |u − α_i| < max(|u|, |α_i|) forces |α_i| = |u|, and the Gauss norm of a primitive integer polynomial is |l| ∏ max(1, |α_i|) = 1. So min |u − α| ≤ |u| (|P(u)| / (|l| min(1,|u|)^d))^{1/d}. With |l| ≥ exp(−K^ε) and d ≤ K^ε this is exp(−K^{1−2ε} + O(1)), so the paper's ½ has room to spare, and a fixed |u| ≠ 1 changes only the O(1).
+2. *Heights.* The bound ht(α) ≤ K^ε + log 2 comes from the root bound at every place. At an archimedean place |α| ≤ 2 max |a_{n−i}/a_n|^{1/i}, at a finite place the same without the 2, and then the product formula removes the leading coefficient. Liouville in Q(α_K, α_{2K}), of degree ≤ K^ε(2K)^ε, gives separation exp(−O(K^{3ε})), against closeness exp(−½K^{1−2ε}). Since 3/8 < 3/4 the roots are eventually constant.
+3. *Factorization.* With content c and primitive factors, Mahler's bound ‖F‖ ≤ 2^{deg F} M(F), multiplicativity of M and M(P) ≤ ‖P‖₂ give Gelfond's inequality with an O(deg P) loss. Each factor has value at most C^{deg} at the bounded point, so one of at most deg P factors carries exp(−K^{1−o(1)}).
+4. *Roots and derivatives.* Res(P, P′) = ± l^{m−1} ∏ P′(β) and P′(β) = l ∏_{β′≠β}(β − β′). The other factors are bounded by the root bound, so one inverse derivative is at most |Res|^{−1} times subpower terms, which gives exp(K^{1−δ+o(1)}). The leading coefficient at a is only ≥ exp(−K^{1−δ}), but the value |P_j(a, x_j)| ≤ exp(−K^{1−o(1)}) beats every fixed δ, so the root near x_j exists.
+5. *Newton map.* Constant term P(a + A, β)/∂P has no A⁰ term, so its norm is ≤ M²R₀. The linear coefficient is (∂P(a + A, β) − ∂P(a, β))/∂P(a, β), also ≤ M²R₀. Higher terms are ≤ M². On the ball of radius R₀^{1/2}, |T^k − T′^k| ≤ R₀^{(k−1)/2}|T − T′|, so the Lipschitz constant is ≤ M²R₀^{1/2} = exp(2K^{1−δ} − ½K^{1−δ/2}) < 1. A series with no constant term shrinks by the ratio of radii, which gives the variation e^{−K}R₀^{−1/2}.
+6. *Identities.* Q(A, Y) is the norm of the characteristic polynomial of multiplication by f_K. It vanishes at (a, f_K(b*)) by Cayley–Hamilton at a point of U. After the maximal power of Y is removed, the constant coefficient at a is ≤ exp(K^{o(1)})·|f_K(b*)|, which contradicts approx:avoid unless f_K(b*) = 0. Genericity of the point over Q̄ then puts f_K in the ideal of Z.
+
+**Checks (`tools/ps_coordinate_selection_check.py`, 8 checks, ALL PASS).**
+1. Exact 5-adic split polynomials with roots of every size (2993 cases): the Gauss identity and the close-root bound hold. Control: 5^N(T − 1) at u = 2 has a tiny value and no close root, so the leading coefficient bound is needed.
+2. Irreducible quadratics and cubics (3379): h(α) ≤ log‖P‖ + log 2, M(P) ≤ ‖P‖₂ and Fujiwara's bound hold. The p-adic Newton polygon bound also holds.
+3. Square roots in Z_7 lifted to 7^40 (566 pairs): the Liouville bound holds at 7 and at infinity. The scale comparison holds at ε = 1/8; at ε = 1/5 it is an equality, so it depends on constants.
+4. Gelfond loss: at most 0.115·deg in one variable and 0.055·deg in two. Control: (x+1)^n(x−1)^n loses about n log 2, so the O(deg) term cannot be dropped.
+5. One factor keeps the small value (exact 5-adic).
+6. Exact Sylvester determinants (600): |Res| = |l|^{m−1}∏|P′(β)| in absolute value and 5-adic valuation, and the reciprocal identity holds for every root.
+7. Exact 5-adic Newton iteration on the disk with M = 5, R₀ = 5^{−8}: successive differences contract by at most M²R₀^{1/2}, the fixed point has T(0) = 0 and norm 5^{−7} ≤ R₀^{1/2}, the residual is below 5^{−60}, and the variation on the 5^{−20} disk is 5^{−19}. Control: for 5³T − T² + A on the disk 5^{−4}, which contains the branch point, the formal root has coefficients growing with the degree, so no analytic section exists.
+8. Characteristic polynomials of multiplication by f vanish at f(β) for every root (285 cases). l^k times the k-th power of the companion matrix is integral, and the surviving constant coefficient is bounded as claimed.
+
+**Verdict.** No gap. The only thing the text leaves implicit is that x need not lie in the unit disk. As item 1 shows, that changes only bounded constants. The step still has one reader.
 
 ## Disagreements
 
