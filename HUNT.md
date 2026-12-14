@@ -96,6 +96,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 94: the cold wire law, AC section B7, C, 2026-12-14](#round-94-the-cold-wire-law-ac-section-b7-c-2026-12-14)
 - [Round 95: the mask representation and the cold apartments, AC section B8, C, 2026-12-14](#round-95-the-mask-representation-and-the-cold-apartments-ac-section-b8-c-2026-12-14)
 - [Round 96: two filtrations on one register, AC section B6, C, 2026-12-14](#round-96-two-filtrations-on-one-register-ac-section-b6-c-2026-12-14)
+- [Round 97: interpolation conventions and arrays, AC sections C1 and C2, C, 2026-12-14](#round-97-interpolation-conventions-and-arrays-ac-sections-c1-and-c2-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3638,6 +3639,29 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 5. The GHZ volume is independent of the interior taps.
 
 **Verdict.** No gap. The template product is well defined from the two filtrations, and the set-up §§B7–B10 rely on is as stated.
+
+## Round 97: interpolation conventions and arrays, AC sections C1 and C2, C, 2026-12-14
+
+**Why this target.** §C1 (AC L4016–4101) fixes the normalization of transport energy and lists the CAT(0) facts that every later interpolation section uses. §C2 (L4101–4196) sets up amplification by auxiliary registers, the interleaving distance, and the maximum principle for holomorphic families of outputs. Earlier coverage: my round 3/4 rebuild of all of §C and Astra's read (T3C.md, e9a242c). No trunk-attack round had looked at these two subsections; grep of HUNT and tools/ found no dedicated pass.
+
+**By hand.**
+1. *Normalization.* On 1 ≤ |z| ≤ e^a the geodesic at constant speed in log|z| has speed d/a on a cylinder of area 2πa, so ½∫|∇u|² = π d²/a. The paper normalizes the volume loss to give exactly this. **Right.**
+2. *CAT(0) conventions.* The first variation of ½d², the mixed difference bound (it is the Berg–Nikolaev four-point inequality, used through §B5, round 87), the variance inequality at the barycenter (Sturm Prop 4.4), and Jensen for lower semicontinuous convex functions via the Eells–Fuglede epigraph argument are all standard as cited. **Right.**
+3. *Interleaving.* d(A,C) = ‖X_AC‖₂ (§B3). For points bounded by R, |X_AC| ≤ 2R, so E|X| ≤ d by Cauchy–Schwarz and d² ≤ 2R·E|X|. The two directed gaps E X₊ and E X₋ add to E|X|. d_∞ is the essential supremum of |X| in the quantile coupling. **Right.**
+4. *Amplification.* Tensoring with a register of dimension p at the origin gives p identical copies, and inserting the copy tags at temperature λ = B^{−1/2} moves P by λ log p. This tends to zero exactly when log p = o(B^{1/2}), which polynomial p satisfies. The hypothesis "polynomial in B" is what makes it vanish. **Right.**
+5. *Volume differences after a common subquotient.* This is the index-like contraction of directed gaps from §B2 (round 92), independent of the map. **Right.**
+6. *Maximum principle.* With fixed equations the equation term is constant and the row log volume, ½ log det(MM*) for holomorphic rows M(z), is plurisubharmonic as the log of a sum of squared moduli of minors. Products are handled by tensoring full solution spaces and projecting last (§B5 interchange, round 87). Harmonic shifts use a local holomorphic scalar of modulus exp(s/λ). Branches differ by phases, and a phase on a block of rows leaves the Gram determinant unchanged. **Right.**
+7. *Limits before B → ∞.* The ultrafilter convention (an upper bound along every sequence of boundary arguments) gives a uniform bound to any tolerance on a set in the ultrafilter by compactness of the boundary, so harmonic majorization passes to the limit without equicontinuity. **Right.**
+
+**Checks (`tools/interp_conventions_check.py`, ALL PASS).**
+1. Annulus energy π d²/a by quadrature for three (a, d), and the linear-in-log r profile beats every perturbation tried.
+2. In the hyperbolic plane: the mixed difference ratio never exceeds 1 (4000 quadruples; control on the sphere reaches 5.4); the first variation formula (relative error 4e−6); the variance inequality at a numerically computed barycenter (800 cases; control on the sphere fails). My first barycenter routine started at a data point and divided 0 by 0 in the log map; starting from the normalized Minkowski mean fixes it. Noted so the script's history is clear.
+3. E|X| ≤ d ≤ √(2R E|X|) and the gap sum on 2000 bounded laws (control: an unbounded law breaks the second inequality); d_∞ equals ess sup |X|; distance to the clip tends to 0 under W2 convergence.
+4. Copy-tag cost λ log p tends to 0 for p = B³ and stays 1 for p = e^{√B} (control).
+5. Sub-mean value property of ½ log det(MM*) for 200 random holomorphic matrix polynomials (control: rows with entry 1 − |z|² fail); branch moduli of the harmonic shift; block phases leave the join volume unchanged (control: modulus 2 on a block shifts it by 2 log 2).
+6. Distances between harmonic maps into R³ are sub-mean.
+
+**Verdict.** No gap. The conventions and the maximum principle the later §C sections rely on are as stated, and the polynomial size of the auxiliary registers is exactly what the amplification step needs.
 
 ## Disagreements
 

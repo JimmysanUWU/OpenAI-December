@@ -279,6 +279,7 @@ These AC sections feed Thm H.1, which the Monodromy and Schanuel papers use. Eac
 | §B9 comparison with local functionals, `lem:balanced`, limiting laws | L3675–3784 | 4, 90 | A, [T3B.md](T3B.md) (9daa122) |
 | §B10 thermal equals cold distance (segment through opposite flags) | L3785–3880 | 4, 89 | A, [T3B.md](T3B.md) (9daa122) |
 | §B4 complementary rows and dual presentations (the duality behind the jet lower bound) | L2657–2800 | 4, 86 | A, [T3B.md](T3B.md) (9daa122); the o(D) step needs λ ≤ B^{−1/2} → 0, unstated (round 86) |
+| §§C1–C2 energy normalization, CAT(0) conventions, amplification, interleaving, maximum principle | L4016–4196 | 3, 4, 97 | A, [T3C.md](T3C.md) (e9a242c) |
 | §C3 jet estimates (`lem:hole-jets`), the input behind Astra's C5–C7 and C12 notes | L4313–4458 | 4, 85 | A, [T3C.md](T3C.md) (e9a242c); Astra's C5–C7 and C12 notes checked in rounds 83–84 |
 
 ## Single most likely failure mode per trunk node
