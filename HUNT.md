@@ -69,6 +69,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 67: AC thermal bit estimate, C, 2026-12-14](#round-67-ac-thermal-bit-estimate-c-2026-12-14)
 - [Round 68: AC cusp energy after correction, C, 2026-12-14](#round-68-ac-cusp-energy-after-correction-c-2026-12-14)
 - [Round 69: AC mask lemma and descent to classical registers, C, 2026-12-14](#round-69-ac-mask-lemma-and-descent-to-classical-registers-c-2026-12-14)
+- [Round 70: overlap of rounds 64–69 with rounds 4 and 9, and a coverage table for the transport half, C, 2026-12-14](#round-70-overlap-of-rounds-6469-with-rounds-4-and-9-and-a-coverage-table-for-the-transport-half-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3055,6 +3056,26 @@ No gap.
 2. On 400 random cases with N up to 12, the mask coordinate change is a bijection exactly when U is invertible mod N, Y − X = a + α − Ub′, the shift cancels, and relabeling by L keeps the level sets. Control: singular U mod N is not a bijection.
 3. The units agree: log|range f| = 2 log M = sum of 2 log 2 over the digit depths.
 4. In the hyperbolic plane the barycenter of a rotation orbit is fixed by the group, and the Jensen inequality holds in 150 random cases.
+
+No gap.
+
+## Round 70: overlap of rounds 64–69 with rounds 4 and 9, and a coverage table for the transport half, C, 2026-12-14
+
+**Correction of my own wording.** Rounds 64 to 69 called themselves dedicated passes on single-reader parts of AC. That is true, but they are my third passes, not my first. I rebuilt §§E7–E9 and F line by line in round 4 and gave them an adversarial pass with test scripts in round 9 (`tools/ac_e_check.py`, `tools/ac_f2_check.py`, `tools/ac_f10_check.py`, `tools/ac_f11_check.py`, `tools/ac_f1214_check.py`, with two HUNT entries). Rounds 64–69 repeat some of round 9's identities (the sl2 string, the mean highest weight, E(Z)_+ = log 2, Hölder, the Busemann step, the digit sum, the Fourier property) and add new tests: the exact Smith normal forms (64), the Følner bound and block triangular unimodular matrices (65), the entropy constant ln(π coth π − 1) and the orthogonality control (66), the exact Casimir multiplicities (67), the four-point bound and Busemann difference in P_3 and the sharpness of (C3) (68), the full Fourier factorization, the mask control with singular U and the Jensen inequality for barycenters (69). None found anything.
+
+**What this means.** These sections now have three passes by one reader and none by a second. A further pass by me adds little; an independent reader adds the most. The table below, added to [nodes/TRUNK_ATTACK.md](nodes/TRUNK_ATTACK.md), lists them, and [HANDOFF_ASTRA.md](HANDOFF_ASTRA.md) item 8 now names rounds 64–69.
+
+| AC part | Lines | C passes | Second reader |
+|---|---|---|---|
+| §E7 Maxwell states | L9661–9914 | 4, 9, 66 | none |
+| §E8 Smith squeeze | L9915–9999 | 4, 9, 64 | none |
+| §E9 transport energy on the pad | L10000–10120 | 4, 9, 65 | none |
+| §F2 thermal bit estimate | L10305–10520 | 4, 9, 67 | none |
+| §F10 cusp energy | L11566–11714 | 4, 9, 68 | none |
+| §F11 quantum knots | L11715–11875 | 4, 9 | none |
+| §F12 mask and descent | L11876–12015 | 4, 9, 69 | none |
+| §§F13–F14 classical readings, heat comparison | L12016–12185 | 4, 9 | none |
+| §§G9–G10b Schwarz, field of a variation, two flags | L13392–13781 | 4, 9 | none |
 
 No gap.
 
