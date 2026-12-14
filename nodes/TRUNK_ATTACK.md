@@ -293,6 +293,7 @@ These AC sections feed Thm H.1, which the Monodromy and Schanuel papers use. Eac
 | §§D8–D9 metric formula (`thm:Dmetric`, D7–D8), saturation, interval preservation (`lem:Dinterval`), clips, (D9), purity (`prop:Dpurity`) | L8408–8702 | 3, 4, 107 | A, [T3D.md](T3D.md); orbit-bound deep pass |
 | §§E1–E2 pad, canonical restriction, localization, subtracted length, tail estimates, step fails the cap, Reynolds markers (`lem:padreynolds`) | L8702–8965 | 3, 4, 108 | A, [T3E.md](T3E.md) |
 | §E3 real linear action: `lem:rareperm` (routing), `lem:identitygrid` (carries), `prop:unitdet`, `thm:padGL` (E1), refolding | L8965–9311 | 4, 109 | A, [T3E.md](T3E.md) |
+| §§E4–E6 coordinate flags (`lem:padflag`), slicing (`prop:padslice`), tail estimates (`lem:padtails`), clamping, pad defects (`prop:paddefect`, E2), Maxwell speed (`lem:maxspeed`, E3) | L9311–9651 | 4, 110 | A, [T3E.md](T3E.md) |
 
 ## Single most likely failure mode per trunk node
 
