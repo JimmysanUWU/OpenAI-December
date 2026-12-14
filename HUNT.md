@@ -106,6 +106,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 104: entropy, defects and the shear test, AC sections D3 and D4, C, 2026-12-14](#round-104-entropy-defects-and-the-shear-test-ac-sections-d3-and-d4-c-2026-12-14)
 - [Round 105: projection onto products, graded states and the comparator, AC sections D5 and D6, C, 2026-12-14](#round-105-projection-onto-products-graded-states-and-the-comparator-ac-sections-d5-and-d6-c-2026-12-14)
 - [Round 106: objects, the order and the lattice of objects, AC section D7, C, 2026-12-14](#round-106-objects-the-order-and-the-lattice-of-objects-ac-section-d7-c-2026-12-14)
+- [Round 107: metric formula, saturation, clips and purity, AC sections D8 and D9, C, 2026-12-14](#round-107-metric-formula-saturation-clips-and-purity-ac-sections-d8-and-d9-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3871,6 +3872,29 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 7. Normalization: a normalized length difference tends to zero although each normalized length diverges.
 
 **Verdict.** No gap. Objects, the order, the flag properties and the modular lattice with valuation ℓ hold as stated.
+
+## Round 107: metric formula, saturation, clips and purity, AC sections D8 and D9, C, 2026-12-14
+
+**Why this target.** §D8 (AC L8408–8583) proves the metric formula (D7) d(a, b)² = 2∫₀^T [D(a − s, b) + D(b − s, a)] ds ≤ T[D(a, b) + D(b, a)] (`thm:Dmetric`), the one-step estimate (D8), saturation, and `lem:Dinterval` (a residue that keeps the length difference of an interval keeps its defects, distances and lattice operations). §D9 (L8583–8702) defines clips, the identity (D9), purity, and `prop:Dpurity`. These are what the Hodge sections use to pass between temperatures and residues. Earlier coverage: my rounds 3 and 4, Astra's T3D items 9–10 and 7–8 of its second list, and the lower-step check in the deep pass on the orbit bound. No trunk-attack round and no script.
+
+**By hand.**
+1. *Reduction to ordered pairs.* With m = a ∧ b and j = a ∨ b, comparing (a, b) with (a, m) and (j, b) gives the opposite-side equalities; Monge out of m and comparison with (a, a) give d(a, b)² = d(a, m)² + d(b, m)²; Monge on m ≤ a ≤ j and the CAT(0) quadrilateral inequality give = d(m, j)². D(a − s, b) = D(j − s, b) because (j − s) ∨ b = (a − s) ∨ (b − s) ∨ b = (a − s) ∨ b. **Right.**
+2. *One step.* (D8) keeps the actual outputs inside the square, which is needed because a vanishing error in a growing distance need not vanish after squaring. For a ≥ b and z = (a − h) ∨ b: the lower bound is (D8); the upper bound writes the middle term as ⟨a − z, a − b⟩ + ⟨a − z, z − b⟩ and uses Monge with z + h ≥ a and (D2). Telescoping gives left and right Riemann sums of 2∫D(a − s, b), which agree in the limit by monotonicity; the chord bound is convexity. **Right.**
+3. *Preservation on an interval.* Grading preserves order and conserves total length, so each factor's length difference can only drop, and equality on the composite forces equality at each step and on subintervals. Defects then pass by D(x − s, y) = ℓ((x − s) ∨ y) − ℓ(y) with the join inside the interval (kernels) or the meet formula (quotients). **Right.**
+4. *Clips, (D9) and purity.* The two clip expressions agree by modularity; (D9) holds because joining with c₀ and meeting with c₁₋ₛ have no effect by (D6). For pure a, the lower clip and the interpolation from c₀ have equal lengths and are ordered, so they agree; (a − s) ∨ c₀ = a ∧ c₁₋ₛ by equal lengths; item (3) is (D9) plus purity; item (4) uses saturation of [m, a], which needs a pure (the proposition's standing hypothesis) and m pure, and the deficit s(ℓ(a) − ℓ(m)) tends to zero by locality. Purity by flags follows from (D4) and length conservation. **Right.**
+
+**Checks (`tools/metric_purity_check.py`, ALL PASS).** Model: tensor products of anchors on five wires, an object being a temperature vector with ℓ = Σ L_iτ_i, D = Σ L_i max(a_i − b_i, 0), d² = Σ L_i(a_i − b_i)², meet and join coordinatewise. This model is distributive, so it tests the formulas and their constants, not modularity (round 106 did that).
+0. The model satisfies the opposite-defect identity, (D6) and (D2).
+1. (D7) by quadrature (60 pairs), the chord bound, Pythagoras through the join, and the anchor example L(s − t)². Control: integrating only to half the cap width misses.
+2. The one-step sandwich (200 cases), and left and right Riemann sums closing like 1/n (0.34, 0.034, 0.0034).
+3. With one pure endpoint, saturation, the chord condition and purity of the other endpoint coincide (400 pairs).
+4. Pure objects satisfy both forms of purity and the clip length formula ℓ([a]_{l,u}) = ℓ(c_l) + (u − l)ℓ(a); control: generic objects fail both. The two clip expressions agree.
+5. Identity (D9) (300 cases).
+6. For pure a, (a − s) ∨ c₀ = a ∧ c₁₋ₛ, and objects within h of a have the same interior clips; control: for a non-pure object they differ.
+7. The length deficit of (a − s) ∨ m from a is s(ℓ(a) − ℓ(m)).
+8. A residue keeping the length difference of [a, b] keeps every defect D(x − s, y) inside it; control: a residue that loses length changes defects.
+
+**Verdict.** No gap. Every subsection of the finite-group section now has its own trunk-attack round.
 
 ## Disagreements
 
