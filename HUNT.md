@@ -46,6 +46,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 44: lift-and-trace step of the product inequality, third pass, C, 2026-12-14](#round-44-lift-and-trace-step-of-the-product-inequality-third-pass-c-2026-12-14)
 - [Round 45: cube exclusion at every scale and the flat diagonal law's convexity, C, 2026-12-14](#round-45-cube-exclusion-at-every-scale-and-the-flat-diagonal-laws-convexity-c-2026-12-14)
 - [Round 46: scored exterior powers, the error is uniform in the scores, C, 2026-12-14](#round-46-scored-exterior-powers-the-error-is-uniform-in-the-scores-c-2026-12-14)
+- [Round 47: the crossing identity behind nonpositive curvature, computed exactly, C, 2026-12-14](#round-47-the-crossing-identity-behind-nonpositive-curvature-computed-exactly-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2680,6 +2681,19 @@ No gap. The uniformity question for T1c is closed, and the T1a failure mode does
 5. The piece counts in both proofs are score-free.
 
 No gap. The T1d failure mode does not arise.
+
+## Round 47: the crossing identity behind nonpositive curvature, computed exactly, C, 2026-12-14
+
+**Why this target.** Every trunk statement about geometry rests on spectral spaces being CAT(0): the Grassmannian gap, cube filling, Kirszbraun extension, barycenters and the motif inequality. CAT(0) comes from one algebraic fact in the November paper, the shifted crossing theorem (`thm:crossing`, proof in `crossing-appendix.tex`). It is a free-fermion locality identity that splits two crossing wires into two summands, with ranks traded between two cuts. My round-1 read accepted the sign bookkeeping of its Wick expansion without redoing it, and Astra rechecked the signs by hand. Nothing had been computed.
+
+**What I did** (script `tools/crossing_identity_check.py`, exact integer arithmetic). I built the free fermion over ℤ on all states of energy at most 15, with c_i, a_i, the fields ψ_i = ∂^{(i)}ψ and the normal products Y_I, exactly as the appendix defines them.
+1. The canonical anticommutation relations hold on the truncated space. A coefficient [z^b]Y_I shifts energy by b + h(I), as the appendix says.
+2. *The crossing identity* `eq:crossing-field` holds exactly on 49392 matrix coefficients over seven pairs I, J, including two-element sets. That is (z−w)^L(Y_I(z)Y_J(w) − (−1)^{m²}Y_J(w)Y_I(z)) = C_IJ Σ_s z^{−s−1}w^s·Id, with C_IJ = (−1)^{C(m,2)+Σi} det[C(i+j, i)]. So the sign the paper derives by hand, which I had accepted, is right. Control: replacing the sign (−1)^{m²} by +1 for m = 1 breaks the identity.
+3. *The two factorizations.* For six choices of (H, E, s), the two sums built as in the appendix add up exactly to C ⊗ Id_{D(E)}. The first passes only through states of energy at most E + H + s, the reversed one only through E + H − s. Their ranks on the cuts (I, α)|(J, β) and (I, β)|(J, α) are within the stated bounds Σ(L+1)D(E+H±s). At these small sizes the polynomial factors dominate, so the trade-off between the cuts shows only in the bounds, not yet in the ranks. The theorem claims only the bounds.
+4. *Unimodularity.* Every block of C on an energy downset has determinant ±1 (sizes 1 to 6). Vandermonde (PPᵀ)_{ij} = C(i+j, i) checks for i, j < 30. So C⁻¹ is integral, and the identity becomes a decomposition of the plain two-wire tensor over ℤ, hence over every field, which ATG needs for its two-error comparison.
+5. *Counting.* log₂D(H)/√H rises towards c = 2√A/ln 2 = 2.6168 (2.58 at H = 20000), with A = π²/12 checked numerically. With H = (nt/c)², E = (nu/c)² and s = δn²/c², this gives the ranks 2^{n√(S±δ)+o(n)}.
+
+No gap. The algebraic source of nonpositive curvature is now machine-checked at every step that can be computed at finite size.
 
 ## Disagreements
 
