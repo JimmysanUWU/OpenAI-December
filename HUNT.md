@@ -144,6 +144,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 142: normalizations and examples of the comparison theorem, AC section A1, C, 2026-12-14](#round-142-normalizations-and-examples-of-the-comparison-theorem-ac-section-a1-c-2026-12-14)
 - [Round 143: the flat law for shared labels, Nov 24 paper ew.tex, C, 2026-12-14](#round-143-the-flat-law-for-shared-labels-nov-24-paper-ewtex-c-2026-12-14)
 - [Round 144: the dyadic order, flattening ranks and even radices, ATG section 5.1, C, 2026-12-14](#round-144-the-dyadic-order-flattening-ranks-and-even-radices-atg-section-51-c-2026-12-14)
+- [Round 145: copying a readable label, the entropy lower bound and dilation on a flat, ATG section 4, C, 2026-12-14](#round-145-copying-a-readable-label-the-entropy-lower-bound-and-dilation-on-a-flat-atg-section-4-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4739,6 +4740,26 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 7. Even radices keep the high error dyadic (odd radices fail), and O(n) binary places absorb rounding, with exact fractions.
 
 **Verdict.** No gap. The constant c > 1 + log r is right because ATG works with base-two logarithms in this part, as it says at L616.
+
+## Round 145: copying a readable label, the entropy lower bound and dilation on a flat, ATG section 4, C, 2026-12-14
+
+**Why this target.** A grep of every `spatial:` label in ATG Parts I and II showed that §5 is covered (insertion on a segment in round 24, cube exclusion in round 45, the dyadic order in round 144), the flat law in rounds 61 and 143, and the triangle bound in round 143. Round 60 tested the statement of `spatial:cor:partial-label-entropy` against the Gaussian cut formula, but no round had taken apart its proof, the direct-sum bound `eq:modsum`, or the paragraph on translations and dilations (ATG L680–818) that turns a flat into a homogeneous system. These are short steps, but the downstream flat and region arguments use all three.
+
+**By hand.**
+1. *`eq:modsum`.* On S with δ(S) > 0, 2^{H/δ(S)} is additive on direct sums over S, so the direct sum of l tensors has H at most max_j H(T_j) + δ(S) log l. Mapping the blocks into the common output space at each point is a restriction onto the sum. Deleting trivial factors at auxiliary points first is allowed because values do not change under insertion of trivial factors.
+2. *Proof of `eq:read-entropy`.* Take n clearing the denominators of p. Projecting T^n at one reader onto words of type (np_j) is a local restriction, and there are L = n!/∏(np_j)! such words. Readability forces the same word at every reader, so the projected tensor has a readable label with L values on A. `eq:read-copy` copies it to S at cost (δ(S) − δ(A)) log L. At readers the block coordinates already determine the word, and elsewhere the copied register does. So each point can sort its factors by a local permutation controlled by the word, giving D_S(L) ⊗ ∏ T_j^{np_j}. Its value is δ(S) log L + Σ np_j H(T_j), by multiplicativity of the one spectral point on S. Then n H(T) ≥ δ(A) log L + Σ np_j H(T_j), (1/n) log L → h(p), and both sides are continuous in p on the simplex of nonzero blocks.
+3. *Translations.* Moving every index of T along parallel lines by the same vector s·u is a common-fraction motion, so joint convexity makes s ↦ H(T; x + su) convex. Transport to the single point x_1 + su, where a nonzero tensor has value 0, bounds it by Σ_i d(x_i, x_1) log q_i, which does not depend on s. A convex function bounded above on the whole line is constant.
+4. *Dilations.* With all indices collapsed at the origin the value is 0, so convexity along the rays from the origin gives H(T; sx) ≤ (s/t) H(T; tx) for 0 < s < t. Hence H(T; tx)/t is nondecreasing and bounded by Σ |x_i| log q_i. The limit is positively homogeneous of degree one, dominates the original system at t = 1, and keeps the Euclidean distances, since the wire values are d(tx, ty)/t = |x − y|.
+
+**Checks (`tools/read_entropy_proof_check.py`, 6 checks, ALL PASS).** Flattening ranks across the three cuts of a three-point space are spectral points of scale one, with δ(S) = 1 when S meets both sides and 0 otherwise.
+1. The word-sorting identity holds exactly. For n = 4 and type (2, 2), with two readers and a free point, T^n projected at one reader has words that agree at both readers (no mismatched nonzero entry), and each of the L = 6 word pieces sorts entry by entry to T_1^{⊗2} ⊗ T_2^{⊗2}.
+2. `eq:read-copy` holds for cut ranks in 2118 cases, over every reader set A and copy set B, with zero excess. A constructed control where the label is not readable breaks it.
+3. `eq:read-entropy` holds for cut ranks in 6000 cases with random blocks and weights.
+4. The two-reader form, log Σ r_j ≥ h(p) + Σ p_j log r_j, holds, with equality at p ∝ r. So the bound is sharp.
+5. `eq:modsum` holds for cut ranks, with zero excess.
+6. The multinomial rate satisfies h(p) − k log(n+1)/n ≤ (1/n) log L ≤ h(p), with gaps of 0.002 to 0.003 at n in the thousands.
+
+**Verdict.** No gap. The entropy bound is sharp in its two-reader form, and the copying step needs readability, as the control shows.
 
 ## Disagreements
 
