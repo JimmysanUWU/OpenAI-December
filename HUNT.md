@@ -70,6 +70,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 68: AC cusp energy after correction, C, 2026-12-14](#round-68-ac-cusp-energy-after-correction-c-2026-12-14)
 - [Round 69: AC mask lemma and descent to classical registers, C, 2026-12-14](#round-69-ac-mask-lemma-and-descent-to-classical-registers-c-2026-12-14)
 - [Round 70: overlap of rounds 64–69 with rounds 4 and 9, and a coverage table for the transport half, C, 2026-12-14](#round-70-overlap-of-rounds-6469-with-rounds-4-and-9-and-a-coverage-table-for-the-transport-half-c-2026-12-14)
+- [Round 71: uniformity in AC lem:Fquantum, the grid near the half-lattice, and the heat time window, C, 2026-12-14](#round-71-uniformity-in-ac-lemfquantum-the-grid-near-the-half-lattice-and-the-heat-time-window-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -3076,6 +3077,24 @@ No gap.
 | §F12 mask and descent | L11876–12015 | 4, 9, 69 | none |
 | §§F13–F14 classical readings, heat comparison | L12016–12185 | 4, 9 | none |
 | §§G9–G10b Schwarz, field of a variation, two flags | L13392–13781 | 4, 9 | none |
+
+No gap.
+
+## Round 71: uniformity in AC lem:Fquantum, the grid near the half-lattice, and the heat time window, C, 2026-12-14
+
+**Why this target.** Round 70 found that §§F11 and F13–F14 had no trunk-attack round. This round looks only at the failure types Jimmy listed: uniformity claimed in k, N, M and D, and the order of limits. Earlier passes (rounds 4 and 9) checked the identities.
+
+**The proof, by hand.**
+1. *Quantifiers in lem:Fquantum.* The bound on the distance to the W center is C + C(E_f B(f)²)^{1/2}/k plus the failure term, uniformly in k, N, M, D. On success the exit point lies in a hole whose center is at a fixed distance from the half-lattice, so B(f) = O(1 + |ζ(f)|²), and the fourth moment E|ζ|⁴ = O(k²) from lem:Fexit gives a bounded middle term. The truncation radius R is chosen after k, N, M and τ: the failure error is polynomial in R at fixed levels, the failure probability is at most M² e^{−cR/√k} by the union bound over the finite list, and their product tends to zero. Nothing depends on D. The order is the one the paper states.
+2. *The grid near the half-lattice.* The shift b = (N/3, 0) puts f₁ in 1/3 + ℤ/M. With M a power of two, 6Mf₁ ≡ 2M + 6i is never a multiple of 3M, so the mesh never meets ½ℤ², but its distance to ½ℤ² is only about 1/(3M). So the largest log singular value of the theta matrix on the grid grows like log M. lem:Fgate claims only that the root mean square of the log singular values is bounded independently of N and M, and that is the form lem:Fquantum uses at the center. The logarithmic singularity is square integrable on the torus, so the claim holds. A maximum bound would have been false, and the paper does not use one.
+3. *Γ(3) fixes b.* The first column of an element of Γ(3) is (1 mod 3, 0 mod 3), so γb ≡ b mod N.
+4. *Time window of thm:Ftheta.* With J(G) = O(1/k) and d(F, G) = o(√r), the EVI gives d(F_t, F) ≤ 2d(F,G) + √(2tJ(G)) = o(√r) and J(F_t) ≤ J(G) + d(F,G)²/(2t) = o(r/t) exactly when t = o(kr). At t = kr the distance term is √2·√r, so the window is sharp, and t = k r^{3/5} is inside it.
+
+**Checks (`tools/quantum_knot_uniformity_check.py`, ALL PASS).**
+1. Walk on spheres for Brownian motion off disks of radius e^{−2k} about a translated lattice, three lattice shapes, k = 1 to 12, 3000 paths each. E|ζ − z₀|⁴/k² levels off (largest value 8.2), and P(|ζ − z₀| > 4√k) stays below 0.01 for every k. Control: disks of radius e^{−k²} make the ratio grow (3.2, 10.8, 19.2 at k = 2, 3, 4), so the e^{−Ck} radius is what keeps the moment O(k²).
+2. The mesh avoids ½ℤ² for M = 2³ to 2¹², with margin at least 1/(3M). The RMS of log(1/dist) is 1.742, 1.739, 1.738, 1.738 while the maximum grows 3.18, 5.26, 7.34, 9.42. Control: M = 3·2^j meets ½ℤ².
+3. Γ(3) fixes b mod N for 2000 random elements.
+4. The window holds for t = k r^α with α = 0.2, 0.6, 0.9 up to k = 10⁴⁸, and fails at t = kr.
 
 No gap.
 
