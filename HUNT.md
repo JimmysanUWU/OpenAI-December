@@ -112,6 +112,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 110: coordinate flags, slicing, tail estimates, defects and Maxwell speed, AC sections E4 to E6, C, 2026-12-14](#round-110-coordinate-flags-slicing-tail-estimates-defects-and-maxwell-speed-ac-sections-e4-to-e6-c-2026-12-14)
 - [Round 111: holomorphic gates and matched drift, AC section F1, C, 2026-12-14](#round-111-holomorphic-gates-and-matched-drift-ac-section-f1-c-2026-12-14)
 - [Round 112: phase displacement at a reading and the cyclic crossing, AC sections F3 and F4, C, 2026-12-14](#round-112-phase-displacement-at-a-reading-and-the-cyclic-crossing-ac-sections-f3-and-f4-c-2026-12-14)
+- [Round 113: the phase-test lower bound and the digit residue, AC section F5, C, 2026-12-14](#round-113-the-phase-test-lower-bound-and-the-digit-residue-ac-section-f5-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -4008,6 +4009,31 @@ A first version of test 1 added numpy booleans (which add as "or") and miscounte
 7. Exhaustively for n = 3, 5: cyclic subtraction equals bitwise xor corrected bit by bit by a borrow that depends only on lower bits; simultaneous translation fixes Y − X.
 
 **Verdict.** No gap. The phase estimates, the shift lemma and the cyclic crossing hold as stated.
+
+## Round 113: the phase-test lower bound and the digit residue, AC section F5, C, 2026-12-14
+
+**Why this target.** §F5 (AC L10724–10853) proves `thm:Ftest`: a state with lower cap l that passes s phase tests satisfies d(a,p)² ≥ sT²r − o(r), with near-uniqueness of minimizers, and `cor:Fdigit`, the full hot length uT·L on the digit residue. Every elliptic activation downstream (F7, F8, F13) starts from this bound. Earlier coverage: round 9 item 6 (list, Fourier, one entropy inequality, the midpoint identity) and round 81 (Astra's canonical-minimizer point). This round redoes the whole chain with its constants and quantifiers.
+
+**By hand.**
+1. *Removing the finer digits.* After the common flow toward q (the bits below each tested block and all of the other wires), z − j/K is a function of q: the finer digits, in [0, 1/K), plus τy. Since the phases commute, disp(Φ_{j/K}) ≤ disp(Φ_z) + disp(Φ_{z−j/K}), the first o(√r) by flow monotonicity and the second bounded by `lem:Fshift` at time T and by monotonicity after. The tested digit stays cold in the flowed step, and the flow contracts d(a,p). **Right.**
+2. *The list.* m in (−K/2, K/2) twice and ±K/2 once: 2K entries, symmetric, every residue mod K exactly twice, |w| = 2π|m|/k ≤ πK/k bounded because K ≍ k. Relabelling by (m mod K, spectator bit) and the Fourier transform fix the ghost state by unitary invariance and turn the phase into translation by j. **Right.**
+3. *Transfer to a classical anchor.* The first crossing of `lem:Fcross` with the fresh anchor as X; for h ≥ u only X translates in the (X, P) coordinates, so the displacement along the forward ray is convex and bounded, hence nonincreasing, and at h = u the quantum translation cancels. **Right.**
+4. *Entropy.* For the independent product of the flowed state and the hot anchor, h(J₀) + h(T₀) = h(J₀, T₀) = h(J₀ + T₀, T₀) ≤ h(J₀ + T₀) + h(T₀) by subadditivity and the invertible change of coordinates. The translation has displacement o(√r) and the entropy of a reading of length L is √L-Lipschitz, so h(J₀ + T₀) = h(T₀) + o(r) since L = O(r). Hence h(J₀) ≤ −uL + o(r) at the flowed state, against −lL at the flowed step, and √L d(a,p) ≥ TL − o(r). The log bases match: log₂K digits of length log 2 each give L = s log K = sr + O(1). **Right.**
+5. *Uniqueness.* The midpoint passes (displacement is convex) and keeps the lower cap; the CAT(0) inequality d(m,p)² ≤ ½(d(a,p)² + d(b,p)²) − ¼d(a,b)² with both near the optimum forces d(a,b)² ≤ 8·o(r). Near attainment is needed, as round 83 recorded. **Right.**
+6. *Digit residue.* The entropy bound for J₀ holds uniformly after time T; projection to split products can only lower it, undoing the shift on q leaves it, and §D6 identifies minus the entropy on the kernel with the length of the quotient J₀, so the length is at least uL − o(r); the upper cap gives at most uL. The order (grade by q first) matters because the bound was proved after flowing toward q. **Right.**
+
+**Checks (`tools/phase_test_bound_check.py`, 33 checks, ALL PASS).**
+1. The frequency list for K = 4, 8, 16, 64: 2K entries, symmetric, every residue twice; the two endpoint characters agree on Z_K.
+2. For K = 8 and every j, the discrete Fourier transform conjugates the diagonal phase to translation by j (by −j with the opposite sign convention), on both spectator copies.
+3. H(J₀) ≤ H(J₀ + T₀) and H(T₀) ≤ H(J₀ + T₀) for independent laws on (Z_K)^s, 2000 random cases; control: J₀ = −T₀ makes the sum deterministic.
+4. In the anchor-product model the entropy is √L-Lipschitz (worst ratio 1 up to rounding over 2000 cases), sharp for a constant shift.
+5. With K the power of two nearest k, |L − sr| ≤ (s log 2)/2.
+6. In the hyperbolic plane, constructed midpoints are at half distance and satisfy the CAT(0) midpoint inequality (1000 triples); the uniqueness arithmetic gives d(a,b)² ≤ 8ε.
+7. Displacement of a random isometry of the hyperbolic plane is midpoint convex (1000 cases).
+8. Exhaustively for 7-bit labels, x − j/K is exactly the value of the finer digits and lies in [0, 1/K); the phase factorizes with τy in the q part.
+9. H(J₀ | q) ≤ H(J₀) on 1000 joint laws, the direction used in `cor:Fdigit`.
+
+**Verdict.** No gap. The lower bound (F3), its near-uniqueness and the digit residue hold as stated.
 
 ## Disagreements
 
