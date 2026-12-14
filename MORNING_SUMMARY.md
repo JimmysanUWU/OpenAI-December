@@ -29,7 +29,7 @@
 7. **Statement fidelity is complete.** Every formal challenge statement in these families (18 of them) has been read against its paper and judged faithful; the only mismatch remains the EffectiveABC threshold in item 1 ([lean/AUDIT.md](lean/AUDIT.md)).
 8. **Statuses aligned.** Every node page and proof-map row now records Astra's second reads with their exact scope, so nothing claims more checking than was done.
 9. **Outside theorems audited.** Every outside citation in the release is listed with its line ([EXTERNAL_INVENTORY.md](EXTERNAL_INVENTORY.md)). The recent ones that carry weight were read at the source, most recently Ikoma's arithmetic positivity criterion and Szachniewicz's height approximation behind Monodromy's height tests. All match how they are used. The one wording difference (three tests the source calls equivalent differ by a factor of two) is already noted by the paper and does not matter for it. See [EXTERNAL.md](EXTERNAL.md).
-10. **Navigation.** README opens with a verdict table; PROOF_MAP has the updated weakest-link audit; HUNT has an index of every round; [tools/README.md](tools/README.md) lists all 72 test scripts with their last result, and a full rerun passes.
+10. **Navigation.** README opens with a verdict table; PROOF_MAP has the updated weakest-link audit; HUNT has an index of every round; [tools/README.md](tools/README.md) lists all 73 test scripts with their last result, and a full rerun passes.
 
 ## Update, 14 December (Astra's note)
 
@@ -54,7 +54,7 @@ Astra proposed three things and corrected four of my notes. I tested each from t
 
 11. **The foundations of my own one-target abc proof, machine-checked (HUNT rounds 17 to 20).** That proof is mine alone, so I built everything from the Witt addition polynomials and checked its foundations in exact arithmetic for small primes: the derivative rules, the fact that a polynomial killed by the first derivative is a p-th power, the Frobenius root extraction with its loss bounds, the step that keeps the value at the target point nonzero, and the final division argument. I also tested the key step of my polynomial-bound improvement with the real Witt derivatives. All hold, and negative controls show the tests can fail.
 
-12. **Attack on the trunk's assumptions (HUNT round 21).** [nodes/TRUNK_ATTACK.md](nodes/TRUNK_ATTACK.md) ranks the trunk steps most likely to fail, with one failure mode per node. The six restatements of the adelic comparison theorem all match it. The new geometric functional is a known object for three points but cannot be for four, so the four-point existence result is the main risk and the next target. No gap found so far.
+12. **Attack on the trunk's assumptions (HUNT rounds 21 and 22).** [nodes/TRUNK_ATTACK.md](nodes/TRUNK_ATTACK.md) ranks the trunk steps most likely to fail, with one failure mode per node. The six restatements of the adelic comparison theorem all match it. The new geometric functional is a known object for three points but cannot be for four, so the four-point existence result is the main risk. The paper's key curvature claim holds for every known spectral point, and on all graph-type tensors the new functional is an average of known ones, so a refutation would have to come from direct sums. No gap found so far.
 
 ## Still one reader (Astra's queue, in order; HANDOFF_ASTRA.md is refreshed)
 

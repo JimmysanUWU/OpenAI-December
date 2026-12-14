@@ -22,6 +22,13 @@
 - *Shared corners.* GHZ_A ⊗ GHZ_B restricts to GHZ_{A∪B} when A and B share a point. So H needs W(A ∪ B) ≤ W(A) + W(B), which holds.
 - *Matrices and three-point tensors.* Rounds 13 and 16.
 
+**Round 22 (what the paper itself says, and tests that could refute it).**
+- The Nov 24 paper already gives the square example (intro, after Thm 1.1): an average of the two midline cuts is not additive on a direct sum, and its wire metric breaks the paper's four-point inequality. So the authors know that four points need new spectral points. My square computation agrees with theirs.
+- Their key structural claim is that the wire-price metric of *every* spectral point satisfies the CAT(0) four-point inequality (eq:cur-quad, curvature.tex), and that spectral spaces extend to complete uniquely geodesic ones (cor:spectral-geodesic). A known spectral point breaking this would refute the paper. I checked every quantum functional on 4 to 7 parties, after any grouping of parties, and every flattening rank (832 points, all 4-tuples, all labelings). All pass. Their wire metrics are tree metrics, which are CAT(0).
+- On hypergraph tensors (tensor products of GHZ tensors on subsets, which include all graph tensors), the price ratio W(A)/W(S) equals the share of Gaussian threshold cuts that split A. So on that whole family, H is a weighted geometric mean of flattening ranks. Such a mean respects every restriction among those tensors, so no restriction test inside that family can refute H. The rounds 16 and 21 tests there were necessarily consistent. A refutation must involve direct sums, where a geometric mean of ranks is not additive (by Hölder it can fail only when a direct sum dominates something).
+- Tightness seen: on a collinear triple with the middle point halfway, H on wire xy ⊕ wire yz equals 2√2, the minimum over quantum functionals. On a square, two disjoint opposite wires also give exactly 2√2. Both are consistent: the minimum over spectral points is an upper bound for the asymptotic subrank.
+- Script: `tools/trunk_cat0_check.py`.
+
 **Next tests.** Known asymptotic subranks of 4-party tensors (the W state, GHZ-type tensors and graph tensors) are lower bounds for every spectral point. On a square they give a window that exp(H/W) must fall in. The rules of H fix its value on some tensors, and I will check those values against the window. I will also check which configurations ATG §§6–15 actually use, and whether any step in the contradiction needs more than three points to be in general position.
 
 ### 2. The product inequality Σ_v n_v(E P_v − H) ≥ 0 (AC Lemma A.6 and §A8)

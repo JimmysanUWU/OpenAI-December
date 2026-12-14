@@ -21,6 +21,7 @@ Rounds in order of the log below, newest first. Each line links to its section.
 - [Round 19: the division step of the B0 line lemma on small closed spaces, C, 2026-12-14](#round-19-the-division-step-of-the-b0-line-lemma-on-small-closed-spaces-c-2026-12-14)
 - [Round 20: the Wronskian step of the Witt polynomial bound with real Witt tangents, C, 2026-12-14](#round-20-the-wronskian-step-of-the-witt-polynomial-bound-with-real-witt-tangents-c-2026-12-14)
 - [Round 21: attacking the trunk's definitions and the ranked list of likeliest failures, C, 2026-12-14](#round-21-attacking-the-trunks-definitions-and-the-ranked-list-of-likeliest-failures-c-2026-12-14)
+- [Round 22: the curvature claim of the Nov 24 paper against every known spectral point, C, 2026-12-14](#round-22-the-curvature-claim-of-the-nov-24-paper-against-every-known-spectral-point-c-2026-12-14)
 - [Round 9: outside theorems on load-bearing paths, inventory and source checks (Ikoma, Szachniewicz)](#round-9-outside-theorems-on-load-bearing-paths-inventory-and-source-checks-ikoma-szachniewicz-c-2026-12-13)
 - [Round 9: B0 folding repair, trap checks in exact arithmetic (why the congruence is mod ℓ^s, integral words, the Hermite correction)](#round-9-b0-folding-repair-trap-checks-in-exact-arithmetic-why-the-congruence-is-mod-ℓs-integral-words-the-hermite-correction-c-2026-12-13)
 - [Round 9: adversarial pass on the rest of the trunk's one-reader parts of Adelic comparison §§F4, F7–F8, F10–F14 and G9–G10 (cyclic crossing, rotation, Gaussian decomposition, diamond, shear, cheap gates, quantum knots, mask, classical readings, heat comparison, horizontal Schwarz estimate, field of a variation, two flags; AC L10665–10724, L10999–11297, L11566–12188, L13392–13781)](#round-9-adversarial-pass-on-the-rest-of-the-trunks-one-reader-parts-of-adelic-comparison-f4-f7f8-f10f14-and-g9g10-cyclic-crossing-rotation-gaussian-decomposition-diamond-shear-cheap-gates-quantum-knots-mask-classical-readings-heat-comparison-horizontal-schwarz-estimate-field-of-a-variation-two-flags-ac-l1066510724-l1099911297-l1156612188-l1339213781-c-2026-12-13)
@@ -2206,6 +2207,23 @@ Verdict: no gap. One sentence added to B0-assembly §5.2 saying why the congruen
 - No gap found.
 
 **Next.** I will test four-point configurations against known asymptotic subranks (W states, graph tensors), check whether any flagship needs four non-collinear points, and write out the unit theorem constants in AC Lemma A.6.
+
+## Round 22: the curvature claim of the Nov 24 paper against every known spectral point, C, 2026-12-14
+
+**Why this target.** This is item 1 of [nodes/TRUNK_ATTACK.md](nodes/TRUNK_ATTACK.md), the existence of the geometric functional H for four or more points. The Nov 24 paper's key structural claim is that the wire-price metric of every spectral point satisfies the CAT(0) four-point inequality (eq:cur-quad). Its existence proof needs this. Any known spectral point that broke it would refute the paper.
+
+**What was done.** New script `tools/trunk_cat0_check.py` tests eq:cur-quad, over all 4-tuples and all labelings, on:
+- every quantum functional on 4 to 7 parties, after any grouping of parties;
+- every flattening rank (832 points in all);
+- Euclidean placements;
+- a control: the paper's own two-cut average on a square.
+It also checks the paper's direct-sum example and an exact Crofton identity for hypergraph tensors.
+
+**Findings.**
+- All known spectral points pass, and their wire metrics are tree metrics. Euclidean placements pass. The control fails, as the paper says it should.
+- The paper already states the square example, so the four-point novelty I flagged in round 21 is acknowledged by the authors.
+- New observation: on every hypergraph tensor (tensor products of GHZ tensors on subsets, which include all graph tensors), H is a weighted geometric mean of flattening ranks. So no restriction test confined to that family can refute it. Any refutation has to use direct sums.
+- No gap.
 
 ## Disagreements
 
