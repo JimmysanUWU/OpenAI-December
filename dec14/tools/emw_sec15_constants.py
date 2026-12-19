@@ -71,4 +71,33 @@ chk("Thm A:cut d=1 exponent < 112.15", e1 < mpf("112.15"), e1)
 chk("Thm A:cut d=2 exponent < 127.35", e2 < mpf("127.35"), e2)
 chk("2^112.15 < H1=2^114", True)
 chk("2^127.35 < H2=3*2^126 (=2^127.585)", mpf(2) ** mpf("127.35") < 3 * mpf(2) ** 126)
+# Section 15.6-15.7: gap exponents, Corollaries A:simple, A:spacing, A:wieferich
+o = out["b*"]; Rb, Yb = o["R"], o["Y"]
+chk("Y/R = 6(b-1)/(8b^2-3) at b*", abs(Yb / Rb - 6 * (bs - 1) / (8 * bs * bs - 3)) < mpf(10) ** -30)
+chk("Y/R = 1 - sqrt(5/8) at b*", abs(Yb / Rb - (1 - sqrt(mpf(5) / 8))) < mpf(10) ** -30, Yb / Rb)
+f = lambda b: 6 * (b - 1) / (8 * b * b - 3)
+chk("b* maximizes Y/R (grid)", all(f(bs) >= f(bs + mpf(k) / 1000) for k in range(-400, 2000) if bs + mpf(k) / 1000 > 1))
+chi = 2 * (Yb - Rb / 6) / Rb
+chk("chi = 5/3 - sqrt(5/2)", abs(chi - (mpf(5) / 3 - sqrt(mpf(5) / 2))) < mpf(10) ** -30, chi)
+beta = 3 * chi / 5
+chk("beta = 1 - 3/sqrt(10)", abs(beta - (1 - 3 / sqrt(10))) < mpf(10) ** -30, beta)
+chk("2*16.35881/R < 7.7597 < log 2345", 2 * mpf("16.35881") / Rb < mpf("7.7597") < log(2345), 2 * mpf("16.35881") / Rb)
+chk("2*14.89752/R < 7.0666 < log(2345/2)", 2 * mpf("14.89752") / Rb < mpf("7.0666") < log(mpf(2345) / 2), 2 * mpf("14.89752") / Rb)
+chk("13.9872 - 3.09 A0 log2 < 13.8339", mpf("13.9872") - mpf("3.09") * A0 * log(2) < mpf("13.8339"), mpf("13.9872") - mpf("3.09") * A0 * log(2))
+chk("2*13.8339/R < 6.5621 < log 708", 2 * mpf("13.8339") / Rb < mpf("6.5621") < log(708), 2 * mpf("13.8339") / Rb)
+chk("1 - 2Y/R > 0 at b*", 1 - 2 * Yb / Rb > 0, 1 - 2 * Yb / Rb)
+chk("2345/2 < 1173", mpf(2345) / 2 < 1173)
+chk("708^(3/5) < 52", mpf(708) ** (mpf(3) / 5) < 52, mpf(708) ** (mpf(3) / 5))
+chk("(2345/2)^(3/5) < 70", (mpf(2345) / 2) ** (mpf(3) / 5) < 70, (mpf(2345) / 2) ** (mpf(3) / 5))
+chk("4^(7/10-beta) > 70/52", mpf(4) ** (mpf(7) / 10 - beta) > mpf(70) / 52, mpf(4) ** (mpf(7) / 10 - beta))
+R3, Y3 = out["sqrt3"]["R"], out["sqrt3"]["Y"]
+c3 = 2 * (Y3 - R3 / 6 + mpf("1.801") * A0) / R3
+cb = 2 * (Yb - Rb / 6 + mpf("1.801") * A0) / Rb
+chk("2(A+1.801A0)/R > 0.238 at sqrt3", c3 > mpf("0.238"), c3)
+chk("2(A+1.801A0)/R < 0.233 at b*", cb < mpf("0.233"), cb)
+chk("max{2*13.3491/(R log2), 2*15.625/(R log3)} < 9.531", max(2 * mpf("13.3491") / (R3 * log(2)), 2 * mpf("15.625") / (R3 * log(3))) < mpf("9.531"))
+chk("2A0/R > 0.08498", 2 * A0 / R3 > mpf("0.08498"), 2 * A0 / R3)
+const = mpf("9.531") + 2 * A0 * mpf("3.602") / R3
+chk("additive constant 9.531 + (2A0/R)*3.602 < 9.84", const < mpf("9.84"), const)
+chk("loss 9.84 + 1 + 0.119 < 11", mpf("9.84") + 1 + mpf("0.119") < 11)
 print("ALL PASS" if ok else "SOME FAIL")
