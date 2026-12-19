@@ -1,0 +1,10 @@
+N_A=2^62 |F|=500406 |G(5..31)|=502303   N_B=2^58
+search A pairs=125203332621
+search B p=5 |G_p|=45026 |F|=243056 pairs=10943839456
+search B p=7 |G_p|=40102 |F|=243056 pairs=9747031712
+coprime hits=0  violations=0
+CONSISTENT
+
+real	56m20.708s
+user	224m15.366s
+sys	0m1.337s
