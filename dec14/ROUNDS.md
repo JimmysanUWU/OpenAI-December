@@ -41,3 +41,16 @@ Verdict: §3 and §4.1–4.2 have no gap. The comparison (4.4) is exactly ASHI T
 - **Tight margins**, all genuine: Φ_D (6·10⁻⁷); X at 3 loss .13843944 < .13844; the 4-full pair quotient 39.47 < 57 log 2 = 39.51; Σ < 4.8014 < 4.81; the C-estimate .07098 < .0711; G₁(4) = .05112 < 2/39 = .05128.
 
 Verdict: the Beal paper itself (all 45 pages) has no gap. Everything rests on one imported statement, ASHI Theorem 3.3 with Lemmas 2.2 and 2.4 (Lemma 2.4 reproved here).
+
+## Round 4: the imported height inequality (ASHI Theorem 3.3) and the tests it must pass
+
+- **Theorem 3.3 derived from Theorem 2.1, rebuilt.** For stable data it is Theorem 2.1 with a weaker charge. Otherwise the line of excess mass is rational and carries no mark, so W₁ − W₂ = R + ε. Lemma 3.2 (bounds from a single column; I reproved both directions) gives Equation (3.4). The scalar inequality (3.6) and the determinant inequality h(β) ≥ −h(α) for distinct primitive integer rows then give (3.5). The last chain W₁·max{S, −B/2} − W₂S ≥ RS − εB/2 checks. So Beal's one import reduces to ASHI Theorem 2.1 (+ Lemmas 2.2, 2.4).
+- **Theorem 3.1 (optimal metric):** the feasibility argument (arcs on a circle), the Jensen bound J(q) ≤ Φ(s) and the recovery S → I₂ along a minimizing sequence were all reread. They hold.
+- **Proves-too-much test through ASHI's own corollary (3.6)** (`tools/ashi_wscalar_test.py`, `tools/ashi_wscalar_single.py`). ASHI derives from Theorem 2.1, applied to two coordinate lines, the purely analytic inequality
+  Q(a) = C_P(a) + D_P(a) + B(a)R(a) − Σ_p C_p⁰(a) ≥ 0 for every nonnegative step profile a,
+  a Weil-explicit-formula-type positivity (primes on one side, Γ-factor terms on the other). A single profile with Q < 0 would refute Theorem 2.1. Results:
+  - Single intervals [1, T), every T up to 10⁷ (220,000 values, including just below each prime power): Q ≥ 0. The margin tends to γ + 1 − Γ₀/2 − ½ log 2 = 0.0231, so the inequality is sharp in shape but true. Negative control: inflating the prime sum by 5% breaks it (min margin −0.70).
+  - General nonnegative profiles: Q as an exact quadratic form on 24 or 48 log-spaced cells, supports [1, T] for T = 2…120, minimized over the nonnegative orthant from 30 random starts each: Q/∫f² stays ≥ 3·10⁻⁴. Q is even positive definite there (smallest eigenvalue > 0 over all signs).
+  - Closed forms for the cross kernels checked against numerical double integrals.
+  These are consistent with the theorem, and they rule out a mis-normalised Γ₀, prime sum or kernel.
+- **A test from the formal side.** Lean's interface `SpectralInequality` is the order-2, single-band case of Theorem 2.1 with the graph metric of the point's conjugates in place of a fixed L. It is kernel-checked (Sutherland). The two agree in their gain integrand: Lean's ψ = ∫ min(w, 2c/u − w, d/u) du/u equals ∫ I₂(uw) dR. So the local gain formula the paper uses is the same one that Lean proves an inequality for.
