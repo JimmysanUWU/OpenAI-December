@@ -19,3 +19,14 @@ So the formally verified content is a degree-dependent spectral height inequalit
 Verdict: §2 has no gap. It reduces Beal to Theorems 1.2 (last clause) and 1.3.
 
 **A proves-too-much test I tried and withdrew (logged so it isn't repeated).** Roots of ∏(X − a_j) − p^N have contact N with k rational targets at k places and height ≈ (N/k) log p. That seemed to break the efficiency ASHI Theorem 2.1 claims, already at k = 3 with the hexagonal metric. It doesn't: those fields are heavily ramified (|disc| ≈ 27 p^{4N} for the cubic), and the negative first-order coefficients d_v at the ramified places (the different) cost about R·½ log|disc|, which swamps the gain. Any refutation along these lines needs points with large contacts *and* small discriminant, which is abc-type territory. The same test applied to the Lean interface fails for the same reason.
+
+## Round 2: Beal §3 (two covers, mean height) and §4.1–4.2 (comparison and its two constants)
+
+- **Lemma 3.2 (mean height of the fibre), tested exactly with PARI** (`tools/beal_sec3_height.py`, `tools/beal_sec3_height_eis.py`). For 31 primitive sums over Z (10 on D, 21 on X) and 8 over Z[ζ] (on X), I built the fibre fields (degree up to 48), computed every mark's height exactly (archimedean part from all embeddings, finite part from the norm of the ideal (x0, x1)), averaged over the fibre, and compared with H/(3m) + ¼ log 3 + R − ⟨δ⟩₂ log 2 − ⟨δ⟩₃ log 3. The δ terms were computed independently from valuations at the primes above 2 and 3. Worst difference 5.6·10⁻¹⁶. Negative controls (dropping either δ term) are detected.
+- **Lemma 3.1 (nonrational marks):** reread, holds (on D, BC < 0 makes r real; on X, the i ↦ −i automorphism forces t⁴ = 1).
+- **Lemma 3.3:** the identity x₊^{1/3} + x₋^{1/3} = Z_{2s}(a^{2/3}), both scaling laws, the Jensen chain and monotonicity hold on 20,000 random samples (`tools/beal_sec34_constants.py`). A negative control shows the chain really needs the average.
+- **§4.2 constants, recomputed from ASHI's own definitions** (Equations (2.2)–(2.4)) by direct numerical integration rather than from the paper's closed forms: R_D = 13/10 and R_X = 3/2. ΣC_p⁰ = (13/20) log 2 + (4/15) log 3 on D and log 2 + (1/3) log 3 on X. Both closed forms for 156Φ_D and 18Φ_X match. Φ_D = −0.25604057 < −0.256040 (margin 6·10⁻⁷, tight but true) and Φ_X = −0.31891855 < −0.31891. The rational enclosures for Γ and the logarithms hold.
+- **Paper's §7 full-number search** (`exact.cpp`, 36.3 billion pairs) replayed here in 2.5 minutes. Output identical to the log, 0 coprime hits.
+- **Interface with ASHI Theorem 3.3:** Beal uses it with charge max{S, −½∫a dz/z} = S. That matches the theorem's max{h(α), −B(a)/2}, since B(a) > 0 and S > 0.
+
+Verdict: §3 and §4.1–4.2 have no gap. The comparison (4.4) is exactly ASHI Theorem 3.3 plus these constants.
