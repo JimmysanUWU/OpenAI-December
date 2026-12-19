@@ -1,0 +1,6 @@
+d 1 H 2^80 count 29 {'forms': 171899, 'short': 3866520, 'nodes': 221709976, 'sols': 168, 'cone_vs_brute_checks': 0}
+paper 29 got 29 MATCH
+
+real	12m14.455s
+user	12m12.094s
+sys	0m0.042s

@@ -1,0 +1,6 @@
+d 2 H 2^80 count 10 {'forms': 160761, 'short': 2535004, 'nodes': 125509592, 'sols': 52, 'cone_vs_brute_checks': 0}
+paper 10 got 10 MATCH
+
+real	7m7.738s
+user	7m6.636s
+sys	0m0.020s

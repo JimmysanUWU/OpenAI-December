@@ -14,7 +14,7 @@ Very. Neither paper uses modular forms or Frey curves. Beal is reduced to height
 ## What I checked, and how
 Rebuilt (my own derivation or my own code, with negative controls):
 - Beal, all 45 pages: §2 reduction and Lemma 2.1 search (own C), Lemma 3.2 mean heights (exact PARI on 39 fibres), Lemmas 4.1–4.2 reproved, every constant in §§4–6 (~200 scripted checks, all pass; tightest margin 6·10⁻⁷, genuine).
-- Beal Theorem 1.2's finite claim beyond the paper's range, own C++: case one to 2⁶⁴ (195 billion pairs), no coprime hit; case two to 2⁷¹ still running at the time of writing.
+- Beal Theorem 1.2's finite claim beyond the paper's range, own C++: case one to 2⁶⁴ and case two to 2⁷¹ (370 billion pairs together), no coprime hit. The paper only searched up to the thresholds themselves, so this is a real test, and it passes.
 - Height Theorem 3.3 from Theorem 2.1; Height Lemma 2.4; Prices Theorem A.3 (passage of the trunk's comparison law to Q̄).
 - Erdős–Mollin–Walsh: own powerful-number enumeration to 10¹⁷; own lattice search written from the text (not their code), matching every one of the paper's pairs up to 2⁸⁰ in both cases; Section 15 constants and the 2^112.15 / 2^127.35 exponents; integer-overflow bounds of their C++.
 - All 323 cross-references between the four papers (they use hard-coded number tables): every one points at the right statement.

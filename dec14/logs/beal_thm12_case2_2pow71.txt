@@ -1,0 +1,7 @@
+case 2 N=2^71 |X|=320724 |Y|=545846 |T|=17853809
+pairs=175065912504 sum hits=704464 (coprime 0) diff hits=1332586 (coprime 0)
+CONSISTENT: 0 coprime hits at or above the theorem's threshold
+
+real	46m36.787s
+user	147m22.246s
+sys	0m2.647s
