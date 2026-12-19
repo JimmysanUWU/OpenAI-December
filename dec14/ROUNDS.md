@@ -30,3 +30,14 @@ Verdict: §2 has no gap. It reduces Beal to Theorems 1.2 (last clause) and 1.3.
 - **Interface with ASHI Theorem 3.3:** Beal uses it with charge max{S, −½∫a dz/z} = S. That matches the theorem's max{h(α), −B(a)/2}, since B(a) > 0 and S > 0.
 
 Verdict: §3 and §4.1–4.2 have no gap. The comparison (4.4) is exactly ASHI Theorem 3.3 plus these constants.
+
+## Round 3: Beal §4.3–§6 (local lifts, pairs of frequencies, gains at all primes, final assembly)
+
+- **Lemma 4.1 (first-order coefficients)** reproved: the polynomial rule from Q(⟨t⟩) ∈ ξA and Q(t̃) = 0; the tame bound v(∂π) ≥ −1 + 1/e₀ from the Eisenstein polynomial; the congruence ∂log(p^m a) ≡ m/p.
+- **ASHI Lemma 2.4 (isolated layers)**, the source of I₁ and I₂, reproved from the kernel bases (both pivot-column cases). The table and the sum min{x, ν(∂t), 2ν(t) − x} hold.
+- **Lemma 4.2 (two frequencies)** reproved. In part (i) I expanded the bound (1/q)·min{c + e₂, qx + 1 + e_y} − x/2 + L in both cases x ≥ δ and x < δ. It is ≥ J_q in each, with one term to spare, and every term of J_q is nondecreasing in d. In part (ii) I checked the divisibility by ⟨p⟩ of b₀ and h (pℓ > 1), the kernel equation and both branches δ ≥ −1/p and δ < −1/p.
+- **Section 5 gains recomputed from the definition** (Equation (4.10), exact piecewise integration), not from the paper's closed forms (`tools/beal_sec5_gains.py`, 69 checks). For all 12 rows of table (5.4): the breakpoint assumptions hold, the closed forms (5.2)/(5.3) equal the definition, and both the log column and the gain column are strict lower bounds. The rate inequalities k·G(k) hold, as do the increments T_j and superadditivity along the increment (400 random cases) and the zero-weight values.
+- **Primes 2 and 3 and the assembly** (`tools/beal_sec56_numerics.py`, 70 checks): the four integrals I in Lemma 5.4 (recomputed from J₂ and I₁), the savings .2383/.3081/.3065/.3097, the Δ = 1/4 improvement (checked on a grid of x and δ), every loss bound in Lemmas 5.5, 5.7 and 5.8, Theorem 1.3 (H < 37.537 < 37.54), every constant of Lemmas 6.1–6.2 including the closed form exp(12R_X*) = 64(1 − 3u²)/D*² and its sum-of-squares certificate, and the pair and product bounds (α = 1933/4680, β, γ = 4362877/5850000, 29.101, 9.42, .0711, 4.81).
+- **Tight margins**, all genuine: Φ_D (6·10⁻⁷); X at 3 loss .13843944 < .13844; the 4-full pair quotient 39.47 < 57 log 2 = 39.51; Σ < 4.8014 < 4.81; the C-estimate .07098 < .0711; G₁(4) = .05112 < 2/39 = .05128.
+
+Verdict: the Beal paper itself (all 45 pages) has no gap. Everything rests on one imported statement, ASHI Theorem 3.3 with Lemmas 2.2 and 2.4 (Lemma 2.4 reproved here).
