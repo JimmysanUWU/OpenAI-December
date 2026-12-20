@@ -1,0 +1,9 @@
+PASS Lemma 4.22: the b_i b_j valuations have marginals nu_i/N, the off-diagonal ones are differences of convex tests, and refinement increases the convex sums (Jensen) (300 random chains)
+PASS probe averaging, n = 10: sd of the empirical mean of D^2 = 0.3815 <= 4M^2/sqrt(n)
+PASS probe averaging, n = 1000: sd of the empirical mean of D^2 = 0.0378 <= 4M^2/sqrt(n)
+PASS Thm 4.4 from Lemma 4.19: 2P^-375/sqrt(a) + 2(1 - r lambda) max d_i0 + 2P^-20000 <= (2 + 10/P) H/log N for all admissible H/log N >= P^-106 (P = 1e3, 1e5, 1e8)
+PASS §4.5: (x-z)^2/(2r) + (y-z)^2/(2 theta) = (x-y)^2/2 + (z - theta x - r y)^2/(2 r theta) (2000 cases)
+PASS dithered rounding: each score's mean error over u is zero and the error is at most s delta
+PASS log P = 5.0: delta^2/min(r, theta)^2 <= P^(-4000+212) < delta = P^-2000
+PASS log P = 20.0: delta^2/min(r, theta)^2 <= P^(-4000+212) < delta = P^-2000
+ALL PASS

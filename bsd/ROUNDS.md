@@ -1957,3 +1957,21 @@ charges and limiting valuations (Defs 4.14–4.18), Lemma 4.21 and (4.9).**
 - *My errors:* float overflow evaluating P-powers directly (redone in logs), and a first test of the clipping
   bound at P = 10⁶, just below its threshold.
 Script: `tools/sha_4_packing_bookkeeping.py`. PASS.
+
+## Round 103 — Ш packing theorem §§4.4–4.5: Lemma 4.22 (coupling), the deduction of Thm 4.4 from Lemma 4.19, the scalar identity and dithered rounding
+
+- *Checked* (`tools/sha_4_packing_end.py`, 9 checks):
+  - Lemma 4.22: for the coupled valuations on b_i b_j the marginals are ν_i/N, the off-diagonal terms are differences
+    of convex tests, and refining the chain only increases the convex sums (Jensen), on 300 random chains.
+  - Probe averaging: the standard deviation of the empirical mean of D² is at most 4M²/√n (0.3815 at n = 10,
+    0.0378 at n = 1000).
+  - The final arithmetic of Thm 4.4: min d_ij ≤ 2P^{−375}/√a + 2(1 − rλ) max d_i0 + 2P^{−20000} ≤ (2 + 10/P) H/log N
+    for every admissible H/log N ≥ P^{−106} (P = 10³, 10⁵, 10⁸), including the extreme end H/log N = P^{−106}.
+  - §4.5's identity (x−z)²/(2r) + (y−z)²/(2θ) = (x−y)²/2 + (z − θx − ry)²/(2rθ) with r + θ = 1 (2000 cases).
+  - Dithered rounding: each score's mean error over the dither u is zero and the error is at most sδ.
+  - The δ condition δ²/min(r, θ)² ≤ P^{−4000+212} < δ = P^{−2000}, using θ ≥ P^{−106}.
+- Read: Defs 4.23–4.24 and Lemma 4.25 (the rounding is unbiased, so the cross terms vanish in expectation, and the
+  squared error enters at order δ²/min(r, θ)²). No gap.
+- *My errors:* the first version of the final-arithmetic block evaluated log(P^{−106}), which underflows to 0 at
+  P = 10⁵ and 10⁸; redone with log x as the loop variable.
+Script: `tools/sha_4_packing_end.py`. PASS.
