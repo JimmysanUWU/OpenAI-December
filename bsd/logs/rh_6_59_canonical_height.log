@@ -1,0 +1,5 @@
+PASS Tate's limit: |h_(n+1) - h_n| <= C/4^n with C bounded 4^n |h_(n+1) - h_n| = 0.087, 0.212, 0.306, 0.127, 0.174, 0.221, 0.390
+PASS hhat(2P) = 4 hhat(P) and the parallelogram law hhat(R1) = 0.227408, hhat(R2) = 0.712416
+PASS |hhat - h(x)/2| bounded over the points a R1 + b R2 max 0.712 over 24 points
+PASS control: without the factor 1/2 the difference is several times larger and grows with the height max 5.8
+ALL PASS

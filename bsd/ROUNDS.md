@@ -3658,3 +3658,10 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the adelic sum (3.8) Σ n_v δ_ij,v = h(t_j − t_i) + O((1 + log L)^C), the row transport with multiplier T, and the approximation of T through translation factors at kp.
 - **My errors:** the first torsion test used y² = x³ − 4x, which has rank 0, so it tested nothing (0 tests, caught by the FAIL); switched to y² = x³ − 25x and added a non-vacuity check. Removed two dead lines.
 - **Script:** tools/bsd_3_23_collision_depth.py (log in logs/). No gap.
+
+## Round 206 — RH Def 6.59 (Zhang's metric on the origin line): the canonical height's normalization
+
+- **Grep first:** round 116 read Zhang's metric without a numerical check; rounds 68–69 used heights on y² = x³ + 17 but not this normalization.
+- **Checked (exact rationals on y² = x³ + 17, generators R₁ = (−2, 3), R₂ = (−1, 4)):** with ĥ the limit of h(x(2ⁿP))/(2·4ⁿ), the steps satisfy |h_{n+1} − h_n| ≤ C/4ⁿ with C < 0.4 (the 1/4 contraction applied to a bounded difference of metrics); ĥ(2P) = 4ĥ(P) and the parallelogram law hold to the accuracy of the limit (ĥ(R₁) ≈ 0.2274, ĥ(R₂) ≈ 0.7124 in this half-naive normalization); and |ĥ(P) − h(x(P))/2| ≤ 0.72 over all 24 points aR₁ + bR₂ with |a|, |b| ≤ 2, the "bounded amount" of the definition. With 2ĥ in place of ĥ the difference reaches 5.8 and grows with the height (control), so the paper's factor 1/2 is the consistent one.
+- **My errors:** my first test asked for a difference ratio near 1/4 at every step, which the O(1) error term does not give; the right statement is the 4ⁿ-scaled bound now tested. The first run also took too long at |a|, |b| ≤ 3 with seven doublings; reduced.
+- **Script:** tools/rh_6_59_canonical_height.py (log in logs/). No gap.
