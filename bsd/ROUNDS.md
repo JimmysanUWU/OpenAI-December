@@ -3367,3 +3367,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** convexity of the integrals under interpolation (the inclusion f[X₀,X₁]_θ[t] + [Y₀,Y₁]_θ[t] ⊆ [Z₀,Z₁]_θ[t] by the rectangle formula), the layer-cake formula L_f(X,X) = −½⟨X⊕X, B_f⟩, and the persistence-module argument (kernel and cokernel lengths integrate equally).
 - **My errors:** the first draft counted the kernel twice in e_f and e_g, which loosened the square bound; with e = k + coker the bound still holds and is attained 18 times. Removed an unused helper.
 - **Script:** tools/sha_7_3_leakage.py (log in logs/). No gap.
+
+## Round 170 — Ш §7.3.8 (imported by BSD as [34, §7.3.8], 5 times): hinges, squared excess and Lemma 7.35
+
+- **Grep first:** no earlier script on Defs 7.31–7.34 or Lemma 7.35.
+- **Checked (non-distributive lattice of subspaces of F₂ⁿ, n ≤ 4; pair laws by inclusion–exclusion, normalized):** H(X,Y;b) = ∫(x−y−b)₊dµ = ∫ r(X[t+b] | Y[t]) dt; the hinge triangle inequality, and the directed triangle inequality behind it exhaustively over all triples of subspaces of F₂³. S_b = 2∫₀^∞(H(X,Y;b+s) + H(Y,X;b+s)) ds and √S_{b+b′}(X,Y) ≤ √S_b(X,Z) + √S_{b′}(Z,Y). Duality (annihilators, negated scores) reflects the pair law. The quantile formula ∫₀^t q_D = min_b(E(D−b)₊ + tb). Lemma 7.35 on 400 random sequences of 2–5 links with random durations, using only the pairwise laws as the lemma does: ∫₀^t Q ≤ Σa_i∫₀^t q_i at 21 values of t with equality at t = 1, and the energy inequality Σa_i∫(q_i − Q)² ≤ Σd(X_{i−1},X_i)²/a_i − d(X₀,X_n)² (smallest slack 0.31). Control: ascending quantiles in place of descending ones break the first inequality in 7517 of 8400 checks.
+- **Read:** the Lipschitz-test argument by summation by parts over upper tails, the contraction of hinges under adding a fixed flag, under the pair map (X ∧ (Y+c), (X−c) ∨ Y), and under meets and joins with a fixed flag for b ≥ 0, and the mixture versions.
+- **My errors:** none in the mathematics; a needlessly fine integration grid was coarsened.
+- **Script:** tools/sha_7_3_8_chain_quantiles.py (log in logs/). No gap.

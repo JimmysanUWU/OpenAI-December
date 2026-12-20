@@ -1,0 +1,7 @@
+PASS hinges: H = int r(X[t+b] | Y[t]) dt, hinge triangle inequality, directed triangle (exhaustive over F_2^3)
+PASS S_b = 2 int (H + H) ds; sqrt S triangle inequality with added thresholds
+PASS duality reflects the pair law (x, y) -> (-x, -y)
+PASS int_0^t q_D = min_b (E(D - b)_+ + t b)
+PASS Lemma 7.35: int_0^t Q <= sum a_i int_0^t q_i (equality at 1) and the energy inequality (400 chains, min slack 0.311)
+PASS control: ascending quantiles break the first inequality (7517 of 8400 checks)
+ALL PASS
