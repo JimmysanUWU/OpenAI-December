@@ -1,0 +1,6 @@
+PASS (27.10) endgame: deg(S_Q[R]/M) - delta sum nu_(t-m) -> C(M) = b_S - deg M - nu E[m0 tau] (200 random laws, T = 20000, worst error 6.1e-06)
+PASS control: without the delay m the subtracted sum is too large by about nu(1-k) m, so the bound would undershoot C(M); the reference cuts must enter with delay m
+PASS (27.4) from (27.10) and (27.12): h_T + (1/2)(b_ev + 2 sum b_t) <= h_T + b_ev + sum b_t, the 2 in (27.12) is absorbed by the 1/2
+PASS §27.7: discrepancy of inverse images under the specialized evaluation is at most that of the masks (300 random cases, half of them with evaluation losing rank)
+PASS (27.5) mechanism: G_t(X ∩ Y) ⊆ G_t(X) ∩ G_t(Y), and (1/T) sum_t Delta(G_t X, G_t Y) <= Delta(X[R], Y[R]) + 8R^2/T in the linear model
+ALL PASS

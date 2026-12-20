@@ -1685,3 +1685,23 @@ Example 27.9) and the flag of a mask (Def 27.10, (27.9)).**
   placeholder check for Example 27.9's block property that tested nothing. I replaced it with the real check before
   committing.
 Script: `tools/sha_278_block_counting.py`. PASS.
+
+**Round 90, Sha §§27.4–27.7: the pairing bound (27.3), Lemma 27.11, the joint height bound (27.10) and the comparison
+after reduction (27.12), (27.5); end of Thm 27.6.**
+- *Checked* (`tools/sha_2747_mask_flags.py`, reusing round 89's linear model):
+  - The endgame of (27.10): for 200 random joint laws of (τ, m₀) with τ ≤ e, the Riemann sum
+    deg(S_Q[R]/M) − δΣ_{t≤R} ν_{t−m}, with ν_r = ν·Pr(m₀ = 0, τ ≤ r), the quotient slope ν(1 − k) and
+    deg S_Q[µ] = b_S − νEτ, equals C(M) = b_S − deg M − νE[m₀τ] to within 6·10⁻⁶ at T = 2·10⁴. Control: without the
+    delay m the subtracted sum grows by ν(1 − k)m, so the bound comes out as C(M) only because the reference cuts enter
+    at t − m.
+  - The penalties: (27.10) and (27.12) give (27.4), the factor 2 on the join losses in (27.12) being absorbed by the ½.
+  - §27.7: inverse images under a linear map, even one losing rank, have discrepancy at most that of the targets (300
+    random cases). This is the step "even if evaluation loses rank on specialization".
+  - The (27.5) mechanism in the model: G_t(X ∩ Y) ⊆ G_t(X) ∩ G_t(Y), and (1/T)Σ_t Δ(G_tX, G_tY) ≤ Δ(X[R], Y[R]) + 8R²/T
+    for random pairs of block families.
+- Read: the pairing count via (6.5) (ℓ(B[R] ∩ Z[R]) ≥ Rz + E_v⟨Q_v, 1_Z⟩, the mask costs at most µ(z − ⟨1_M, 1_{Z_S}⟩)),
+  the extension to finite-step and then centered height-zero states; Lemma 27.11 (the two maps a, f into
+  Y = L_r[T]/K_t[T], β(πf) ≥ (T − t)ν_r from Prop 5.68, β(πa) bounded by the rebate, elimination of β(π) by
+  β(πf) ≤ β(π) + β(f), β(πa) ≥ β(π)); (27.11) with the join rebate; X* has the block property because degree-zero cuts
+  commute with reduction under the join rebate and the digit power is prime to p. No gap.
+Script: `tools/sha_2747_mask_flags.py`. PASS.
