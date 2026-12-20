@@ -1,0 +1,6 @@
+PASS (3.10): mixing eps/(8M) keeps the factor 1 + eps/2 (20000 cases) min margin/eps 0.4593
+PASS (1 + eps/2)(u - M delta) >= (1 + eps/3)u for 1 <= u <= M
+PASS T log(1 + eps/3) >= T eps/4 > log M
+PASS Brouwer map stays in the product of simplices; A dominated by P; equal task masses
+PASS a fixed point with AP = BP exists on 30 random instances largest residual 7.0e-15
+ALL PASS
