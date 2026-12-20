@@ -1,4 +1,4 @@
-# Dependency audit (round 215, 20 Dec 2026, 23:00 UTC)
+# Dependency audit (round 215, 20 Dec 2026, 23:00 UTC; rows updated through round 218)
 
 This page answers two questions. Which results of which papers does each paper of the BSD release actually use?
 And which of those were checked in this review? It was produced by `tools/dependency_audit.py` (every bracketed
@@ -74,10 +74,10 @@ Roughly 430 of 896 pages are outline or unexamined, almost all in Chs. 3, 4, 6, 
 
 | Ch. | Pages | Subject | Status | Rounds |
 |---|---|---|---|---|
-| 2 | 17–112 | filtrations, specialization and height | unexamined (cited 16 times, Lemma 2.15 by both BSD and Ш) | – |
-| 3 | 112–309 | adelic comparison and prescribed divisibility | §3.1 statements and Lemma 3.20 checked; §§3.2–3.3 (Thm 3.5's proof) read with steps scripted; **§§3.4–3.9 (Thm 3.24's proof) unexamined**; §§3.10–3.11 (Prop 3.154) rebuilt | 20, 21, 55–65, 71, 133–135 |
+| 2 | 17–112 | filtrations, specialization and height | Lemma 2.15 rebuilt (cited by both BSD and Ш); the rest unexamined | 217 |
+| 3 | 112–309 | adelic comparison and prescribed divisibility | §3.1 statements and Lemma 3.20 checked; §§3.2–3.3 (Thm 3.5's proof) read with steps scripted; Thm 3.24's leading term checked against 1500 zeros of ζ, but **§§3.4–3.9 (its proof) unexamined**; §§3.10–3.11 (Prop 3.154) rebuilt | 20, 21, 55–65, 71, 133–135, 216 |
 | 4 | 309–487 | simultaneous approximation | partly: Prop 4.130 and §4.45, §§4.9–4.12 steps, separating flags, Thm 4.41's completion read; about 40 of 56 sections unexamined | 29, 31, 39–50, 66, 67, 134–135 |
-| 5 | 487–546 | arithmetic vector bundles and reduction | §5.10 and §5.2 in part; §§5.1, 5.3–5.9 unexamined (BSD cites them about 40 times) | 20, 23, 29, 30, 66, 82, 115–119 |
+| 5 | 487–546 | arithmetic vector bundles and reduction | §5.10 and §5.2 in part, Lemma 5.24 rebuilt; the rest of §§5.1, 5.3–5.9 unexamined (BSD cites them about 40 times) | 20, 23, 29, 30, 66, 82, 115–119, 218 |
 | 6 | 546–713 | evaluation on bands and at points | partly (26 of 40 sections named by a round) | 9, 23, 30, 34, 68–83, 115–119, 191, 198, 206 |
 | 7 | 713–818 | multiplication by sections | partly (Thm 7.2's checkable steps) | 20, 136, 176–180 |
 | 8 | 818–873 | quaternionic forms | partly (Thm 8.2's construction) | 28, 29, 35, 70, 164–166 |

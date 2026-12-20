@@ -173,6 +173,11 @@ written are lowered by about four points each to reflect this.
     packets at distinct points has the Riemann–Roch rank min(n, m), dropping by one exactly for a principal divisor.
   - Def 6.59's canonical height normalization on y² = x³ + 17 (round 206): ĥ scales by four, satisfies the
     parallelogram law and stays within 0.72 of half the naive height, as the definition says.
+  - After the dependency audit (round 215): Thm 3.24's leading term (round 216) matches the Riemann–Weil explicit
+    formula on the first 1500 zeros of ζ to 10⁻⁴, the discriminant term is exactly ½mMR_K by Plancherel, and the
+    band cap .61 < log 2 is what keeps prime powers out (a band with ratio 2.5 picks up the n = 2 term); Lemma 2.15's
+    layer cost (round 217) on F₂⁴ subspace flags, with a supermodular control; Lemma 5.24's (5.8) (round 218) in the
+    lattice model, with a control that counts one place twice.
   - Lemma 11.11 (round 208, ASTRA_QUEUE item 3, partly a second pass over round 14): sorting the values u/j, v/j
     gives the stated bounds and counts exactly, sorting never raises a submodular cost (a supermodular control rises
     every time), and the positivity of f in (11.5) holds as used.
