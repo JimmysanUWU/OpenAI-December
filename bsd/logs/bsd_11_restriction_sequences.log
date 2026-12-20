@@ -1,0 +1,7 @@
+PASS (11.11): coefficient <= e^d(1+1/(dp))/(1-d), = 1 + O(d) for p >= d^-2 (max (c-1)/d = 4.49); depth hPR- >= D
+PASS (Y (x) F) n (C (x) N) = Y (x) N (300 random real cases)
+PASS N = int(-lambda-u)_+; two-prime codimension 0; cokernel bound rho(N(A,b) - N(A,W)); (11.18) identity
+PASS (-lambda-b-w)_+ <= |lambda+b| for w >= 0 (control w < 0 fails 1360 times); N additive on split laws
+PASS 0 <= Q_{j+1} - Q_j <= D gives (-Q_0)_+ <= D #{Q_j < 0} (4908 sequences)
+PASS (11.15) and the transfer bound follow from (11.8)/(11.10) with d(S(W)) = d(S(w)) + bM; they tend to d(S(w)) as |A/B| -> 1 and int|lambda+b| -> 0 (errors 1.8e-01, 6.7e-03, 2.0e-03)
+ALL PASS

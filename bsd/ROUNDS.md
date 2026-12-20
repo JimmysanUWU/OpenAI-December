@@ -3039,3 +3039,29 @@ Script: `tools/bsd_9_penalties.py`. PASS.
   avoiding measurable choices, the order of limits (targets, then λ, then R, then finite sums), and §9.23's
   compactness argument for (9.76). No gap.
 Script: `tools/bsd_9_second_variation.py`. PASS.
+
+## Round 147 — BSD §§11.4–11.7: induced cuts on slots, (11.10), restriction sequences for a code interval
+
+- *Grep first:* round 132 did §§11.1–11.3; §§11.4–11.7 had no round.
+- *Checked* (`tools/bsd_11_restriction_sequences.py`, 6 checks; slope laws modeled as finite atomic measures with
+  H(X, u) = ∫(λ + u)₊ and N(X, u) = H − d − u|X|):
+  - (11.11): R₊t/(δD) ≤ e^δ(1 + 1/(δp))/(1 − δ) when R₊/R₋ ≤ e^δ, with D = R₋(1 − δ)hP, t = (δ + 1/p)hP; this is
+    1 + O(δ) for p ≥ δ⁻² (worst (c − 1)/δ ≈ 4.5 on δ < 1/2); and the lower depth (t − δhP)pR₋ equals hPR₋ ≥ D.
+  - (Y ⊗ F) ∩ (C ⊗ N) = Y ⊗ N for Y ≤ C, N ≤ F (300 random cases), the identity used on each piece in §11.5.
+  - N(X, u) = ∫(−λ − u)₊; the two-prime codimension |Γ_W| − |Γ_{W−s}| − |Γ_{W−t}| + |Γ_b| vanishes exactly from
+    (11.17) and W = b + s + t; the cokernel bound ρ(w|A| − H(A, W) + H(A, b)) = ρ(N(A, b) − N(A, W)) ≤ ρN(A, b);
+    and (11.18) is the same identity with m in place of w.
+  - (−λ − b − w)₊ ≤ |λ + b| for w ≥ 0 (control: w < 0 fails), which is why §11.6 restricts the sections to w ≥ 0;
+    N is additive on split laws (the subadditivity N(A) ≤ N(B) + N(A/B) in general is the call inequality checked
+    in round 140).
+  - §11.7's quantile step: 0 ≤ Q_{j+1} − Q_j ≤ D gives (−Q₀)₊ ≤ D·#{j : Q_j < 0} (4908 sequences).
+  - (11.15) and the degree bound for transferred stable cuts both come from (11.8)/(11.10) with
+    d(S(W)) = d(S(w)) + bM(S): |A/B|d(S(w)) + (d(A/B) + b|A/B|)M(S), which tends to d(S(w)) under (11.13).
+- *Read:* Def 11.23, (11.6)–(11.7), PP-compatibility of Y ↦ Ŷ, (11.8)–(11.9) by dominated convergence and the
+  squeeze d₀ + lim sup g_W ≤ d(Ŷ) ≤ d₀, the crossing argument, §11.5's rank identity via crossings to a thin
+  high band and the exactness of grading, the identification (11.16) with J₀ ⊗ S(w), p-local kernels summable over
+  primes, evaluation on one period, the loss e_B and why it vanishes (0 ≤ d(S_B(w)) − e_B + d(K_w(B)) with the
+  sum tending to zero), the restoration of phases and the transfer of morphisms. No gap.
+- *My errors:* a sandwich check that only re-derived its own formula was removed, and the quantile check had an
+  "or" escape for sequences that never turn nonnegative; those are now skipped and counted instead.
+Script: `tools/bsd_11_restriction_sequences.py`. PASS.
