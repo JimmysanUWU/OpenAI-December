@@ -1,0 +1,13 @@
+PASS Example 4.3 N=2, H=0.00: endpoints at distance 1 from the root and 2H/log N = 0.000 from each other
+PASS Example 4.3 N=2, H=0.21: endpoints at distance 1 from the root and 2H/log N = 0.600 from each other
+PASS Example 4.3 N=2, H=0.69: endpoints at distance 1 from the root and 2H/log N = 2.000 from each other
+PASS Example 4.3 N=5, H=0.00: endpoints at distance 1 from the root and 2H/log N = 0.000 from each other
+PASS Example 4.3 N=5, H=0.48: endpoints at distance 1 from the root and 2H/log N = 0.600 from each other
+PASS Example 4.3 N=5, H=1.61: endpoints at distance 1 from the root and 2H/log N = 2.000 from each other
+PASS Example 4.3 N=50, H=0.00: endpoints at distance 1 from the root and 2H/log N = 0.000 from each other
+PASS Example 4.3 N=50, H=1.17: endpoints at distance 1 from the root and 2H/log N = 0.600 from each other
+PASS Example 4.3 N=50, H=3.91: endpoints at distance 1 from the root and 2H/log N = 2.000 from each other
+PASS Example 4.12 and (4.2)-(4.3) for scalar inputs: z minimizes, incoming weight = average outgoing weight = e^m, and -m'(theta) = E_i W_i log W_i - W0 log W0 (200 random cases)
+PASS Lemma 4.13 on the plane: the levelwise largest minimizers of D_z (cuts from the generated sublattice) give a center at least as good as brute force over all flags on input lines and on an outside line (25 cases, grid 1e-3)
+PASS (4.2) in this non-classical lattice: incoming weight = average outgoing weight at the center
+ALL PASS

@@ -1916,3 +1916,22 @@ pairing bookkeeping.**
   Prop 14.12(1) and Cor 14.13. No gap.
 - *My errors:* a float overflow at P = 2^{10⁴}, and a first test of (14.21) at P = 2²⁰⁰, below its threshold.
 Script: `tools/bsd_1423_common_comparison.py`. PASS.
+
+**Round 101, Sha §4 (the packing theorem, Thm 4.4 = BSD Thm 14.26), first part: Example 4.3, §4.1, Example 4.12,
+Lemma 4.13.** The proof of Thm 4.4 had never been read (PROOF_MAP: "proof of Thm 4.4 unread"). It is shared by the
+Sha and BSD papers, so it is worth the remaining night.
+- *Checked* (`tools/sha_4_packing_center.py`), in the lattice of lines in the real plane, which is NOT classical
+  (three or more flags have no common law), so these are real tests of the flag statements and not of scalars:
+  - Example 4.3: R = (1 − x)D₀, F_i = xD_i has d(R, F_i) = 1 and d(F_i, F_j) = 2x = 2H/log N exactly
+    (N = 2, 5, 50), the sharpness example.
+  - Example 4.12 and (4.2)–(4.3) for scalar inputs: z = θx₀ + rθ log E_i e^{x_i/θ} minimizes, incoming weight =
+    average outgoing weight = e^m, and −m′(θ) = E_iW_i log W_i − W₀ log W₀ by finite differences (200 cases).
+  - Lemma 4.13 on the plane: the center built level by level as the largest minimizer of the submodular function
+    D_z over the generated sublattice {0, input lines, plane} is at least as good as a brute-force search over all
+    two-step flags on the input lines and on a line outside the sublattice (25 random configurations), and at that
+    center the incoming weight equals the average outgoing weight, (4.2), in this non-classical lattice.
+- Read: Lemma 4.7 (independence from the product-rank identity via lower sets of I × J), Def 4.8 (directed difference
+  C, action A_b, the triangle inequality (4.1) with equality at the proportional point), Lemma 4.9 (projection and
+  grading do not increase the action), Def 4.10 (exponential mass: Lipschitz, µ/a supermodular), Lemma 4.13's
+  construction of the largest minimizing cuts. No gap.
+Script: `tools/sha_4_packing_center.py`. PASS.
