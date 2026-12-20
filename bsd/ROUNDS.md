@@ -1154,3 +1154,15 @@ Script: `tools/rh_332_height_condition.py`. PASS.
   residue-field ultralimit giving uniqueness of segments. No gap. With rounds 55–59 all of §3.3 is read; §3.2's local
   laws remain for queue item 0.
 Script: `tools/rh_333_334_checks.py`. PASS.
+
+**Round 60, RH §3.2.1.3 (modular comparison over a number field): rank is monotone under supply.**
+- The argument: if I_R supplied I_r with r < R, then I_{R^n} minus a 2-divisible error equals a matrix of rank
+  ≤ 2^{εn}r^n plus an archimedean error of norm ≤ R^n 2^{−cn}; the left side is ≡ I mod 2, so its determinant is a
+  nonzero algebraic integer, while Weyl's inequality makes all but 2^{εn}r^n singular values tiny, so the product of
+  absolute determinants is < 1 for large n.
+- *Checked* (`tools/rh_3213_rank_monotone.py`): det(I + 2M) odd for random integer M; singular values beyond the rank of
+  A are ≤ ‖E‖ and log|det(A + E)| obeys the bound; with r = 2, R = 3, 2^ε r < R and c > log₂ R the bound is negative
+  from n = 20 on (still positive at n = 10, as "for large powers" allows; my first version required every n and failed).
+  Example 3.32 (8 + 1/16 is an error through 3 bits) is immediate.
+- Read: the compatibility of ⪯ with sums and products (word expansion with ηn copies, bit budget O(n)). No gap.
+Script: `tools/rh_3213_rank_monotone.py`. PASS.

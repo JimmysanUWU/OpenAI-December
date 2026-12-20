@@ -1,0 +1,6 @@
+(a) det(I + 2M) is odd for 200 random integer M
+(b) singular values beyond the rank are <= ||E||, and log|det| obeys the bound
+n=10: log2 |det| <= 7.340e+04
+n=20: log2 |det| <= -2.883e+10
+n=40: log2 |det| <= -2.423e+20
+PASS
