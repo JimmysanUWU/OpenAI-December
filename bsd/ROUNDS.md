@@ -367,3 +367,26 @@ queue item 0. The proof runs as follows.
 - Not rebuilt: §3.2.1.3–3.2.1.4 (modular spectrum over number fields, CAT(0) for placements), §3.2.2.1–3.2.2.2
   (local maxima, translated grids), §§3.3.2–3.3.7.
 Script: `tools/rh_thm343_stars.py`. PASS.
+
+**Round 22, the packing theorem (Sha Thms 4.2 and 4.4; BSD Thm 14.26 cites Sha Thm 4.4).** One theorem now carries
+both Ш (queue item 6) and BSD's vanishing ⇒ points chapter.
+- *Interface.* BSD Thm 14.26 restates Sha Thm 4.4 with H = P: N ≤ exp(P^{105}) ↔ log N ≤ P^{105}; Σw_j² ≤ P^{3000}
+  ↔ B_max = P^{3000}; |d(R, F) − 1| ≤ P^{−10000}; E e^{|U|/P} ≤ 3; conclusion (2 + 10/P)P/log N ↔ (2 + 10/P)H/log N.
+  H = P lies in [P⁻¹, P]. BSD's "cuts in a distributive sublattice" is Sha's "classical list" (Lemma 3.9 describes
+  classical lists by finite distributive lattices). The application has log N = P^{100} log 2 ≤ P^{105}. Match.
+- *Sharpness example 4.3.* Two distinct lines in a plane have opposite scores in their pair law. So with
+  R = (1 − x)D₀ and F_i = xD_i one gets d(R, F_i) = 1 and d(F_i, F_i′) = 2x = 2H/log N, and the Hölder step
+  E e^{J−R*} ≤ (E e^{J_D})^x (E e^{−D₀*})^{1−x} ≤ e^{B/2 + x log N} follows from ∏cosh w_j ≤ e^{B/2} and
+  E e^{A∨B} ≤ E e^A + E e^B. The last inequality is tail subadditivity, |A[t] + B[t]| ≤ |A[t]| + |B[t]|, checked on
+  random flags of subspaces of R¹². All checked.
+- *Proves-too-much test.* Could a classical (jointly distributed) family beat the bound? For jointly Gaussian
+  endpoints at unit distance from the root, log E e^{J−R*} − B/2 → log N as B grows (Cameron–Martin computation:
+  0.693/1.609/2.991 against log N = 0.693/1.609/2.996 at B = 100). So (iii) forces H ≥ log N, the conclusion
+  2H/log N ≥ 2 is trivial, and the paper's own remark (at most e^H distinct endpoints in the classical case) is
+  consistent with this. The theorem has content only for non-classical subspace families, where Example 4.3 shows
+  it is sharp. No contradiction.
+- Not rebuilt: the proof of Thm 4.4 (§§4.1 onwards: intermediate flag, entropy deficit (1 + O(P⁻¹))H/θ, coupling
+  across chains of cuts), and BSD §14.6's Gaussian limit lattice construction (read; the CLT and completion steps are
+  standard).
+Script: `tools/sha_packing_checks.py`. PASS. The first run failed: my naive Monte Carlo of a heavy-tailed exponential
+at B = 36 was wrong. I replaced it with the exact Cameron–Martin reweighting.

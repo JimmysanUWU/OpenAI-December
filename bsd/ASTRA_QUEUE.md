@@ -31,7 +31,7 @@ Each item: where, why it carries weight, what a second read should test. Status 
    Status: deduction and weights checked; estimates themselves unread.
 5. **BSD Thm 15.1 core (Lemmas 15.9–15.17): vanishing ⇒ independent rational points.** Test: rationality of P*
    (Lemma 15.15) and independence from the Gram condition (15.1). Status: point packets checked; rest outline.
-6. **Sha paper, §22 packing theorem and §§26–29 increment bound δ_e ≥ c/P (with Prop 2.4).** The contradiction
+6. **Sha paper, §4 packing theorem (Thm 4.4, also BSD Thm 14.26 — shared by Ш and BSD, round 22), §22 packing step and §§26–29 increment bound δ_e ≥ c/P (with Prop 2.4).** The contradiction
    |δ_e| ≤ P⁻⁴ vs δ_e ≥ c/P. Test: that c is independent of M and of the auxiliary field K, and that every use of
    local solubility is at a good place (round 15's proves-too-much test). Lean Comparator exists.
    Also Sha §7.3 (flag calculus on internal score lists: Def 7.22 specialization, CAT(0) completion, four-point

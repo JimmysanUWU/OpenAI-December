@@ -78,6 +78,7 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Node | Status | Readers | Rounds |
 |---|---|---|---|
 | Thm 1.1 strategy (finite descent + packing of multiples of one class, §§21–30) | read | C | 15 |
+| Packing Thm 4.4 (also BSD Thm 14.26): interface, Example 4.3 sharpness, classical-case test | checked; proof of Thm 4.4 unread | C | 22 |
 | Lemma 1.3 reduction; proves-too-much test vs. Ш^S (needs solubility at every good place) | rebuilt | C | 15 |
 | §22 packing theorem, §§26–29 increment bound, Prop 2.4 height bound | outline | C | 15 |
 | Cor 1.10 (Brauer class with invariant sum 1/m) | consistent with Manin + Cassels–Tate | C | 15 |
