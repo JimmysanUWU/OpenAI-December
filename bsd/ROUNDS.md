@@ -3242,3 +3242,23 @@ Script: `tools/bsd_8_two_probes.py`. PASS.
   compact containment, (8.16)), the variant as R(z) → ∞, Prop 8.39's proof including the vanishing induction and
   V ≤ |B₀|∏(k_i)₊, the projection-rank limit, (8.19)'s rectangles and (8.20). No gap.
 Script: `tools/bsd_8_elimination.py`. PASS.
+
+## Round 156 — BSD §§8.15–8.16: Lemma 8.49 (repeated pivot), (8.50), Lemma 8.50, the one-column limit (8.52)
+
+- *Grep first:* round 122 checked the block limit (8.6) to 10 digits; the proofs in §§8.15–8.16 had no round.
+- *Checked* (`tools/bsd_8_repeated_pivot.py`, 5 checks, on the determinant law F, sympy for the series):
+  - Lemma 8.49 with an arbitrary column on the old indices: F(diag(D, 0) + u[p]) = r_an!·u^{r_an}·F(D)
+    (r_an = 1, 2, 3; relative error 3·10⁻¹²). The old entries of p really drop out, which is what Lemma 8.50 needs.
+  - (8.50): F(X[p, t]) = (t − r_an/u)F(X) with the probe column p itself.
+  - Lemma 8.50's construction: X_u = diag(D + (1 − 1/u)[p], 0) + u[(p/u; 1)] exactly, so
+    F(X_u) = r!u^r F(D + (1 − 1/u)[p]); the probe −1 on the new indices at width t + r_an gives
+    F(X₁[r, t + r_an]) = r!F(D[p, t]); hence R_{t+r}(X₁, r) = r!(r_an F(D) + R_t(D, p)), the identity in the proof.
+  - (8.52): D_j(s + m) = D_j(s) − h_m[p] with h_m = m/(1 + κm/g) (symbolically), mt = (1 + κm/g)^{r_an} + O(m²) and
+    (1 + κm/g)^{r_an}h_m = m + O(m²).
+  - §8.16: 0 ≤ F ≤ M(D) = exp Σ(r_an D_ii − 1) and M(D + s[p]) = M(D)e^{r_an s‖p‖²}.
+- *Read:* the proof of (8.50) with background (enlarging widths, projection on the probe, the injection
+  P/(E ∩ H) ↪ K ⊗ (A/H)), the evaluation of u^{−r_an}V(X) as u ↓ 0, Lemma 8.50's use of (8.4) and convexity, the
+  L¹(ds) comparison of losses with secants (only end intervals survive, O(m^{1/8})), the backward sum over entries
+  with total error ω(η), the several-column Schur complements (pivot product det C₀) and the derivative bounds in
+  the spreading limit. No gap.
+Script: `tools/bsd_8_repeated_pivot.py`. PASS.
