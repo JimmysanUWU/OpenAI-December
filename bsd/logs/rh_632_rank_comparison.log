@@ -1,0 +1,6 @@
+PASS L1: phi/Q at T + z/T equals T (1 + O(T^-2)) for |z| <= 2: T^2 * deviation = ['2.87', '2.96', '2.99', '3.00'] (bounded)
+PASS L2: off-grid shift: excess >= eps/(2T), residual sd <= 2eps^3/T, tail below N^{-5} (indeed superpolynomially small)
+PASS L3: sigma (r-z-eps)/(T Lambda) * v_i = (r-z-eps)/K_i
+PASS L4: e^{-z} equals its own tail integral (max rel. err 8.3e-06)
+PASS L4: a strict excess of m_i on an interval forces a strict excess of the tail integral, hence of m_{i+1}
+ALL PASS

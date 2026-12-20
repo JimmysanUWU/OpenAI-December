@@ -1449,3 +1449,16 @@ Script: `tools/rh_631_group_tilt.py`. PASS.
   score goes from 0 to 1 + O(N^{−c}), the choice of P′ avoiding the comparison points in the omitted local groups, and
   the height bounds (6.116). No gap.
 Script: `tools/rh_631_chebotarev_heights.py`. PASS.
+
+**Round 78, RH §6.32: comparing ranks before and after moving a level ((6.117)–(6.123)).**
+- *Checked* (`tools/rh_632_rank_comparison.py`): the Mills-ratio step in (6.119) (density over tail at T + z/T is
+  T(1 + O(T⁻²)); T²·deviation → 3 = 1 + z at z = 2, as the expansion y + 1/y predicts); the off-grid center in step zero
+  (correlation ≥ 1 − ε⁶/T² gives mean excess ≥ ε/(2T) and residual sd ≤ 2ε³/T, so falling below the grid threshold
+  has probability far below every N^{−a}; done in floating point with care, since 1 − ρ² underflows if computed
+  naively, which my first version did); the interval algebra σ(r−z−ε)v_i/(TΛ) = (r−z−ε)/K_i; and the endgame (6.123):
+  e^{−z} is its own tail integral, and a strict excess of a nonincreasing m_i on an interval forces a strict excess of
+  ∫_z^∞ m_i, hence of m_{i+1}, so the chain from m₀ ≥ e^{−z} to m_D = e^{−z} forces equality throughout.
+- Read: the excess-intersection bound (6.117)–(6.118) from (4.13) via the triangle inequality for directed gaps and
+  contraction of directed gaps under specialization, the lower height bound on subcuts via the auxiliary ramp, (6.120)
+  by submodularity, and (6.121) by adjoining old levels in descending order with telescoping decreases. No gap.
+Script: `tools/rh_632_rank_comparison.py`. PASS.
