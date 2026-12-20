@@ -1,0 +1,19 @@
+PASS layer cake: int (T-z)(1{S>=z} - 1{z<=0}) dz = ST - S^2/2 and int ((T-z)_+ - 1{z<=0}(T-z)) dz = T^2/2, so p(S,T) - |S|^2/2 <= |T|^2/2 integrates to E >= 0
+PASS lattice: V meet (U meet W) = U meet V for V <= W (300 random U and chains in subspaces of F_2^5)
+PASS lattice: the valuation increments on I = [U^V, U^W] and I' = [V, V v (U^W)] agree (modularity)
+PASS lattice: increments on [U^V, U^W] summed along a chain give the mass of U (meet formula)
+PASS lattice: Delta_I f >= Delta_I' f for a submodular f (f = concave function of dim)
+PASS control: in the non-modular pentagon lattice the two increments differ (1 vs 0)
+PASS concave, zero at 0 and nonnegative on the whole ray => nondecreasing (254 piecewise linear functions)
+PASS control: c(5 - c) is concave, zero at 0 and nonnegative on [0, 5] only, and decreases there
+PASS Lemma 4.28: for c <= c' < c/q, c'T_i(q) is the interpolation of cT_i and c'(1-q)/(1-c'q/c) T_0 with weights c'q/c and 1-c'q/c, both in (0,1) (400 cases)
+PASS Lemma 4.28: E_i E(S, T_i(q)) = q E(S) + (1-q) D_0^2 - q(1-q) D^2 exactly, in a model with random measures nu_i of mean nu_0 (uses (4.8))
+PASS Lemma 4.28: with q = r the bound equals 2 r theta (Q - D^2/2 - L), giving (4.16) and Q - D^2/2 >= L
+PASS Lemma 4.28: Q_{c',q}(S) <= qQ + (1-q)(L + K D_0^2/2 - qD^2/(2 theta)); strong convexity with Q(T_0) <= q^2 D^2/(2 theta) cancels the D_0^2 term exactly; L <= Q - D^2/2 gives (4.17)
+PASS control: with half the convexity constant a multiple of D_0^2 is left over
+PASS scale ratio e^{theta/P} < 1/lambda = 1/(1 - theta/P)
+PASS Lemma 4.19: excess <= 3 delta, at most 3P^212 steps (log N <= P^105, theta >= P^-106), 15 P^212 sqrt(delta) <= P^-780, final 6r theta delta + 2P^-800 + 4MP^-780 <= P^-750 with M = P^2 (log P = 6.9, 13.8, 50, 500)
+PASS K = 1/r + 1/theta >= 4, so sqrt(24 delta/K) <= 5 sqrt(delta)
+PASS first scale: lambda^2 D^2/2 + 3 delta < 1, so h(S) <= c*
+PASS control: with log N up to P^107 the step count bound 3P^212 fails
+ALL PASS

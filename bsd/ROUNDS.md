@@ -1975,3 +1975,35 @@ Script: `tools/sha_4_packing_bookkeeping.py`. PASS.
 - *My errors:* the first version of the final-arithmetic block evaluated log(P^{−106}), which underflows to 0 at
   P = 10⁵ and 10⁸; redone with log x as the loop variable.
 Script: `tools/sha_4_packing_end.py`. PASS.
+
+## Round 104 — Ш packing theorem §§4.6–4.7: Lemma 4.27 (discrepancy), Lemma 4.28 (contractions) and the proof of Lemma 4.19
+
+- *Checked* (`tools/sha_4_packing_lemma419.py`, 18 checks):
+  - Lemma 4.27, E ≥ 0: the two layer-cake integrals, ∫(T − z)(1{S ≥ z} − 1{z ≤ 0})dz = ST − S²/2 and
+    ∫((T − z)₊ − 1{z ≤ 0}(T − z))dz = T²/2, so the cut-wise bound integrates to E ≥ 0.
+  - Lemma 4.27, the lattice steps, in the lattice of subspaces of F₂⁵ (modular but not distributive): V ∧ (U ∧ W) =
+    U ∧ V for V ≤ W; the valuation increments on I = [U ∧ V, U ∧ W] and I′ = [V, V ∨ (U ∧ W)] agree; the
+    increments on I summed along a chain give the mass of U (meet formula); Δ_I f ≥ Δ_I′ f for submodular f. Control:
+    in the pentagon lattice the two increments differ, so modularity is what makes the comparison work.
+  - Lemma 4.27, last claim: a concave function on the ray that vanishes at 0 and is nonnegative on the whole ray is
+    nondecreasing (254 piecewise linear cases). Control: c(5 − c) decreases where it is still nonnegative, so "on the
+    whole ray" is needed.
+  - Lemma 4.28: the interpolation weights c′q/c and 1 − c′q/c lie in (0, 1) exactly when c ≤ c′ < c/q; the mean
+    error identity E_i E(S, T_i(q)) = qE(S) + (1 − q)D₀² − q(1 − q)D² holds exactly in a model with random measures
+    ν_i of mean ν₀ (this is where (4.8) enters); q = r turns it into 2rθ(Q − D²/2 − L), giving (4.16) and
+    Q − D²/2 ≥ L; in the chain for (4.17) strong convexity with constant K/2 cancels the D₀² term exactly (control:
+    with half the constant a multiple of D₀² survives).
+  - Proof of Lemma 4.19, numbers: the scale ratio e^{θ/P} < 1/λ; excess ≤ 2δ + P^{−9000}/2 ≤ 3δ from (4.13); at most
+    3P²¹² steps because log N ≤ P¹⁰⁵ and θ = (1 + 3/P)H/log N ≥ P^{−106} (control: log N up to P¹⁰⁷ breaks this);
+    K ≥ 4 gives √(24δ/K) ≤ 5√δ and the chain of candidates moves at most 15P²¹²√δ ≤ P^{−780}; the first candidate's
+    charge is at most c* = P^{−800}/N², so keeping one leg in (4.15) costs N and leaves γ_i ≤ Nθc* ≤ P^{−800}; the
+    final bound 6rθδ + 2P^{−800} + 4MP^{−780} ≤ P^{−750} with M = P².
+- Read: the proof of E ≤ d² via p(U, T) ≥ ⟨1_U, T⟩ along the chain of cuts of T; the Lipschitz constant 2D;
+  concavity in T through the O(s²) comparison of the graded flags; the decomposition Q = L + D₀²/(2r) + E/(2θ); the
+  midpoint argument between consecutive scales; the second contraction G″_i = θG₀ + rG′_i landing on G_i^{k,◦}. With
+  round 101–103 this completes a C pass of the proof of Thm 4.4 (= BSD Thm 14.26). No gap.
+- *My errors:* a float check of e^x < 1/(1 − x) at x = 10^{−200}, below float resolution (moved to x ≥ 10^{−6}, the
+  rest is the series); log-domain underflow in the step count; a control for the ray claim that tested a leftover
+  function from the loop (replaced by c(5 − c)); a "first scale" check that compared 3·10^{−2000} in floats (redone in
+  logs).
+Script: `tools/sha_4_packing_lemma419.py`. PASS.
