@@ -1,0 +1,3 @@
+PASS join rank = Riemann-Roch prediction min(n, m) (300 random joins)
+PASS control: principal D of degree n drops the rank to n - 1 (25 cases)
+ALL PASS

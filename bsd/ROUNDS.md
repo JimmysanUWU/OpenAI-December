@@ -3594,3 +3594,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the normalization of entropy and height by nSWV and n²SWV, the transfer of bounded-type assertions about the pressure construction, §15.2.1's local equations by branch, and §15.2.2's probes on digits.
 - **My errors:** removed an unused line; reworded the control's description to say what it shows.
 - **Script:** tools/sha_15_2_basis_change.py (log in logs/). No gap.
+
+## Round 198 — RH Lemma 6.62, third bullet: the join of packets at distinct labels
+
+- **Grep first:** round 116 checked the jet orders at one point and round 191 the section count; joins over several points had no script. The script reuses round 116's Taylor-expansion code.
+- **Checked:** over F₁₀₀₉ on y² = x³ + 2x + 5, for 2 or 3 distinct points and depths cᵢ, the span of the first cᵢ Taylor functionals at each point on L(n[O]) has rank min(n, m), m = Σcᵢ, except that at m = n it is n − 1 exactly when Σcᵢ Rᵢ = O, as Riemann–Roch predicts (300 random joins, all as predicted). Choosing the second point so that c₁R₁ + c₂R₂ = O with c₁ + c₂ = n forces the drop to n − 1 every time (25 cases, control). After normalization (n = wK, depths cK, K → ∞) the one-dimensional exception is negligible, which is the paper's min(w, c).
+- **Read:** the reduction of packets at good places to the image of the transposed model Taylor map, and the archimedean change of coordinates behind (6.20)–(6.21).
+- **My errors:** none.
+- **Script:** tools/rh_6_62_packet_join.py (log in logs/). No gap.
