@@ -2843,3 +2843,24 @@ Script: `tools/bsd_13_change_of_center.py`. PASS.
   bounds on evaluation matrices, which stay read only.
 - *My errors:* a bookkeeping "check" of the parameter chain tested nothing and was removed before commit.
 Script: `tools/sha_25_1_constants.py`. PASS.
+
+## Round 139 — Ш §26.6 (degree bound on branches fixing the ground field) and (26.10)
+
+- *Grep first:* §26.6 was on the Not-checked list; (26.10) was read in round 96 but not scripted.
+- *Checked* (`tools/sha_266_branches.py`, 4 checks):
+  - The loss on a branch: for a flag Q with scores ≤ 0, the pairing ⟨Q, 1_M⟩ computed from the joint measure (cell
+    masses r(M ∩ Cⱼ) − r(M ∩ Cⱼ₋₁)) equals minus the layer-cake sum Σ_gaps a(r(M) − r(M ∩ H)), which is how the paper
+    sums the per-gap index losses (subspaces of R⁶, 200 random flags and cuts).
+  - M ↦ ⟨F, 1_M⟩ is supermodular (nonnegative weights times r(M ∩ Cⱼ) plus a modular rank term), so if (26.9)
+    holds on two cuts, nonpositivity forces it on their meet and join, as the proof argues.
+  - m⟨V, 1_M⟩ ≤ √m‖V‖ for all m holds exactly when ⟨V, 1_M⟩ ≤ 0 (the disjoint-copies argument).
+  - (26.10) in exact integers: substituting X + p commutes with truncation at X^k modulo p^{H_p} in degrees below
+    k − H_p for products of series and probe polynomials; in the top H_p rows it fails in 184 of 300 random cases, so
+    the relative-rank error st(H_p/k) is where the discrepancy really lives.
+- *Read:* the two blocks' degree deficit O(sL⁴) (branch projectors integral after full separation, return to the
+  canonical lattice at the other ramified places, nonnegative degree of quotients of the canonical bundle), the pairing
+  ≥ 1/2 on active branches, (26.9) on suffixes (Prop 5.74) and coordinate masks, independence of f_x and F₊ by
+  Lemma 3.22, and the final combination giving (26.1). No gap.
+- *My errors:* a first draft of the supermodularity check had a garbled always-true condition; rewritten before any
+  run was recorded.
+Script: `tools/sha_266_branches.py`. PASS.

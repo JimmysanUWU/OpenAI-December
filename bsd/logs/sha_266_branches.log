@@ -1,0 +1,5 @@
+PASS <Q, 1_M> from the joint measure = -(layer-cake sum of a (r(M) - r(M n H)) over gaps), flags with scores <= 0
+PASS M -> <F, 1_M> is supermodular (so vanishing on two cuts forces vanishing on their meet and join)
+PASS m <V, 1_M> <= sqrt(m) ||V|| for every m holds exactly when <V, 1_M> <= 0
+PASS (26.10): V_p T(g) = T(g^+) V_p modulo p^Hp in degrees < k - Hp; the top Hp rows differ in 184/300 cases (control)
+ALL PASS
