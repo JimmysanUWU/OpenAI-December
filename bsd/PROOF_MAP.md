@@ -33,7 +33,8 @@ Thm 1.1 ── Thm 1.2 ── Ch.2 mean of score → r_an ───────�
 | Thm 4.16 existence (Ch. 5 choice of stage), Thms 3.82, 3.85, 6.8, Props 7.51–7.52; error terms of (7.5) | outline | C | – |
 | Chs. 8–14 | outline | C | – |
 | Def 15.3 point packets | rebuilt | C | 11 |
-| Thm 15.1 core (Lemmas 15.9–15.17) | outline | C | 11 |
+| Thm 15.1: Lemmas 15.11, 15.12 ((15.8), Koszul), 15.15 (rationality, ideal count) | rebuilt | C | 18 |
+| Thm 15.1: Lemmas 15.9, 15.10, 15.14, 15.16–15.17; Ch. 14 (14.1) fraction 0.98 | outline | C | 11 |
 | Ch. 16 applications | untouched | – | – |
 
 ## Level 2. RH for L(E,s) and Sym^m (RH paper), used by BSD 216 times

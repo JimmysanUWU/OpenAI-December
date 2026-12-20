@@ -250,3 +250,33 @@ singular mod p in 301/400, which is why the rescaling is needed). PASS.
 Scripts: `tools/bsd_thm416_forms.py`, `tools/bsd_lemma713_shear.py` (includes the four-point estimate on SPD(3) with
 the affine-invariant metric, which is CAT(0): max violation −0.57 over 3,000 quadruples; the ℓ∞ metric on R², not
 CAT(0), violates it in 464/3,000). PASS.
+
+**Round 18, BSD Thm 15.1 core: Lemmas 15.11, 15.12, 15.15 (vanishing ⇒ rational points).** The proves-too-much
+question here is Galois: the construction finds a point P* ∈ E(Q̄) supporting the cuts (Lemma 15.14), and E(Q̄)
+always has infinite rank, so the rationality step is load-bearing.
+- Lemma 15.11 (alignment): m = least minimiser of t(j) − 0.01j on [1, 2N] lies in (N, 2N] since the value at 2N
+  is ≤ (β − 0.01)2N < −0.01N; minimality gives t(m) − t(m − 3e) ≤ 0.03e; the margin 0.01 + 0.03e + βw < 0.9e holds
+  with β = 10⁻⁴⁰ (L45402) and e = ⌊10⁻⁵w⌋, with a factor ~10³⁴ to spare. Checked.
+- Lemma 15.12 (Frobenius test on the third marker): the identity behind (15.8),
+  u(z)^q − u(z) = (u(y)^q − u(x)) + (u(x) − u(z)) + (u(z) − u(y))^q mod q, and
+  [P(x), P(y)^q] = P₀(x)P₀(y)^q (u(y)^q − u(x)) on the chart P₀ ≠ 0, checked as polynomial identities over F_q.
+  The exponent count needs 0.03n + e_n + e_{qn}/q + ρ < 0.05n; with e_w = ⌊10⁻⁵w⌋ and ρ < 10⁻⁴ it holds for every
+  n ≥ 10⁵ (needed anyway for e_n ≥ 1) and every q. The Koszul step: on the common diagonal the bracket's zero set
+  is the preimage of P¹(F_q), so the three powered divisors meet in dimension zero, form a regular sequence at
+  each common zero (regular local ring of the smooth E³ mod q), and Koszul exactness lifts through the
+  q-adic filtration by flatness; the twisted lines stay ample when w > max{2(e_n + e_{qn}), 0.15n(q+1)}, using
+  (Z_i − Z_j)² ≤ 2Z_i² + 2Z_j² and 3 × 0.03 = 0.09; ample lines on abelian varieties have no higher cohomology
+  (Mumford). Classical and correct.
+- Lemma 15.15 (rationality): in sectors over places v | q with ᾱ ∉ F_q the scalar Φ_q(P(z)) is a unit on the jets,
+  so the scalar kernel lives only over degree-one places, each of length weight [F_v : Q_q]/d = 1/d; with ≥ 0.98 of
+  the length killed (Lemma 15.12) one gets ≥ 0.98d degree-one places at every large q. For d ≥ 2 that is ≥ 2
+  primes of norm q; the ideals V_q ∏_{p|t} U_p^{ord_p t} (t ≡ 1 mod M₀, qt ≤ X) are distinct (exactly one factor
+  is of V-type, since U_p ≠ V_p), giving ≫ X Σ_{q≤X} 1/q ideals of norm ≤ X against the linear bound O_F(X)
+  (Minkowski-style box argument, checked). So d = 1. Correct; an elementary substitute for Chebotarev.
+- Script control: for F = Q(i), Q(√2), Q(∛2), Q(ζ₃), the share of degree-one places is < 0.98 at 131–218 of
+  the 262 primes in [1000, 3000], and never for F = Q. So a non-rational point really would violate the 0.98 bound
+  at many primes; the test has teeth.
+- Not rebuilt: Lemma 15.10 (propagation, (15.3) admissibility threshold 10⁻⁴¹), Lemma 15.14's projection argument,
+  Lemmas 15.16–15.17 (bounded-cost factorisation, independence via (15.13)–(15.14)), and (14.1)'s length fraction
+  0.98 for the bracket kernel (Ch. 14).
+Script: `tools/bsd_lemma1512_15.py`. PASS.
