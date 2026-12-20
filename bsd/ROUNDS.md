@@ -3106,3 +3106,32 @@ Script: `tools/bsd_11_pairings.py`. PASS.
   E(πE)⁻¹ in the limit, Def 12.8 and the lifting of finite partitions with commutator ranks α_L = exp(−exp L),
   Defs 12.9–12.10 and (12.4). No gap.
 Script: `tools/bsd_12_splitting_tools.py`. PASS.
+
+## Round 150 — BSD §§12.3–12.8: edge induction, (12.9), Fitting decomposition, the spectral cocycle of §12.7
+
+- *Grep first:* round 149 did §§12.1–12.3's polynomial evaluation and expander; the rest had no round.
+- *Checked* (`tools/bsd_12_spectral_cocycle.py`, 4 checks):
+  - §12.3's edge induction: 32L·(2L)⁴⁸·exp(−exp L) ≤ 1/2 from L = 5 on, so at least half the length survives each
+    new edge; and the Jensen chain (e^L/2)E_Q N ≤ B + k log(1 + C₀α_L e^{e^L/2}) for likelihood ratio ≤ e^B
+    (exact enumeration).
+  - (12.9): with measurement values g_X⁻¹g_Y, the path T₁′ ← A₁ → H ← A₂ → T₂′ gives l₁⁻¹m₁m₂⁻¹l₂ = the direct
+    value T₁′ → T₂′.
+  - The Fitting decomposition of §12.6: ker uⁿ and im uⁿ are complementary and preserved by anything commuting
+    with D.
+  - §12.7 run on actual data: m = 40–80 vertices, U(d) frames with d = 1, 2, 3, unitary noisy pair values with no
+    exact inverse law. Q_ij = R_ik R_jk* is a rank-d projector; ‖R − Q‖_HS ≤ e_m for the best k; with e_m ≤ 1/8 the
+    rounding G = f(H) is a rank-d projector with ‖G − H‖ ≤ ‖Q − H‖; the RMS block distance of G from R is ≤ 3e_m;
+    (12.11) holds with room; and (12.12) Z′_ij = G_ii^{−1/2}G_ij G_jj^{−1/2} is an exact unitary cocycle, within
+    0.002 of the true frames on average. Controls: with e_m ≈ 2 the eigenvalue gap is lost; at e_m ≈ 0.33 it
+    survives, so e_m ≤ 1/8 is a sufficient condition, as the paper uses it.
+- *Read:* admissible sequences and the minimizer of (12.4), (12.5), simultaneous outcomes on finitely many
+  vertices (rank in the quotient, rank on the product via disjoint cylinders), (12.6) via expansion and the
+  uniform law of large numbers over a net of conjugators, §12.5's evaluation U with random link projectors
+  (kernel ≤ t⁻¹E(b − Bin(t, θ))₊ → 0, round 149), commutation of two blocks, the prediction operator with
+  relative rank ≤ ε + Lη, Def 12.11 and the encoding by powers of a large integer, the path formulas for G_ij
+  avoiding the direct edge, the choice of the first good candidate, independence of reserves, and §12.8's descent
+  from the single-object limit to the ensemble with [36, Thm 8.30(2)] and the compact-group case through unitary
+  representations. No gap.
+- *My errors:* my first noise model added non-unitary noise, so Q was not a projector; the tests take values in
+  U(d), so I switched to unitary noise exp(iA). My first control noise was too small to break the gap; raised.
+Script: `tools/bsd_12_spectral_cocycle.py`. PASS.

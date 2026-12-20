@@ -1,0 +1,5 @@
+PASS edge induction holds from L = 5; Jensen chain s E_Q N <= B + k log(1 + p e^s)
+PASS (12.9): l1^-1 m1 m2^-1 l2 equals the direct value T1' -> T2'
+PASS Fitting decomposition: ker u^n and im u^n complementary and preserved by maps commuting with D
+PASS §12.7 spectral rounding: G rank-d projector, distances <= e_m and 3e_m, (12.11), Z' exact unitary cocycle; m=40 d=2 e_m=0.010 mean|Z'-true|=0.001; m=60 d=2 e_m=0.020 mean|Z'-true|=0.001; m=40 d=3 e_m=0.020 mean|Z'-true|=0.002; m=80 d=1 e_m=0.017 mean|Z'-true|=0.001; m=30 d=2 e_m=0.33 (control) gap kept; m=30 d=2 e_m=1.91 (control) gap lost; m=30 d=3 e_m=2.37 (control) gap lost
+ALL PASS
