@@ -1,0 +1,10 @@
+PASS poles: p >= 0, p(f^-1) - p(f) = d(B) - d(A), d(S) - p <= d(graph on S) <= d(S), cut inequality (300 maps)
+PASS (s - t) rank f <= p(f) across a slope gap (400 maps)
+PASS control: without a gap the same bound with the extreme slopes fails (73 of 400)
+PASS HN optimality criterion and nesting by sums with later optimizers (brute force over F_2^4)
+PASS flag pairing: E(S) >= 0 for every subspace, E <= mesh * length on the cuts of Y
+PASS clipping: Delta pseudometric, b M-Lipschitz, b(0) = P_M, b(A) = d + N_M, tail sandwich, slopes in [-M,M] fixed, perturbation sandwich
+PASS clipping does not increase poles (60 maps, computed in A (+) B)
+PASS clipped degree is additive on direct sums: d'(X (+) Y) = d'(X) + d'(Y) (600 cases)
+INFO exploratory: b supermodular on one object failed in 0 of 6000 random pairs
+ALL PASS
