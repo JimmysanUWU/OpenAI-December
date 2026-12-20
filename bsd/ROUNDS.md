@@ -1166,3 +1166,14 @@ Script: `tools/rh_333_334_checks.py`. PASS.
   Example 3.32 (8 + 1/16 is an error through 3 bits) is immediate.
 - Read: the compatibility of ⪯ with sums and products (word expansion with ηn copies, bit budget O(n)). No gap.
 Script: `tools/rh_3213_rank_monotone.py`. PASS.
+
+**Round 61, RH §3.2.2.2: barycenters in CAT(0) spaces (Sturm), as used to compare the grid and mesh scales.**
+- *Checked in a genuinely curved model* (`tools/rh_3222_barycenters.py`, hyperboloid model of H², curvature −1):
+  the variance inequality (3.6) E d(z, Z)² ≥ E d(b, Z)² + d(z, b)² on 40 random configurations × 20 test points
+  (smallest slack 1.4·10⁻⁵ ≥ 0); Sturm's inductive means converge with E d(S_J, b)² ≤ 2Var/J at J = 400, matching the
+  recursion (1 − 1/j)²E d(S_{j−1}, b)² + Var/j²; Jensen for the distance to a point. My first runs failed for my own
+  numerical reasons (Karcher step too large for spread points; a log map that divided by a rounding-level norm when
+  the two points coincided); fixed (step 0.1, |u| = sinh d), then PASS.
+- Read: Definition 3.37 (boundary and hidden parties, scaffold of bit rate A/J), the claim's two assertions, and the
+  smoothing estimate ∫ d(f(x), q(x)) dx = O(A⁻¹). No gap.
+Script: `tools/rh_3222_barycenters.py`. PASS.

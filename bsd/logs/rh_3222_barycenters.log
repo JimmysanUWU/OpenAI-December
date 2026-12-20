@@ -1,0 +1,3 @@
+(3.6) holds on 40 random configurations x 20 points (smallest slack 1.402e-05 >= 0; strict in curvature -1)
+Sturm's inductive means: E d(S_J, b)^2 <= 2 Var/J at J = 400; Jensen for distance to a point
+PASS
