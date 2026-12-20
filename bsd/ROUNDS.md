@@ -527,3 +527,30 @@ overflow and on taking t below the "eventually" threshold; both fixed (exact fra
   23–25.
 Script: `tools/sha_final_constants.py`. PASS. The first run failed on my own float overflow with P^99; I switched to
 logarithms.
+
+**Round 28, RH Ch. 8: quaternionic contractions and positivity (Prop 8.13, Cor 8.14), used by Prop 9.29.**
+- Prop 8.13's core is a determinant identity. All 5 × 5 determinants of the pairing
+  ((x, y), (x′, y′)) ↦ e(x, x′)e(y, y′) vanish as operators. The proof adapts Lehner's noncrossing basis:
+  - signed products of 2 × 2 determinants (sign (−1)^{#crossings}) satisfy the three-term relation (8.3) by Plücker,
+    since only the middle of the three matchings of four points crosses;
+  - resolving crossings strictly lowers the crossing number, so noncrossing matchings span;
+  - leading-monomial independence makes the representation faithful, so any identity of signed determinant products
+    holds for brackets with (8.3);
+  - for determinant products the pairing factors through R² ⊗ R², so 5 × 5 minors vanish.
+  Checked: Plücker and the sign rule; for 2n = 4, 6, 8, 10 points the signed noncrossing products have rank
+  Catalan(n) = 2, 5, 14, 42, and adding all crossing matchings does not raise the rank; the 5 × 5 matrices
+  det(x_i, x′_j)det(y_i, y′_j) have rank exactly 4 (the 4 × 4 control is nonsingular).
+- Contraction against four tests labelled by the real basis Q = {1, i, j, ij}: a match of two tests contributes
+  −2Re(q̄′q) = −2·1_{q=q′}. Only the identity and the four transpositions with the last index survive, which gives
+  16 e(x, x′)e(y, y′) + 8 Σ_q w_q w_q = 0, i.e. (8.5) with the factor −1/2. Sign bookkeeping checked. The
+  Hermitian-form construction (8.8): with H = h₀ + h₁i + h₂j + h₃ij the values for q = 1, i, j, ij are −2h₀, 2h₁, 2h₂,
+  2h₃, so the trace pairing is nondegenerate. Hermitian symmetry comes from (8.6), left scalar action from (8.7),
+  and ι is unital and multiplicative by the composition rule. Read; correct.
+- Cor 8.14 (positivity of H_D). Linking b to qx is done with u(x − a) = u(x) + u(a) + e(x, a); the odd term cancels
+  under simultaneous negation. Nonnegativity of P along forward rank-one rays in the PSD cone passes to the linked
+  polynomial, and any quaternionic combination becomes a real row of one type, whose diagonal value is a rank-one
+  derivative ≥ 0. Correct. This is the positivity that gives |V₀| ≤ √ν D₀ in Prop 9.29 (round 24).
+- Not rebuilt: Thm 8.7 (section functors), Props 8.18 onwards (transfer of an elliptic action), Thm 8.21
+  (existential closure), the comparison at inert primes (§§8.6–8.9).
+Script: `tools/rh_prop813_noncrossing.py`. PASS. The first run failed on my own over-tight absolute threshold for
+the 4 × 4 control; I replaced it with a relative rank test.

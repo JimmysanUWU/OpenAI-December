@@ -61,6 +61,7 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Prop 9.23 (graph of Frobenius, h = π/√p) | read | C | 7 |
 | Prop 9.29 (|γ*| = 1), Prop 9.30 (crossing rule (9.2), right multiplication), Prop 9.40 Sato–Tate/Hecke input | rebuilt key steps; numerics on 4 curves | C | 24 |
 | Lemma 9.21 residue category; Lemma 9.35 / Def 9.36 level-set costs (Lovász extension) | rebuilt | C | 25 |
+| Prop 8.13 (noncrossing determinant identity, (8.5)–(8.8)), Cor 8.14 positivity | rebuilt | C | 28 |
 | Lemma 9.21 length bookkeeping (9.22) | rebuilt (toy model) | C | 7 |
 | Prop 9.46 area inequality (9.43) | rebuilt | C | 7 |
 | Prop 9.43 / Lemma 6.55(2) shape (Hermite interpolation) | rebuilt (toy model) | C | 9 |
