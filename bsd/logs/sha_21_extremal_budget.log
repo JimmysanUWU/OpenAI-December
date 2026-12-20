@@ -1,0 +1,5 @@
+PASS Lemma 21.5: support of the r-maximizer is extremal (80 random families)
+PASS control: a concave decreasing objective leaves non-extremal support points (14 of 80)
+PASS closing steps: averages dominated by b* of budgets at least b* coordinatewise equal b*
+PASS Fatou step: expectation <= 1 on every grid gives liminf < 2 with positive probability
+ALL PASS

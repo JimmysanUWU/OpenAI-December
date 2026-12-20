@@ -3303,3 +3303,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the p-adic radii (c_v|d|_v in ξ keeps [d]^{-1}ψ(ξ) in the subgroup; the path radius tends to one, so no loss in m; d^{eJ} clears |d|_v^{−eJ} with log size eJ log d = O(JL), only at 2), the Tate iteration (discrepancy divided by 4 per doubling) and the column bounds from Lemma 24.5.
 - **My errors:** a dead line in the first draft redefined b; I replaced it by a genuine second (meromorphic) section, which suffices because check 2 is an algebraic identity.
 - **Script:** tools/sha_25_common_frame.py (log in logs/). No gap.
+
+## Round 162 — Ш §21.1, Lemma 21.5 (an extremal choice of degree bounds)
+
+- **Grep first:** §21.1 was in the "read in outline only" list; no earlier script.
+- **Checked (finite models):** with B the upward closure of a finite set of realized budgets in [0,∞)^N (N = 2, 3), always containing three non-extremal budgets just above averages of two others, and b₀ one of these, the linear program maximizing ∫r, r(b) = Σ 2^{−j}e^{−b_j}, under coordinate means ≤ b₀ puts all its mass on extremal budgets (80 families, checked against all pairs and a grid of t); a control with a concave decreasing objective keeps non-extremal support points in 14 of 80, so the strict convexity of r is what forces extremality. The closing steps (taking the same budget twice; slicing with positive weights) and the Fatou step.
+- **Read:** the transfinite construction of the witness set (countable ordinals suffice since an instance has countably many inputs), the closedness of B via ultralimits of budgets and Theorem 6.5, weak compactness on the closure in [0,∞]^N, and the lifting of π to the compact tuple set. The order-of-minimization paragraph (Def 21.6 and the interleaving of distance minimizations before sums) reads correctly: each sum's summands are minimized first, at finite depth.
+- **My errors:** the first control (a linear objective) never failed, because the random sets had no non-extremal points in reach; I added non-extremal budgets to every family and used a concave objective as control.
+- **Script:** tools/sha_21_extremal_budget.py (log in logs/; needs scipy, installed with pip). No gap.
