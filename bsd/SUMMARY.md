@@ -1,6 +1,6 @@
-# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–125)
+# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–126)
 
-**Bottom line.** After 125 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
+**Bottom line.** After 126 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
 Andrew Sutherland (MIT) checked OpenAI's Lean exports at the commit this review reads, on standard axioms. His
 page, as I could fetch it (04:15 UTC), showed 31/40 checks passed and none failed, with Ш over Q complete (8/8);
 later write-ups report the weak BSD challenge 8/8 and the family at 38/40 or 40/40 with no failure (round 46). The
@@ -130,6 +130,8 @@ paper's non-classical step (queue item 1a) rest on prose alone.
     colors, and §§26.1–26.4 (switches, the degree integral, one flag for all changes of center), rounds 93–96. The
     extracted text of Prop 24.9's pole bound was ambiguous; I read it from the PDF image (C_Hν st(J/n)(d² max ĥ +
     log 2d)), and with the other reading Lemma 26.9 would fail.
+  - §§21.2–21.3 (equality of squared norms, orthogonality on disjoint blocks) and Lemma 21.9 on a non-flat CAT(0)
+    cone, with a control; §23.1's slots and the binomial array θ^j·binom(j, i) against Thm 7.2's conventions (round 126).
   - Two statements are one step generous: Lemma 24.14 (and (26.10)) lose H_p rows where H_p − 1 would do. That costs
     nothing.
 - **Tate.**
@@ -140,7 +142,10 @@ paper's non-classical step (queue item 1a) rest on prose alone.
     generated fields), Kummer (round 37).
 - **Lean route (round 33).** RH for L(E,s) is proved inside the weak BSD build (statement read, faithful), by a route
   with no quaternions and heavy use of the Dec 14 SA machinery.
-- **Scripts.** 123 in `tools/` (122 Python, 1 shell), each printing PASS or FAIL against a control. The logs are in `logs/`.
+- **Scripts.** 124 in `tools/` (123 Python, 1 shell), each printing PASS or FAIL against a control. The logs are in `logs/`.
+  Full rerun on 20 Dec (16:40 UTC): all 117 self-contained scripts pass; the other 6 are audits that take paper or
+  Lean paths as arguments (hlcites, imports, lean_closure_audit, rh_honest_register_audit, rh_import_use_audit,
+  xref386) and were run with those arguments in their own rounds.
 
 ## The structural picture (rounds 29, 39–42, 47)
 Thm 7.2 needs a positive mixed term κ > 0, and gets it from RH's separating flags (Def 4.19 / 6.18). The paper builds
@@ -159,7 +164,8 @@ question is open. If honest separating flags do exist, Part II might be simplifi
 - BSD: the volume side of Ch. 8 (§§8.2–8.13, 8.15–8.16), most of Ch. 9 (§§9.2–9.15, 9.19–9.23), Prop 10.78's
   cohomological proof (§§10.26–10.28), Chs. 11–12 (beyond round 48) and §§13.3–13.10; the generic-category steps of
   Ch. 14 (read, not scripted).
-- Ш §§21.1–21.5, 23, 25.1–25.2 and 26.6 (read in outline only).
+- Ш §21.1, §§21.4–21.5 beyond Lemma 21.10, §23.2, §§25.1–25.2 and 26.6 (read in outline only; §§21.2–21.3 and
+  §23.1 now checked, round 126).
 - Tate §§8–11 (now covered by the Lean surface theorem, if one trusts the build).
 - The Lean build myself (cache blocked here; Sutherland's reported build covers it).
 

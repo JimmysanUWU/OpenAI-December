@@ -2584,3 +2584,8 @@ Script: `tools/bsd_13_cone_algebra.py`. PASS.
   four-point estimate), Lemma 21.10 (independence from the slice inequality) and Def 23.2–23.3. No gap.
 - *My errors:* none.
 Script: `tools/sha_21_23_orthogonality.py`. PASS.
+
+**Full rerun (20 Dec, finished 16:40 UTC).** `tools/*.py` as of round 121: 110 pass and 6 stop at once because they
+are audits that take paper or Lean paths as arguments (hlcites, imports, lean_closure_audit, rh_honest_register_audit,
+rh_import_use_audit, xref386); each was run with its arguments in its own round. The 7 scripts the rerun did not
+include (rounds 120–126) pass separately. So 117 of 117 self-contained scripts pass.
