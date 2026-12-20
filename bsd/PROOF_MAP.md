@@ -26,7 +26,11 @@ Thm 1.1 ── Thm 1.2 ── Ch.2 mean of score → r_an ───────�
 |---|---|---|---|
 | Ch. 2 (Lemmas 2.10, 2.13, Prop 2.16, (2.9), proof of Thm 1.2 from Thm 2.8) | rebuilt | C | 5 |
 | Prop 3.1 ⇒ Thm 2.8 deduction, §3.1.1 weights (3.4), Example 3.2 | rebuilt | C | 10 |
-| Thms 3.82, 3.85, 4.16, 6.8, Lemma 7.13, Props 7.51–7.52 (row and column estimates) | outline | C | – |
+| Where rationality of the points enters (Def 4.2, §3.4.2, §6.3: Galois cocycle σ⁻¹y_i − y_i ∈ E[M]) | proves-too-much test passed | C | 16 |
+| Def 3.35–3.36, Thm 3.38 probe estimates (Newton matrix unit-triangular over Z_p) | algebra checked | C | 16 |
+| Thm 4.16(3)–(4) form metric, Example 4.17, coefficient 1/(6τ) in (4.4) | algebra checked | C | 17 |
+| Lemma 7.13 leading term via (7.12) (row-form eigenvalues, 2 log h* log(a′/h*), four-point estimate = Sha Lemma 3.12) | rebuilt (leading term) | C | 17 |
+| Thm 4.16 existence (Ch. 5 choice of stage), Thms 3.82, 3.85, 6.8, Props 7.51–7.52; error terms of (7.5) | outline | C | – |
 | Chs. 8–14 | outline | C | – |
 | Def 15.3 point packets | rebuilt | C | 11 |
 | Thm 15.1 core (Lemmas 15.9–15.17) | outline | C | 11 |

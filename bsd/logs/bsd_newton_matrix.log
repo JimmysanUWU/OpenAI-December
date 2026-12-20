@@ -1,0 +1,3 @@
+Example 3.37 Newton matrix: [[1, 0], [1, 1]]
+newton ok 400/400, fail 0; control (max-valuation choice) breaks 297/400; binomial singular mod p 301/400
+PASS

@@ -198,3 +198,55 @@ corestriction and isogeny kernels are killed by fixed integers, so they are fini
   β ∈ Ш(A^∨) pairing to 1/m), so it is consistent with known theory.
 - Not rebuilt (queue item 6): the packing theorem (§22), the increment lower bound (§§26–29), Prop 2.4's height
   bound for H_{e,τ}.
+
+**Round 16, BSD: where rationality of the points enters (proves-too-much test).** If the "points ⇒ order of
+vanishing" half worked for points of E(K′), K′ a quadratic field, it would prove rank E(K′) ≤ ord_{s=1} L(E/Q, s),
+which is false in general (rank E(K′) = rank E(Q) + rank E^χ(Q), while L(E/Q) sees only the first summand).
+The paper uses rationality in exactly one structural way, in the translation operator:
+- §3.4 (L2556): K contains the division points at all levels; the *branches* of every object are the elements
+  of Gal(K/Q), and D = [K : Q] branches are averaged over.
+- Def 4.2 (L6074): on branch γ ∈ Gal(K/Q), U applies the shear γ⁻¹|E[M] and translates marker i by
+  γ⁻¹y_i − y_i, "these differences belong to E[M] since each My_i is rational". The marker translations "account
+  for the change of labels under Frobenius".
+- §3.4.2 (L2726) and §6.3 (L19665) use the same cocycle g_σ = (σ⁻¹|G, (σ⁻¹y_i − y_i)_i) ∈ End(G) ⊕ G^r as the
+  permutation of the auxiliary lanes in the permuted probe (Def 3.35, Thm 3.38).
+For My_i ∈ E(K′) \ E(Q), a branch γ that moves K′ gives γ⁻¹y_i − y_i ∉ E[M], so the shift is not in the torsion
+grid and the permuted probe of Def 3.35 is not defined. The only way to rescue it is to restrict the branches to
+Gal(K/K′), which changes the averaged analytic side to L(E/K′, s) = L(E, s)L(E^χ, s). So the argument, as
+structured, proves rank E(K′) ≤ ord L(E/K′, s), which is consistent with known theory. Test passed structurally.
+The Ch 6 text at L17539 ("shearing the signals by Frobenius before inserting the rational points") and L21574
+("our elliptic curve is defined over Q, though we allow auxiliary vertical scalars in a larger field", with the
+prime-sum estimate Σ_{p≤x} log p = x + O(x^{2/3}) from [36, Lemma 3.20]) are consistent with this.
+Example 3.37 (binomial vs normalized Newton matrix over Z_2 for rows 0, 2) checked by hand: [[1,0],[1,2]] has
+rank one mod 2, dividing column 2 by 2 gives [[1,0],[1,1]], unimodular. The triangular-unit-pivot claim in the
+proof of Thm 3.38 follows from the minimal-valuation choice of i_j (Def 3.36), as for Bhargava's p-orderings.
+Script: `tools/bsd_newton_matrix.py` (400 random row sets at p = 2, 3, 5: Newton matrix integral, lower triangular,
+unit pivots in all; control choosing the max-valuation next row breaks 297/400; the plain binomial matrix is
+singular mod p in 301/400, which is why the rescaling is needed). PASS.
+
+**Round 17, BSD Thm 4.16(3)–(4) and Lemma 7.13 (cost of the terminal shear).**
+- Thm 4.16(3), Example 4.17: the sheared unit form [[1+θ², θ], [θ, 1]] has det 1 and trace 2 + θ², so eigenvalues
+  e^{±t} with cosh t = 1 + θ²/2 and δ² = 2t². The choice j = nearest integer to B√u gives θ = 1 + o(1) since
+  B√u → ∞. Checked.
+- (4.4): with x, y the decreases in log v and log(lᵀCl) and z = x + y, the weighted distance is at least
+  x² + y²/2 = z²/3 + (3/2)(x − z/3)² (Rayleigh bound for each form), minimum z²/3 at x = z/3, attained by the rank-one
+  change of C along C^{1/2}l; dividing by 2τ gives the z²/(6τ). Checked numerically on random competitors; with
+  weight 1 on the column form the constant would be z²/2 (control).
+- Lemma 7.13 is proved in §7.6.7 via (7.12): P_T(Z) − P_X(Y) ≥ r_alg avglog_s log(1 + e²/(sh*)) − jk. Rebuilt the
+  leading term. (i) Strong convexity gives P_X(Z) − P_X(Y) ≥ λρ²(Z,Y)/2. (ii) Changing the comparator X → T costs a
+  mixed difference ≥ −λρ(T,X)ρ(Z,Y): this is the four-point (Reshetnyak) estimate, Sha paper Lemma 3.12, whose
+  proof (CAT(0) quadrilateral inequality from the curvature inequality at a diagonal midpoint, then subdividing the
+  two segments into m × n rectangles, bound (n a²/m + m b²/n)/2 → ab) is the classical Berg–Nikolaev argument; Sha
+  Prop 3.7 / §7.3.6 give the CAT(0) cone. Absorbing: λρ²/2 − λρ(Z,Y)ρ(T,X) ≥ −λρ²(T,X)/2. (iii) The row forms:
+  X = (h*, v), Y = (1, v), T = h*x² + (y + ex/√s)²; relative to (h, v) the eigenvalues of T are a′/h and h*/(va′)
+  up to relative O(1/v), a′ = h* + e²/s, the small one independent of h, so its log² cancels and
+  ρ²(T,Y) − ρ²(X,Y) − ρ²(T,X) → log²a′ − log²h* − log²(a′/h*) = 2 log h* log(a′/h*). (iv) λ log h* = r_alg, and
+  e⁻² log(1 + e²/(sh*)) = e^{−r_alg/λ}/s + O(e²/S²). This gives the leading term −r_alg e^{−r_alg/λ} avglog_s(1/s)
+  of (7.5) with the right sign (the terminal objective is bounded below and subtracted). Checked numerically.
+- Not rebuilt: the error terms in (7.5) (exchange in the paired category, coarser insertion with
+  (b″)²/R ∈ [ζv₀, 4ζv₀], the bound preceding Lemma 6.12), and the existence half of Thm 4.16 (Ch. 5, §5.4.3).
+  Observation: the BSD paper takes its whole flag calculus from the Sha paper ([34] = Sha, §§7.3, 7.5, 16), so Sha
+  §7.3 is load-bearing for BSD as well as for Ш; it goes on the Astra queue with item 6.
+Scripts: `tools/bsd_thm416_forms.py`, `tools/bsd_lemma713_shear.py` (includes the four-point estimate on SPD(3) with
+the affine-invariant metric, which is CAT(0): max violation −0.57 over 3,000 quadruples; the ℓ∞ metric on R², not
+CAT(0), violates it in 464/3,000). PASS.
