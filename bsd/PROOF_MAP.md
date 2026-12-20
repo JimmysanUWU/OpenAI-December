@@ -55,7 +55,8 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Prop 9.46 area inequality (9.43) | rebuilt | C | 7 |
 | Prop 9.43 / Lemma 6.55(2) shape (Hermite interpolation) | rebuilt (toy model) | C | 9 |
 | Thm 10.19(iii) energy ≥ 0 from (10.44); reversal identity; §10.10 rectangles | read | C | 8 |
-| Lemma 11.11 (11.5) | outline | C | – |
+| Lemma 11.11 (11.5) | read; uniformity reduced to Thm 10.19(i) translation rule | C | 14 |
+| (11.12) bounded B_m, m = 1..4, CM and non-CM; pole rule of Thm 1.3 | rebuilt (numerics with sharp controls) | C | 14 |
 | Section 6.1 rules satisfied by E's system (Thms 5.62, 6.50, 6.66, 7.2, 8.2) | outline | C | – |
 | Props 9.29–9.30, Lemmas 9.35–9.42, Prop 9.40 (phase in G, Haar law) | outline | C | – |
 | Chs. 2–4 (filtrations, AC divisibility, simultaneous approximation) | untouched | – | – |

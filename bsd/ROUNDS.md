@@ -163,3 +163,16 @@ registers, which Lemma 2.12 forbids.
 - Not rebuilt (now queue item 8): Thm 3.11(iv) via §§10–12 (the interpolation of Lemma 12.1 between the X end and
   the Hermitian end, with the "reduces to" direction handled in (12.2); rounding of divisor coefficients; sampling
   of degree-zero lines), Lemma 5.5, and §6 (restriction to Frobenius graphs).
+
+**Round 14, symmetric powers and CM numerically; Lemma 11.11's uniformity.** tools/rh_symm_bounded.py computes
+B_m(d) of (11.12) with triangle width 2 (the paper notes any fixed width works) for 11a1, 37a1 (non-CM), 32a1, 27a1
+(CM), m = 1..4, d = 6..14, from a_p to 10^7. All stay O(1) (|B| ≤ 10.4). The rank-one curve 37a1 has
+B_1 ≈ −4 = −r·h² at every d, exactly the centre zero's contribution. The pole bookkeeping of Thm 1.3 is confirmed
+sharply: for the CM curves at m = 4 one must subtract e_m = 1 (the ζ factor), and leaving it in makes B_4 grow like
+e^{d/2} (≈ +5,050 at d = 14); for non-CM curves a spurious e_m = 1 blows up the same way. Lemma 11.11 (queue item 3):
+uniformity in the position of J reduces to the translation rule of Thm 10.19(i): A(U_y) = e^y A(U) and
+R⁻¹ picks up e^{−y}, so A(1_{J+y}R⁻¹H) = A(1_J R⁻¹H) exactly. The rest of the proof (averaging operator T on
+degree-n polynomials in the quaternion coordinates, sorting argument for subadditivity) checked. So queue item 3
+now reduces to item 1 (the translation action exists on the constructed system).
+BSD Def 3.4 (jet evaluation on a torsion grid is an isomorphism): the kernel's divisor class is jd(b + da) up to
+sign, nonzero by the order hypothesis; checked.
