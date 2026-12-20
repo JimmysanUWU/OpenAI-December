@@ -3432,3 +3432,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the identification of the intersection with compatible sections on full faces, the joint monicity of wall pencils on the quotient, the three subobjects in the kernel defining s₀, and the map to H/AH.
 - **My errors:** the first draft's interpolation test used functions built to satisfy the bound (circular); replaced by generic separately convex functions compared with their own corner interpolation.
 - **Script:** tools/rh_7_71_score_bound.py (log in logs/). No gap.
+
+## Round 178 — RH Lemma 7.32 (charges and the Gaussian estimate (7.19)): the identities in its proof
+
+- **Grep first:** no earlier script on Lemma 7.32.
+- **Checked:** the midpoint identity N = M² + δ² that the proof calls Euclidean holds exactly for two flags, computed in their common apartment on subspaces of F₂³ and F₂⁴ (500 pairs), because the apex and both flags lie in one flat apartment; for a third flag outside it only the CAT(0) inequality holds, and it is strict in 324 of 500 cases (control), so the proof needs the two-flag setting it uses. The charge matrices A[[1, −εu], [−εu, u²]] with A = 1/(2κ), u = κ/h are rank-one positive semidefinite. N − δ²/2 − Mp − (N − p²)/2 = (M − p)²/2. The limit (Au²/2)((1+h²)² − 1) → κ/2, the coefficient algebra (1 + A) − (A − κ/2) = 1 + κ/2, and the rearrangement to (7.19), E‖P_x‖² ≤ (1 + 2/κ)E⟨P_x, P_T⟩ − (2/κ)e(T,T). The change of e per unit mass κγ².
+- **Read:** the separate formal copies for the mixed degree, the integral version by L¹ approximation and the gap inequality, the grading refinement with X + εI, the bound ‖B‖ ≤ ‖P_x‖ + AM, and the change of variables that handles singular covariance.
+- **My errors:** none.
+- **Script:** tools/rh_7_32_gaussian_estimate.py (log in logs/). No gap.

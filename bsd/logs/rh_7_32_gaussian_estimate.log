@@ -1,0 +1,7 @@
+PASS midpoint identity N = M^2 + delta^2 (500 flag pairs); for a third flag only the CAT(0) inequality
+PASS control: the inequality is strict for some flags outside the apartment (324 of 500)
+PASS charge matrices are positive semidefinite of rank one
+PASS N - delta^2/2 - M p - (N - p^2)/2 = (M - p)^2/2
+PASS limits and the rearrangement to (7.19)
+PASS change of e per unit mass is kappa gamma^2
+ALL PASS
