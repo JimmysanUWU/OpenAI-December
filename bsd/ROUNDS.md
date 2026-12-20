@@ -3084,3 +3084,25 @@ Script: `tools/bsd_11_restriction_sequences.py`. PASS.
   the preimage description of U, U_z and their constant rank u, and the uniform limit (11.25). No gap.
 - With rounds 132, 147 and 148, every section of Ch. 11 (Thm 11.16) now has a round.
 Script: `tools/bsd_11_pairings.py`. PASS.
+
+## Round 149 — BSD §§12.1–12.3: Thm 12.6 set-up, Lemma 12.7's polynomial evaluation (12.1), the expander
+
+- *Grep first:* rounds 48 (§12.13) and 131 (Lemma 12.15, §12.10) covered other parts of Ch. 12; §§12.1–12.3 had
+  no round.
+- *Checked* (`tools/bsd_12_splitting_tools.py`, 4 checks):
+  - (12.1) in exact rational linear algebra: polynomials of degree < b with coefficients in V^{⊗t}, V = Q^m, and t
+    rows (evaluate at a distinct rational, then apply an epimorphism π : Q^m → Q^q on factor j only). The final
+    kernel dimension is exactly m^t·E(b − Bin(t, q/m))₊ in all 22 cases tried ((m, q, t) up to (3, 2, 3), every
+    b ≤ t + 1). This is the cylinder argument of "splitting an epimorphism" run on actual matrices.
+  - The recursion k_b ↦ (1 − θ)k_b + θk_{b−1} gives E(b − Bin(t, θ))₊, which at b = ⌊θt⌋ is at most
+    0.40·√(tθ(1 − θ)) for t up to 4000, the O(√t) of the text.
+  - §12.3's union bound: H(1/10) = 0.325 < 1/3; C(n, k)e^{8k/3}(k/n)^{36k/5} ≤ exp{(11/3)k − (31/5)k log(n/k)};
+    the total over 1 ≤ k ≤ n/2 is 1.6·10⁻¹¹ at n = 100 and falls further with n.
+  - A graph from eight random permutations on 16 letters (loops dropped), checked exhaustively for the boundary
+    condition (every k ≤ 8 vertices have ≥ k/10 leaving edges), satisfies the median inequality (12.2) with
+    constant 10 for 2000 random functions.
+- *Read:* Defs 12.2–12.5, Example 12.4, the Serre-quotient rank ultraproduct with grades and scales, Lemma
+  12.7's order of limits (a countable dense list of events, one spectator per calculation), the right inverse
+  E(πE)⁻¹ in the limit, Def 12.8 and the lifting of finite partitions with commutator ranks α_L = exp(−exp L),
+  Defs 12.9–12.10 and (12.4). No gap.
+Script: `tools/bsd_12_splitting_tools.py`. PASS.
