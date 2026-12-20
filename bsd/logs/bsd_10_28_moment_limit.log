@@ -1,0 +1,9 @@
+PASS R = N^2 + N(T11 - T22) - det T; s = g + v adj(B)/R; B(adj B) = -R + (1 - beta) B12^2
+PASS R B(s) = R B(g) + v<g,B>_beta - v^2 + (1 - beta) v^2 B12^2/R (both signs)
+PASS first moment: the coefficient of N in mu_11 is (T11 - T22) g11 - v
+PASS averaging over the two signs cancels the N-linear terms and leaves (10.81)'s integrand plus a vanishing term
+PASS writing the second sign as -D_N in the same coordinates gives the same average (B and <,>_beta are swap-invariant)
+PASS control: one sign alone keeps a term linear in N
+PASS completing the square: theta_B(t) + P(t, ny) = theta_B(t + n B^-1 y) - theta_{n^2 B^-1}(y)
+PASS (10.84): tr(A B^-1) = eta/N + O(N^-2), tr(B' B^-1) = -eta/N + O(N^-2) (max |error| N^2 = 9.4)
+ALL PASS

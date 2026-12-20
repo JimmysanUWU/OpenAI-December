@@ -3400,3 +3400,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** steps (2)–(3) (the z-weights that separate the two pencils), the extraction of one Laurent coefficient for the whole tensor, and the realization by signed partial permutations.
 - **My errors:** a garbled control block in the first draft was replaced by the degree-b control; removed an unused check.
 - **Script:** tools/sha_17_2_diagonal_layer.py (log in logs/). No gap.
+
+## Round 174 — BSD §10.28, from (10.89) to the moment comparison (10.81) of Prop 10.78
+
+- **Grep first:** round 128 checked the algebra of §§10.26–10.27; §10.28 was read only (SUMMARY listed "§10.28's cohomology" as not checked).
+- **Checked (exact, sympy):** with B = D_N + T and R = −det B: R = N² + N(T₁₁ − T₂₂) − det T; s = g − vB⁻¹ = g + v adj(B)/R; B(adj B) = −R + (1 − β)B₁₂²; and R·B(s) = R·B(g) + v⟨g,B⟩_β − v² + (1 − β)v²B₁₂²/R for both signs of D_N. The first moment: the coefficient of N in µ₁₁ = E[Rg₁₁ + v adj(B)₁₁] is (T₁₁ − T₂₂)g₁₁ − v, as the paper says. Averaging R·B(s) − N²B(g) over the two signs cancels every term linear in N and leaves exactly v⟨g,T⟩_β − det(T)B(g) − v² plus (1 − β)v²T₁₂²·½(1/R₊ + 1/R₋), which tends to zero as N grows; with E R = r = N² this is (10.81). One sign alone keeps a term linear in N (control). Writing the second sign as −D_N in the original coordinates gives the same average, since B(·) and ⟨·,·⟩_β are invariant under interchanging the axes. The completed square of (10.83), θ_B(t) + P(t,ny) = θ_B(t + nB⁻¹y) − θ_{n²B⁻¹}(y), and the contractions of (10.84), tr(AB⁻¹) = η/N + O(N⁻²) and tr(B′B⁻¹) = −η/N + O(N⁻²) (error times N² at most 9.4 for |T_ij| ≤ 5).
+- **Read:** the limit in K along the product filter, the identification of X_∞ with Y (τ ⪯ 0 with tr(Aτ) ≥ 0 forces τ = 0, then µ = 0), the charged energy E(t) and the escape function, and the step E v = r_an|J| from (10.41).
+- **My errors:** my first control (−D_N without interchanging the axes) was not a control, because the two writings agree; I replaced it by the single-sign control.
+- **Script:** tools/bsd_10_28_moment_limit.py (log in logs/). No gap.
