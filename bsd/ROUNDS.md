@@ -1064,3 +1064,15 @@ item Zhou); log in `logs/xref386.log`.
     and their ratio, the edge between the two copies, is within ε of 1 (bi-invariant metric).
 - Not rebuilt: attainment of the maximum (Consequence 2 of §8.4, Theorem 5.62 trimmed limits) and Theorem 8.21.
 Script: `tools/rh_ch8_edge_laws.py`. PASS.
+
+**Round 54, RH Lemma 9.37 (excess vanishing at distant bands; queue item 2's remainder).**
+- *Checked* (`tools/rh_lemma937_checks.py`, sieve to e^16.2): the weights ρ_p = log p/p over primes with Y − L_p in a
+  fixed window [a, b] have uniformly bounded sum (for [0, 1]: between 0.981 and 1.000 for Y = 6…16; for [0.5, 2.5]:
+  1.85…2.00, the deviation shrinking as Y grows), which is the "uniformly bounded sum" the proof takes from the prime
+  number theorem. My first version demanded deviation < 0.12 at every Y and failed at Y = 6 for the wider window; the
+  lemma needs only a uniform bound, so the check was loosened to that plus convergence at Y = 16.
+- The closing step r′(w + ε/2 − e^l(w + O(h))) ≤ o(h) + O(e^{−Y}): choosing e^l w ≤ w + ε/8, then h with
+  e^l C h ≤ ε/8, gives coefficient ≥ ε/4 (checked for two parameter sets), hence loss of rank ≤ 4(o(h) + O(e^{−Y}))/ε.
+- Read, not rebuilt: the duration formula e^Y ρ_p (P(Y − L_p, gh_p⁻¹) − 2δ − h)₊ via crossing (6.4) and the sharp depth
+  bound of Lemma 6.55 (round 9 checked Lemma 6.55's shape).
+Script: `tools/rh_lemma937_checks.py`. PASS.

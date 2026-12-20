@@ -1,0 +1,5 @@
+window [a,b]=[0.0,1.0]: sum of log p/p over Y=6..16 in [0.981, 1.000] (b-a = 1.0), max deviation 0.019
+window [a,b]=[0.5,2.5]: sum of log p/p over Y=6..16 in [1.846, 1.999] (b-a = 2.0), max deviation 0.154
+w=1.0, eps=0.2: l=0.02469, h=0.00488 give coefficient 0.05 >= eps/4 = 0.05
+w=3.0, eps=0.05: l=0.002081, h=0.000312 give coefficient 0.0125 >= eps/4 = 0.0125
+PASS
