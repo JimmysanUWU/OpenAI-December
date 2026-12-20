@@ -416,3 +416,35 @@ at B = 36 was wrong. I replaced it with the exact Cameron–Martin reweighting.
 - Still not reached: whether the system built for E (Thm 6.50's proof, §§6.4–6.40, and Chs. 7–8) satisfies rules 4, 5
   and 9 at every good prime at once. That is the real content of queue item 1 and needs Astra or many more rounds.
 Script: `tools/rh_rules_consistency.py`. PASS.
+
+**Round 24, RH §9.6–9.9: the phase, its transport at a prime and its Haar law (queue item 2).**
+- Prop 9.29 (|γ*| = 1 a.e.): positivity (Cor 8.14) gives |V₀| ≤ √ν D₀ for the conditional mixed entry. Then
+  E|V₀ − √ν D₀γ*|² ≤ νD₀² − 2νD₀² + νD₀² = 0 by (9.28). This is the equality case of Cauchy–Schwarz, and it forces
+  V₀ = √ν D₀γ* and |γ*| = 1. The continuous-threshold extension is a subdivision with inner and outer
+  approximations. Read; correct.
+- Prop 9.30 (the crossing rule (9.2)). The proof has three parts.
+  1. Commuting projector systems on the two bands of a crossing, built in the residue category of Lemma 9.21 with
+     thickness gap ∆ = b/(ν₋ log p) from Lemma 6.55.
+  2. A joint measure, by Carathéodory with continuity from above on compact rectangles.
+  3. Three factorisations of the triple-packet map, through the two paired cones and through the special-fibre
+     graph quotient of Prop 9.23, with P̄ = π^jP̄′.
+  The key identity is u₁ + √B g u₃ − u₂ = p^{j/2}√B (g′ − gh^j) z₀′, with u₁ = y − √B g z₀,
+  u₂ = y − p^{j/2}√B g′z₀′ and u₃ = z₀ − (√p h)^j z₀′ (left multiples). Off the graph g′ = gh^j the row y is a
+  bounded combination of the three rows. Lemma 9.16 then bounds the growth of image length by C′(A₁ − A₀)ε², which
+  contradicts the forced growth CA₁η − CA₀cc′ > 0 as ε → 0. So g′ = gh^j a.s. The phase moves by *right*
+  multiplication, as (9.2) states. Checked with random quaternions; the left-multiplied rule fails the identity
+  500/500 (control). The extension from the residue category to intervals of positive duration (apply the
+  idempotent twice, f′f = ιf, grade by pieces of duration 2⁻ⁿ, o(b) per grade by Lemma 9.21) is read and correct.
+- Prop 9.23: h = π/√p is a unit with 2√p Re h = a_p for Weil numbers π (checked). The lifting of the vanishing
+  filtration (I^i/pI^{i−1} ≅ O(−iZ), symmetric ample lines, Nakayama) was read in round 7.
+- Prop 9.40 (Haar law (9.38)). Sato–Tate for non-CM E/Q (BLGHT) gives the semicircle real-part law. For CM, Hecke
+  equidistribution at split primes and Re h = 0 at inert primes, each of density 1/2, give exactly the real-part
+  marginal of Haar on Pin(2) = T ∪ Tj. Partial summation turns prime counting into the log p/p weighting. Numerical
+  check on primes in (e¹², e^{13.5}]: the weighted mass is 1.498 (window length 1.5). E(Re h)² = 0.249–0.251 on all
+  four curves. E(Re h)⁴ = 0.1245 and 0.1253 for 11a1 and 37a1 (SU(2): 1/8), and 0.1873 and 0.1870 for 32a1 and
+  27a1 (Pin(2): 3/16). The fourth moment separates the two groups, so the paper's choice G = Pin(2) in the CM case
+  is right. The "propagation of vanishing" argument (bumps near 1 ∈ supp σ, positive words dense in the closed
+  subgroup, O_P H = G ⇒ K_w(P) = 0) was read to L48010 and is sound as far as read.
+- Still not rebuilt: Lemma 9.21's residue category itself, Lemmas 9.35–9.37 and the identification of the averaged
+  law with dκ (rest of Prop 9.40).
+Scripts: `tools/rh_prop930_quaternion.py`, `tools/rh_prop940_haar.py`. PASS.

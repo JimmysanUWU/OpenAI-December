@@ -59,6 +59,7 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Lemma 11.13 (11.8)–(11.9) | rebuilt (structure + numerics on far rectangles, random control) | C | 5, 6 |
 | Thm 11.17 from (11.12); Lemma 11.15 from (11.4) | rebuilt | C | 6 |
 | Prop 9.23 (graph of Frobenius, h = π/√p) | read | C | 7 |
+| Prop 9.29 (|γ*| = 1), Prop 9.30 (crossing rule (9.2), right multiplication), Prop 9.40 Sato–Tate/Hecke input | rebuilt key steps; numerics on 4 curves | C | 24 |
 | Lemma 9.21 length bookkeeping (9.22) | rebuilt (toy model) | C | 7 |
 | Prop 9.46 area inequality (9.43) | rebuilt | C | 7 |
 | Prop 9.43 / Lemma 6.55(2) shape (Hermite interpolation) | rebuilt (toy model) | C | 9 |

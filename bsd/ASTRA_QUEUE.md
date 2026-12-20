@@ -23,6 +23,9 @@ Each item: where, why it carries weight, what a second read should test. Status 
    the transport of projections at all evaluations simultaneously (Props 9.29, 9.30, Lemmas 9.35–9.39) is not.
    Test: a proves-too-much check, e.g. whether the same steps go through with h_p replaced by the Frobenius of a
    different curve. Status: read only.
+   Round 24: Props 9.29, 9.30 and the Sato–Tate part of 9.40 rebuilt (identity for g′ = gh^j, fourth-moment check of
+   SU(2) vs Pin(2) on real curves). What remains for a second reader: Lemma 9.21's residue category and Lemmas
+   9.35–9.37.
 3. **RH Lemma 11.11 (11.5): position-uniform bound for short-band costs A(1_J R⁻¹ H).** Lemma 11.15 needs it uniform
    in the interval's position; a hidden dependence on log frequency would break RH. Status: statement read.
 4. **BSD row and column estimates: Thms 3.85, 4.16, 6.8, Lemma 7.13, Prop 7.51–7.52 (proof of Prop 3.1, §7.8).**

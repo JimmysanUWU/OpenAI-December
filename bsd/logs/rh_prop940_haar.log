@@ -1,0 +1,6 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+11a1 (non-CM): weighted mass 1.4984 (l = 1.5), E x^2 = 0.2494 (1/4), E x^4 = 0.1245 (0.125)
+37a1 (non-CM): weighted mass 1.4984 (l = 1.5), E x^2 = 0.2506 (1/4), E x^4 = 0.1253 (0.125)
+32a1 (CM): weighted mass 1.4984 (l = 1.5), E x^2 = 0.2498 (1/4), E x^4 = 0.1873 (0.1875)
+27a1 (CM): weighted mass 1.4984 (l = 1.5), E x^2 = 0.2495 (1/4), E x^4 = 0.1870 (0.1875)
+PASS
