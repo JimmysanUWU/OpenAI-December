@@ -1,0 +1,4 @@
+PASS kernel of the isogeny (v, w) on E^2 has d^2 points, d = det(v, w)
+PASS chi = L^2/2 = sum_{i<j} det(v_i, v_j)^2 = det A (Cauchy-Binet, 500 expansions)
+PASS expansion-independent; rank-one A gives det A = 0 (control)
+ALL PASS

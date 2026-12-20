@@ -3537,3 +3537,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the choice of a threshold θ ∈ (.3, .7) with no atom in standard part, basis independence of C_U up to infinitesimal lattice distance, the reading rectangle and quadrilateral gap, the Serre quotient by infinitesimal length, and the sector construction (Def 13.13) with the L^q bound O(j^{3/4}).
 - **My errors:** removed a duplicated line and a dead expression from the draft.
 - **Script:** tools/sha_13_fano_overlap.py (log in logs/). No gap.
+
+## Round 191 — RH Lemma 6.62, first bullet: h⁰(Θ_A) = det A on E²
+
+- **Grep first:** round 117 checked Def 6.61's jet flag against Riemann–Roch; the section count of Lemma 6.62 had no script.
+- **Checked:** the intersection number (v*O)·(w*O) equals the degree det(v, w)² of the isogeny (v, w): E² → E², counted as the kernel of M ⊗ I₂ on (Z/N)⁴ (40 random pairs). Riemann–Roch on an abelian surface then gives χ(L_A) = L_A²/2 = Σ_{i<j} det(vᵢ, vⱼ)², which equals det(Σ vᵢvᵢᵀ) = det A by Cauchy–Binet (500 random integral expansions); the value does not change when the expansion is reordered or re-signed, and a single rank-one piece gives det A = 0 (no ample line). This is classical and confirms the statement's normalization, nothing deeper.
+- **Read:** the diagonalizing isogeny, vanishing of higher cohomology by pullback along [m], the Hermitian case over Q(i) with the degree |z|², and the remaining bullets of Lemma 6.62 ((6.18)–(6.21)).
+- **My errors:** none; the expansion-independence check is weak (reordering and signs only), and I say so here.
+- **Script:** tools/rh_6_62_section_count.py (log in logs/). No gap.
