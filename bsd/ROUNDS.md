@@ -2560,3 +2560,27 @@ Script: `tools/bsd_10_spectral.py`. PASS.
   change of center, Thm 13.18 conservation) and §§13.6–13.10.
 - *My errors:* a leftover stub for a pencil-row check (it tested nothing) was removed before commit.
 Script: `tools/bsd_13_cone_algebra.py`. PASS.
+
+## Round 126 — Ш §§21.2–21.3 (equality of squared norms, orthogonality on disjoint blocks, Lemma 21.9) and §23.1 (slots and the matrix G)
+
+- *Grep first:* §§21.1–21.5 and §23 were on the Not-checked list; only Lemma 21.12 had a round (92).
+- *Checked* (`tools/sha_21_23_orthogonality.py`, 6 checks):
+  - (21.6) as an identity, given that G preserves norms; the completed square behind
+    0 ≥ tΣ w_C⟨λ_D, λ_C⟩ − ½t²‖λ_D‖² (with Σ w_C = 1), hence Σ w_C⟨λ_D, λ_C⟩ ≤ 0 as t ↓ 0; and the final
+    polarization: ‖λ_{C+D}‖² ≤ ‖λ_C + λ_D‖² and ⟨λ_{C+D}, λ_C + λ_D⟩ ≥ ‖λ_C + λ_D‖² force λ_{C+D} = λ_C + λ_D.
+  - Lemma 21.9 on a non-flat CAT(0) cone, the Euclidean cone over a circle of length 3π: the ray at angle 0 and the
+    geodesic line through the apex at ±π/2 are orthogonal, and addition (twice the midpoint) embeds their product
+    isometrically (error 3e-14). Control: a ray at 2π/3 is not orthogonal and the map is off by 1.08.
+  - §23.1 against Thm 7.2's conventions: the slot of band (s, se^{0.1}) and thickness s has ρ = 0.1 (inside Thm 7.2's
+    range [.09, .11]), µ = 0.1s and ν = s(1/s − 1/(se^{0.1})) = 1 − e^{−0.1}, as printed. The probe size k ≥ nsL²
+    is at least 2⌊ns⌋ once L ≥ 2, which is Thm 7.2's J ≥ 2k.
+  - The array θ^j·binom(j, i) in exact rationals: row j computes [X^{k−1}](θ(1 + X))^j f(X) with column i the
+    coefficient of degree k − 1 − i; the diagonal entries are the units θ^i; multiplying f by (θ(1 + X))^a moves
+    row j to row j + a (why the extra blocks are needed); G⁻¹ is the signed Pascal matrix times diag(θ^{−j}).
+  - C₀ for the clipping condition exists and grows like √(2 log k*) (5.36, 5.95, 6.68 at k* = 200, 7200, 10⁶).
+- *Read:* the dilation argument in §21.2 (equality in the triangle inequality gives G(tx) = tGx), Lemma 21.7's
+  induction along the enumeration, the two twists of §21.3 (at q by tλ_D for the sign, then at p by D), the
+  extension to generated cones and to J_A by density, Lemma 21.9's proof (projections, Pythagorean inequality,
+  four-point estimate), Lemma 21.10 (independence from the slice inequality) and Def 23.2–23.3. No gap.
+- *My errors:* none.
+Script: `tools/sha_21_23_orthogonality.py`. PASS.

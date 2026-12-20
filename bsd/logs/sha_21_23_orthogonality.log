@@ -1,0 +1,7 @@
+PASS (21.6) identity and the completed square 1/2 d^2 - t||lamD|| d >= -t^2||lamD||^2/2
+PASS polarization: ||z||^2 <= ||s||^2 and <z, s> >= ||s||^2 force z = s (here z = lam_{C+D}, s = lamC + lamD)
+PASS Lemma 21.9 on the cone over a circle of length 3 pi: orthogonal ray and line embed isometrically (error 2.7e-14); control at angle 2 pi/3: error 1.08
+PASS §23.1 slots in Thm 7.2's conventions: rho = 0.1, mu = 0.1 s, nu = 1 - e^{-0.1}; probe size >= 2 floor(ns) for L >= 2
+PASS §23.1 array theta^j binom(j, i): row j = [X^{k-1}](theta(1+X))^j f, unit diagonal theta^i, shift by powers, G^{-1} by binomial inversion (exact rationals)
+PASS C0 for clipping RMS < 1e-3/sqrt(k*): 5.36, 5.95, 6.68 at k* = 200, 7200, 1e6 (r0 = 64 C0)
+ALL PASS
