@@ -2921,3 +2921,28 @@ Script: `tools/bsd_13_conservation.py`. PASS.
 - *My errors:* my first bound on the divisor ratio was linear in ε for ε up to 0.1, where (1 + ε/r)^{r_an d} is
   not close to linear; replaced by the exact worst case (1 − ε)^{−r_an d} − 1 and the small-ε constant.
 Script: `tools/bsd_9_restrictions.py`. PASS.
+
+## Round 142 — BSD §§9.9–9.10: derivative of an image, Prop 9.30 (quadratic recovery), Lemma 9.31
+
+- *Grep first:* no earlier round on §§9.9–9.10.
+- *Checked* (`tools/bsd_9_quadratic_recovery.py`, 7 checks):
+  - (9.32): X′ = X + XRS⁻¹R*X equals (X⁻¹ − RR*)⁻¹, and under X ↦ X + BZB* it moves to first order by B′ZB′* with
+    B′ = (I + XRS⁻¹R*)B (finite differences, 300 cases).
+  - (9.33): the derivative of r_an·log det S in direction [x] is −b_x = −r_an x*B*RS⁻¹R*Bx, and the product rule
+    gives ∂ρ(U) = −b_xρ(U) − e h′_x(K) once ρ′(C) has zero derivative.
+  - (9.37): installing S₁ = sI − Z, C₁ = −FS₁ adds FS₁F* and makes the old block constant X₁(sI); S₁ ⪰ δ²I on the
+    truncated segment, and the segment has length δ(1 − 1/M₀) + O(δ²), as (9.38) uses.
+  - Restoring the stage: [[G, GR₀*],[R₀G, H]] − D₁D₁* with D₁ = √z*·[B; R₀B] factors exactly as the paper says, so
+    the margin survives because G − z*BB* is the margin at zero. Control: other lower rows break positivity in
+    276/300 cases, so the choice R₀√z*B matters.
+  - (9.40): Xq = Bx gives X′q = B′x and M′_q − M_q = b_x.
+  - (9.42): with |U| = |C| − |K| the possibly unbounded I_q terms cancel exactly (tested with |I_q| up to 10⁶),
+    leaving only the slack of (I.5.3).
+- *Read:* the first image U₁ and (9.35)–(9.36), holding the generator fixed, the mean-value choice of z* averaged
+  over samples (so one z* serves the whole sample space), the split case position by position, the
+  trace-to-every-direction sandwich (minorants equal to h on two bases have equal traces, forcing equality on
+  each vector), and Lemma 9.31's restriction of the defining equations, (9.41), and the inner-limit comparison
+  via simultaneous deletion. No gap.
+- *My errors:* a first draft had a trace check that was true by construction and a tolerance term that did nothing;
+  both removed before logging.
+Script: `tools/bsd_9_quadratic_recovery.py`. PASS.

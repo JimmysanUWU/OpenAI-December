@@ -1,0 +1,8 @@
+PASS (9.32): X' = (X^-1 - RR*)^-1 and dX' = B'ZB'* (max rel err 6.6e-10)
+PASS (9.33): d log e = -b_x (max rel err 3.8e-10) and d rho(U) = -b_x rho(U) - e h'_x(K)
+PASS (9.37): installation of S1 = sI - Z, C1 = -F S1 makes the old block constant X1(sI); S1 >= delta^2 I
+PASS (9.38): truncated segment has length delta(1 - 1/M0) + O(delta^2)
+PASS restoring the stage: factorization exact and positive (300/300); control lower rows break it in 269/300
+PASS (9.40): Xq = Bx gives X'q = B'x and M'_q - M_q = b_x
+PASS (9.42): the I_q terms cancel exactly (|I_q| up to 1e6), leaving only the (I.5.3) slack
+ALL PASS
