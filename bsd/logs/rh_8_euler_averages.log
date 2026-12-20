@@ -1,0 +1,9 @@
+PASS (8.3) polarization identity for det and principal-minor combinations (24 cases)
+PASS control: tr(W^2) (not affine along rank-one directions) breaks (8.3) (12 of 12)
+PASS (8.13): e(x_j,x_l)e(y_j,y_l) det(A+B) = -2 at diagonal widths with A+B = I
+PASS (8.14): the conjugation average gives 0 in the imaginary directions and keeps -2 in the real ones
+PASS control: det(A+B) alone gives -2 in the imaginary directions too
+PASS chi invariant under conjugating B alone; equals det(A+B) at real symmetric widths
+PASS monotonicity: P(W) <= P(W + D) for D >= 0 (nonnegative principal-minor combinations)
+PASS filtration paths from I/2 to w through positive definite widths; small w reached going down only
+ALL PASS
