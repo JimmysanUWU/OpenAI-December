@@ -3628,7 +3628,7 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 
 ## Round 202 — BSD Lemma 3.27 (cost comparisons on a feasible system): its numbers and the Brouwer step
 
-- **Grep first:** found while auditing BSD's uses of Ш Def 7.5 (which Lemma 3.27 restates correctly: compact convex domain, closed convex constraints, continuous affine queries); no earlier round on Lemma 3.27 (the "(3.27)" of round ~140 is an RH display).
+- **Grep first:** found while auditing BSD's uses of Ш Def 7.5 (which Lemma 3.27 restates correctly: compact convex domain, closed convex constraints, continuous affine queries); no earlier round on Lemma 3.27 (the "(3.27)" of round 133 is an RH display, and round 21's is RH Thm 3.27).
 - **Checked:** the margin behind (3.10): with costs in [1, M] and a uniform choice among the (i, xᵢ) mixed in with probability ε/(8M), the separated inequality keeps the factor 1 + ε/2 (20000 random cases, smallest margin 0.46ε). With δ = ε/(100M) and 1 ≤ u ≤ M, (1 + ε/2)(u − Mδ) ≥ (1 + ε/3)u, and T = ⌈10 log(2M)/ε⌉ gives T log(1 + ε/3) ≥ Tε/4 > log M, so the iteration reaches u₀ > M. On 30 random finite instances, the map P ↦ (Pᵢ − (AP)ᵢ + (BP)ᵢ)ᵢ sends the product of simplices to itself (A is dominated by P and A, B give each task the same mass), and a fixed point with AP = BP exists (residual ≤ 7·10⁻¹⁵).
 - **Read:** the construction of the random measures µ₀, …, µ_T with E‖µⱼ‖₁² ≤ 2 and E‖Bµⱼ − Aµⱼ₊₁‖₁ ≤ δ by independent groups of copies, the normalization Uᵢ = νᵢ/qᵢ with qᵢ ≥ p, and the support bound (rnM/ε)^{O(T)} that the hypothesis log R ≥ CT log(rnM/ε) pays for.
 - **My errors:** removed an unused line.
