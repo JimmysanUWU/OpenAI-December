@@ -1,6 +1,6 @@
-# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–187)
+# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–205)
 
-**Bottom line.** After 187 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
+**Bottom line.** After 205 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
 Andrew Sutherland (MIT) checked OpenAI's Lean exports at the commit this review reads, on standard axioms. His
 page, as I could fetch it (04:15 UTC), showed 31/40 checks passed and none failed, with Ш over Q complete (8/8);
 later write-ups report the weak BSD challenge 8/8 and the family at 38/40 or 40/40 with no failure (round 46). The
@@ -77,6 +77,12 @@ paper's non-classical step (queue item 1a) rest on prose alone.
   - Ch. 10's Lemma 10.80 (the trace spreads over 4r_an eigenvalues): every moment in its proof, and a
     proves-too-much test (Example 10.79's sign matrices violate the bound, as they must).
   - Ch. 13's cone numbers and the factor-2 claim in Thm 13.6(5) (worst case e^0.6 ≈ 1.82).
+- **BSD, Ch. 3 lemmas and restatements, rounds 199–205.** Lemma 3.27 (cost comparisons: the (3.10) margin, the
+  iteration numbers and a Brouwer fixed point AP = BP on random instances), Lemma 3.19 (the addition formula for the
+  ordinate), Lemma 3.21 (the division-point group theory, with a control for m/2 odd) and Lemma 3.23 (collision depths
+  ultrametric, torsion separation, on real curves). BSD's restatements of the Ш ray certificate (Defs 3.63, 4.41), of
+  the slot bounds (Def 3.30, (3.12)) and of Thms 17.5 and 17.15 match their sources; p. 87 and p. 106 were read from
+  page images (c = √(log 2), and a change "at most √δ" that the extracted text shows as "δ").
 - **BSD, the rest of Part II (Chs. 8–13), rounds 127–159.** Every section of Chs. 8, 9, 11, 12 and 13 now has a
   round; Prop 10.78 is covered in part.
   - Ch. 8's lattice and limit machinery (rounds 154–159): Lemma 8.26's formula sup(d(F) − ½‖F‖²) = ½σ² by brute
@@ -152,6 +158,8 @@ paper's non-classical step (queue item 1a) rest on prose alone.
     7.34's Lorentz form: the key step of the direction-independence proof (r − sp is Lorentz-orthogonal to q, so
     its square is ≤ 0) fails in signature (2, 1) (control), and Thm 7.37's L^j bound 5j has room (the hypercontractive
     bound is j − 1).
+  - Lemma 6.62 (rounds 191, 198): h⁰(Θ_A) = det A on E² (isogeny degrees and Cauchy–Binet), and the join of jet
+    packets at distinct points has the Riemann–Roch rank min(n, m), dropping by one exactly for a principal divisor.
 - **Ш.**
   - Lemma 1.3, with the proves-too-much test against Ш^S.
   - The packing theorem: its sharpness example, the fact that it is trivial on classical families, and now its whole
@@ -196,7 +204,12 @@ paper's non-classical step (queue item 1a) rest on prose alone.
     root), matching Def 3.20 (round 179). §16.1's shell integrals and Example 16.7 (round 184); §17.1's packing
     distance, grading and graded flag costs, with a reversed-weights control (round 185); Thm 17.5's Beneš step,
     exhaustive to 8 lanes with exactly 2k − 1 swap layers and a search showing 2k − 2 do not suffice (round 186); Thm
-    17.15's leakage estimates (round 187).
+    17.15's leakage estimates (round 187). Then (rounds 188–197): Prop 15.21's leakage score, Thm 14.1's bin separation and
+    Example 14.2, §13.2.5's Fano overlap (realizable over F₂ only, exactly what the proof needs), Thm 18.5's minimax
+    step, §7.3.4's linear systems, and §§7.5.5–7.5.6 (separation with rebate and lattice modification) in an honest
+    arithmetic model of lattices in Qⁿ reduced mod p, where the rebate is the p-part of a saturation index; §15.2's
+    change-of-basis bound. After these, 69 of BSD's 258 citations of this paper land in sections scripted tonight,
+    and 48% in scripted sections overall (round 193).
   - Two statements are one step generous: Lemma 24.14 (and (26.10)) lose H_p rows where H_p − 1 would do. That costs
     nothing.
 - **Tate.**
@@ -211,12 +224,12 @@ paper's non-classical step (queue item 1a) rest on prose alone.
     #Br = (a − b)², an integer square for all 717 pairs tried; with the exponent of q changed it is not.
 - **Lean route (round 33).** RH for L(E,s) is proved inside the weak BSD build (statement read, faithful), by a route
   with no quaternions and heavy use of the Dec 14 SA machinery.
-- **Scripts.** 185 in `tools/` (184 Python, 1 shell), each printing PASS or FAIL, most against a control. The logs are
+- **Scripts.** 201 in `tools/` (200 Python, 1 shell), each printing PASS or FAIL, most against a control. The logs are
   in `logs/`.
   Full rerun on 20 Dec (17:25–17:45 UTC, the 150 Python scripts as of round 153): 143 pass; 6 are audits that take
   paper or Lean paths as arguments (hlcites, imports, lean_closure_audit, rh_honest_register_audit,
   rh_import_use_audit, xref386) and were run with those arguments in their own rounds; 1 (rank_metric_poincare_probe)
-  is an exploratory probe that prints a ratio rather than PASS. Rounds 154–187 each ran their own script.
+  is an exploratory probe that prints a ratio rather than PASS. Rounds 154–205 each ran their own script.
 
 ## The structural picture (rounds 29, 39–42, 47)
 Thm 7.2 needs a positive mixed term κ > 0, and gets it from RH's separating flags (Def 4.19 / 6.18). The paper builds
@@ -234,20 +247,20 @@ question is open. If honest separating flags do exist, Part II might be simplifi
   above the plane beyond its two direct uses of cube exclusion (existence of the flat itself).
 - BSD: §10.28's cohomology (its algebra is rebuilt, round 174), and throughout Part II the ultralimit, diagram-category and distributional steps, which I
   read but cannot script; the generic-category steps of Ch. 14 (read, not scripted).
-- Ш: §§16.1.5–16.2, 16.4, 17.3.1, 17.4, 7.3.1–7.3.5, 7.3.9, 7.5.5–7.5.6 (imported by BSD; read in passing), §§13–15 (beyond Def 13.3 and the W₂ steps), 18, §21.4 beyond
+- Ш: §§16.1.5–16.2, 16.4, 17.3.1, 17.4, 7.3.1–7.3.3, 7.3.5, 7.3.9 (imported by BSD; read in passing), §§13–15 and 18 beyond the steps scripted in rounds 179, 188–192 and 197, §21.4 beyond
   Lemma 21.10 (read) and the ultralimit steps of §§21.1, 23 (read).
 - Tate §§8–11 (now covered by the Lean surface theorem, if one trusts the build) and §13.3's deformation of torsors.
 - The Lean build myself (cache blocked here; Sutherland's reported build covers it).
 
-## Odds (updated after round 187)
+## Odds (updated after round 205)
 | Claim | First pass | After r30 | Now |
 |---|---|---|---|
 | Weak BSD over Q is true (Lean, checked outside by Sutherland: BSD challenge 8/8 per write-ups) | ~85% | ~85% | ~97% |
 | RH for L(E,s), m = 1 (proved inside the same build, statement read) | ~85% | ~85% | ~97% |
 | Ш finite for abelian varieties over number fields (ShaAV challenge) | ~80% | ~80% | ~95% |
 | RH for all symmetric powers m ≥ 2 (paper only; same route as m = 1, round 38) | ~60% | ~62% (~70% local repairs) | ~70% (~77%) |
-| BSD paper's own proof as written | ~55% | ~60% (~68%) | ~75% (~81%) |
-| Sha paper as written | | ~58% | ~72% |
+| BSD paper's own proof as written | ~55% | ~60% (~68%) | ~76% (~82%) |
+| Sha paper as written | | ~58% | ~73% |
 | Tate for divisors in full generality is true (Lean surfaces + Ambrosi 2018, round 37) | ~60% | ~65% | ~92% |
 | BSD formula over function fields (FunctionFieldBSD challenge) | | | ~95% |
 
@@ -293,3 +306,7 @@ step and Thm 17.15's leakage bounds, none of which had a check before. The RH ro
 beyond Lemma 7.12 but not the non-classical step, so the Sym^m row stays. The Tate rounds (181–183) tested §13's
 leading-coefficient bookkeeping and the Artin–Tate display on real examples; they support the function-field row,
 which is already Lean-backed.
+Rounds 188–205 raised the Sha-paper row and the BSD-paper row by one point each. On the Ш side they reached the
+most-cited read-only spots BSD imports (§§7.3.4, 7.5.5, 7.5.6) and more of §§13–18, using an honest arithmetic model
+for the reduction axioms. On the BSD side they scripted four Ch. 3 lemmas and compared BSD's restatements of Ш
+results with their sources, finding them consistent. The Sym^m row did not move.
