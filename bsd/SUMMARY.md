@@ -1,39 +1,99 @@
-# Summary (20 Dec 2026): OpenAI's BSD rank release, first pass
+# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–30)
 
-**Bottom line.** No gap found in what I checked, but I checked the frame, not the new core. The claim is the
-Clay rank statement (rank = order of vanishing) for every E/Q, plus RH for all symmetric powers, finite Ш for
-all abelian varieties over number fields, and Tate for divisors in characteristic p. The strongest evidence
-is a 2.1-million-line Lean proof whose Comparator statement is faithful and contains no sorry or axioms;
+**Bottom line.** After 30 rounds I have found no gap. The frame and most of the new BSD argument are now
+rebuilt. The narrowest unread point has moved. It is now the construction of the RH paper's arithmetic system, in
+particular the step where that system becomes non-classical (round 29). The strongest evidence is still the
+2.1-million-line Lean proof. Its Comparator statement is faithful and its closure has no sorry or axioms, but
 nobody has built it yet.
 
 ## What rests on what
-BSD rests on the new RH paper (216 citations) and the new Ш paper (260), which rest on ERH, AC, ATG and the
-Dec 14 Prices paper. The new arithmetic is the RH paper's Frobenius-graph intersection theory (Thm 9.1 phase,
-Thm 10.19 symmetry, Prop 9.46 savings). No one outside has read it.
+- **BSD** rests on the new RH paper (216 citations) and the new Ш paper (260 citations). From the Ш paper it uses
+  only two things: its flag calculus (§§7.3, 7.5, 16) and its packing theorem (Thm 4.4). The BSD paper itself says
+  that "neither proof uses finiteness of the Tate–Shafarevich group".
+- **RH** rests on ERH, AC (Appendices A, B and D), ATG and ET.
+  - New this round: RH proves its own adelic comparison in every dimension (Thm 3.5, §§3.2–3.3). For that it needs
+    ATG's modular flats in every dimension (Thm 5.8, Cor 5.9).
+  - In the Dec 12 family only the plane was load-bearing. So the ATG induction above the plane now carries weight,
+    and I am its only reader.
+  - The Dec 14 Prices/SA paper is not load-bearing: 20 of its 24 citations say "compare" (round 20).
+- **Tate** rests on ATG and ET, and only in the plane.
 
-## Checked
-- 255 cross-references between the papers and into earlier releases: all correct.
-- Lean statements for weak BSD, Ш over Q and Ш for abelian varieties: faithful (Ш definition proved equal to
-  the usual one). Static audit of the 14,694-file closure: clean. Formal modularity over Q included.
-- RH Cor 1.4 (prime sum → r_an, with its linear constant): matches LMFDB ranks 0–4 to 0.01.
-- BSD Chapter 2 (mean of the score → r_an): rebuilt, constants and signs correct.
-- The far-rectangle estimate behind (2.9) holds on real curves of rank 0–3 and fails for random Sato–Tate
-  data, so the proof must use genuine arithmetic of E; in the papers that enters only via Thm 9.1.
-- RH endgame (Thm 11.17 from Lemma 11.15): correct.
-- RH Thm 9.1's phase (h = π/√p), Prop 9.46's area inequality and Thm 10.19's energy ≥ 0 step: correct as far as
-  read. The positivity is formal once the system exists; the real inputs are the local interpolation (10.7)/Prop 9.43,
-  the crossing rule (9.2) and the construction of the system (Thms 5.62, 6.66, 8.2). That is now the narrowest point.
+## Checked, with no gap anywhere
+- **Interfaces.**
+  - All 255 cross-references are correct.
+  - The import audit (round 20) shows which sibling results RH actually uses.
+  - BSD Thm 14.26 restates Sha Thm 4.4 exactly.
+- **Lean.**
+  - The statements are faithful for weak BSD, Ш over Q, Ш for abelian varieties, function-field BSD and Tate for
+    surfaces.
+  - The static audit of every closure is clean, and it includes formal modularity over Q.
+- **BSD, points ⇒ vanishing.**
+  - Ch. 2: the mean of the score converges to r_an.
+  - Prop 3.1 ⇒ Thm 2.8.
+  - The probe estimates (Def 3.35–3.36, Thm 3.38).
+  - The Thm 4.16 form metric and the (4.4) constant.
+  - The leading term of Lemma 7.13, via a CAT(0) four-point estimate.
+  - Rationality of the points enters only through the Galois cocycle in E[M] (a proves-too-much test).
+- **BSD, vanishing ⇒ points (Thm 15.1).**
+  - The Frobenius test (15.8) and the Koszul step.
+  - Rationality of the extracted point: there are at least 0.98d places of degree one at every large q, and with
+    the ideal count this forces d = 1.
+  - The independence argument, with a margin of 2·10⁴¹.
+- **RH.**
+  - Cor 1.4 against LMFDB curves of ranks 0–4.
+  - The endgame, energy ≥ 0, and Props 9.43 and 9.46.
+  - The phase transport (9.2), which is right multiplication, as the quaternion identity requires.
+  - The Sato–Tate and Hecke input to the Haar law. On real curves the fourth moment separates SU(2) from Pin(2)
+    exactly as the paper's choice of group needs.
+  - The residue category (Lemma 9.21) and the level-set costs (Lemma 9.35).
+  - The quaternionic contractions and positivity (Prop 8.13, Cor 8.14), including the noncrossing determinant
+    identity.
+  - The restriction-family rules are mutually consistent.
+  - The packet calculus, the minimal-flat homogeneity in Thm 3.27 and the Stone–Weierstrass contradiction.
+  - The tripod case of Thm 3.43 is consistent with Strassen's asymptotic spectrum.
+- **Ш.**
+  - Lemma 1.3, with the proves-too-much test against Ш^S.
+  - The packing theorem: its sharpness example, and the fact that it is trivial on classical families.
+  - The collision theorem (Thm 22.2).
+  - The one-digit constant, which is independent of M, K and P.
+  - The final contradiction and Cors 30.1–30.2.
+- **Tate.**
+  - Part I (Lemma 2.12), Lemma 5.5 and (6.1).
+  - All of §12: the scales, the template list (polynomial in t, as needed) and the direction of reduction.
+  - The pole-order argument.
+- **Scripts.** 32 in `tools/`, each printing PASS or FAIL against a control. The logs are in `logs/`.
 
-- RH Prop 9.43's saving has exactly the shape of classical Hermite interpolation at points congruent mod p (scripted).
-- BSD Prop 3.1 ⇒ Thm 2.8 and its weights: rebuilt and scripted. BSD Def 15.3 point packets: classical, correct.
+## The one structural finding (round 29)
+Thm 7.2 needs a positive mixed term κ > 0, and gets it from RH's separating flags (Def 4.19 / 6.18). These flags
+cannot exist in any category whose lengths are ordinary dimensions with the copy changes acting linearly. A
+spectral-gap argument with three random permutations forces every almost-invariant flag to be nearly a repetition,
+and transposition fixes repetitions.
+
+This is not a gap. The paper builds the flags in a non-classical "lifting metric system" (Thm 4.41, Prop 4.130).
+But it means that RH's contact with honest geometry runs through one agreement check between two realizations.
+That check is the hypothesis of Prop 6.100, supplied in §6.40, and it is now the first item for a second reader.
 
 ## Not checked
-RH Chs. 2–8 (construction of the arithmetic system satisfying the restriction-family rules, incl. crossings and radices), BSD Thms 3.85, 4.16, 6.8, Lemma 7.13 and Thm 15.1's core, the Ш paper, the Tate paper,
-Prices core. The Lean build.
+- RH Chs. 4–8 in detail:
+  - Prop 4.130 and the separating-flag construction;
+  - the proof of Thm 4.41;
+  - §§6.4–6.40;
+  - the proofs of Thm 7.2 and Thm 8.2.
+- The local laws behind RH Thm 3.5 (§§3.2.1.3–3.2.2.2, §§3.3.2–3.3.7).
+- BSD Chs. 5 and 8–14.
+- Ш §§21 and 23–28.
+- Tate §§8–11.
+- The Lean build.
 
-## Odds (first pass)
-- Weak BSD over Q established by this release (mainly via the Lean): ~85% (to ~97% if a clean outside build appears).
-- RH for L(E,s), m = 1: ~85% (same Lean). All m ≥ 2 as written: ~60%, up to local repairs ~68%.
-- BSD paper's own proof correct as written: ~55%; up to local repairs ~65%.
-- Ш finite for all abelian varieties over number fields: ~80% (Lean Comparator exists); paper as written ~55%.
-- Tate for divisors, full generality as written: ~60% (Lean covers surfaces over finite fields only).
+## Odds (updated after round 30)
+| Claim | First pass | Now |
+|---|---|---|
+| Weak BSD over Q established by this release (mainly via the Lean) | ~85% (~97% with a clean outside build) | ~85% (~97% with a clean outside build) |
+| RH for L(E,s), m = 1 | ~85% | ~85% |
+| RH for all symmetric powers, as written | ~60% | ~62% (~70% with local repairs) |
+| BSD paper's own proof as written | ~55% | ~60% (~68% with local repairs) |
+| Ш finite for all abelian varieties | ~80% | ~80% (paper as written ~58%) |
+| Tate for divisors in full generality, as written | ~60% | ~65% |
+
+The odds moved less than the amount of checking might suggest. The checking went around the RH construction
+rather than into it, and round 29 shows how much rests there.
