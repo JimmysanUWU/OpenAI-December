@@ -1705,3 +1705,28 @@ after reduction (27.12), (27.5); end of Thm 27.6.**
   β(πf) ≤ β(π) + β(f), β(πa) ≥ β(π)); (27.11) with the join rebate; X* has the block property because degree-zero cuts
   commute with reduction under the join rebate and the digit power is prime to p. No gap.
 Script: `tools/sha_2747_mask_flags.py`. PASS.
+
+**Round 91, Sha §28: tests on cuts (Def 28.1–28.2), Lemma 28.5, Example 28.6, Thm 28.4.**
+- *Checked* (`tools/sha_28_tests_pairings.py`) in an honest arithmetic model: the lattice of subspaces of Q⁴ with
+  length dim/4, the test ρ = reduction mod 3 of the saturated lattice A ∩ Z⁴ (order and length preserving; my own
+  integer saturation code), and height ht(A) = log covol(A ∩ Z⁴)/(4 log 3), which is ≥ 0 and zero at both ends.
+  - (28.1) holds on 400 random pairs of cuts (positive excess up to 1/2 occurs): excess + ht(A ∨ Z) + ht(A ∧ Z) ≤
+    ht(A) + ht(Z). This is the covolume identity for Λ_A + Λ_Z ⊆ Λ_{A∨Z} with the p-part of the index bounding the
+    excess, i.e. the arithmetic content of (5.2) in this model.
+  - (28.7) |⟨X − Y, F − G⟩| ≤ R·d₁(X, Y) for 361 random flags X, Y and interleaved height-zero F, G, with pairings
+    computed from the pair laws ℓ(X_s ∧ F_t) by inclusion–exclusion.
+  - (28.8) |⟨ρX, ρF − ρG⟩ − ⟨X, F − G⟩| ≤ 2R·ht(X) under the reduction, in 167 cases where reduction changes the
+    difference. Control: with a cut of positive height in F, G (span(e₁ + 3e₂)) and X on span(e₁) of height zero,
+    the change is 0.70 > 0 = 2R·ht(X). So the height-zero hypothesis on F, G is used, as in the proof (the functions
+    w₁, w₂ are increasing only on the height-zero sublattice).
+  - Example 28.6 exactly: ⟨A, A − C⟩ = 2, ⟨B, A − C⟩ = 0, A and B opposite, midpoint zero, so differences of pairings
+    are not concave. This is why the proof interpolates the comparison flags and uses joint convexity of c_ji.
+  - τ₂(R) = (E(|G| − R)₊²)^{1/2} (closed form against Monte Carlo) is the distance of a reading from its clip.
+  - §29.1: the digit map [r]^{k*} → X[D] is bijective (small instances), and k* = 200Bg² is 2g coordinates times
+    100Bg digits.
+- Read: the submodularity of the cut cost with coefficient 4 compensating 2e_ρ(A, A′) + 2e_ρ(Z, Z′) from both tests,
+  the clipping C_ℓ relative to A_j, the tail cancellation via V_ji fixing H and A_j (so d(X, H) ≤ 1 replaces ‖X‖), the
+  block sum D_{jk*} + S_y = T_j from bijectivity, and the four-point bound (1 + δ)√N. No gap.
+- *My error:* my first control (same cuts, shifted scores, random X) never violated (28.8); the explicit example above
+  does.
+Script: `tools/sha_28_tests_pairings.py`. PASS.

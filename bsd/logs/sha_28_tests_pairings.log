@@ -1,0 +1,14 @@
+PASS (28.1) for reduction mod 3 with ht = log covol/(n log p): excess + ht(A∨Z) + ht(A∧Z) <= ht(A) + ht(Z) on 400 random pairs (some with positive excess, max 0.50)
+PASS (28.7) |<X - Y, F - G>| <= R d1(X, Y) for 361 random flags X, Y and interleaved height-zero F, G in the subspace lattice of Q^4
+PASS (28.8) |<rho X, rho F - rho G> - <X, F - G>| <= 2R ht(X) under reduction mod 3 (167 cases where reduction changes the difference)
+PASS control: F, G with a cut of positive height (ht 0.262) and X of height zero: the change 0.700 exceeds 2R ht(X) = 0, so (28.8) really needs F, G of height zero
+PASS Example 28.6: <A, A - C> = 2, <B, A - C> = 0, and A, B are opposite (pairing -1), so their midpoint is the zero flag where the function is 0 < 1: a difference of pairings is not concave
+PASS tau_2(0.5) = 0.6475 (Monte Carlo 0.6481); k* (R eps + 2 tau_2) is small once R is large and eps << 1/R
+PASS tau_2(1.0) = 0.3882 (Monte Carlo 0.3894); k* (R eps + 2 tau_2) is small once R is large and eps << 1/R
+PASS tau_2(2.0) = 0.1074 (Monte Carlo 0.1061); k* (R eps + 2 tau_2) is small once R is large and eps << 1/R
+PASS tau_2(3.0) = 0.0202 (Monte Carlo 0.0190); k* (R eps + 2 tau_2) is small once R is large and eps << 1/R
+PASS digit map [r]^k* -> X[D] bijective (r=2, g=1, 3 digits per coordinate; in the paper 100Bg digits, k* = 200Bg^2 = 2g·100Bg)
+PASS digit map [r]^k* -> X[D] bijective (r=3, g=1, 3 digits per coordinate; in the paper 100Bg digits, k* = 200Bg^2 = 2g·100Bg)
+PASS digit map [r]^k* -> X[D] bijective (r=2, g=2, 3 digits per coordinate; in the paper 100Bg digits, k* = 200Bg^2 = 2g·100Bg)
+PASS k* = 200Bg^2 equals 2g coordinates times 100Bg digits
+ALL PASS
