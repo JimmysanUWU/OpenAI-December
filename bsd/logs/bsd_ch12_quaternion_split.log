@@ -1,0 +1,4 @@
+16 maps L_a R_b commute pairwise across sides and are linearly independent: H (x) H^op = M_4(R)
+(z - izi - jzj - (ij)z(ij))/4 = Re z on 100 random quaternions
+on H^3: four orthogonal idempotents L_u P L_u^T, each of rank 3, summing to the identity (isometric via L_u)
+PASS

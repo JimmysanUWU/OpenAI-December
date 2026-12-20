@@ -983,3 +983,16 @@ for honest separating flags has a hole.**
   have d(L_i, L_j) = 2, d(L_i, 0) = d(L_i, R²) = 1, d(0, R²) = 2, a K_{2,3} pattern; in L¹ three points between a and b
   at |a − b| = 2 have pairwise distances summing to at most 4, not 6. So the rank metric is not L¹-embeddable and the
   question stays open.
+
+**Round 48, BSD Ch. 12's quaternion split (from 4r_an coordinates to r_an directions).**
+- BSD L26233 and §12.13: once the space carries the right H-action from Thm 10.14 and the left action from Frobenius
+  (after enlarging it if necessary), it is a module over H ⊗_R H^op ≅ M₄(R); the four diagonal matrix units split it
+  into four isometric summands, and the projection onto the first is z ↦ (z − izi − jzj − (ij)z(ij))/4 = Re z. So
+  the first summand has dimension ≥ r_an and gives the r_an translation directions.
+- *Checked* (`tools/bsd_ch12_quaternion_split.py`): the 16 maps L_aR_b are linearly independent and the two sides
+  commute, so H ⊗ H^op = M₄(R); the projection formula on 100 random quaternions (it is the conjugation average
+  (1/4)Σ ū z u, an idempotent of rank 1 on H); on H³ the four idempotents L_u P L_uᵀ are orthogonal, of rank 3 each,
+  and sum to the identity. This is the same "real direction" that round 32 found to be the only one Ch. 13 can
+  translate, which is why exactly r_an points come out.
+- Not rebuilt: the realization of the two actions in the ultralimit (§12.13's diagram category, Lemma 12.18).
+Script: `tools/bsd_ch12_quaternion_split.py`. PASS.
