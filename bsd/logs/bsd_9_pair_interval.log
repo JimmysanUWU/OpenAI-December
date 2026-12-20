@@ -1,0 +1,11 @@
+PASS (9.1) C(q)(x, y) = q(x)q(y) - |x*Qy|^2/r is the Ch. 8 two-variable volume at Gram/r
+PASS Pi = (3I + A^-1)^-1 = 13/55, 2/55; 2/55, 13/55 (= (1/55)[[13,2],[2,13]]); r Pi off-diagonal 2r/55
+PASS invariant real quadratic forms on H^n under the right unit quaternions: dimension 2n^2 - n (n = 1, 2, 3)
+PASS restriction of scalars: |w|^2 = |pr_C w|^2 + |pr_C((-j) w)|^2, so the whole correction survives
+PASS (9.49), (9.10), (9.11): blocks 10I, 2I, 4(S - I); margin [[9I, 2I], [2I, 4(S-I) - 4I/3]] > 0 for |theta| <= 1/4 and small Z; X_- > I; rank ratio det S
+PASS (9.50) D0 = (4I - A)^-1 > 0, Schur complement of D0 in Dpair is A, Dpair > 0
+PASS (9.56)-(9.58): I - S^-1 pairing, D* -> Dpair, Woodbury (S + A^-1)^-1, active block A + S^-1, determinant identities, spread pivots in (0, 1]
+PASS (9.53)/(9.55): volume of repeated block plus probe = (r!)^4 det(block)^r (t + r x*(S + A^-1)^-1 x), zero at the proposed centre; (9.54) diagonal <= 0 for t <= -r|x|^2; centre <= (15/55) r|x|^2
+PASS (9.59) theta-average ratio -> det(I + Pi Z)^r (errors 1.1e-05, 7.0e-07, 2.8e-08); (9.60) q = r Pi; (9.61) second diagonal derivatives = C(q)(x, y), x = y included
+PASS E|lambda - c| = 2E(lambda - c)_+ - (E lambda - c); E(lambda - c)^2 <= r E|lambda - c| on [0, r]
+ALL PASS

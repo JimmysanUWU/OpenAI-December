@@ -2479,3 +2479,35 @@ Script: `tools/bsd_784_column_bound.py`. PASS.
 - *My errors:* a first version of the (8.4) check compared means of different random matrices across scalings
   (noise, plus a step size too small for ε = 10⁻⁴); replaced by a fixed matrix per trial. One unused junk line removed.
 Script: `tools/bsd_8_determinant_law.py`. PASS.
+
+## Round 123 — BSD Ch. 9: the correction C(q), the matrices A and Π, and the interval of a matched pair (§§9.1, 9.16–9.18)
+
+- *Grep first:* no earlier pass on BSD Ch. 9 in ROUNDS or HUNT.
+- *Checked* (`tools/bsd_9_pair_interval.py`, 10 checks):
+  - (9.1): C(q)(x, y) = q(x)q(y) − r⁻¹|x*Qy|² is exactly the Ch. 8 two-variable volume at the Gram matrix divided
+    by r (brute-force volume, r = 1, 2, 3). The extracted text drops the "−1" exponent's position; the volume fixes it.
+  - Π = (3I + A⁻¹)⁻¹ = (1/55)[[13, 2], [2, 13]] in exact rationals, matching the printed rΠ; its off-diagonal 2r/55 is
+    nonzero, which §10's choice λ = (2|q₁₂|√R)^{−1/2} needs.
+  - Real quadratic forms on Hⁿ invariant under right unit quaternions: dimension 2n² − n (n = 1, 2, 3), the
+    dimension of quaternionic Hermitian matrices. Restriction of scalars keeps the whole correction.
+  - (9.49) and (9.10)–(9.11) with E₀ = (1, 0), P = (0, 1/2): blocks 10I, 2I, 4(S − I); X − (I − PP*)⁻¹ is the
+    printed margin matrix and is positive for |θ| ≤ 1/4 and small Z; Woodbury, X₋ > I, rank ratio det(I + P*XP) = det S.
+  - (9.50): D₀ = (4I − A)⁻¹ > 0, Schur complement of D₀ in D_pair is A. (9.56): the pairing (S − I) − (S − I)S⁻¹(S − I)
+    = I − S⁻¹, and eliminating the first block of D* gives D_pair.
+  - (9.53)/(9.55), using Ch. 8's volume: with the active block A + S⁻¹ and the probe row of 2. in §9.17, the volume
+    of the repeated matrix plus probe is (r!)⁴ det(block)^r (t + r x*(S + A⁻¹)⁻¹x). So the capacity is zero exactly
+    at the proposed centre and linear above it (point mass at the centre in the limit). (9.54): t ≤ −r|x|² gives
+    zero volume; the centre is ≤ (15/55) r|x|².
+  - (9.57)–(9.58): det(D_sub, no spread index) = det D₀ det(A + S⁻¹); det S det(A + S⁻¹) = det A det(S + A⁻¹);
+    spread pivots in (0, 1]; 1 + s(pivot − 1) > 0.
+  - (9.59): the θ-averaged ratio tends to det(I + ΠZ)^r as the density shrinks (errors 1e-5, 7e-7, 3e-8 at widths
+    0.2, 0.05, 0.01); (9.60) q = rΠ; (9.61): second diagonal derivatives equal C(q)(x, y), x = y included.
+  - E|λ − c| = 2E(λ − c)₊ − (Eλ − c) and E(λ − c)² ≤ r E|λ − c| for laws on [0, r].
+- *Read:* the description of T and K (Def 9.38), the box property for block-diagonal Z, (9.52) and the C¹ argument
+  (trace continuous plus lower semicontinuity of each diagonal value gives continuity), the slope-support argument and
+  the concentration step. Not read: §§9.2–9.15 (auxiliary coordinates, covariance rule, recovery of degrees, the two
+  realizations, prefix comparison) and §§9.19–9.23 (common interval, averaged variation, endpoint contribution).
+- What this shows: every number in the pair construction (10I, 2I, 1/2, 4I − A, 3I, 13/55, 2/55) is consistent with
+  the determinant law of Ch. 8, and the limit q → rΠ and the second variation C(q) follow from it as written.
+- *My errors:* two leftover lines (a no-op "or True" condition and an unused permutation) removed before commit.
+Script: `tools/bsd_9_pair_interval.py`. PASS.
