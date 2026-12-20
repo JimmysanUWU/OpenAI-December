@@ -612,3 +612,30 @@ Script: `tools/rh_separating_flags_vect.py`. PASS.
   c* = w det A[(vᵀA⁻¹v)(v′ᵀA⁻¹v′) − (vᵀA⁻¹v′)²] ≥ 0 (Cauchy–Schwarz), and it vanishes iff v, v′ are dependent,
   which primitivity of v + v′ excludes. The mesh argument (region area → T²/2) gives (6.61). Both checked.
 Script: `tools/rh_prop6100_det.py`. PASS.
+
+**Round 31, RH Prop 4.130 (separating flags, start) and Prop 9.14 (the bridge from honest counts).**
+- Prop 4.130, §§4.45–4.46. The comparison tensor P devotes a fraction δ = 1/⌈R³⁰⌉ of its rows to the
+  displacement tests A_{g,s} = B_k ∗ (gB_k − s), one per retained pair (k, g) with log k ≤ 400R and per strike on a
+  mesh of [0, H]. The rest of the rows are copies of G = B_D ∗ (τB_D − H). The scales are R = log D, h = R^{−1/2},
+  M = 10√R, H = (log R)³.
+  - The entropy step: 0 ≤ v′ − v ≤ (h/2p)H(p, 1 − p) ≤ (h/2)log(e/p), where p = δ/#tests and
+    #tests ≤ 2(R + 1)(2 + HR). Since log(1/p) = O(log R), this is o(1/H) (checked; the decay sets in for
+    log R ≳ 35, so the "D above an absolute threshold" in the statement is genuinely large).
+  - The concatenation triangle inequality (4.180), δ_v(A, C) ≤ δ_v(A, B) + δ_v(B, C) + O(h), by the block
+    manipulation shown: read and correct.
+  - The rest (§§4.47–4.49: transposition moves G a definite distance via (4.178), clipping, literal rays) is not
+    read.
+- Prop 9.14 is how honest geometry enters the system (and BSD Ch. 15 transfers every ordinary inclusion through it).
+  In a mixed family, with the auxiliary block varied and the ordinary multipliers fixed, all ranks and local
+  lengths of positive primitive constructions equal ρ₀ times the honest normalized counts of the ordinary marker
+  factors, and |L[Q]| = ρ₀ det A. So the exotic part is a tensor factor of rank ρ₀ and honest ranks multiply. This
+  partly answers round 29's question: honest section counts reach the system through tensoring with an auxiliary
+  module, not through a functor out of it. The proof:
+  - image length is concave along a progression of forms (pencil exact sequences);
+  - a nonnegative concave sequence on Z is constant;
+  - a cross term 2cZ_iµ_j is reached by the steps (Z_i/n + ncµ_j)² and −(Z_i/n)², each changing the length by a
+    factor 1 + O(n⁻²) because 0 ≤ F₁ − F₀ ≤ F₀/N with N ≍ n²;
+  - the slope formula (9.20) uses the Schur complement det(A)(C − BᵀA⁻¹B)_{ij} = det[[A, B_j], [B_iᵀ, C_{ij}]].
+  All checked.
+Script: `tools/rh_bridge_checks.py`. PASS. The first runs failed on my own overflow at R³⁰ and on a monotonicity
+check that only holds asymptotically; both were fixed (logs; the monotone test applies for log R > 30).
