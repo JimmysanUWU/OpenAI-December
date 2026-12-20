@@ -46,7 +46,7 @@ for frac in (0.9, 0.99):
     ok &= abs(d - dprim * math.sqrt(frac)) < 1e-12
 # (v)
 for R in (10.0, 100.0):
-    k_thr = math.exp(400 * R)
-    ok &= abs(2 * math.sqrt(math.log(k_thr) / R) - 40) < 1e-9
+    logk_thr = 400 * R                      # log k at k = D^400 (D = e^R); work in logs to avoid overflow
+    ok &= abs(2 * math.sqrt(logk_thr / R) - 40) < 1e-9
 print("bookkeeping, s/2 increment, sqrt-fraction scaling and the D^400 threshold for discarded gates checked")
 print("PASS" if ok else "FAIL")

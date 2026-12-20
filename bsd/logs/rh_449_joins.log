@@ -1,1 +1,3 @@
 interpolation formula max_u[min(0,z-u)+tu] = tz checked; worst mesh loss 0.2445 <= t*rho
+bookkeeping, s/2 increment, sqrt-fraction scaling and the D^400 threshold for discarded gates checked
+PASS
