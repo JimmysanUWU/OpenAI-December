@@ -100,7 +100,7 @@ Correction (round 47): round 29 claimed that separating flags cannot exist in ho
 argument works for a Hilbert–Schmidt metric but not for the paper's rank metric, so that claim is withdrawn and the
 question is open. If honest separating flags do exist, Part II might be simplified. Neither way is there a gap.
 ## Not checked
-- RH: §§6.4–6.20 and §§6.27–6.39 (most of Prop 6.123's and Prop 6.128's proofs); the proofs of Thm 7.2 (beyond
+- RH: §§6.4–6.20 and §§6.29–6.39 (Prop 6.128 and what precedes Prop 6.123); the proofs of Thm 7.2 (beyond
   Lemma 7.12) and Thm 8.2 (Ch. 8 §§8.6–8.9 read only); Lemma 3.150 and Prop 3.154 (used as stated); ATG Thm 5.8
   above the plane (existence of the flat itself).
 - BSD Chs. 5 and 8–14 (beyond rounds 22, 32, 73; Ch. 14 had only a light pass).

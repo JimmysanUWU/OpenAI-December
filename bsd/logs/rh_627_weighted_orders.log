@@ -1,0 +1,7 @@
+PASS W1: ord s <= ord(Ms) <= ord s + ord(det M) for 3000 random polynomial matrices (two variables, real weights)
+PASS W1 control: over Z/4 (zero divisors) ord(Ms) can exceed ord s + ord det M
+PASS W2: a divisor with nonzero linear term has weighted order <= the largest weight
+PASS W3: grid loss n beta / L is o(n) as L -> infinity
+PASS W4: in k[t]/(t^l), a germ of order e has multiplication kernel of dimension min(e, l)
+PASS W5: imposing wall thickness d on column i makes det linear in d, vanishing at d = a_i (exact)
+ALL PASS

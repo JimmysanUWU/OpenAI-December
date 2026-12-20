@@ -1391,3 +1391,18 @@ Script: `tools/bsd_15_9_15_10.py`. PASS.
   (Props 14.12, 14.23) or the passage to Gaussian pair laws (§14.6). Ch. 14's proofs stay at "read" for those parts.
   No gap seen.
 Script: `tools/bsd_ch14_calls.py`. PASS.
+
+**Round 74, RH §§6.27–6.28: the end of Prop 6.123's proof (profiles, weighted orders under the injection, independence).**
+- *Checked* (`tools/rh_627_weighted_orders.py`):
+  - ord s ≤ ord(Ms) ≤ ord s + ord(det M) for 3000 random polynomial matrices with real weights (upper bound via the
+    adjugate); over Z/4 the upper bound fails (control), so the paper's appeal to lowest-weight forms multiplying in a
+    polynomial ring over a field is what makes it work;
+  - a smooth divisor with a nonzero linear term has weighted order ≤ the largest weight;
+  - in k[t]/(t^ℓ) a germ of order e has multiplication kernel of dimension min(e, ℓ) (the (6.95) loss of nd/L² per label);
+  - imposing wall thickness d on column i makes det linear in d, vanishing exactly at d = a_i (independence of the
+    wall cuts through d = a), exact.
+- Read: lifting profiles to the original coordinates (signed coordinate columns versus a single noncoordinate column
+  tested on a grid by Lemma 6.125), the first relation of §6.14 via the joint fibre lying in the sum fibre, the third
+  and fourth relations via Lemma 6.118's two cases (contact depth D = kP), and the reduction after adding walls. No gap.
+  With rounds 68, 69 and this one, Prop 6.123's proof (§§6.23–6.28) has been read with the classical steps checked.
+Script: `tools/rh_627_weighted_orders.py`. PASS.
