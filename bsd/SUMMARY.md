@@ -232,10 +232,10 @@ paper's non-classical step (queue item 1a) rest on prose alone.
   Full rerun on 20 Dec (17:25–17:45 UTC, the 150 Python scripts as of round 153): 143 pass; 6 are audits that take
   paper or Lean paths as arguments (hlcites, imports, lean_closure_audit, rh_honest_register_audit,
   rh_import_use_audit, xref386) and were run with those arguments in their own rounds; 1 (rank_metric_poincare_probe)
-  is an exploratory probe that prints a ratio rather than PASS. Second full rerun on 20 Dec (18:30–19:04 UTC, the 193 Python scripts as of round 188): 184 print
+  is an exploratory probe that prints a ratio rather than PASS. Second full rerun on 20 Dec (18:30–19:04 UTC, the 193 Python scripts present when it started or was resumed, through round 196): 184 print
   PASS; 7 are audits that take paper or Lean paths (the six above and bsd_sha_import_coverage) and were run with them in
   their own rounds; rank_metric_poincare_probe prints a ratio; rh_3214_fermion_crossing hit the 400 s limit while two
-  reruns shared the machine and passes when run alone (about ten minutes). The nine scripts of rounds 189–207 not in
+  reruns shared the machine and passes when run alone (about ten minutes). The nine later scripts (rounds 197–207) not in
   that list each ran in their own round.
 
 ## The structural picture (rounds 29, 39–42, 47)
