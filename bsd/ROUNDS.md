@@ -2993,3 +2993,25 @@ Script: `tools/bsd_9_visible_stability.py`. PASS.
 - *My errors:* my first check expected S to be diagonal in the U basis; it is diagonal in the basis of R's
   columns, as the paper says. Fixed; I also removed a dead line.
 Script: `tools/bsd_9_return_parameter.py`. PASS.
+
+## Round 145 — BSD §§9.5–9.6: degree by self-penalty (Def 9.21), Lemma 9.22, the Gram construction
+
+- *Grep first:* no earlier round on §§9.5–9.6.
+- *Checked* (`tools/bsd_9_penalties.py`, 5 checks, brute force on subspace lattices of F₂³ and F₂⁴ with the model
+  degree h(Y) = −Σcⱼ|Y : Fⱼ|, nonpositive and supermodular):
+  - (9.16): F(U; t, s) = min_Y[−h(Y) + t|U : Y| + s|Y : U|] is nonnegative, nondecreasing in t and s, reaches
+    −h(U) for large t, s, and is t-Lipschitz in U for the rank distance when t = s.
+  - |U ∩ Y| is jointly supermodular in (U, Y) (all 65536 quadruples in F₂³), and F(·; t, s) is submodular in U
+    (6000 pairs), which is how the paper gets supermodularity of the degree.
+  - Lemma 9.22, (9.17): the restricted maximum over A ≤ U ≤ B equals the penalized unrestricted maximum once R is
+    large; the replacement U ↦ (U + A) ∩ B loses at most φ(U ∩ A) − φ(A) + φ(U + B) − φ(B); the two endpoint
+    distances add up to |A : U| + |U : B|; and |A : U| = |A| − |U| + |U : A| (20100 cases).
+  - Lemma 9.22's first part: with a unique maximizer U, a penalty δ|· : S| lowers the maximum by exactly δ|U : S|
+    for small δ (200 cases).
+  - §9.6: new rows RV + W with WW* = H − RGR* give the Gram matrix [[G, GR*],[RG, H]] and leave earlier principal
+    blocks unchanged (the triangular, continuous choice the directed system needs).
+- *Read:* local Lipschitz continuity in Z (9.14), the regularity argument behind the limit in (9.15), direct-sum
+  additivity with split targets, passage to relaxation and the convolution identity, the uniform version of
+  (9.17) by Dini, the labels construction and Def 9.23 (split vs unrestricted), and Def 9.24 (completed lattice).
+  No gap.
+Script: `tools/bsd_9_penalties.py`. PASS.

@@ -1,0 +1,6 @@
+PASS F(U;t,s) >= 0, monotone in t and s, -> -h(U), and t-Lipschitz in U when t = s
+PASS |U n Y| jointly supermodular (all 65536 quadruples in F_2^3); F(.;t,s) submodular in U (6000 pairs in F_2^4)
+PASS (9.17) with R large; loss of (U + A) n B bounded as stated; endpoint distances add; |A:U| identity (20100 cases)
+PASS unique maximizer: a penalty delta|.:S| lowers the max by exactly delta|U:S| for small delta (200 cases)
+PASS §9.6 Gram construction: new rows RV + W reproduce [[G, GR*],[RG, H]] with old blocks unchanged
+ALL PASS
