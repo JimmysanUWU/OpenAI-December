@@ -1663,3 +1663,25 @@ Prop 26.3.**
   the inclusions (26.13) from Assumption 5.33 and Prop 5.68, the leakage of B_x outside the invariant cut H_x bounded by
   the defect, and the final discrepancy |H_x| − |B_x| + 2(|B_x| − |H_x ∩ B_x|). No gap.
 Script: `tools/sha_2678_two_centers.py`. PASS.
+
+**Round 89, Sha §§27.1–27.3: the neutral reference flag (Lemma 27.4), counting by the last digit (Lemma 27.8,
+Example 27.9) and the flag of a mask (Def 27.10, (27.9)).**
+- *Checked* (`tools/sha_278_block_counting.py`, an honest linear model over F₃: digits are coordinates, lengths are
+  dimensions):
+  - 25 random window-constraint families X[w] (every length-l window of the zero-padded sequence in a random subspace)
+    have the block property of Def 27.7 exactly; the sum-zero family of Example 27.9, which is not of window type, has
+    it too (checked directly).
+  - (27.6) ℓ(G_t) = x(t) + (T − t)(x(t) − x(t − δ))/δ holds for every t ≤ T = 14 digits, by computing the span of the
+    translates. (27.7) holds for every R with the stated 2Rx(R)/T (the proof's two sums each give Rx(R)/T, so the
+    bound is generous by a factor two).
+  - The fill-up step behind (27.9): whenever x is affine from t − δ on, the join of the translates is all of X[T].
+    Control: in Example 27.9 at t = δ (x not affine from 0) the join is zero while X[T] has dimension T − 1. That is
+    why Def 27.10 adjoins the reference cuts with m = δ⌈µ/δ⌉ + δ, one mesh step late.
+  - Example 27.9 itself: x(jδ) = (j − 1)δ, two digits fill the whole solution space, one digit gives nothing.
+- Read: Lemma 27.2 (realization preserves laws and geodesics; equality for height-zero cuts by Prop 5.71), Lemma 27.4
+  (d₁ ≤ e₊e/T), (27.1) from Thm 5.59, Def 27.5 and Thm 27.6's statement, the computation EF_M = −Eτ − µ(1 − k) + o(1)
+  from ℓ(X[R]) = R − Eτ − µ(1 − k). No gap.
+- *My errors:* the first control looked only at t ≥ 2, where random families are already affine; and I had written a
+  placeholder check for Example 27.9's block property that tested nothing. I replaced it with the real check before
+  committing.
+Script: `tools/sha_278_block_counting.py`. PASS.

@@ -1,0 +1,9 @@
+PASS window-constraint families over F_3 have the block property (Def 27.7), 25 random families
+PASS (27.6): l(G_t) = x(t) + (T - t)(x(t) - x(t - delta))/delta for every t <= T (T = 14 digits)
+PASS (27.7): |(delta/T) sum_{t<=R} l(G_t) - x(R)| <= 2R x(R)/T for every R
+PASS Def 27.10 step: when x is affine from t - delta on, the join of the translates is all of X[T] (G_t(K_t) = K_t[T])
+PASS Example 27.9: x(j delta) = (j - 1) delta
+PASS control: in Example 27.9 at t = delta, x is not affine from 0 and the join (zero) is a proper subspace of X[T]; this is why Def 27.10 adjoins the reference cuts one mesh step late
+PASS Example 27.9: for t = 2 delta the join is the whole sum-zero space (T - delta), for t = delta it is zero
+PASS Example 27.9 family (not of window type) has the block property, checked directly
+ALL PASS
