@@ -1,0 +1,17 @@
+m=1 SU2: invariants 0 (e_m=0), Peter-Weyl lhs +0.600 vs Re tr U(a) +0.600
+m=1 Pin2: invariants 0 (e_m=0), Peter-Weyl lhs -1.214 vs Re tr U(a) -1.214
+m=2 SU2: invariants 0 (e_m=0), Peter-Weyl lhs +2.824 vs Re tr U(a) +2.824
+m=2 Pin2: invariants 0 (e_m=0), Peter-Weyl lhs -1.000 vs Re tr U(a) -1.000
+   j on middle monomial x^1y^1: -1 = (-1)^1
+m=3 SU2: invariants 0 (e_m=0), Peter-Weyl lhs -3.249 vs Re tr U(a) -3.249
+m=3 Pin2: invariants 0 (e_m=0), Peter-Weyl lhs -1.088 vs Re tr U(a) -1.088
+m=4 SU2: invariants 0 (e_m=0), Peter-Weyl lhs +0.580 vs Re tr U(a) +0.580
+m=4 Pin2: invariants 1 (e_m=1), Peter-Weyl lhs +2.873 vs Re tr U(a) +2.873
+   j on middle monomial x^2y^2: +1 = (-1)^2
+m=5 SU2: invariants 0 (e_m=0), Peter-Weyl lhs +0.980 vs Re tr U(a) +0.980
+m=5 Pin2: invariants 0 (e_m=0), Peter-Weyl lhs -2.673 vs Re tr U(a) -2.673
+m=6 SU2: invariants 0 (e_m=0), Peter-Weyl lhs +0.552 vs Re tr U(a) +0.552
+m=6 Pin2: invariants 0 (e_m=0), Peter-Weyl lhs -1.000 vs Re tr U(a) -1.000
+   j on middle monomial x^3y^3: -1 = (-1)^3
+traces b_m(p^j) checked for m <= 6, j <= 3
+PASS

@@ -785,3 +785,28 @@ Script: `tools/rh_thm72_classical_model.py`. PASS.
   generality is true": ~65% → ~92%. Function-field BSD is its own Lean challenge (reported passed).
 - So after round 37 everything in the release except RH for Sym^m, m ≥ 2, has either a checked Lean proof or a
   checked Lean proof plus published classical reductions.
+
+**Round 38, what is specific to symmetric powers m ≥ 2 (the one claim with no Lean).**
+(Round 14 already checked (11.12) numerically on 11a1, 37a1, 32a1, 27a1 for m ≤ 4; not redone.)
+- *The m ≥ 2 path.* Thm 11.17 ← (11.12) ← Lemma 11.15 applied to the real and imaginary parts of the matrix entries of
+  Sym^m on the complement of the invariants ← Lemma 11.11 (11.5) in degree 2m + Lemma 11.9 ← Prop 9.46. Automorphy
+  for m ≥ 2 is imported from published work: Newton–Thorne (non-CM) with Godement–Jacquet, Harron–Lei and Hecke
+  theory (CM), Carayol for the local parameters. Nothing in Chs. 4–10 depends on m: the same restriction family,
+  phase and Haar law serve every m. The degree enters only through (11.5).
+- *(11.5)'s degree dependence, read.* The averaging operator T preserves the finite-dimensional space of restricted
+  polynomials of degree ≤ n (quaternion multiplication is bilinear); translation is continuous in operator norm
+  there, so shrinking the support of U gives ‖T⁻¹ − 1‖ < c/(2C) and f = M⁻¹T⁻¹H ≥ c/2 > 0. The change of variables
+  (u, v) = z(t′, v′)⁻¹, t′ = t − u, v′ = v⁻¹γ, gives e^{−t}M(Tf)(γ). Fine; the constant depends on n, which is allowed
+  (C_{E,n,h} in (11.11), O_{E,m,h}(1) in (11.12)).
+- *Representation theory, checked* (`tools/rh_thm1117_reps.py`): invariants of Sym^m have dimension e_m (0 for SU(2);
+  for Pin(2), 1 iff 4 | m); j acts on the middle monomial by (−1)^{m/2}; the pointwise identity
+  Σ_u u(γ)u(γα) = Re tr U(α) on the complement; Re tr Sym^m(h^j) = b_m(p^j), m ≤ 6, j ≤ 3.
+- *Two consequences.*
+  1. By Peter–Weyl, Lemma 11.15 for all mean-zero polynomials of degree ≤ n is equivalent to (11.12) for m ≤ n,
+     hence to RH for Sym¹, …, Sym^n. So the paper's m ≥ 2 stands or falls with its route for m = 1. Since the Lean
+     certifies m = 1 by a different route, the odds for m ≥ 2 are the odds of the paper's Part II route as such.
+  2. For a CM curve and m ≡ 2 (mod 4) the middle line is the quadratic character ε_K, so Thm 11.17 includes GRH for
+     L(s, ε_K). That also follows from ERH for ζ_K = ζ·L(ε_K), which the ERH paper proves and Sutherland's build
+     checked. Consistent, not circular (the RH paper uses ERH only in Ch. 3's interpolation and Lemma 11.13 for ζ).
+- Odds unchanged: RH for Sym^m as written ~62% (~70% with local repairs).
+Script: `tools/rh_thm1117_reps.py`. PASS.
