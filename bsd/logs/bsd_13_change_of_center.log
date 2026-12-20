@@ -1,0 +1,8 @@
+PASS mixed row: b(y - p)^2 + b y^2 = 2b(y - p/2)^2 + (b/2)p^2
+PASS D(R, p) <= D(R, p/2) at p and -p forces the linear part of an affine D to vanish (and only then holds)
+PASS midpoint: (b/2)(u^2 + v^2) = b((u+v)/2)^2 + (b/4)(u - v)^2; n steps sum to N a l_F(delta^2)/(4n), i.e. (13.5)
+PASS (13.6): a(y - p)^2 + a(y + p)^2 = 2a y^2 + 2a p^2
+PASS a polynomial vanishing at b = 0 and affine along the square equals b times its derivative
+PASS M_n: q_uv identities, D symmetric with marker width b(n-1)/n, B_u completed square with symmetric correction
+PASS convexity: a cut-rank increment above N/n would eventually push the cut past the ambient rank, so increments are <= N/n and the endpoint cuts are within 2N/n
+ALL PASS

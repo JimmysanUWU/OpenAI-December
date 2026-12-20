@@ -2805,3 +2805,25 @@ Script: `tools/rh_3154_transverse.py`. PASS.
   No gap.
 - *My errors:* none.
 Script: `tools/rh_738_gap.py`. PASS.
+
+## Round 137 — BSD Thm 13.12 (change of center and transfer): the quadratic-form algebra of its proof
+
+- *Checked* (`tools/bsd_13_change_of_center.py`, 7 checks, exact rationals):
+  - The mixed row: b(y − p)² + by² = 2b(y − p/2)² + (b/2)p². The extracted text prints the last term as "2b p2"; the
+    identity and the next line of the proof, D(R, p) ≤ D(R + bp²/2, p/2), both say (b/2)p². With D affine in p,
+    "D(R, p) ≤ D(R, p/2) at p and −p" holds exactly when the linear part is zero.
+  - The map Sₙ: (b/2)(u² + v²) = b((u + v)/2)² + (b/4)(u − v)², so the midpoint exceeds either endpoint in degree by
+    Nbℓ_F((u − v)²)/4; n equal steps give N a ℓ_F(δ²)/(4n) in total, which is (13.5).
+  - The map Mₙ: q_uv + q_vu = u + v and q_uv − q_vu = n(u − v); D = bu² − b′q_uv² = bv² − b′q_vu² with marker width
+    b(n − 1)/n, so the common summand has rank (n − 1)N/n; B_u = b′(u − ((n − 1)²/2)(u − v))² −
+    b′n(n − 1)((n − 1)/2)²(u − v)², whose unrestricted correction is symmetric in u, v (so the complements differ only in
+    their centers). The printed "(n−1)/2" inside the square is (n − 1)²/2 once the lost superscript is restored.
+  - The rank-distance step: under convexity, an increment above N/n would eventually push the cut past the ambient
+    rank, so endpoint cuts are within 2N/n.
+  - (13.6): adding aᵢ(yᵢ + pᵢ)² cancels the cross terms, giving doubled widths, zero centers and the twist Σ2aᵢpᵢ².
+  - The Euler-polynomial step (vanishing at b = 0, affine along the square).
+- *Read:* the rank and degree formulas (nonnegative slope along unrestricted squares by the pencil embedding, hence
+  linear in R; rank independent of the center by nonnegativity), the monotonicity of calls on quotients along positive
+  square steps (direct sum of the kernels of nonproportional pencil combinations, k infinite), and Def 13.13. No gap.
+- *My errors:* a first version of the convexity check ended in a vacuous "or True"; replaced by a direct simulation.
+Script: `tools/bsd_13_change_of_center.py`. PASS.
