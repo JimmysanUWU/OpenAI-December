@@ -1,60 +1,81 @@
-# Family 386 proof map (OpenAI release of 19 Dec 2026)
+# Family 386 proof map: one pathway from the Lean statement to the trunk
 
-Short names: **BSD** = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q" (896 pp),
-**RH** = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers" (988 pp; cited as [I]),
-**Sha** = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields" (606 pp; [II]),
-**Tate** = "The Tate conjecture for divisors in positive characteristic" (79 pp).
-Trunk names as in `../PROOF_MAP.md` and `../dec14/PROOF_MAP.md`: ATG, AC, ERH, ET (Nov 24 Euclidean geometry),
-HC (Nov 24 circuit lower bounds), Prices = SA (Dec 14 simultaneous adelic comparison).
+Status words: **rebuilt** (own derivation or own code, with a negative control where possible), **read** (read
+with no gap seen, not rebuilt), **outline** (statements and structure only), **untouched**. Readers: C = Claude;
+Astra has not read family 386. Round numbers refer to ROUNDS.md.
 
-## What is claimed
-- BSD Thm 1.1: rank E(Q) = ord_{s=1} L(E,s) for every E/Q (Clay "weak BSD"). Leading coefficient NOT determined
-  except Selmer corank 0/1 (October LowBSD/Selmer0 papers).
-- RH Thms 1.1, 1.3: all zeros of Λ(Sym^m E, s) on Re s = (m+1)/2 for every m ≥ 1.
-- Sha Thm 1.1: Ш(A/k) finite for every abelian variety over every number field.
-- Tate: Tate conjecture for divisors over finitely generated fields of char p; full BSD + finite Ш over global function fields.
+## Level 0. What is claimed, and the formal twin
+| Node | Status | Readers | Rounds |
+|---|---|---|---|
+| history.md entry and scope (rank equality only; RH Sym^m; finite Ш for AVs/number fields; Tate for divisors char p) | read | C | 1 |
+| Lean Comparator `weakBSD` (Mathlib `E.LSeries`, `meromorphicOrderAt`, `finrank`) | rebuilt (faithfulness) | C | 3 |
+| Lean Ш over Q and for AVs over number fields (kernel into H¹(G_v,E(K̄)) = usual Ш) | rebuilt (faithfulness) | C | 3 |
+| Lean Tate for surfaces over F_q, function-field BSD (structures pinned; integral ⇔ rational; Kato–Trihan formula) | rebuilt (faithfulness) | C | 12 |
+| Lean closures (14,694 / 4,946 / 5,493 / 3,585 files; no sorry, axiom, unsafe, native_decide) | static audit | C | 3, 12 |
+| Lean build / Comparator run | untouched (cache blocked; outside build not yet published) | – | – |
 
-## Dependency tree (citation counts from tools/imports.py, tools/hlcites.py)
+## Level 1. BSD over Q (BSD paper) = Thm 1.2 (points ⇒ vanishing) + Thm 15.2 (vanishing ⇒ points)
 ```
-BSD Thm 1.1 = Thm 1.2 (points ⇒ vanishing) + Thm 15.2 (vanishing ⇒ points)
- ├─ Ch. 2 reduction: mean score → r_an            uses RH Thm 12.3, Cor 12.5, Lemma 11.13 (classical given RH)
- ├─ Thm 2.8 uniform score ≥ r_alg (Chs. 3–7)       uses RH Thm 10.19, Cor 10.20, Thm 5.62 (216 cites to RH in all)
- │                                                 uses Sha §§7.3, 7.5, 16, 17 (260 cites)
- ├─ Chs. 8–15 points from vanishing                uses RH Thm 1.10, Thm 11.4; Sha §§13–18
- └─ ATG Thm 5.8 (1 cite), ERH Thm 1.1 (1 cite)
-RH (m = 1 and all m)
- ├─ Thm 11.17 ⇐ Lemma 11.15 (|B| ≤ C, two short intervals) ⇐ Lemma 11.9 (11.4) + Lemma 11.11 + energy ≥ 0
- │     ⇐ Thm 9.1 (Frobenius phase h_p, crossing rule (9.2))  ← the arithmetic heart; no outside reader
- │     ⇐ Thm 10.19 (translation of cuts, transposition of kernels: global symmetry ⇒ energy ≥ 0)
- ├─ Lemma 11.13 (11.8): scalar bound ⇐ RH for ζ = ERH Thm 1.1 (Lean-checked by Sutherland, Dec 12 family)
- ├─ ERH internals: Lemmas 4.3, 6.1, 7.6, 11.1, 16.3–16.8, 19.3; Thms 7.8, 7.12, 8.2 (35 cites)
- ├─ AC appendices A, B, D (38 cites; reviewed in rounds 1–165)
- ├─ Prices/SA Thm 10.6, Cor 15.21, Thm 15.5, §§11.1, 15.3, 15.6 (21 cites; core §§B–N read only in dec14)
- ├─ ATG Thms 5.8, B.1, §§3, 5 (17 cites; trunk, checked) ; ET Thm 4.1, Props 3.3, 5.2 (13) ; HC (3)
- └─ outside: modularity (BCDT), Newton–Thorne symmetric power transfer, Harron–Lei (CM), Suzuki explicit formula
-Sha ⇐ RH (lattice estimates), ERH, ATG
-Tate ⇐ ATG (+ external arXiv 2611.38525, H. Zhou, cited once)
+Thm 1.1 ── Thm 1.2 ── Ch.2 mean of score → r_an ─────────── RH Cor 1.4, Lemma 11.13, Thm 12.3, Cor 12.5
+        │          └─ Thm 2.8 score ≥ r_alg ── Prop 3.1 ── rows: Thm 4.16 (translation by points), Lemma 7.13
+        │                                               └─ columns: Thm 3.85, 3.82, Lemma 3.87, Thm 6.8, Prop 7.51–7.52
+        └─ Thm 15.2 ── Chs. 8–14 (order of vanishing in a count of sections; RH Thm 1.10, Thm 11.4)
+                    └─ Thm 15.1 extraction of points (Lemmas 15.5–15.17), Gram criterion (15.1)
 ```
+| Node | Status | Readers | Rounds |
+|---|---|---|---|
+| Ch. 2 (Lemmas 2.10, 2.13, Prop 2.16, (2.9), proof of Thm 1.2 from Thm 2.8) | rebuilt | C | 5 |
+| Prop 3.1 ⇒ Thm 2.8 deduction, §3.1.1 weights (3.4), Example 3.2 | rebuilt | C | 10 |
+| Thms 3.82, 3.85, 4.16, 6.8, Lemma 7.13, Props 7.51–7.52 (row and column estimates) | outline | C | – |
+| Chs. 8–14 | outline | C | – |
+| Def 15.3 point packets | rebuilt | C | 11 |
+| Thm 15.1 core (Lemmas 15.9–15.17) | outline | C | 11 |
+| Ch. 16 applications | untouched | – | – |
 
-## Node status
-| Node | Status | Where |
-|---|---|---|
-| Release scope and claims | read | round 1 |
-| Cross-references into OpenAI papers | 255 numbered refs resolve to the right statement kind and number (2 false alarms: an equation tag, a bib-window slip) | round 2 |
-| Lean Comparator statement, weak BSD | faithful: Mathlib `WeierstrassCurve.LSeries` (minimal model, split/nonsplit/additive local factors), any meromorphic continuation, `meromorphicOrderAt = finrank ℤ E(Q)` | round 3 |
-| Lean Comparator statement, Ш (E/Q and AV/k) | faithful: kernel into H¹(G_v, E(K̄)) equals kernel into H¹(G_v, E(K̄_v)) (proof in ROUNDS r3) ; AbVar = proper geometrically integral group scheme | round 3 |
-| Lean closure (static) | 14,694 files / 2.09M lines for weak BSD; no sorry, axiom, extern, implemented_by, native_decide, unsafe, kernel-skip; 31 `opaque` defs (harmless, Comparator checks axioms); formal modularity over Q inside (RankCircuits) | round 3 |
-| RH Cor 1.4 (weighted prime sum → r_an, with linear constant) | numerically confirmed ranks 0–4 to ±0.01 at x = 16 | round 4 |
-| BSD Ch. 2 (mean of score → r_an) | rebuilt by hand: Lemmas 2.10, 2.13, Prop 2.16 constants, (2.9) sign and normalization, final limit | round 5 |
-| RH Lemma 11.13 (11.9) far-apart rectangles ≈ r|I||J| | numerically confirmed ranks 0–3, separations 6–13; Sato–Tate random control fails (shows the bound is not automatic) | round 5 |
-| RH Thm 11.17 deduction from (11.12) | rebuilt (Laplace transform, sinh zeros imaginary) | round 6 |
-| RH Prop 9.23 (h = π/√p, graph of π^j) | read, classical, no gap | round 7 |
-| RH Lemma 9.21 length bookkeeping, Prop 9.46 area inequality (9.43) | rebuilt; toy and random checks pass | round 7 |
-| RH Thm 10.19(iii) energy ≥ 0 from (10.44) | formal step checked; positivity traced to semistability + Lemma 10.23 + (10.7) | round 8 |
-| RH (10.7)/Prop 9.43, crossing rule (9.2)/(6.4), Thms 5.62, 6.66, 8.2 (existence of the system) | NOT rebuilt; now the narrowest point | open |
-| RH Prop 9.43 / Lemma 6.55(2) shape | matches classical Hermite interpolation (confluent Vandermonde) exactly | round 9 |
-| BSD Prop 3.1 ⇒ Thm 2.8 deduction and Section 3.1.1 weights | rebuilt, scripted | round 10 |
-| BSD Ch. 15 point packets (Def 15.3) | classical, correct | round 11 |
-| BSD Thms 3.85, 4.16, 6.8, Lemma 7.13 (the row and column estimates), Thm 15.1 core | NOT rebuilt | open |
-| Sha paper | outline only | open |
-| Tate paper | not read | open |
+## Level 2. RH for L(E,s) and Sym^m (RH paper), used by BSD 216 times
+```
+Thm 11.17 ── (11.12) bounded B_m ── Lemma 11.15 (A ± B ≤ C) ── Lemma 11.9 (11.4) ── Prop 9.46 (9.42) local savings
+          │                                                 │                    └─ Prop 9.43 / Lemma 6.55 crossings
+          │                                                 ├─ Lemma 11.11 (11.5) short-band costs, uniform in position
+          │                                                 └─ energy ≥ 0: Thm 10.19(iii) (10.15) ⇐ (10.44) ⇐ (10.13) symmetry
+          │                                                                 ⇐ (10.28), Lemma 10.23, germ estimate (10.7)
+          ├─ Lemma 11.13 (11.8) scalar bound ⇐ RH for ζ (ERH Thm 1.1; Lean-checked by Sutherland)
+          ├─ continuation: modularity (BCDT), Newton–Thorne Sym^m, Harron–Lei (CM), Godement–Jacquet
+          └─ Thm 9.1 Frobenius phase: Prop 9.23 (h = π/√p), Props 9.29–9.30, Lemmas 9.35–9.42, Prop 9.40 Haar law
+Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 6.50, 6.66, 7.2, 8.2, Chs. 2–8
+  ⇐ ATG (Thm 5.8, B.1), AC (App. A, B, D), ERH internals, Prices/SA (Thm 10.6, Cor 15.21, Thm 15.5), ET, HC
+```
+| Node | Status | Readers | Rounds |
+|---|---|---|---|
+| Cor 1.4 (weighted prime sum → r_an, with linear constant) | rebuilt (numerics, ranks 0–4) | C | 4 |
+| Lemma 11.13 (11.8)–(11.9) | rebuilt (structure + numerics on far rectangles, random control) | C | 5, 6 |
+| Thm 11.17 from (11.12); Lemma 11.15 from (11.4) | rebuilt | C | 6 |
+| Prop 9.23 (graph of Frobenius, h = π/√p) | read | C | 7 |
+| Lemma 9.21 length bookkeeping (9.22) | rebuilt (toy model) | C | 7 |
+| Prop 9.46 area inequality (9.43) | rebuilt | C | 7 |
+| Prop 9.43 / Lemma 6.55(2) shape (Hermite interpolation) | rebuilt (toy model) | C | 9 |
+| Thm 10.19(iii) energy ≥ 0 from (10.44); reversal identity; §10.10 rectangles | read | C | 8 |
+| Lemma 11.11 (11.5) | outline | C | – |
+| Section 6.1 rules satisfied by E's system (Thms 5.62, 6.50, 6.66, 7.2, 8.2) | outline | C | – |
+| Props 9.29–9.30, Lemmas 9.35–9.42, Prop 9.40 (phase in G, Haar law) | outline | C | – |
+| Chs. 2–4 (filtrations, AC divisibility, simultaneous approximation) | untouched | – | – |
+| Ch. 12 (Thm 12.3 Gaussian clipping, Cor 12.5) | outline | C | – |
+
+## Level 3. Finite Ш (Sha paper), used by BSD 260 times
+| Node | Status | Readers | Rounds |
+|---|---|---|---|
+| Thm 1.1 strategy (finite descent + packing of multiples of one class, §§21–30) | outline | C | – |
+| §§7.3, 7.5, 13–18 (imported by BSD) | untouched | – | – |
+
+## Level 4. Tate for divisors (Tate paper, 79 pp)
+| Node | Status | Readers | Rounds |
+|---|---|---|---|
+| whole paper | untouched | – | – |
+
+## Level 5. Trunk (reviewed in `../` rounds 1–165 and `../dec14/`)
+| Node | Status | Readers | Notes |
+|---|---|---|---|
+| ATG, AC | rebuilt (Dec 12 review) | C, Astra | no gap in 165 rounds; ATG planar case narrowest |
+| ERH | rebuilt; Lean-checked by Sutherland | C, Astra | RH for ζ used in (11.8) |
+| Prices/SA core §§B–N | read only (dec14) | C | used by RH via Thm 10.6, Cor 15.21, Thm 15.5 |
+| ET, HC (Nov 24) | read in Dec 12 review | C | |
