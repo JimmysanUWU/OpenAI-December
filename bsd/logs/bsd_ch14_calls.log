@@ -1,0 +1,5 @@
+PASS C1: [U, H^q] = U0 H1^q - U1 H0^q vanishes iff U1/U0 = Frob(H1/H0) (F_9, F_25, F_27, 3000 samples each)
+PASS C2: call triangle inequality and subadditivity over joins (score model)
+PASS C3: pairing >= squared norms gives d^2(K_b, sum t_l K_c) <= ||K_b||^2 - sum t_l^2||K_c||^2 <= delta^2||b||^2
+PASS C4: N = 2^{P^100} <= exp(P^{10^5}) (packing theorem range)
+ALL PASS

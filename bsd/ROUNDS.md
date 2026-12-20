@@ -1377,3 +1377,17 @@ Script: `tools/rh_thm35_uniformity.py`. PASS.
 - Read: the point identification (kernel = ⊕ packets J_{P′}(r_{P′}) with thicknesses summing to one, the projection
   argument, uniqueness since 4e_n < n). No gap. With rounds 11, 18, 19 and this one, every lemma of Thm 15.1 has a C round.
 Script: `tools/bsd_15_9_15_10.py`. PASS.
+
+**Round 73, BSD Ch. 14: Thm 14.3's statement and §14.5 (Lemma 14.24's tools), a light pass.**
+- Read: Thm 14.3 (recurrence in all r_an real directions; comparison at a second prime q through the bracket (14.1)),
+  §14.5's set-up (N = 2^{P^100}, ε = P^{−12000}, classes of diameter ε), the call inequalities, convexity of the call to
+  a join, the minimum-norm flag K_c in a closed geodesic hull and its homogeneity, near additivity, and the arrays of
+  Def 14.25 (d²(A_i, A₀) within ε of one).
+- *Checked* (`tools/bsd_ch14_calls.py`, light): the bracket [U, H^q] vanishes exactly when U₁/U₀ is the Frobenius image
+  of H₁/H₀ (over F₉, F₂₅, F₂₇); the call triangle inequality and subadditivity over joins in the score model; the
+  near-additivity chain d²(K_b, Σt_ℓK_c) ≤ ‖K_b‖² − Σt_ℓ²‖K_c‖² ≤ δ²‖b‖² on constructed Hilbert-space instances;
+  N = 2^{P^100} within the packing theorem's range exp(P^{10⁵}).
+- These checks are thin: they confirm the stated inequalities, not the construction of the comparison flag
+  (Props 14.12, 14.23) or the passage to Gaussian pair laws (§14.6). Ch. 14's proofs stay at "read" for those parts.
+  No gap seen.
+Script: `tools/bsd_ch14_calls.py`. PASS.
