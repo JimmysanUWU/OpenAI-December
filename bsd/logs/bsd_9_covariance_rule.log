@@ -1,0 +1,6 @@
+PASS realizing a covariance: columns (B; Z0)L^-1 give displayed covariance (I - BB*)^-1; X >= I realized via I - X^-1 = BB*
+PASS Lemma 9.14: two realizations with the same displayed covariance give the same Schur complement D0 - Q*XQ and the same normalized volume
+PASS comparing realizations: Schur complement (1 - s^2)I, action by 1 + s on (B, B_*)*, residual I - 2BB*/(1 + s)
+PASS Lemma 9.19: Sherman-Morrison correction vanishes on orthogonal columns; determinant ratio 1 + s q*Xq on the displayed block
+PASS nested realizations: appending columns factoring the difference of I - X^-1 gives covariances between the two
+ALL PASS

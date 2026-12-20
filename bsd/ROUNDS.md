@@ -2657,3 +2657,24 @@ Script: `tools/bsd_10_moment_comparison.py`. PASS.
 - *My errors:* a monotonicity check on the product error also ran at r_an = 1, where the error is exactly zero up to
   rounding and so not monotone; restricted it to r_an > 1.
 Script: `tools/bsd_9_critical_lengths.py`. PASS.
+
+## Round 130 — BSD §9.3 (Lemma 9.14, the covariance rule) and the linear algebra of §9.4 (Lemma 9.19)
+
+- *Checked* (`tools/bsd_9_covariance_rule.py`, 5 checks):
+  - Realizing a covariance: with L*L = I + Z₀*Z₀, the hidden columns (B; Z₀)L⁻¹ give displayed covariance
+    (I − BB*)⁻¹; any X ⪰ I is realized by factoring I − X⁻¹ = BB*.
+  - The rule itself: two realizations with the same displayed covariance (one and three extra anchors) give the same
+    Schur complement D₀ − Q*XQ on individual groups queried on the displayed anchors, and so the same normalized
+    volume (Ch. 8's F, r = 2).
+  - Comparing realizations: B = B₊U* with U*U = I; the hidden block [[I, sU], [sU*, I]] has Schur complement
+    (1 − s²)I, acts by 1 + s on (B, B₊)*, and eliminating it leaves I − 2BB*/(1 + s).
+  - Lemma 9.19's step: the Sherman–Morrison change of the inverse vanishes on columns orthogonal to q under D⁻¹,
+    and the determinant ratio is 1 + s q*Xq with X the displayed block, so the volume is multiplied by
+    (1 + s q*Xq)^{r_an} and the Schur complement on the other groups is unchanged.
+  - Nested realizations: appending columns that factor the difference of the two matrices I − X⁻¹ gives
+    intermediate covariances between the two in the Loewner order.
+- *Read:* the loss bound (codimensions add over variable objects, including existential ones), Def 9.15–9.16 and the
+  monotonicity of template ranks in X, Def 9.17–9.18, the two halves of Lemma 9.19's proof (positive part from the
+  capacity at t ↓ 0, negative part from the infinite-width loss bounded by a secant via Prop 8.47), and (9.13). No gap.
+- *My errors:* two leftover no-op lines removed before commit.
+Script: `tools/bsd_9_covariance_rule.py`. PASS.
