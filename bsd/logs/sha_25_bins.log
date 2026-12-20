@@ -1,0 +1,17 @@
+PASS bin reading m=4 on X[64] (g=1): every bin has (D/m)^2g = 256 points
+PASS bin reading m=4 on X[128] (g=1): every bin has (D/m)^2g = 1024 points
+PASS bin reading m=8 on X[64] (g=1): every bin has (D/m)^2g = 64 points
+PASS bin reading m=8 on X[128] (g=1): every bin has (D/m)^2g = 256 points
+PASS bin reading m=16 on X[64] (g=1): every bin has (D/m)^2g = 16 points
+PASS bin reading m=16 on X[128] (g=1): every bin has (D/m)^2g = 64 points
+PASS face fraction <= O_g(m(u* + 1/d*)) (worst ratio 0.803, bound 2*2g; the 1/d* term is the grid spacing at the faces)
+PASS third reading: both (a,b) and (a',b) have the table (1-p*)/M 1{i=j} + p*/M^2, independent of the conditioning (50 random tables)
+PASS H(b | a) <= H2(p*) + 2g p* log m (M = m^2g), as used for (25.13)
+PASS (25.13) d^2 << p*: the implied constant is at most 100g(B+3) (depends on B and g only), so p* -> 0 suffices
+PASS (25.14): d(Y+,X0)^2 + 2(1-eta)b + d(TL0,L0)^2/4 <= d(Y0,X0)^2 + (2 d(L0,X') + eps) eps in 2000 random split cases (b = 0 there since T fixes R0)
+PASS control: for eta > 1 the term 2(1-eta)b is negative, so Lemma 25.13 needs eta <= 1 (it takes 1/2)
+PASS Thm 25.5 exponent chain holds at the extreme allowed constants (48 settings); the coarse-test step is tight at g = 1 (-.04 + .005 + .01 = -.025 exactly)
+PASS §25.6 bookkeeping: per-bit cost O(sL^-4), O(L) bits -> O(sL^-3) <= s; p* = m L^73/(m L^100) = L^-27; T0/n = O(sL^16) and O(sL^26) inside the margin a = sL^30
+PASS §25.6: errors O(L^-2) per bit over O(L) bits sum to O(1/L) = o(1)
+PASS tapering: slope s L^10 over the clipped range 2C0 stays within [a, 2a], a = s L^30, for L >= 10
+ALL PASS

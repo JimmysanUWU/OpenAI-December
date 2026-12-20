@@ -1597,3 +1597,30 @@ Script: `tools/sha_243_surjectivity.py`. PASS.
 - *My error:* my first sharpness control for Lemma 24.14 expected failure at degree k − H_p; it agrees there, so the
   control moved to degree k − H_p + 1.
 Script: `tools/sha_2412_interpolation.py`. PASS.
+
+**Round 86, Sha §§25.5–25.7: bin readings, the third reading (25.13), the descent inequality (Lemma 25.13) and the
+exponent chain of Thm 25.5.**
+- *Checked* (`tools/sha_25_bins.py`):
+  - Bin readings on (R/Z)² are balanced: each cube of side 1/m holds (D/m)^{2g} points of X[D] (m = 4, 8, 16;
+    D = 64, 128).
+  - Face fraction: over 60 random settings (grid level d* ≤ 256, offsets u* ≤ 1/64, second translation varying point by
+    point), the fraction of points changing bin is at most 0.80·m(u* + 1/d*), inside the O_g(m(u* + 1/d*)) of the text.
+  - The third reading: for 50 random joint tables with diagonal ≥ (1 − p*)/M, reserving that mass and drawing the
+    rest uniformly gives both pairs the table (1 − p*)/M·1{i=j} + p*/M², exactly, independent of the conditioning, and
+    H(b | a) ≤ H₂(p*) + 2g·p* log m. In (25.13) the implied constant is at most 100g(B + 3), using
+    log(1/p*) ≤ (B + 2)L and h = .01L/g. It depends only on B and g, so p* → 0 is all that is needed.
+  - (25.14) in a split model: 2000 random cases with T fixing R₀ satisfy
+    d(Y₊, X₀)² + 2(1 − η)b + ¼d(TL₀, L₀)² ≤ d(Y₀, X₀)² + (2d(L₀, X′) + ε)ε, which is the O(H₀ε) term made explicit.
+    I re-derived the proof's expansion d(Y + R₀, X′)² = d(Y, X₀)² + (1 − η)²‖R₀‖² + 2(1 − η)(⟨Y, R₀⟩ − ⟨X₀, R₀⟩) and
+    the cancellation. Control: η > 1 would flip the sign of the b term, which is why the lemma takes η ≤ 1 (it uses ½).
+  - Exponent chain at the extreme allowed constants (A* ∈ {10, 50, 1000}, C = 10⁴A*, 3·10⁴A*, B = 10C, 20C,
+    g ≤ 5): block diameter P^{200A − C/2} ≤ P^{−1000A}; p* ≤ P^{−400A}; the block forward cost sLP^{C−2B} is far below
+    sL^{10}θ/2 with θ = P^{−180A}; (25.12) gives mean displacement O(P^{−180A}), RMS O(P^{−90A}) ≤ P^{−80A}; each
+    correction lowers the squared distance by ≥ P^{−42A}/5, so at most P^{43A} moves; replacing R by an offset
+    within P^{−25A} keeps the displacement ≤ P^{−20A}. §25.6: O(L) bits at cost O(sL^{−4}) each; p* = L^{73}/L^{100};
+    T₀/n = O(sL^{16}), O(sL^{26}) inside a = sL^{30}; tapering slope sL^{10} over [−C₀, C₀] fits in [a, 2a].
+  - The coarse-test step "P^{−.04/g} · m|β| = O(P^{−.025/g})" is exact at g = 1 (−.04 + .005 + .01 = −.025). It only has
+    to tend to zero, and the true diameter L^{68}P^{−.05/g} leaves room, so this is fine.
+- *My error:* the first run overflowed computing m = e^{h/2g} for large L; I worked with log m.
+- No gap.
+Script: `tools/sha_25_bins.py`. PASS.
