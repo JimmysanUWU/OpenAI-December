@@ -1,0 +1,7 @@
+PASS boxes: rank, slope law = convolution, degree (8.11) on intervals (300 boxes)
+PASS control: the max-of-weights tensor filtration breaks (8.11) (95 of 300)
+PASS Lemma 8.36(1): product-filtration intervals carry the box degrees, any linear extension (150 pairs of chains)
+PASS Lemma 8.36(2): strict prefixes of A (x) B = sums of F_s (x) F_u with s + u > t (brute force, 360 thresholds)
+PASS pole formula p(f (x) id_C) = |C| p(f) (150 maps)
+PASS hinge bounds for recovery, the 2T tail bound and the uniform-integrability inequality
+ALL PASS
