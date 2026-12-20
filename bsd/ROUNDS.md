@@ -390,3 +390,29 @@ both Ш (queue item 6) and BSD's vanishing ⇒ points chapter.
   standard).
 Script: `tools/sha_packing_checks.py`. PASS. The first run failed: my naive Monte Carlo of a heavy-tailed exponential
 at B = 36 was wrong. I replaced it with the exact Cameron–Martin reweighting.
+
+**Round 23, RH Section 6.1 rules and Ch. 6 algebra (queue item 1, first pass at the axioms themselves).**
+- *The nine rules of a restriction family (Def 6.25) are mutually consistent at the level of degrees and lengths.*
+  Rules 6–7 force the loss of p^s on a slot to be about ρM_B s. Sharpness with depths
+  [(s − hP)₊ν₋, (s + hP)ν₊] (rule 5) then needs ρm_Bν₋(s − hP)₊ ≤ ρM_B s ≤ ρm_Bν₊(s + hP), which holds for every box
+  because ν₋ ≤ ν̄ = M_B/m_B ≤ ν₊. With ν₋ and ν₊ swapped, the window fails in 2,000/2,000 random boxes (control).
+  Rule 4 is compatible with tapes being neutral (degree 0). Rule 8 at width hP matches the mass hP of bands covering
+  one period P = log p (the classical analogue is interpolation at points distinct mod p, round 9).
+- Example 6.23 (1[−a] → 1 has cokernel length min(a, D) on duration D, sharp with depths [a, a]): checked.
+- Lemma 6.52 (packet calculus), read in full:
+  - the length-additivity ⇒ proportionality step (Cauchy with nonnegativity, rational spans and walls);
+  - the decomposition argument: intersections of a fixed packet with a point partition on another axis have total
+    length ≥ the packet's and form a direct sum, so they fill it;
+  - commuting projectors give the product formula;
+  - wall multiplication: length min(a + s, s + b) − s = min(a, b);
+  - the marker pencil: commuting s, t with Q = sQ + tQ ⇒ Q = sⁿQ + tQ ⇒ t is onto, hence bijective, on Q/sⁿQ, so
+    the common kernel lies in ker s ∩ sⁿQ, of length ≤ |sⁿQ| − |sⁿ⁺¹Q| → 0.
+  All correct. The pencil argument was brute-forced on (Z/4)² with 196 commuting spanning pairs (no common kernel).
+- Thm 6.66 (evaluations): the displacement law from the concave Lipschitz function t ↦ L(XR_t), its first moment,
+  reflection under reversal, the additive initial derivative L′_Y (supremum over filtrations) and (6.23)
+  L′_Y(J) = h_Y(0)L(J) by subdivision, read to L30700. The multiplicativity h_{XY} = h_X h_Y is the classical
+  tail-count identity for modules over a DVR (round 7's toy). Correct.
+- Example 7.3: (1/ε)[(κ/ε + s)(ε + ε²r/κ) − κ]₊ = (s + r + εsr/κ)₊ → (s + r)₊. Checked.
+- Still not reached: whether the system built for E (Thm 6.50's proof, §§6.4–6.40, and Chs. 7–8) satisfies rules 4, 5
+  and 9 at every good prime at once. That is the real content of queue item 1 and needs Astra or many more rounds.
+Script: `tools/rh_rules_consistency.py`. PASS.
