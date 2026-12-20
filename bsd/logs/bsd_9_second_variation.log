@@ -1,0 +1,7 @@
+PASS (9.70): T_y = (y b, -ran|b|^2) + D_y, D_y = (ran^-1 y(y*Gx), ran^-1|y*Gx|^2) (1000 complex cases)
+PASS (9.71): old link Bx at Z, B(x + u y(y*v')) at Z + u[y], M1 up by u ran|y*v'|^2
+PASS §9.22: the two averages add to H - m0 C(g)(x, y), the m0 t g(y) terms cancelling
+PASS L > 2 ran|x|^2, t = L/2, g in [0, ran|x|^2]: initial pressure zero and top optimal at the end
+PASS NSD Hermitian form with zero trace is zero; (a+b)^2 <= 2(a^2+b^2)
+PASS (9.72) modular step A + (I n S) = (A + I) n S for A <= S (3115 triples)
+ALL PASS

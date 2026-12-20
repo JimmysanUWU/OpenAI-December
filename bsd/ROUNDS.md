@@ -3015,3 +3015,27 @@ Script: `tools/bsd_9_return_parameter.py`. PASS.
   (9.17) by Dini, the labels construction and Def 9.23 (split vs unrestricted), and Def 9.24 (completed lattice).
   No gap.
 Script: `tools/bsd_9_penalties.py`. PASS.
+
+## Round 146 — BSD §§9.19–9.23: the common interval, Prop 9.40 (averaged second variation), Thm 9.6's forms
+
+- *Grep first:* rounds 123 and 129 did the pair interval (§§9.16–9.18); §§9.19–9.23 had no round.
+- *Checked* (`tools/bsd_9_second_variation.py`, 6 checks):
+  - (9.70): with b = y*v, v′ = v + r_an⁻¹Gx, c = y*v′, the field ẋ = yc, d(t − g(x))/du = −r_an|c|² equals
+    (yb, −r_an|b|²) + D_y with D_y = (r_an⁻¹y(y*Gx), r_an⁻¹|y*Gx|²): the mixed terms cancel and the correction does
+    not depend on the step or on v (1000 complex cases).
+  - (9.71): with F*q₁ = v′ and (X₁(0)q₁)_old = B(x − Zv′), the old link is Bx at Z and B(x + uy(y*v′)) at Z + u[y],
+    and r_an q₁*X₁q₁ grows by u·r_an|y*v′|², exactly the variation of the vector field.
+  - The last combination of §9.22: (t − g(x))m₀g(y) + m₀(r_an⁻¹|y*Gx|² − g(y)t) = −m₀C(g)(x, y) with Def 9.1's
+    C(q)(x, y) = q(x)q(y) − r_an⁻¹|x*Qy|²; the m₀tg(y) terms cancel, giving (9.65).
+  - The endpoint facts behind (9.75) are compatible with §9.23's choice: for L > 2r_an|x|², t = L/2 and any
+    g(x) ∈ [0, r_an|x|²], one has t − g(x) − L < −r_an|x|² (initial pressure zero) and t − g(x) > 0 (top optimal).
+  - §9.23: an NSD Hermitian form with zero trace is zero (the step forcing F = 0), and (a + b)² ≤ 2(a² + b²).
+  - (9.72): A + (I ∩ S) = (A + I) ∩ S for A ≤ S (3115 triples in F₂³ and F₂⁴).
+- *Read:* the local objects and maps at a position (§9.19), the PP approximations of the passive diagonals with
+  rank errors multiplied only by bounded ranks, (9.62)–(9.63), centering by g = μ̄ with slopes in [0, r_an|x|²],
+  Def 9.39 and the integration-by-parts estimate O(1/λ), (9.67)–(9.68) and the meet/join reordering (sum of rank
+  functions preserved, so each average tends to its own bound), Rademacher at the chosen point, Lemma 9.36
+  applied to return to zero, (9.73) and the clamping estimate by supermodularity, the finite-sum approximation
+  avoiding measurable choices, the order of limits (targets, then λ, then R, then finite sums), and §9.23's
+  compactness argument for (9.76). No gap.
+Script: `tools/bsd_9_second_variation.py`. PASS.
