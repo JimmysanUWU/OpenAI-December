@@ -3158,3 +3158,21 @@ Script: `tools/bsd_12_spectral_cocycle.py`. PASS.
 - *My errors:* two checks in my first draft tested nothing (a Gram identity true by construction and a random
   search that never met its hypothesis); both removed before logging.
 Script: `tools/bsd_12_basis_and_curve.py`. PASS.
+
+## Round 152 — BSD Def 13.1 (dual jets) on actual curves, and §12.14
+
+- *Grep first:* round 125 did Ch. 13's numbers; Def 13.1 and the introduction to Ch. 13 had no round. §12.14 was
+  not covered.
+- *Checked* (`tools/bsd_13_dual_jets.py`, 4 checks, exact arithmetic over F_p on y² = x³ + Ax + B for four
+  curves with p ≈ 100; H⁰(O(bO)) spanned by xⁱyʲ with 2i + 3j ≤ b, jets in t = x − x_P):
+  - The separation property of Def 13.1: for P ≠ Q and k + l < b the joint jet map has rank k + l (40320 cases),
+    so dual jets of orders < k, < l at P, Q meet only in zero.
+  - The boundary case k + l = b: the rank drops by exactly one precisely when kP + lQ = O in the group law (17280
+    cases, 776 with the drop). The paper's example b = 2, L = O(P + Q), Q = −P is the case k = l = 1.
+  - For 2k < b, dual k-jets at distinct points are independent, so any nonzero subspace determines its point.
+  - §12.14: Re(s·ē_j) = s_j for the basis 1, i, j, ij, the pairing used to read off Frobenius coordinates.
+- *Read:* §12.14's three limits, carrying the vertical diagrams into the inner system by the strong diagonal
+  embedding, the horizontal reference graphs via middle HN intervals and the squeeze
+  d(Γ) = lim lim b ≤ lim lim d ≤ d(Γ), and Ch. 13's overview (recurrence at one prime, Frobenius at another,
+  fixing a point, the Σ log q/q divergence and the ideal-counting argument putting the points in E(Q)). No gap.
+Script: `tools/bsd_13_dual_jets.py`. PASS.

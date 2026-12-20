@@ -1,0 +1,5 @@
+PASS Def 13.1: for P != Q and k + l < b the joint jet map has rank k + l (40320 cases on 4 curves)
+PASS equality k + l = b: rank drops by one exactly when kP + lQ = O (17280 cases, 776 deficient)
+PASS 2k < b: dual k-jets at distinct points are independent (300 cases)
+PASS §12.14: Re(s conj(e_j)) = s_j for e = 1, i, j, ij
+ALL PASS
