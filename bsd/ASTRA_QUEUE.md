@@ -29,6 +29,7 @@ Item 7 (SA, Dec 14) is not load-bearing for the RH paper but appears to be for t
    consistent. Round 29's obstruction is uniform in dim U, so it also rules out ultraproducts, continuous geometries and
    finite von Neumann algebras: G must be non-Hilbertian. Check that no step of Chs. 6–11 picks a basis, inner product,
    Gram determinant or trace on the bare register or its copies, or realizes the register inside spaces of sections.
+   (Round 45: a phrase audit of Chs. 6–11 finds no such use; what remains is an implicit honest model in Ch. 6's realization functors.)
 
    *Round 35 addition (open question, possible simplification):* Thm 7.2 needs only Lemma 7.12's three fixed tests
    (Walsh shear, bit-string permutation, parity signs), not all of (4.16). Can an honest vector-space flag pass them

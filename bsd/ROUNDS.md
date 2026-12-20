@@ -910,3 +910,21 @@ Script: `tools/rh_449_joins.py`. PASS (first run overflowed in the D⁴⁰⁰ ch
 - Not rebuilt in Thm 4.41's proof: §4.51 (Busemann limits and projections), §§4.52–4.53 (adjoining the tests,
   comparing all products), §§4.55–4.56 (common generic space, finitely many places). No gap in what was read.
 Script: `tools/rh_454_rescaling.py`. PASS.
+
+**Round 45, audit: does RH Chs. 6–11 ever give the band register honest linear structure? (queue 1a check)**
+- Rounds 29 and 34 showed the separating flags cannot sit on an honest (Hilbertian) object, so a step that picks a
+  basis, inner product, Gram matrix or trace on the band register or its copies would be fatal.
+  `tools/rh_honest_register_audit.py` lists every such phrase in Chs. 6–11 (L28000–52000): 94 hits. By the object
+  named within two lines: 19 on spaces of sections (honest Riemann–Roch spaces, legitimate), 33 on real parameter
+  spaces (widths, tangent spaces, axes, Gaussian test columns in R^m), 10 flag traces (Def 6.81, an integral of
+  ranks, intrinsic), 6 quaternion/Frobenius coordinates, 2 number-field lattices, 24 other.
+- I read the 24 others. They are: Ch. 7's random-matrix moment computations (Gaussian columns, L39011–39151);
+  Example 7.69, an illustration in a tensor product of vector spaces, not used in a proof; Ch. 8's Gram kernels
+  (8.11), which are Gram matrices of unitary representations π_l of the compact group evaluated on edge labels, i.e.
+  on the law of the labels; rational bases of symmetric matrices and of relations; and §11.5's orthonormal basis of
+  Sym^m. None is a basis, inner product or trace on the band register, and no hit mentions the register or the band
+  within one line.
+- So the check that rounds 29/34 asked a second reader to make finds nothing at the level of a phrase audit. It cannot
+  rule out an implicit use, so queue 1a keeps it, worded as "read the realization functors of Ch. 6 for an implicit
+  honest model".
+Script: `tools/rh_honest_register_audit.py`. (Lists and counts; the reading of the 24 is by hand.)

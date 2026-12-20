@@ -1,0 +1,26 @@
+{'sections': 19, 'parameter': 33, 'flag trace': 10, 'quaternion/Frobenius': 6, 'number field': 2, 'other': 24}
+  L30253: inverse matrix has a denominator independent of n. In the basis of the first assertion the
+  L34411: Granting this, choose a basis from the family and expand the archimedean difference in it.
+  L39028: Hölder’s inequality the errors in both moments tend to zero with the error in the Gram matrix.
+  L39144: orthonormal basis gives the second. This proves (7.35).
+  L39151: Averaging (7.35) over orthonormal bases, we bound the expected sum on the right by the
+  L39285: distinct blocks, support and (7.18) now give asymptotically nonnegative inner products of the
+  L39287: inner products with the two summands must both tend to zero.
+  L39687: Varying the center along a basis of integral rank-one matrices in each block gives local Lipschitz
+  L39939: of a Gram matrix the prescribed inner products determine the projections of the new vectors
+  L39940: onto the span of the specified old vectors. The Gram matrix of the residual vectors is positive
+  L41360: of a tensor product of vector spaces and H, C from the second. Choose a basis of each factor
+  L43152: matrices. Choose a rational basis of the symmetric matrices consisting of squares [v]. For each
+  L43771: given by the rank fractions of the pieces. Testing against all the Gram vectors, we see that the
+  L43805: as a piece in a filtration through its two endpoints. Thus all the Gram entries in (8.11) for any
+  L44734: forms. For almost every value F we define the trace of the loop by
+  L44750: iz in the calculation. The trace of I alone is zero since e(iz, z) = 0. This proves independence
+  L44848: of the traces. Indeed the coordinates in a normalized representation are the inner products with
+  L46304: given by a linear evaluation g on forms, where the evaluation is defined by the Gram matrix of
+  L46706: a rational basis of relations. At d + h sum the final objects with the above multiplicity at
+  L46970: Now take coordinates given by a basis of squares. The difference between the upper bound
+  L46993: deg s0 . For the same endomorphism with different parameters the inner product still equals
+  L46995: all inner products of the normalized entries with those for the degree quadratic form. Thus b
+  L50643: the correlations of the resulting matrix entries gives the trace of the symmetric power minus
+  L50736: imaginary part u of a matrix entry of U in an orthonormal basis is a polynomial of degree at
+hits with 'register' or 'band' within one line: 0
