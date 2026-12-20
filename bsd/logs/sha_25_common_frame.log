@@ -1,0 +1,7 @@
+PASS theorem of the cube: theta(lz)/theta(z)^(l^2) doubly periodic, canonical metric periodic and l^2-homogeneous under [l] (worst 1.2e-13)
+PASS change of frame: [D]^* b_ref^(J d^2/D^2) / [d]^* b^J = [d]^*(([l]^* b_ref / b^(l^2))^(J/l^2))
+PASS Cauchy: log max coefficient through degree K of the N-th power <= N log sup|u| + K log(1/r) (fit -3.66 + 2.86 N + 2.42 K)
+PASS lower triangular multipliers preserve repeated invariant flags with nondecreasing offsets (1200 cases)
+PASS controls: decreasing offsets break it 321 times, upper triangular multipliers 325 times
+PASS an invertible multiplier mapping a cut into itself maps it onto itself
+ALL PASS

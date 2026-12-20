@@ -3294,3 +3294,12 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the application of Theorem 21.3 (us ≤ 21 on good leaves, so each term ≤ 21sL³ ≤ sL⁴) and of Theorem 22.2 for the difference (log|Γ| = O(L) ≤ P, P^99 ≤ m₀ ≤ P^101, W ≥ P^30000); both match the stated hypotheses.
 - **My errors:** the first draft enumerated every column at k ≈ nsL² and did not finish; I sampled pairs of columns instead.
 - **Script:** tools/sha_23_common_model.py (log in logs/). No gap.
+
+## Round 161 — Ш §25.2, a frame common to all torsion centers and the bounds (25.5)
+
+- **Grep first:** round 125 and rounds 84–96 covered §§24–26 elsewhere; §25.2 had been read in outline only.
+- **PDF image:** p. 548 read from the page image because the text extraction scrambles the frame ratio; it is ([l]^*b_ref / b^{l²})^{J/l²}, with l = D/d and l² | J since D² | J.
+- **Checked (g = 1, Jacobi θ₀₀):** the theorem of the cube for a symmetric theta function: θ(lz)/θ(z)^{l²} is doubly periodic for l = 2…5 (error 1e-13), the canonical metric |θ(z)|e^{−πy²/Im τ} is periodic, and its pullback by [l] is the l²-th power, so the rigidified isomorphism is an isometry. The change of frame [D]^*b_ref^{Jd²/D²} / [d]^*b^J = [d]^*(([l]^*b_ref/b^{l²})^{J/l²}) (an algebraic identity, checked numerically). Cauchy's estimate for the J/l²-th power of the unit germ at a 4-torsion point: the log size of the coefficients through degree K is at most N log sup|u| + K log(1/r), linear in N and K as (25.5) needs. Lower triangular multipliers whose blocks preserve the flag preserve the cuts of a repeated flag with a nondecreasing offset (1200 cases over F₂); controls with a decreasing offset (344 failures) or an upper triangular multiplier (341) break it, so the direction matters and the paper has it right. The "into, hence onto" step for an invertible multiplier.
+- **Read:** the p-adic radii (c_v|d|_v in ξ keeps [d]^{-1}ψ(ξ) in the subgroup; the path radius tends to one, so no loss in m; d^{eJ} clears |d|_v^{−eJ} with log size eJ log d = O(JL), only at 2), the Tate iteration (discrepancy divided by 4 per doubling) and the column bounds from Lemma 24.5.
+- **My errors:** a dead line in the first draft redefined b; I replaced it by a genuine second (meromorphic) section, which suffices because check 2 is an algebraic identity.
+- **Script:** tools/sha_25_common_frame.py (log in logs/). No gap.
