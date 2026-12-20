@@ -1,0 +1,9 @@
+PASS (13.18) and the epsilon trick are tau^-1 (or eps^-1) x column times its transpose
+PASS C - C' <= E_J(xi) for both signs (min scaled eigenvalue -8.9e-16); control without (1+1/xi) fails 4977 times
+PASS call inequality and d_u(g) <= d_u(gf) <= d_u(f) + d_u(g) for compatible maps (1470 cases); control: non-compatible maps give negative defect in 140 cases
+PASS mixed row: second difference of theta*sigma = 2; P+V-2J = h[[3,-2],[-2,3]] > 0
+PASS (13.22): S = R + (a-b)y^2 - J = L(a,w,n) + n^2 C identically; g(C) > 0 iff (13.12) with d' (2000/2000)
+PASS (13.23): classes match iff (r0+1)beta = a-b; monomial row onto with kernel of dimension r0*(deg-r0) (adjacent relations), r0 = 1..5
+PASS (r0+1)D1 - D_{r0+1} - r0 D0 = -sum (r0+1-k) second differences, r0 = 1..8
+PASS delta z^2 + P - (j+2)J/l positive definite for j = 0..l-1 once P passes the threshold; control (1+1/l)d' > delta has no threshold in 500/500
+ALL PASS
