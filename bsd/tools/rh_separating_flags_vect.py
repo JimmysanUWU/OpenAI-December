@@ -1,3 +1,6 @@
+"""ROUND 47 NOTE: the conclusion below is proved only for a Hilbert-Schmidt metric. The step "P near I (x) Q, so
+d(X^{+D}, tau X^{+D}) small" does not hold for the paper's rank (joint-law) metric, where HS-closeness does not give
+rank-closeness. This script checks the HS steps only. See ROUNDS.md round 47."""
 """RH Def 4.19 / Def 6.18 separating flags: they cannot exist in a rank category whose lengths are normalised
 dimensions of vector spaces with the copy changes acting linearly (so the RH system must be non-classical there).
 Argument: take the list (1, s_1), (1, s_2), (1, s_3) of three random permutation matrices of the D copies. Their action

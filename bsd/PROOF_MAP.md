@@ -75,7 +75,7 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Lemma 11.11 (11.5) | read; uniformity reduced to Thm 10.19(i) translation rule | C | 14 |
 | (11.12) bounded B_m, m = 1..4, CM and non-CM; pole rule of Thm 1.3 | rebuilt (numerics with sharp controls) | C | 14 |
 | Section 6.1 rules: mutual consistency (degree/length windows), Example 6.23, Lemma 6.52, Thm 6.66 start, Example 7.3 | checked | C | 23 |
-| Separating flags (4.16): impossible in ordinary linear algebra (spectral-gap argument), so the system is non-classical | proves-too-much test: consistent, sharpens item 1a | C | 29 |
+| Separating flags (4.16): HS-version impossible classically; rank-metric version open (round 47 correction) | proves-too-much test: no gap either way | C | 29, 47 |
 | Prop 4.130 entropy step and (4.180); Prop 9.14 bridge (honest counts × ρ₀, concavity, Schur complement) | rebuilt | C | 31 |
 | Section 6.1 rules satisfied by E's system (Thms 5.62, 6.50, 6.66, 7.2, 8.2) | outline | C | – |
 | Props 9.29–9.30, Lemmas 9.35–9.42, Prop 9.40 (phase in G, Haar law) | outline | C | – |
@@ -114,7 +114,7 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | ERH | rebuilt; Lean-checked by Sutherland | C, Astra | RH for ζ used in (11.8) |
 | Prices/SA core §§B–N | read only (dec14) | C | not load-bearing for RH: all citations are comparisons (round 20) |
 | ET, HC (Nov 24) | read in Dec 12 review | C | |
-| RH Lemma 6.101 (separating flags realized in Thm 5.29 neutral category, abstract over G) | rebuilt (consistency with round 29; obstruction uniform in dim U) | C | 34 |
+| RH Lemma 6.101 (separating flags realized in Thm 5.29 neutral category, abstract over G) | read; realizes the flags in the abstract category (HS gap uniform in dim U) | C | 34, 47 |
 | RH Prop 4.130 proof §§4.45–4.49 (separating flags from Gaussian-width volumes) | rebuilt (numerics; Lemma 3.150, Prop 3.154 used as stated) | C | 31, 39–43 |
 | RH Thm 11.17 m ≥ 2 path (Peter–Weyl, (11.5) degree, CM ε_K) | rebuilt | C | 14, 38 |
 | Tate Cor 14.1 above surfaces (Morrow, Ambrosi Cor 1.2.3, Kummer) | read; reductions published | C | 37 |

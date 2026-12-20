@@ -18,6 +18,9 @@ Item 7 (SA, Dec 14) is not load-bearing for the RH paper but appears to be for t
    O_S(log m) bound "uniformly in the dimensions". Check where that uniformity comes from. Then (3.1) on a two-leg
    matrix test, where H = s log rank. Status: statement checked (round 20), proof unread.
 1a. **NEW, round 29: RH Thm 4.41, Prop 4.130 (§§4.45–4.46) and §6.40, where the system becomes non-classical.**
+   **Round 47 correction:** the impossibility argument below is valid for a Hilbert–Schmidt metric only; for the
+   paper's rank metric it is open whether honest separating flags exist (a Poincaré-inequality question for the
+   rank-metric Grassmannian). Read the rest of this item with that in mind; the pointers to §4.47 and §6.40 stand.
    Separating flags (Def 4.19 / 6.18), needed for Thm 7.2's κ > 0, cannot exist in any rank category whose lengths
    are normalized dimensions of vector spaces with copy changes acting linearly (round 29: three random
    permutations already force near-repetition by a spectral-gap argument). So the RH system's generic category is

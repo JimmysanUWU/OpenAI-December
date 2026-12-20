@@ -20,9 +20,9 @@ costs exactly C₁·C₂ conditions).
    (Ch. 5, Thm 5.29).
 2. **The separating flags are the non-classical heart.** (4.16) asks for a flag on D copies that short integral
    coordinate changes barely move but that the D × D transposition moves by ≥ 0.10.
-   - No Hilbertian model can carry them: three random permutations have a spectral gap, which forces
-     near-repetition, and repetitions are transposition-invariant (round 29). The gap is independent of the size
-     of the copied object, so this rules out ultraproducts and finite von Neumann algebras too (round 34).
+   - Whether honest linear algebra can carry them is open. My round 29 argument (a spectral gap for three
+     random permutations forces near-repetition) works for a Hilbert–Schmidt metric but not for the paper's rank
+     metric (round 47).
    - The paper gets them from tensor functionals whose two-wire switch has volume E(w√(log d)·G − s)₊, a
      Gaussian-width law (Prop 3.154). Concatenating tensor powers then gains of order √m (§4.47:
      (2 − √2)√m/√(2π)), and (4.178) turns that gain into a transposition displacement. Every rank functional gains at
@@ -69,8 +69,10 @@ as "compare" (round 33). The point construction (Lean BSD/, chapter folders C02�
 mirrors the BSD paper's chapters by name. So the Lean certifies the theorems; the papers' Part II route for RH, and
 hence Sym^m for m ≥ 2, has only prose behind it.
 
-## Open lead for a simplification
+## Open leads for a simplification
 
-Thm 7.2 needs only Lemma 7.12's three fixed tests (a Walsh shear, a bit-string permutation, parity signs), not all of
+Can honest linear algebra carry separating flags in the paper's rank metric? For "twisted repetitions" this is
+whether expander Schreier graphs map into the rank-metric Grassmannian with short edges and long average pairs
+(round 47). Separately, Thm 7.2 needs only Lemma 7.12's three fixed tests (a Walsh shear, a bit-string permutation, parity signs), not all of
 (4.16). If an honest vector-space flag can pass those three tests with transposition displacement ≥ 0.01, Thm 7.2
 would not need the non-classical system at all (round 35). Unsettled.

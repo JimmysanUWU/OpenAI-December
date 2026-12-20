@@ -8,7 +8,7 @@ five challenges are weak BSD over Q, finite Ш (over Q and for abelian varieties
 Tate in dimension ≤ 2. The weak BSD proof also contains a full Lean proof of RH for L(E,s),
 whose statement I read and judge faithful. What stays open is the papers' own routes. The Lean's RH route is not the
 paper's (it barely touches quaternions and leans on the Dec 14 SA machinery), so symmetric powers m ≥ 2 and the
-paper's non-classical step (round 29, queue item 1a) rest on prose alone.
+paper's non-classical step (queue item 1a) rest on prose alone.
 
 ## What rests on what
 - **BSD** rests on the new RH paper (216 citations) and the new Ш paper (260 citations). From the Ш paper it uses
@@ -75,17 +75,16 @@ paper's non-classical step (round 29, queue item 1a) rest on prose alone.
   with no quaternions and heavy use of the Dec 14 SA machinery.
 - **Scripts.** 44 in `tools/`, each printing PASS or FAIL against a control. The logs are in `logs/`.
 
-## The structural finding (rounds 29, 34, 39–42)
-Thm 7.2 needs a positive mixed term κ > 0, and gets it from RH's separating flags (Def 4.19 / 6.18). These flags
-cannot exist in any Hilbertian model: ordinary dimensions with linear copy changes, their ultraproducts, or finite
-von Neumann algebras. Three random permutations have a spectral gap that forces near-repetition, and transposition
-fixes repetitions (rounds 29, 34).
+## The structural picture (rounds 29, 39–42, 47)
+Thm 7.2 needs a positive mixed term κ > 0, and gets it from RH's separating flags (Def 4.19 / 6.18). The paper builds
+them from tensor functionals whose two-wire switch volume grows like w√(log d) (a Gaussian-width law, the Euclidean
+asymptotic spectrum of ATG/ET). That gives a √m gain on concatenated tensor powers, while every rank functional
+gains at most log 2 (rounds 39–42). So the paper's mechanism is non-classical. Lemma 6.101 realizes the flags in an
+abstract category, never in honest bundles (round 34).
 
-This is not a gap. The paper builds the flags from tensor functionals whose two-wire switch volume grows like
-w√(log d) (a Gaussian-width law, the Euclidean asymptotic spectrum of ATG/ET), which gives a √m gain on concatenated
-tensor powers; every rank functional gains at most log 2 (rounds 39–42). Lemma 6.101 then realizes them in an abstract
-category, never in honest bundles (round 34). What a second reader should check is that no step of Chs. 6–11 quietly
-treats the band variable as honest (a basis, inner product or trace on it), and Thm 4.41's proof (§§4.50–4.56).
+Correction (round 47): round 29 claimed that separating flags cannot exist in honest linear algebra at all. Its
+argument works for a Hilbert–Schmidt metric but not for the paper's rank metric, so that claim is withdrawn and the
+question is open. If honest separating flags do exist, Part II might be simplified. Neither way is there a gap.
 ## Not checked
 - RH: the proof of Thm 4.41 (§§4.50–4.56); §§6.4–6.39 and Prop 6.123; the proofs of Thm 7.2 (beyond Lemma 7.12) and
   Thm 8.2; the local laws behind Thm 3.5 (§§3.2.1.3–3.2.2.2, §§3.3.2–3.3.7); Lemma 3.150 and Prop 3.154 (used as

@@ -942,3 +942,39 @@ Script: `tools/rh_honest_register_audit.py`. (Lists and counts; the reading of t
 - Odds: unchanged for weak BSD and RH m = 1 (~97%; the BSD challenge, which contains EllipticRH, is the one reported
   8/8). ShaAV, function-field BSD and Tate surfaces stay at ~95% but rest partly on the secondary reports.
 - SUMMARY and METHODS wording corrected accordingly.
+
+**Round 47, CORRECTION to round 29 (and to the parts of rounds 34, 45 that lean on it): my impossibility argument
+for honest separating flags has a hole.**
+- *The hole.* Round 29's chain was: rank-near-invariance under three random permutations ⇒ (HS inequality, fine)
+  the projections nearly commute in Hilbert–Schmidt norm ⇒ (spectral gap, fine) P is HS-close to the commutant, i.e.
+  to a repetition ⇒ (step 4) the transposition moves X^{⊕D} by O(√(ε/γ)) in the paper's metric. Step 4 is wrong as
+  argued. The paper's flag distance is the RMS of score differences in the *joint law*, which in a vector space is
+  given by dimensions of intersections of levels, i.e. a rank metric. HS-closeness does not give rank-closeness: two
+  generic small perturbations of the same half-dimensional subspace are HS-close yet meet in 0, so their rank
+  distance is maximal. The script `tools/rh_separating_flags_vect.py` checks only the HS steps and that repetitions
+  are τ-fixed, so it does not cover step 4 either.
+- *What is left.* The HS steps are right, and they do prove the statement for the Hilbert–Schmidt version of the
+  metric. For the rank metric the question becomes a rank-stability question. For "twisted repetitions"
+  V = ⊕_a Y_a (a subspace Y_a in copy a) it is exactly this: the near-invariance tests measure the average rank
+  distance d(Y_a, Y_{s(a)}) along the edges of the Schreier graph of the three permutations, and the transposition
+  measures the average over all pairs. So honest separating flags exist in this family iff expander Schreier graphs
+  admit maps into the rank-metric Grassmannian with edge lengths ≤ ε and average pair distance ≥ 0.1, i.e. iff a
+  Poincaré inequality fails for that metric. For coordinate subspaces (an L¹ metric) it holds, so those cannot work;
+  for general subspaces I do not know. So whether honest linear algebra can carry the separating flags is OPEN, not
+  settled as round 29 said.
+- *What changes.*
+  - The "structural finding" in SUMMARY and METHODS is withdrawn as stated. What stands: the paper builds the flags
+    from Gaussian-width volumes whose concatenation gain grows like √m, while every rank functional gains at most
+    log 2 (rounds 39–42). That shows the paper's *mechanism* is non-classical; it does not show that no classical
+    construction exists.
+  - Round 34's consistency check of Lemma 6.101 is no longer needed for consistency (there is no proved obstruction
+    to be consistent with); its readings of the lemma stand. Its uniform-gap script is still correct, for the HS
+    statement only.
+  - Round 45's audit loses its motivation as a gap hunt, but its result (no basis, inner product or trace on the band
+    register in Chs. 6–11) stands as a description.
+  - Round 35's question (can an honest flag pass Lemma 7.12's three tests?) and the round-29 question are now the same
+    kind of open question. If honest separating flags exist, the non-classical part of RH Part II might be avoidable,
+    which would be a genuine simplification.
+  - No effect on any verdict or odds: round 29 never found a gap in the paper, and the paper does not claim the
+    impossibility.
+- Also corrected: SUMMARY's structural section, METHODS bullet 2, ASTRA_QUEUE item 1a, PROOF_MAP row 78.
