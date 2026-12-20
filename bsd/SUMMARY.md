@@ -87,7 +87,7 @@ That check is the hypothesis of Prop 6.100, supplied in §6.40, and it is now th
 - Tate §§8–11.
 - The Lean build.
 
-## Odds (updated after round 33: outside Lean build reported)
+## Odds (updated after round 37: outside Lean build reported)
 | Claim | First pass | After r30 | Now |
 |---|---|---|---|
 | Weak BSD over Q is true (Lean, checked outside: 40/40, Sutherland) | ~85% | ~85% | ~97% |
@@ -96,7 +96,8 @@ That check is the hypothesis of Prop 6.100, supplied in §6.40, and it is now th
 | RH for all symmetric powers, as written (no Lean) | ~60% | ~62% (~70% local repairs) | ~62% (~70%) |
 | BSD paper's own proof as written | ~55% | ~60% (~68%) | ~65% (~72%) |
 | Sha paper as written | | ~58% | ~60% |
-| Tate for divisors in full generality, as written (Lean covers dim ≤ 2) | ~60% | ~65% | ~65% |
+| Tate for divisors in full generality is true (Lean surfaces + Ambrosi 2018, round 37) | ~60% | ~65% | ~92% |
+| BSD formula over function fields (FunctionFieldBSD challenge) | | | ~95% |
 | RH paper as written (m = 1 by its own route) | | | ~70% |
 
 The Lean's RH route is not the paper's (round 33): no quaternions in the RH branch, heavy use of the Dec 14 SA machinery.

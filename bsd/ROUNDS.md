@@ -764,3 +764,24 @@ Script: `tools/rh_lemma712_checks.py`. PASS.
   and it goes in SUMMARY's method section. It does not settle round 35's question: a classical model of the
   conclusion is not a classical flag meeting the hypothesis.
 Script: `tools/rh_thm72_classical_model.py`. PASS.
+
+**Round 37, Tate in every dimension: the step above surfaces is published classical work.**
+- Tate §14 (Cor 14.1, L3830–3897) gets the Main Theorem from Thm 1.1 (smooth projective surfaces over finite fields,
+  not necessarily geometrically connected, Q_ℓ, plus the pole order) by three classical steps:
+  1. finite fields, dimension ≥ 3: Morrow's account of de Jong's reduction (Lefschetz pencil member with minimal
+     multiplicity of 1 − QT via Deligne's lcm theorem, Katz–Messing, crystalline weak Lefschetz, Morrow's lifting
+     criterion, then hyperplane sections in dimension ≥ 4, Kahn's induction);
+  2. finitely generated fields: Ambrosi, Pure Appl. Math. Q. 14 (2018), Cor. 1.2.3. I read its statement (ar5iv,
+     ~13:20Z): hypothesis = Tate for divisors on every smooth projective surface over every finite field of
+     characteristic p; conclusion = T(k, 1, ℓ) for every finitely generated k, where T is defined for smooth *proper*
+     varieties. So "smooth proper" in the Main Theorem is covered by Ambrosi, with no separate alteration step
+     needed in the text. The paper supplies the equivariant splitting Ambrosi uses (§2.3.4) from its own index
+     argument; read, fine;
+  3. integral Z_ℓ over finite fields: Kummer, Lang's theorem, Br(F_q) = 0. One-cycles by hard Lefschetz. Artin–Tate via
+     Milne (characteristic 2 via Illusie, as the text explains).
+- Thm 1.1 for surfaces is exactly the Lean challenge TateDivisorsSurface ("dimension at most two over a finite field",
+  Q_ℓ and Z_ℓ), reported passed. So the Tate conjecture for divisors over finitely generated fields of
+  characteristic p rests on a checked Lean theorem plus refereed published reductions. Odds for "Tate in full
+  generality is true": ~65% → ~92%. Function-field BSD is its own Lean challenge (reported passed).
+- So after round 37 everything in the release except RH for Sym^m, m ≥ 2, has either a checked Lean proof or a
+  checked Lean proof plus published classical reductions.
