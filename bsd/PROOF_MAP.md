@@ -34,7 +34,8 @@ Thm 1.1 ── Thm 1.2 ── Ch.2 mean of score → r_an ───────�
 | Chs. 8–14 | outline | C | – |
 | Def 15.3 point packets | rebuilt | C | 11 |
 | Thm 15.1: Lemmas 15.11, 15.12 ((15.8), Koszul), 15.15 (rationality, ideal count) | rebuilt | C | 18 |
-| Thm 15.1: Lemmas 15.9, 15.10, 15.14, 15.16–15.17; Ch. 14 (14.1) fraction 0.98 | outline | C | 11 |
+| Thm 15.1: Lemma 15.16 and the independence conclusion ((15.13)–(15.15), scaling v → kv) | rebuilt | C | 19 |
+| Thm 15.1: Lemmas 15.9, 15.10, 15.14; Ch. 14 (14.1) fraction 0.98; Thms 13.6, 14.3 (hypotheses 1–3) | outline | C | 11 |
 | Ch. 16 applications | untouched | – | – |
 
 ## Level 2. RH for L(E,s) and Sym^m (RH paper), used by BSD 216 times

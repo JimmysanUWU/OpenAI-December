@@ -280,3 +280,27 @@ always has infinite rank, so the rationality step is load-bearing.
   Lemmas 15.16–15.17 (bounded-cost factorisation, independence via (15.13)–(15.14)), and (14.1)'s length fraction
   0.98 for the bracket kernel (Ch. 14).
 Script: `tools/bsd_lemma1512_15.py`. PASS.
+
+**Round 19, BSD Thm 15.1 independence (Lemma 15.16 and the conclusion).** Suppose Σ v_iP_i = O with v ≠ 0.
+- Column A (shortening by U = X₀(s)^{hK/2}, V = X₁(s)^{hK/2}, s = v·z) has image containing (0, B): since
+  s(P₁, …, P_a) = O, s*I_O lies in the sum of the coordinate point ideals; div X₀ = 2[O] so U vanishes to order hK,
+  which kills the product of the jets of depths d_iK once h > Σ d_i (monomial count: (Σ I_i)^N ⊆ Σ I_i^{n_i} for
+  N ≥ Σ(n_i − 1) + 1, sharp). V is then a unit there and dividing by V gives the lift. Checked.
+- Lemma 15.16: X_j([D]s)^h is a form of degree hK in X₀(s), X₁(s) because [D] commutes with −1 and descends to a
+  degree-D² map of P¹ (Lattès; checked with division polynomials x([D]P) = A/B, deg A = D², deg B = D² − 1,
+  coprime, on three curves for D = 2–5). Grouping monomials by which exponent is ≥ hK/2 gives
+  c_D X_j([D]s)^h = H_{j0}U + H_{j1}V. The coefficient bounds come from the local lower bounds b_ℓ on the pencil
+  (no common zeros, compactness), b_ℓ = 1 outside a fixed finite set, and Cauchy / Gauss-norm estimates. The cost
+  C_E h does not depend on v because the metrics are pulled back by v·z. This independence is what the final
+  scaling uses.
+- Conclusion: the weighted Cauchy–Schwarz minimum at fixed displacement Y is ‖Y‖²/u, and
+  min_Y ‖Y‖²/u + h‖Y + T‖² = h‖T‖²/(1 + hu) ≥ (4/5)h‖T‖² once hu ≤ 1/4. That inequality follows from
+  N_i = ⌈L/R_i⌉ < m_i and h = ⌊L/(4V_R)⌋. Lemma 15.11 gives slope(B) ≥ −Σ R_iβm_i − O(1) ≥ −2aβL − O(1), the
+  integral map (15.14) gives slope(B) ≤ −(4/5)h‖T‖² + C_E h, and L/h → 4V_R. Together:
+  ‖T‖² ≤ 10aβV_R + (5/4)C_E. Replacing v by kv (still a relation) and letting k → ∞ removes C_E, and with
+  β = 10⁻⁴⁰ this contradicts ‖T‖² = vᵀ Gram v ≥ 200aV_R. The margin is a factor 2·10⁴¹. Checked numerically.
+- Proof of Thm 1.3 from Thm 15.1: apply with a = r_an, vectors µ_i = c_ie_i orthonormal up to scale, Gram diagonal
+  c_i², and min c_i²/R → ∞ makes (15.1) hold. The real content is in Thms 13.6 and 14.3, which produce these
+  translations (hypotheses 1–3). Those chapters are not rebuilt.
+Script: `tools/bsd_thm151_independence.py`. PASS. The first run failed because my own script misused PARI's
+ellmul on a symbolic point (y was not eliminated); I switched it to ellxn.
