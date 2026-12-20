@@ -1,0 +1,4 @@
+bsd_ch2_crossterm 0 OVERALL PASS
+rh_cor14_explicit 0 OVERALL PASS
+rh_symm_bounded 0 OVERALL PASS
+xref386 0 ('The-Tate-conjecture-for-diviso', 'Zhou', 'Lemma', '3.1', 'Definition

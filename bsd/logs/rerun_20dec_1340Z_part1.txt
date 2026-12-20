@@ -1,0 +1,45 @@
+bsd_ch13_14_checks 0 PASS
+bsd_ch2_crossterm 1 ValueError: could not convert string to float: '/tmp/txt/The
+bsd_lemma1512_15 0 PASS
+bsd_lemma713_shear 0 PASS
+bsd_newton_matrix 0 PASS
+bsd_prop31_bookkeeping 0 negative control (misparsed (3.2) breaks (b)): PASS (11 viol
+bsd_thm151_independence 0 PASS
+bsd_thm416_forms 0 PASS
+hlcites 0   """List [\hyperlink{ref:KEY}{KEY}, LOC] citations in a tex
+imports 0 
+lean_closure_audit 0 
+rh_4178_classical_gain 0 PASS
+rh_447_mesh 0 PASS
+rh_447_transposition 0 PASS
+rh_448_segment 0 PASS
+rh_449_joins 0 PASS
+rh_454_rescaling 0 PASS
+rh_922_toy 0 negative control (additive rule) detected as wrong: PASS
+rh_943_area 0 OVERALL PASS
+rh_bridge_checks 0 PASS
+rh_cor14_explicit 1 ValueError: could not convert string to float: '/tmp/txt/The
+rh_hermite_toy 0 negative control (distinct mod p): zero saving: PASS
+rh_honest_register_audit 0 hits with 'register' or 'band' within one line: 0
+rh_import_use_audit 0 --- Sernau: ...owski classes of convex bodies, Mathematika  
+rh_lemma712_checks 0 PASS
+rh_lemma921_residue 0 PASS
+rh_lemma935_lovasz 0 PASS
+rh_prop6100_det 0 PASS
+rh_prop813_noncrossing 0 PASS
+rh_prop930_quaternion 0 PASS
+rh_prop940_haar 0 PASS
+rh_rules_consistency 0 PASS
+rh_separating_flags_uniform 0 PASS
+rh_separating_flags_vect 0 PASS
+rh_symm_bounded 1 ValueError: could not convert string to float: '/tmp/txt/The
+rh_thm1117_reps 0 PASS
+rh_thm343_stars 0 PASS
+rh_thm35_width 0 PASS
+rh_thm72_classical_model 0 PASS
+sha_final_constants 0 PASS
+sha_packing_checks 0 PASS
+tate_lemma212_geometry 0 negative control (fixed eps blows up): PASS
+tate_lemma55_61 0 PASS
+tate_section12_scales 0 PASS
+xref386 1 IndexError: list index out of range

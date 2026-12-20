@@ -1034,3 +1034,9 @@ Script: `tools/rh_452_enlarged.py`. PASS.
   2m, so the paper's m ≥ 2 rests on the same machinery as m = 1. What is withdrawn: the phrase "stands or falls
   together" in the strict sense; in principle the lemma could hold in degree 1 and fail in degree 2, though nothing in
   the proof distinguishes them. Odds unchanged. METHODS.md corrected.
+
+**Full rerun (~13:40Z).** All 45 scripts in `tools/` rerun from scratch: every check script prints PASS (summaries in
+`logs/rerun_20dec_1340Z_part1.txt` and `_part2.txt`; four scripts that take a numeric or directory argument were
+rerun with their own usage). `xref386.py` now checks 277 references (round 1 had 255, with fewer papers in the text
+folder) and raises the same two false alarms as round 1 (a "(11.8)" equation read as Lemma 11.8, and the external
+item Zhou); log in `logs/xref386.log`.
