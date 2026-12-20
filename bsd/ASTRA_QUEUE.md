@@ -69,7 +69,10 @@ Item 7 (SA, Dec 14) is not load-bearing for the RH paper but appears to be for t
    Look for a definition that makes "length" or "degree" multiplicative or semistable by fiat in an ultralimit.
    Status: read in outline only. *Rounds 164–166:* Thm 8.2's checkable steps (Prop 8.35's conjugation average, Prop 8.37's
    paths, Prop 8.39's positive-sum lengths, §8.8's recovery of quaternions from traces) now have C scripts, no gap; the
-   construction's ultralimit and diagram steps (§§8.1–8.6, the path limit (8.25)) are still read only.
+   construction's ultralimit and diagram steps (§§8.1–8.6, the path limit (8.25)) are still read only. *Rounds 176–178, 180:*
+   Thm 7.2's checkable steps beyond Lemma 7.12 (§7.11's volume determinant, Lemmas 7.71 and 7.32, Def 7.34's Lorentz
+   form and the direction independence of B(p), Thm 7.37's L^j bound) have C scripts with controls, no gap; Thm 7.37's
+   coupling argument is read only.
 2. **RH Thm 9.1 / Section 9.5–9.7: crossing rule (9.2), phase γ ↦ γh_p^j at every crossing.** The only place E's
    Frobenius enters. Prop 9.23 (graph of π^j) is classical and checked; the passage from the special-fibre graph to
    the transport of projections at all evaluations simultaneously (Props 9.29, 9.30, Lemmas 9.35–9.39) is not.
@@ -120,7 +123,9 @@ Item 7 (SA, Dec 14) is not load-bearing for the RH paper but appears to be for t
    the two placements of the query), and §11.5's crossing argument for the rank identity (11.10).
    *Rounds 154–159, 174–175:* every section of BSD Ch. 8 and §§10.28–10.29 now have C scripts, no gap. Also new
    (rounds 168–173): the flag calculus BSD imports from the Ш paper (Ш §§7.3.6–7.3.8, 7.5.3–7.5.4, 16.3, 17.2), which
-   had only its four-point estimate checked before. Ш §16.1–16.2 and §§17.3–18 are still read in passing.
+   had only its four-point estimate checked before. *Rounds 184–188, 192:* Ш §16.1's shell integrals, §17.1's
+   packing and grading (with Thm 17.5's Beneš step), Thm 17.15's leakage estimates, Prop 15.21's leakage score and
+   Thm 18.5's minimax step now have C scripts too; Ш §§16.1.5–16.2, 17.3.1, 17.4 and the rest of §18 are read only.
 
 7. **(Demoted, round 20.) Prices/SA (Dec 14).** RH cites it 24 times, 20 with 'compare/see'; the other four only
    say what SA proves in the plane. Nothing in RH rests on it. Lowest priority.
@@ -132,3 +137,5 @@ Item 7 (SA, Dec 14) is not load-bearing for the RH paper but appears to be for t
    of opposite-charge sections extends to a map L₋^∨ → L₊ of generic rank one). Status: Part I rebuilt (round 13);
    round 26 rebuilt Lemma 5.5 and all of §12 (scales, list size polynomial in t, direction of reduction correct).
    What a second reader should still check: §§8–11 (tower to the Hermitian end, Prop 10.7–10.8, Lemma 11.6).
+   *Rounds 181–183:* §13's leading-coefficient bookkeeping (Lemmas 13.7, 13.12 on a constant and on the Legendre
+   curve) and Cor 14.1's Artin–Tate display on E₁ × E₂ (#Br = (a − b)², a square) checked, no gap.
