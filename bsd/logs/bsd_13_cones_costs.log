@@ -1,0 +1,7 @@
+PASS (13.26): simplex probability E^j/(j! prod H_i) (max 2.9 standard errors), a c/H = a + c/nu, /(nu a + c) = 1/nu
+PASS (13.25): D0 (1/a + nu/c) < 1 iff (e - Lu)_+ < H(nu)
+PASS §13.9: Schur complement of c(z - t mu)^2 is zero
+PASS §13.10: kernel of B1/A1 -> B2/A2 has rank |B1 n f^-1 A2| - |A1|
+PASS §13.10: n(g + h')(c + delta)/(a c) <= (1 + g/h')(1 + delta/c) with a = g + n h' (max ratio 1.000)
+PASS cost identities: tilted call form of sup{d - j dist} and d(Z) <= C(Z) <= C(B) - d(X) = d(Z) + P(B)
+ALL PASS

@@ -3176,3 +3176,28 @@ Script: `tools/bsd_12_basis_and_curve.py`. PASS.
   d(Γ) = lim lim b ≤ lim lim d ≤ d(Γ), and Ch. 13's overview (recurrence at one prime, Frobenius at another,
   fixing a point, the Σ log q/q divergence and the ideal-counting argument putting the points in E(Q)). No gap.
 Script: `tools/bsd_13_dual_jets.py`. PASS.
+
+## Round 153 — BSD §§13.8–13.10: the proof of Thm 13.6 (combining families, translating packets, costs)
+
+- *Grep first:* round 125 checked Thm 13.6(5)'s product bound and the cone of Def 13.3; rounds 137 and 140 did
+  Thms 13.12 and 13.18. §§13.8–13.10 themselves had no round.
+- *Checked* (`tools/bsd_13_cones_costs.py`, 6 checks; 3 and the second half of 6 are bookkeeping):
+  - (13.26): independent uniform depths on [0, Hᵢ], Hᵢ = (1/(νaᵢ) + 1/cᵢ)⁻¹, land in the simplex
+    {Σdᵢ ≤ (e − Lu)₊} with probability (e − Lu)₊^j/(j!∏Hᵢ) (Monte Carlo within 3 standard errors); aᵢcᵢ/Hᵢ =
+    aᵢ + cᵢ/ν, and dividing by νaᵢ + cᵢ leaves 1/ν, so the measure κ_U is independent of aᵢ, cᵢ as claimed.
+  - (13.25)'s hypothesis D₀(1/aᵢ + ν/cᵢ) < 1 is exactly (e − Lu)₊ < Hᵢ(ν), i.e. (13.2).
+  - §13.9: c(z − tμ)² has zero Schur complement (neutral of rank c).
+  - §13.10: the kernel of B₁/A₁ → B₂/A₂ has rank |B₁ ∩ f⁻¹A₂| − |A₁| (computed independently on quotients).
+  - §13.10's last step: with aᵢ = gᵢ + nᵢh′ᵢ (from (13.12) with b = gᵢ, β = h′ᵢ, r₀ = nᵢ − 1),
+    nᵢ(gᵢ + h′ᵢ)(cᵢ + δᵢ)/(aᵢcᵢ) ≤ (1 + gᵢ/h′ᵢ)(1 + δᵢ/cᵢ) (20000 cases; sharp as nᵢ grows).
+  - The cost identities: sup{d(Y) − j·dist(X, Y)} is a tilted call minus j|X|, and
+    d(Z) ≤ C(Z) ≤ C(B) − d(X) = d(Z) + P(B) in the filtered model.
+- *Read:* §13.8's single strong extension, transport of packets by the common neutral rank-one bundle,
+  rationality of vanishing cuts, marker actions and profile grades (rank and degree proportional to ρ), the joint
+  module V, the path-space limit s and ν₋ ≤ |s|² ≤ ν₊, the order of marks in the Frobenius pairing (13.24);
+  §13.9's horizontal and vertical translations, the return S_N⁻¹ with Σaᵢtᵢ² ≤ 4Nε, invariance of cost under a
+  neutral rank-one factor, the ambient call bound and part 4; §13.10's null exceptional set (countable union over
+  E[2^∞]), flatness, the one-pair constraint, the passage from simple to regular profiles and to off-grid
+  derivatives by interpolation. No gap.
+- With rounds 125, 137, 140, 152 and 153, every section of BSD Ch. 13 now has a round.
+Script: `tools/bsd_13_cones_costs.py`. PASS.
