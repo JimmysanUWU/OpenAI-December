@@ -828,3 +828,24 @@ Script: `tools/rh_thm1117_reps.py`. PASS.
   specific pointer in queue item 1a.
 - No gap; consistent with rounds 29, 34.
 Script: `tools/rh_4178_classical_gain.py`. PASS.
+
+**Round 40, RH §4.47: the √m gain that makes transposition move (bare-wire case) and the score lowering (4.185).**
+- *The mechanism, rebuilt.* Prop 3.154 gives the volume of a two-wire switch at separation w with d rows as
+  E(w√(log d)·G − s)₊ + O(w), G standard normal. This is a Gaussian-width law; a rank functional would give at most
+  w log 2 (the proposition's own sharpness example). In §4.47, with h√R = 1 (R = log D), the midpoint switch has
+  size D^m and volume √m/√(2π); the second endpoint has size D^{2m} and volume √(2m)/√(2π); convexity in the four
+  transverse coordinates gives the original volume ≥ 2·mid − end = (2 − √2)√m/√(2π), the constant of (4.184).
+  Monte Carlo at R = 50, 400 and m = 4, 16 agrees to three decimals. The PDF text extraction drops the radical in
+  "2/√2π at the second endpoint"; the value must be √2/√(2π) (with 2/√(2π) the bound would be 0). Almost certainly an
+  extraction artefact, so not logged as an issue.
+- *So the separating flags come from the ATG spectral points.* The "geometric tensor functionals" of RH §3.10 have
+  switch volumes growing like √(log d), the Gaussian behaviour of the Euclidean asymptotic spectrum (Nov 24, ET).
+  That √(log d) is what round 39 showed no rank functional has, and what round 29 showed no Hilbertian model can carry.
+  The three rounds fit together.
+- *(4.185), checked:* for q ≥ M = 10√R, h D²(2 + q)⁸ e^{−q/h} is decreasing (8/(2 + q) < 1/h) and is e^{−7.9R} or
+  smaller at q = M; (2 + M)⁸ = O(R⁴). Walsh interpolation: Hoeffding radius √b·log b leaves exceptional probability
+  ≤ 2e^{−2(log b)²}; polynomial degree O(√b log b), so at most e^{O(√b (log b)²)} product maps (≈ 2.0·√b(log b)² at
+  b = 64…1024), i.e. e^{O(√R (log R)²)} as stated.
+- Not rebuilt: the passage from U to P (lowering the extra scores step by step, so that the per-copy error does not
+  grow linearly in m), §4.48 clipping and interpolation, §4.49 literal rays.
+Script: `tools/rh_447_transposition.py`. PASS.

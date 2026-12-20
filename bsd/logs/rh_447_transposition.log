@@ -1,0 +1,12 @@
+R=50 m=4: mid 0.3984 (1/sqrt(2pi)=0.3989), end 0.5663 (sqrt2/sqrt(2pi)=0.5642), 2mid-end 0.2306 vs 0.2337
+R=50 m=16: mid 0.3990 (1/sqrt(2pi)=0.3989), end 0.5659 (sqrt2/sqrt(2pi)=0.5642), 2mid-end 0.2321 vs 0.2337
+R=400 m=4: mid 0.3980 (1/sqrt(2pi)=0.3989), end 0.5658 (sqrt2/sqrt(2pi)=0.5642), 2mid-end 0.2303 vs 0.2337
+R=400 m=16: mid 0.3991 (1/sqrt(2pi)=0.3989), end 0.5644 (sqrt2/sqrt(2pi)=0.5642), 2mid-end 0.2338 vs 0.2337
+control: with end = 2/sqrt(2pi) the convexity bound would be 2*mid - end = 0, so the radical is needed
+R=100: log bound at q=M is -765.3 (-> -inf), decreasing on q >= M: True; (2+M)^8/R^4 = 1.17e+08
+R=1000: log bound at q=M is -7957.4 (-> -inf), decreasing on q >= M: True; (2+M)^8/R^4 = 1.05e+08
+R=10000: log bound at q=M is -79949.3 (-> -inf), decreasing on q >= M: True; (2+M)^8/R^4 = 1.02e+08
+b=64: exceptional prob <= 1.90e-15, degree ~68, log #products <= 280.9 = 2.03 sqrt(b)(log b)^2
+b=256: exceptional prob <= 3.92e-27, degree ~178, log #products <= 989.5 = 2.01 sqrt(b)(log b)^2
+b=1024: exceptional prob <= 3.71e-42, degree ~445, log #products <= 3081.8 = 2.00 sqrt(b)(log b)^2
+PASS
