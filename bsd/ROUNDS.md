@@ -1643,3 +1643,23 @@ Script: `tools/sha_25_bins.py`. PASS.
   the centers agree; Thm 24.12 paths elsewhere, with the surjection from the input image mod L′ onto the comparison
   image mod L), the P^{−2A*} distance via Lemma 26.8, and the removal of G and the offset by grading. No gap.
 Script: `tools/sha_265_pascal_blocks.py`. PASS.
+
+**Round 88, Sha §§26.7–26.8: one path expanded at two centers (26.10) and the charged reading (26.11)–(26.13); end of
+Prop 26.3.**
+- *Checked* (`tools/sha_2678_two_centers.py`):
+  - V_p (X ↦ X + p) and V_p⁻¹ = V_{−p} are integral and inverse; modulo p^{H_p} a monomial loses at most H_p − 1 in
+    degree (the text says H_p, one generous, as found for Lemma 24.14 in round 85).
+  - The midpoint step of §26.8: for a 1-Lipschitz map ρ, d(ρ(mid), mid(ρH, ρF))² ≤ ¼(d(H, F)² − d(ρH, ρF)²) (3000
+    random linear contractions of R³; the CAT(0) inequality of Prop 3.7 in the flat case). So preserved distance gives
+    preserved midpoints, which is how Y# ≃ H* + F₋ survives reduction.
+  - Hx ∩ Ax′ = 0: power costs 5sP apart give depth (5e^{−.1} − 1)P = 3.52P > P. A threshold window of width 6/L has
+    Gaussian mass O(1/L) at variances ½, 1, 2.
+  - (26.12): b_S/(fPµ) with b_S ≤ sL⁴ (Assumption 26.1), µ = .1s, f = P^{−.4} is exactly 10L⁴/P^{.6}. It is only below
+    one for P ≳ 10¹², so this step is asymptotic only, like the rest.
+  - The layer-cake identity behind the last paragraph: ∫ Pr(1{F₊ ≥ x} ≠ 1{−F₋ ≥ x}) dx over the clipping interval equals
+    E|clip F₊ − clip(−F₋)| (0.0401 vs 0.0400 in a simulation), so vanishing disagreement gives ‖F₊ + F₋‖ → 0.
+- Read: (26.10) via the ring map mod p^{H_p} (as Lemma 24.14), conjugation by V_p and the rank bound on
+  displacement, d(T(z)⁻¹W, T(t)⁻¹W) = o(1); the criterion (26.11) with H* = Y# + F₊ in an isometric Euclidean plane,
+  the inclusions (26.13) from Assumption 5.33 and Prop 5.68, the leakage of B_x outside the invariant cut H_x bounded by
+  the defect, and the final discrepancy |H_x| − |B_x| + 2(|B_x| − |H_x ∩ B_x|). No gap.
+Script: `tools/sha_2678_two_centers.py`. PASS.
