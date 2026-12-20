@@ -3618,3 +3618,10 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Checked:** the derivative of (1 − e^{−x²})log(2/x²) is 2xe^{−x²}log(2/x²) − 2(1 − e^{−x²})/x (symbolic), tends to 0 at 0 and is at most 1.15 in absolute value on (0, √.58], so the upper bound is uniformly continuous in √λ; ν = t(1 − e^{−λ})/a; √(λ + δ) − √λ ≤ √δ; the twist by 2^h with h nearest nz/log 2 is within log 2/(2n) of z; and the bound function moves by O(√δ) even for very short bands.
 - **My errors:** none.
 - **Script:** tools/bsd_3_short_band_rounding.py (log in logs/). No gap.
+
+## Round 201 — BSD's uses of Ш Thm 17.5 and Thm 17.15 (by hand)
+
+- **Grep first:** rounds 185–187 checked Thm 17.5 and Thm 17.15 in the Ш paper; their seven uses in BSD had not been compared with the statements.
+- **Checked:** BSD's restatement that a pack's length is the mean of the one-lane lengths, with children of lengths x, y in units v, w giving (vx + wy)/(v + w) in the parent unit, is Ш Example 17.6's rule and the length formula of Thm 17.5; round 186's script already confirms that any splitting order gives the lane-weighted mean. BSD's "packing first within each block and then across blocks, by rectangular associativity and equivariance" is Ш's grafting remark after Example 17.6 together with the Beneš equivariance (round 186). The "merges" of signed partial permutations are Ш Example 17.8. For Thm 17.15 BSD says outright that deducing naturality from it would need a larger ambient budget (Ш's hypothesis that the original cut contain the square of every element of the smaller cut) and uses its own Theorem 3.50 instead, so BSD does not lean on 17.15's budget at that point.
+- **My errors:** none.
+- **Script:** none (a reading round). No gap, no mismatch.
