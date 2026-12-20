@@ -1,0 +1,4 @@
+PASS Thm 3.26 hypotheses: .00057 < .9 * .0007; log M and 1/eps subpower at log S (delta = 1e-3 from L about 3e61 on)
+PASS Lemma 3.27's log R >= C T log(rnM/eps) holds for large L (C = 10^6) threshold about 7.4e+41; holds at 1e40: False
+PASS control: N = exp(d^.0007) leaves no room
+ALL PASS

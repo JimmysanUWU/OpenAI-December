@@ -3689,3 +3689,10 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the approximation of the three profiles by continuous ones on a compact cover F, F′, the prime number theorem limit D_P(Y, g) → ∫P(t, g)dt uniformly in g, vanishing on distant bands by Lemma 9.37, the rank-loss bound N·o(h) + O(Σe^{−Y_k}), and integrality via the separating profiles of Lemma 9.35 and (9.33)–(9.34).
 - **My errors:** none.
 - **Script:** tools/rh_9_39_modular_step.py (log in logs/). No gap.
+
+## Round 210 — BSD Thm 3.26 with Lemma 3.27: do the chosen parameters fit together?
+
+- **Grep first:** round 202 checked Lemma 3.27's own numbers and its Brouwer step; the "(3.9)" of round 62 is an RH display. No earlier round put the BSD Ch. 3 parameter choices (S = exp(d^.0007), N = exp(d^.00057), 1/ε = log M = exp((log d)^.9)) into the lemma's hypothesis.
+- **Checked (in log-log coordinates, L = log d):** Thm 3.26's hypotheses hold, since .00057 < .9 · .0007, and log M and 1/ε are below any fixed power of log S once L is large (with δ = 10⁻³, from L ≈ 3·10⁶¹ on). Lemma 3.27's requirement log R ≥ C·T·log(rnM/ε), with T = ⌈10 log(2M)/ε⌉, r = n = N and R = S, holds once .00013·L > 2L^.9 + log(10C), about L > 7.4·10⁴¹ for C = 10⁶, so for the paper's infinite d; it fails at L = 10⁴⁰, which shows the threshold is real. Raising N's exponent to .0007 leaves no room at any L (control).
+- **My errors:** my first test of the subpower claim used L = 10⁴⁵, below where it starts for δ = 10⁻³ (it needs L^.1 > 1/(.0007δ)); moved to L ≥ 10⁶⁵. The claim is asymptotic, as the paper uses it.
+- **Script:** tools/bsd_3_26_parameters.py (log in logs/). No gap.
