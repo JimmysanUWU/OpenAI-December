@@ -896,3 +896,17 @@ Script: `tools/rh_448_segment.py`. PASS.
   Queue item 1a narrows to Thm 4.41's proof (§§4.50–4.56: transfer along scales, Busemann limits, adjoining the tests)
   and §6.40's Prop 6.123.
 Script: `tools/rh_449_joins.py`. PASS (first run overflowed in the D⁴⁰⁰ check; fixed by working in logs, 8e320e7).
+
+**Round 44, RH §4.54 (rescaling along arithmetic scales, the end of Prop 4.136's proof).**
+- *What it does.* Separating rays proved for times 0 < t ≤ 1 are pushed to the whole ray by rescaling distances by λ_i
+  (λ_{i+1}/λ_i → 0) and taking time λ_i t for time t; two-point interpolation keeps the displacement laws fixed, so
+  the rescaled families are tight. Then (4.194), the Busemann bounds B_x(m(t)) ≤ ct and E(ct − B_x(m(t))) ≤ F₀/W.
+- *Checked:*
+  - (4.202): B_{i+1} ≤ b_i + λ_iF₀/W makes b_i + (F₀/W)Σ_{j≥i}λ_j nonincreasing, so b = lim b_i exists;
+  - c = inf_u b(u)/u is the right derivative at 0 (b convex, b(0) = 0), and b(λ_i t) ≥ cλ_i t;
+  - the mean bound ct − b_i(λ_i t)/λ_i ≤ (F₀/W)Σ_{j≥i}λ_j/λ_i, with the tail ratio ≤ 1/(1 − η_i) → 1. For λ_i = e^{−i²}
+    the ratio is 1.05 at i = 1 and 1 + 10⁻⁸ by i = 14. Control: λ_i = 2^{−i} (ratio not tending to 0) gives tail ratio
+    2, so the hypothesis λ_{i+1}/λ_i → 0 is exactly what makes the constant F₀/W rather than 2F₀/W.
+- Not rebuilt in Thm 4.41's proof: §4.51 (Busemann limits and projections), §§4.52–4.53 (adjoining the tests,
+  comparing all products), §§4.55–4.56 (common generic space, finitely many places). No gap in what was read.
+Script: `tools/rh_454_rescaling.py`. PASS.

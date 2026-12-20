@@ -1,0 +1,5 @@
+lam_i = e^{-i^2}: tail ratio sum_(j>=i) lam_j/lam_i = 1.0501, ..., 1.00000000 -> 1, within 1/(1-eta_i)
+control lam_i = 2^-i: tail ratio = 2.0000 (not 1), so the mean bound would be 2 F0/W instead of F0/W
+inf_u b(u)/u = b'(0+) and b(lam_i t) >= c lam_i t checked for convex b with b(0) = 0
+b_i + (F0/W) sum_{j>=i} lam_j nonincreasing along the recursion
+PASS
