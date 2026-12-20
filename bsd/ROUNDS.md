@@ -1523,3 +1523,19 @@ With rounds 75–82, Prop 6.128 (§§6.29–6.39) has been read through with its
   Def 6.145–6.146 (values of histories, costs of multisets, the supermodularity argument), and averaging the trace
   increments from the last axis back to the root. No gap.
 Script: `tools/rh_638_selection_mass.py`. PASS.
+
+**Round 83, RH §6.40 (completion of Thm 6.50: evaluation maps).**
+- Read: the combined filter (outer prime L, inner (N, scales)), the two changes of units (first side × WR^g, giving
+  R^g/[K₀:Q]; second side distances ÷ Λ and total units × WR^g/|C|, so C's new height WR^g h_old(C)/(Λ|C|) → 0 by
+  (6.101)), preservation of minimizers (the minimizer among first flags has scores in [−A − ωB, A + ωB], independent
+  of the number of places, hence a test, lifted to a minimizer by Thm 4.41; the unit changes multiply the objective of
+  Prop 6.87 by positive constants since heights, charges (4.5), pairings and squared norms all scale by the same squared
+  factor), clipping and identification of combined with iterated limits, preservation of traces ((6.102) at a = 0 gives
+  (6.48)), and the restriction maps via Prop 6.128(2), Prop 6.123, Lemma 6.101 and Prop 6.100. One cofinite set of good
+  primes (omitting 2, 3 and bad primes) works throughout. No gap.
+- Also compared Def 7.1 with Thm 7.2's weaker hypothesis: Def 7.1 asks transposition displacement ≥ 0.10, scores in
+  [−20, 20] and displacement ≤ ε + 2√(log j/log D); Thm 7.2 needs only 0.01, [−21, 21] and 10/√n + 10√(log j/log D)
+  for Lemma 7.12's three tests. Consistent (the definition is the stronger).
+- With rounds 34, 47, 66–69, 74–83, every part of queue item 1a (Thm 4.41, Prop 6.123, Prop 6.128, §6.40) has been read
+  by C. What remains there is not a proof step but the open structural question of round 47 (whether honest separating
+  flags exist in the rank metric), and a second reader.

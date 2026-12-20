@@ -49,6 +49,10 @@ Item 7 (SA, Dec 14) is not load-bearing for the RH paper but appears to be for t
    *Rounds 66–67:* every section of Thm 4.41's proof (§§4.45–4.56) now has a C round (39–44, 50, 66, 67), no gap.
    Still one reader. What is left in this item is Prop 6.123 / §6.40's agreement check.
 
+   *Rounds 68–69, 74–83:* Props 6.123 and 6.128 and §6.40 now read by C with their classical and probabilistic steps
+   checked (some on real data). Every proof step of item 1a has a C round; it still has one reader, and the round 47
+   question (honest separating flags in the rank metric) is open. A second reader should start at §4.47 and Prop 6.128.
+
 1. **RH Chs. 5–8, existence of the restriction system for E (Thms 5.62, 6.50, 6.66, 7.2, 8.2; Section 6.1 rules 1–9).**
    Every later step is formal once a system with these rules exists: energy ≥ 0 (Thm 10.19) and the local savings
    (Prop 9.46) are derived from the rules. Test: does the system built from E really satisfy rule 4 (two-prime radix
