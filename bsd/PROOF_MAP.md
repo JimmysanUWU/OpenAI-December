@@ -27,7 +27,7 @@ Thm 1.1 ── Thm 1.2 ── Ch.2 mean of score → r_an ───────�
 |---|---|---|---|
 | Ch. 2 (Lemmas 2.10, 2.13, Prop 2.16, (2.9), proof of Thm 1.2 from Thm 2.8) | rebuilt | C | 5 |
 | Prop 3.1 ⇒ Thm 2.8 deduction, §3.1.1 weights (3.4), Example 3.2 | rebuilt | C | 10 |
-| Ch. 3: Lemma 3.19 (addition formula, divisors), Lemma 3.21 (division points, m/2-odd control), Lemma 3.23 (collision depth on real curves), Lemma 3.27 (cost comparisons, Brouwer fixed point); restatements of Ш Def 13.3, Def 16.3/Thm 18.10, Thms 17.5, 17.15 (pp. 87, 106 from page images) | rebuilt / compared | C | 199–205 |
+| Ch. 3: Lemma 3.19 (addition formula, divisors), Lemma 3.21 (division points, m/2-odd control), Lemma 3.23 (collision depth on real curves), Lemma 3.24 (shift choice by CRT), Lemma 3.27 (cost comparisons, Brouwer fixed point); restatements of Ш Def 13.3, Def 16.3/Thm 18.10, Thms 17.5, 17.15 (pp. 87, 106 from page images) | rebuilt / compared | C | 199–205, 207 |
 | Where rationality of the points enters (Def 4.2, §3.4.2, §6.3: Galois cocycle σ⁻¹y_i − y_i ∈ E[M]) | proves-too-much test passed | C | 16 |
 | Def 3.35–3.36, Thm 3.38 probe estimates (Newton matrix unit-triangular over Z_p) | algebra checked | C | 16 |
 | Thm 4.16(3)–(4) form metric, Example 4.17, coefficient 1/(6τ) in (4.4) | algebra checked | C | 17 |
@@ -150,7 +150,7 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Prices/SA core §§B–N | read only (dec14) | C | not load-bearing for RH: all citations are comparisons (round 20) |
 | ET, HC (Nov 24) | read in Dec 12 review | C | |
 | RH Lemma 6.101 (separating flags realized in Thm 5.29 neutral category, abstract over G) | read; realizes the flags in the abstract category (HS gap uniform in dim U) | C | 34, 47 |
-| RH Ch. 6 set-up: §§6.10–6.11 arithmetic on y² = x³ + 17, Def 6.61/Lemma 6.62 jet flag (Riemann–Roch on five curves over F₁₀₀₉), Lemma 6.55, Thm 6.58 sharpness calculus, Thm 6.66 four-lattice inequality (split-prime control), Lemma 6.69, (6.74), Lemma 6.112 | rebuilt (arithmetic inputs); Lemma 6.62 section count and packet joins (rounds 191, 198); rest of §§6.4–6.20 read | C | 115–119, 191, 198 |
+| RH Ch. 6 set-up: §§6.10–6.11 arithmetic on y² = x³ + 17, Def 6.61/Lemma 6.62 jet flag (Riemann–Roch on five curves over F₁₀₀₉), Lemma 6.55, Thm 6.58 sharpness calculus, Thm 6.66 four-lattice inequality (split-prime control), Lemma 6.69, (6.74), Lemma 6.112 | rebuilt (arithmetic inputs); Lemma 6.62 section count and packet joins (rounds 191, 198), Def 6.59 height normalization (round 206); rest of §§6.4–6.20 read | C | 115–119, 191, 198, 206 |
 | RH Prop 4.130 proof §§4.45–4.49 (separating flags from Gaussian-width volumes) | rebuilt (numerics; Lemma 3.150, Prop 3.154 used as stated) | C | 31, 39–43 |
 | RH §§3.10–3.11: Lemma 3.150 (sector formula), Lemma 3.152 ((3.26)), Prop 3.154 (two-wire estimate: block sign, halving induction (3.29), binomial averaging, (3.27), logistic scale mixture, transverse step O(w) uniform in d, s) | rebuilt except [AR, Thm B.1] = ATG Thm B.1 (Dec 12 node T1d, checked:2 by C and Astra) | C | 133–135 |
 | RH Thm 4.41 completion §§4.50–4.56 (transfer hypotheses, Busemann passage, enlarged scheme, rescaling, Prop 4.142 synchronization, final assembly) | read; grades/convolution/pairing/scale steps scripted | C | 44, 50, 66, 67 |
