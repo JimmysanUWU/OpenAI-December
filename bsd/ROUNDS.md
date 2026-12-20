@@ -588,3 +588,27 @@ This is a proves-too-much test on queue item 1.
   non-classical category with these flags can at the same time carry every honest rank, degree and length used in
   Chs. 9–11. This sharpens queue item 1 and is the first thing I would ask Astra to read.
 Script: `tools/rh_separating_flags_vect.py`. PASS.
+
+**Round 30, RH Thm 4.41 (simultaneous approximation) and Prop 6.100 (assembly): where the two realizations meet.**
+- Thm 4.41 has three parts.
+  1. At each measured place, an exact length-preserving functor from the model category of §4.5 to the local
+     predicate category of §4.4.
+  2. A single generic predicate of codimension ρµ and height ≤ B(w) = ρω[w + t(R_F/2 + C₀ log(2/ℓ))], whose
+     reductions lie in the local kernels.
+  3. A *lifting metric system* carrying the integral matrix graphs, the separating flags and the binary
+     permutations.
+  So the separating flags sit in the lifting metric system, and honest local lengths enter through exact functors at
+  each place. Local reduction R_v is a norm-preserving contraction (§4.1), not an exact functor out of the lifting
+  system, so Prop 4.21's transfer does not apply and round 29's obstruction does not bite. This is consistent.
+  Example 4.42 (one band at two primes, codimension 1/4, height ≤ (1 − e^{−1/4})(1 + C₀ log 8), reduction equal to the
+  kernel at 2 since log 2 < 1 and only contained in it at 3): checked against (4.34).
+- Prop 6.100 assumes the finite-height cuts of the second ambient are realized in neutral bundles of full
+  arithmetic systems, preserving ranks, lattice operations and, in every sector and duration, the lengths of
+  lattice expressions in reduced cuts. These are exactly the comparisons round 29 asks about, and the paper states
+  them as a hypothesis to be supplied by Prop 6.123 and Lemma 6.101 (§6.40). That is where a second reader should
+  look (queue 1a).
+- Triangle condition in the proof: rank of U(s) ∩ V(s′) = w[det A − det(A − s[v]) − det(A − s′[v′]) +
+  det(A − s[v] − s′[v′])] = c*ss′, because the determinant is affine in each rank-one decrement. Here
+  c* = w det A[(vᵀA⁻¹v)(v′ᵀA⁻¹v′) − (vᵀA⁻¹v′)²] ≥ 0 (Cauchy–Schwarz), and it vanishes iff v, v′ are dependent,
+  which primitivity of v + v′ excludes. The mesh argument (region area → T²/2) gives (6.61). Both checked.
+Script: `tools/rh_prop6100_det.py`. PASS.
