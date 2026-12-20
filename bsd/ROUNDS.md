@@ -1359,3 +1359,21 @@ Script: `tools/rh_ch8_brackets.py`. PASS.
   stars by consistency and compactness (§3.3). What remains for a second reader in item 0 is ATG Thm 5.8's existence
   above the plane itself.
 Script: `tools/rh_thm35_uniformity.py`. PASS.
+
+**Round 72, BSD paper Thm 15.1: Lemmas 15.9, 15.10, 15.13, 15.14 (the four lemmas of the extraction not yet rebuilt).**
+- *Checked* (`tools/bsd_15_9_15_10.py`, exact rationals where it matters):
+  - Def 15.7's mean: (1/w)Σi_j(i_j − i_{j−1}) = w/2 + (1/2w)Σ(step)² ∈ [w/2, w/2 + η] for any mesh ≤ η;
+  - Lemma 15.9: the form b₁(Z₁−A₁)² + b₂(Z₂−A₂)² − e(Z₁−Z₂)² + M(A₁−A₂)² is PSD for M = e/(1 − e/b₁ − e/b₂), exact
+    principal minors; when e/b₁ + e/b₂ > 1 no M up to 10⁷ works (control, so (15.4) is the right condition); the
+    monomial step and the edge case i = w₁;
+  - Lemma 15.10's constants close exactly with ε = 10⁻³⁰⁰, δ = 10⁻¹³⁰, β = 10⁻⁴⁰. The tightest step is
+    (1−δ)e − 6εW ≥ (1−10δ)b, which needs 6ε ≤ 4δ² + 50δ³, i.e. ε ≲ 7·10⁻²⁶¹; the paper's ε has 40 orders of
+    magnitude to spare (control: ε = 10⁻²⁵⁹ fails). The area argument (β²/8 > 12δ + η/w) also checked on step functions;
+  - Lemma 15.13: the congruence lattice has index q^{(q+1)r²} (exact Hermite-form determinants for five (q, r, h)),
+    r_q = h/(bq) is integral, and the pigeonhole count gives log‖F‖ ≤ 2hS/b²;
+  - Lemma 15.14: block exponents add to r_q·bnqK/(2h) = nK/2; nK/2 − ⌈ρK⌉ > 0.05nK since ρ < 10⁻⁴;
+    0.98ρb/n − 1 ≥ 2.92 with b = ⌈4n/ρ⌉; min_Z m(Z−A)² − ℓZ² = −mℓA²/(m−ℓ); and S = Σ log q/q diverges (Mertens),
+    which is what lets the primes break the inequality.
+- Read: the point identification (kernel = ⊕ packets J_{P′}(r_{P′}) with thicknesses summing to one, the projection
+  argument, uniqueness since 4e_n < n). No gap. With rounds 11, 18, 19 and this one, every lemma of Thm 15.1 has a C round.
+Script: `tools/bsd_15_9_15_10.py`. PASS.

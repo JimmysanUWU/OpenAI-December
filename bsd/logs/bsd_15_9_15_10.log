@@ -1,0 +1,16 @@
+PASS P1: mean of u = w/2 + (1/2w) sum (step)^2, in [w/2, w/2 + eta] (exact, 2000 meshes)
+PASS P2: the form is PSD with M = e/(1 - e/b1 - e/b2) (weighted Cauchy-Schwarz), exact principal minors
+PASS P2 control: when e/b1 + e/b2 > 1 no M up to 1e7 makes it PSD
+PASS P3: every monomial of total degree > (i+j)K lies in (x^{iK}, y^{jK})
+PASS P3: at i = w1, r <= w1 - b1 and e < b1 with r+s+e > i+j force s > j
+PASS P4: Lemma 15.10's constants close exactly (eps=1e-300, delta=1e-130, beta=1e-40; four values of W)
+PASS P4: rank fraction beta/2 = 5e-41 >= 1e-41 for (15.3); relative gap beta*1e13 = 1e-27
+PASS P4 control: with eps = 1e-259 the inequality (1-delta)e - 6 eps W >= (1-10 delta)b fails (eps must be << delta^2)
+PASS P5: F nondecreasing, F <= u + 12 delta, F(beta) < beta/2 forces int F <= 1/2 + 12 delta - beta^2/8
+PASS P6: index of the congruence lattice = q^{(q+1) r^2} (exact, five (q, r, h))
+PASS P6: r_q = h/(bq) integral, log index <= 2h^2 S/b^2 < (h+1) 2hS/b^2 (pigeonhole for log||F|| <= 2hS/b^2)
+PASS P7: exponents nK/2 - ceil(rho K) > 0.05 nK (rho < 1e-4); 0.98 rho b/n - 1 >= 2.92; (0.98rho/(bn) - 1/b^2)S >= 2.92S/b^2
+PASS P7: in a block of bnq steps the Phi_q and q exponents add to r_q * bnqK/(2h) = nK/2
+PASS P7: min_Z m(Z-A)^2 - l Z^2 = -m l A^2/(m-l) (l = floor(m/2))
+PASS P7: S = sum log q / q over primes grows without bound (Mertens: ['3.37', '7.89', '12.48'])
+ALL PASS
