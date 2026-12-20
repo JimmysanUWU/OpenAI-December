@@ -1,0 +1,12 @@
+PASS D=4, M=2, d=3 (exact over all r): E_r sum (p_r - D^-2)^2 = 0.11719 <= 2^-d (1 - D^-2) = 0.11719; mean TV 0.5991 <= D 2^(-d/2)/2 = 0.7071
+PASS D=8, M=2, d=4 (1500 random r): E_r sum (p_r - D^-2)^2 = 0.06162 <= 2^-d (1 - D^-2) = 0.06152; mean TV 0.7777 <= D 2^(-d/2)/2 = 1.0000
+PASS D=8, M=4, d=3 (1500 random r): E_r sum (p_r - D^-2)^2 = 0.01992 <= 2^-d (1 - D^-2) = 0.12305; mean TV 0.4239 <= D 2^(-d/2)/2 = 1.4142
+PASS D=8, M=4, d=5 (1500 random r): E_r sum (p_r - D^-2)^2 = 0.00210 <= 2^-d (1 - D^-2) = 0.03076; mean TV 0.0885 <= D 2^(-d/2)/2 = 0.7071
+PASS D=16, M=4, d=4 (1500 random r): E_r sum (p_r - D^-2)^2 = 0.00451 <= 2^-d (1 - D^-2) = 0.06226; mean TV 0.3981 <= D 2^(-d/2)/2 = 2.0000
+PASS collision probability = 2^-d + (1 - 2^-d) D^-2 exactly for M = 2 (all-even differences force x = x'): 71/512
+PASS P = 2^100: exceptional fraction D 2^(-d/2) e^(d/100) <= e^(-d/100) (exponent/d = -0.3366); mean error <= 2 e^(-d/100)
+PASS P = 2^200: exceptional fraction D 2^(-d/2) e^(d/100) <= e^(-d/100) (exponent/d = -0.3366); mean error <= 2 e^(-d/100)
+PASS (14.18) with C1 = 4e+06, C2 = 2.0001e+06: exponent -1 < 0
+PASS (14.18) with C1 = 4e+06, C2 = 3e+06: exponent -1.9998e+06 < 0
+PASS (14.17): the left Riemann sum exceeds m r(V) + <Lambda, V>_r by at most Delta r(V)
+ALL PASS

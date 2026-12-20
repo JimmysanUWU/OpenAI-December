@@ -1878,3 +1878,22 @@ Script: `tools/bsd_1412_separating_cut.py`. PASS.
   γ⌊w/(t + m)⌋ if inclusion failed), and the proof of Lemma 14.16 (Cauchy net of approximate solutions, the
   weak crossing estimate (1 + ε/2)wv₊k − o(1) ≤ wv₊k + O(1) forcing k → 0). No gap.
 Script: `tools/bsd_1419_substrings.py`. PASS.
+
+**Round 99, BSD §14.3 (second part) and §14.4 (start): Def 14.20 (early cut), Prop 14.21 (lifting a translated
+condition, (14.15)–(14.17)), Def 14.22 (balanced readings on torsion orbits).**
+- *Checked* (`tools/bsd_144_balanced_readings.py`, exact fractions):
+  - The second-moment bound of §14.4, exactly: for x ∈ [M]^d and r ∈ Λ_D^d with Λ_D = (Z/D)²,
+    E_r Σ_y (p_r(y) − D⁻²)² ≤ 2^{−d}(1 − D⁻²). For D = 4, M = 2, d = 3 (all r enumerated) it is an equality, and the
+    collision probability is exactly 2^{−d} + (1 − 2^{−d})D⁻² (= 71/512 for D = 8, d = 3), so the bound is sharp. For
+    larger D, M, d (1500 random r) the mean square and mean total variation sit inside the bound and D2^{−d/2}/2.
+  - Markov at the paper's scale (d = P¹⁰⁰, log D = O(L)): the exceptional fraction D2^{−d/2}e^{d/100} ≤ e^{−d/100}
+    (exponent/d = −0.337), so E_r Pr(ψ_r(x) ≠ x·r) ≤ 2e^{−d/100}.
+  - (14.18): Pd²A/D² = P^{201 + C₁ − 2C₂} → 0 under 2C₂ > C₁ + 201.
+  - (14.17)'s Riemann step: the left sum of t ↦ r(V ∩ [Λ ≥ t − m]) exceeds m·r(V) + ⟨Λ, V⟩_r by at most Δ·r(V).
+- Read: the early cut (14.14) satisfies reception and has eventual rank the mean of F (equality in Lemma 14.19); the
+  sector construction and weak crossings via [36, Lemma 5.24]; Prop 14.21's levels [λ ≥ t] (zero-prefix extensions,
+  rank Δr₀(t)) and [Λ ≥ t] (rank m·r₀(t) by (14.11)); the inclusions (14.16); the filtration of V by successive
+  tests with integral generic isomorphisms onto Y_i/L_i; the local loss count |V′| ≥ T|V| + ⟨J, V⟩_r and its
+  vanishing after undoing g and projecting off X; the final d₁ bound 2Σb_i/T + mθ − |V| + Δ. No gap.
+- *My error:* an overflow evaluating d = P¹⁰⁰ directly; I compared exponents divided by d.
+Script: `tools/bsd_144_balanced_readings.py`. PASS.
