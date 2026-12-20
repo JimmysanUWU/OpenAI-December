@@ -89,7 +89,7 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Lemma 11.11 (11.5) | read; uniformity reduced to Thm 10.19(i) translation rule | C | 14 |
 | (11.12) bounded B_m, m = 1..4, CM and non-CM; pole rule of Thm 1.3 | rebuilt (numerics with sharp controls) | C | 14 |
 | Section 6.1 rules: mutual consistency (degree/length windows), Example 6.23, Lemma 6.52, Thm 6.66 start, Example 7.3 | checked | C | 23 |
-| Thm 7.2: Example 7.3 and the probabilistic steps of Lemma 7.38 (from a permutation to a gap); §7.11 volume determinant (7.87) and the functional equation (7.89) forcing p = (t − κ)₊, with two-shape controls; Lemma 7.71 algebra and interpolation; Lemma 7.32 identities (midpoint identity in the apartment, with a third-flag control) | rebuilt (simulation and exact checks with controls); rest of Thm 7.2 read | C | 136, 176–178 |
+| Thm 7.2: Example 7.3 and the probabilistic steps of Lemma 7.38 (from a permutation to a gap); §7.11 volume determinant (7.87) and the functional equation (7.89) forcing p = (t − κ)₊, with two-shape controls; Lemma 7.71 algebra and interpolation; Lemma 7.32 identities (midpoint identity in the apartment, with a third-flag control); Def 7.34 Lorentz form and the direction independence of B(p) (signature control), Thm 7.37 L^j bound | rebuilt (simulation and exact checks with controls); rest of Thm 7.2 read | C | 136, 176–178, 180 |
 | Separating flags (4.16): HS-version impossible classically; rank-metric version open (round 47 correction) | proves-too-much test: no gap either way | C | 29, 47 |
 | Prop 4.130 entropy step and (4.180); Prop 9.14 bridge (honest counts × ρ₀, concavity, Schur complement) | rebuilt | C | 31 |
 | Section 6.1 rules satisfied by E's system (Thms 5.62, 6.50, 6.66, 7.2, 8.2) | outline | C | – |
@@ -119,7 +119,10 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | §7.3.7 (leakage, Defs 7.24–7.30: formulas, duality, submodularity, commutative squares (sharp), grading, integrated and truncated leakage, truncated distance, clipping) | rebuilt (exact F₂ linear algebra) | C | 169 |
 | §7.3.8 (hinges, squared excess, duality of pair laws, Lemma 7.35 quantiles along a chain with ascending-quantile control) | rebuilt (F₂ⁿ subspace lattices, pairwise laws only) | C | 170 |
 | §7.3.6 (Lemma 7.18 apartments, Def 7.20 cell masses, Def 7.21 degree concavity with submodular control, CAT(0) comparison with a third flag, Def 7.22 specialization, Example 7.23, indicator estimate) | rebuilt (F₂³, F₂⁴) | C | 158, 171 |
-| §17.2 Lemma 17.11 (truncated products by node interpolation, wire-width step with degree control, growth inequality, parameter sizes to t = 10⁴); §17.1 read | rebuilt (exact over Z) | C | 173 |
+| §17.2 Lemma 17.11 (truncated products by node interpolation, wire-width step with degree control, growth inequality, parameter sizes to t = 10⁴) | rebuilt (exact over Z) | C | 173 |
+| §17.1 packing (Thm 17.5 distance identity, Beneš equivariance exhaustive to 8 lanes with a 2k − 2 layer control), Def 17.9 grading, Example 17.10, graded flag costs (reversed-weights control); §17.3 Thm 17.15 leakage estimates (triangular lower bound, Taylor/Lagrange identities) | rebuilt (F₂ and F₁₀₁ subspace models, exact) | C | 185–187 |
+| §16.1 shell integrals (Defs 16.3–16.5, Example 16.7, one active shift under the band cap, prefix identity) | rebuilt (numerical integration, control) | C | 184 |
+| Def 3.20, Lemma 3.22, Example 3.23 (Gaussian family, reading flags; indefinite Gram for Ex 3.23); Def 13.3 ray certificate (c = √(log 2) from PDF image) and its W₂ steps | rebuilt (entropy model, Gaussian realization); Thm 13.5 read | C | 179 |
 | §16.3 valuation lengths (station and digit quotients, node lengths ikm, (Θ_m) ⊆ (x, x′), the digit bound) | rebuilt in a discrete model Z_p[[T]] (perfectoid features not modelled) | C | 172 |
 | rest of §7.3 (§§7.3.1–7.3.5, 7.3.9: saturation, legality, PP formulas, strictification, pooling), §§7.5.1–7.5.2, 7.5.5–7.5.6, 13–15, 16.1–16.2, 16.4, 17.3–17.4, 18 | untouched or read in passing | C | 17 |
 
