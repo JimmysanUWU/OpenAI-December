@@ -448,3 +448,25 @@ Script: `tools/rh_rules_consistency.py`. PASS.
 - Still not rebuilt: Lemma 9.21's residue category itself, Lemmas 9.35–9.37 and the identification of the averaged
   law with dκ (rest of Prop 9.40).
 Scripts: `tools/rh_prop930_quaternion.py`, `tools/rh_prop940_haar.py`. PASS.
+
+**Round 25, RH Lemma 9.21 (residue category) and Lemma 9.35 (continuous separation of phases).**
+- Lemma 9.21, the normalized length ℓ_ω(X) = lim L(X_b)/b over b = 2⁻ⁿ. For a system,
+  - the first step of the triple L(X_b)/b, 2L(X_b ⊗ R_{b/2})/b, 2L(X_{b/2})/b cannot decrease (the average of a
+    nonincreasing h over the first half is at least its average over the whole);
+  - the second step loses at most the normalized kernel length, which is summable;
+  - so the bounded sequence converges.
+  The deviation identity ∫₀^b |h − h(b/2)| = ∫₀^{b/2}h − ∫_{b/2}^b h is exactly b times the first-step increase,
+  which makes the tensor error summable. Kernels and cokernels of morphisms stay systems by snake-lemma bounds.
+  Localization is at the Serre subcategory ℓ_ω = 0 (Gabriel). Tensoring after localization is exact because length
+  is multiplicative: ℓ(im) = ℓ(B)ℓ(Y) − ℓ(B/A)ℓ(Y) = ℓ(A)ℓ(Y), so the kernel has length zero. All checked; the
+  inequalities were sampled on 2,000 random profiles. Each evaluation selects one place above p (components at
+  distinct places have zero tensor product). p acts invertibly since its valuation is o(K), so the residue category
+  has characteristic zero. The jet comparison via Riemann–Roch on the good model was read. Correct.
+- Lemma 9.35 / Def 9.36. The cost of an upper-level-set integral C(X) = ∫ c({X > s}) ds is the Lovász/Choquet
+  extension of the submodular cost c. It is positively homogeneous and subadditive (sorting argument), and
+  C(X1_E) ≤ C(X) + ‖X‖∞ c(E). Checked on random concave-of-modular, coverage and cut functions on six points; a
+  supermodular control breaks subadditivity in 299/300. The phase-recovery step (thresholds near 100M₀h and
+  100M₀Nh, λ = 2N ≥ ν₊, the cone smallness up to e = 4M₀Nh, Fatou along a subsequence) was read to L47782. The
+  quadratic bound ξ(P) ≤ Cν₋h² (cost O(ν₋h) per unit of level times the profile height h) is consistent with
+  the "cost of the transition is quadratic in the thickness" that §9.8 announces.
+Scripts: `tools/rh_lemma921_residue.py`, `tools/rh_lemma935_lovasz.py`. PASS.
