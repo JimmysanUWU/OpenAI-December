@@ -1,6 +1,6 @@
-# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–73)
+# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–92)
 
-**Bottom line.** After 73 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
+**Bottom line.** After 92 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
 Andrew Sutherland (MIT) checked OpenAI's Lean exports at the commit this review reads, on standard axioms. His
 page, as I could fetch it (04:15 UTC), showed 31/40 checks passed and none failed, with Ш over Q complete (8/8);
 later write-ups report the weak BSD challenge 8/8 and the family at 38/40 or 40/40 with no failure (round 46). The
@@ -82,6 +82,15 @@ paper's non-classical step (queue item 1a) rest on prose alone.
   - The collision theorem (Thm 22.2).
   - The one-digit constant, which is independent of M, K and P.
   - The final contradiction and Cors 30.1–30.2.
+  - §§24–28, the analytic heart of the paper (rounds 84–91): Lemma 24.3's surjectivity on an actual curve over F₁₀₁
+    with a control showing the J − g margin is needed; Thm 24.12's simultaneous paths on a ramified 7-adic example
+    (y² = x³ + 32x − 62 over Q(∛7)), integral divided differences at nodes with one reduction; Lemmas 24.13–24.14;
+    the bin readings, third reading and descent inequality of §25 with the exponent chain at the extreme constants;
+    the Pascal-block identity (26.8) exactly; Lemma 27.8 and Thm 27.6 in a linear model; Lemma 28.5 in an
+    arithmetic model (reduction mod 3 on Q⁴), with a control showing its height-zero hypothesis is used.
+  - Lemma 21.12's table packing, exactly (round 92).
+  - Two statements are one step generous: Lemma 24.14 (and (26.10)) lose H_p rows where H_p − 1 would do. That costs
+    nothing.
 - **Tate.**
   - Part I (Lemma 2.12), Lemma 5.5 and (6.1).
   - All of §12: the scales, the template list (polynomial in t, as needed) and the direction of reduction.
@@ -90,7 +99,7 @@ paper's non-classical step (queue item 1a) rest on prose alone.
     generated fields), Kummer (round 37).
 - **Lean route (round 33).** RH for L(E,s) is proved inside the weak BSD build (statement read, faithful), by a route
   with no quaternions and heavy use of the Dec 14 SA machinery.
-- **Scripts.** 72 in `tools/`, each printing PASS or FAIL against a control. The logs are in `logs/`.
+- **Scripts.** 90 in `tools/` (89 Python, 1 shell), each printing PASS or FAIL against a control. The logs are in `logs/`.
 
 ## The structural picture (rounds 29, 39–42, 47)
 Thm 7.2 needs a positive mixed term κ > 0, and gets it from RH's separating flags (Def 4.19 / 6.18). The paper builds
@@ -107,11 +116,11 @@ question is open. If honest separating flags do exist, Part II might be simplifi
   Lemma 7.12) and Thm 8.2 (Ch. 8 §§8.6–8.9 read only); Lemma 3.150 and Prop 3.154 (used as stated); ATG Thm 5.8
   above the plane (existence of the flat itself).
 - BSD Chs. 5 and 8–14 (beyond rounds 22, 32, 73; Ch. 14 had only a light pass).
-- Ш §§21 and 23–28.
+- Ш §§21.1–21.5, 23, 25.1–25.4, 26.1–26.4 and 26.6 (read in outline only).
 - Tate §§8–11 (now covered by the Lean surface theorem, if one trusts the build).
 - The Lean build myself (cache blocked here; Sutherland's reported build covers it).
 
-## Odds (updated after round 73)
+## Odds (updated after round 92)
 | Claim | First pass | After r30 | Now |
 |---|---|---|---|
 | Weak BSD over Q is true (Lean, checked outside by Sutherland: BSD challenge 8/8 per write-ups) | ~85% | ~85% | ~97% |
@@ -119,7 +128,7 @@ question is open. If honest separating flags do exist, Part II might be simplifi
 | Ш finite for abelian varieties over number fields (ShaAV challenge) | ~80% | ~80% | ~95% |
 | RH for all symmetric powers m ≥ 2 (paper only; same route as m = 1, round 38) | ~60% | ~62% (~70% local repairs) | ~68% (~75%) |
 | BSD paper's own proof as written | ~55% | ~60% (~68%) | ~67% (~74%) |
-| Sha paper as written | | ~58% | ~60% |
+| Sha paper as written | | ~58% | ~65% |
 | Tate for divisors in full generality is true (Lean surfaces + Ambrosi 2018, round 37) | ~60% | ~65% | ~92% |
 | BSD formula over function fields (FunctionFieldBSD challenge) | | | ~95% |
 
@@ -130,3 +139,6 @@ m ≥ 2 uses exactly the m = 1 machinery (round 38), that row is also my estimat
 Rounds 44–73 nudged the Sym^m and BSD-paper rows up by two points each: every section of Thm 4.41 and all of RH §3.2
 are now read with scripted steps, and every lemma of BSD Thm 15.1 is rebuilt. They stay well below the Lean-backed
 rows because each of those parts has a single reader and the paper's non-classical step (queue 1a) is still open.
+Rounds 84–92 raised the Sha-paper row by five points: they rebuilt §§24–28, the part of the paper that turns two
+reductions modulo a prime into a lower bound on a pairing, on actual curves and in honest linear and arithmetic models,
+and none of the controls turned up a misused hypothesis.

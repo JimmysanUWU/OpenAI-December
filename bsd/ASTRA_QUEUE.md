@@ -82,6 +82,11 @@ Item 7 (SA, Dec 14) is not load-bearing for the RH paper but appears to be for t
    estimate): the BSD paper imports its whole flag calculus from here ([34, §§7.3, 7.5, 16]), so a gap there hits
    BSD and Ш at once (round 17). The CAT(0) and Reshetnyak steps are classical; the internal/legal-family and
    strictification parts are new.
+   *Rounds 84–92:* C has now rebuilt the increment machinery §§24–28 (Taylor packets on a real curve, simultaneous
+   paths on a ramified 7-adic example, bins and the descent inequality, Pascal blocks, block counting and Thm 27.6 in
+   a linear model, Lemma 28.5 with reduction mod 3 as the test) and Lemma 21.12. No gap. Still one reader. A second
+   reader would add most at §§25.1–25.4 (the complex places) and §§26.1–26.4 (one flag for all changes of center),
+   which C has read only in outline.
 7. **(Demoted, round 20.) Prices/SA (Dec 14).** RH cites it 24 times, 20 with 'compare/see'; the other four only
    say what SA proves in the plane. Nothing in RH rests on it. Lowest priority.
 8. **Tate Thm 3.11(iv) via §§10–12 (Lemma 12.1 interpolation, (12.2), rounding in §12.2, sampling in §12.3).**

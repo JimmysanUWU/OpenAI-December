@@ -91,7 +91,13 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Packing Thm 4.4 (also BSD Thm 14.26): interface, Example 4.3 sharpness, classical-case test | checked; proof of Thm 4.4 unread | C | 22 |
 | Lemma 1.3 reduction; proves-too-much test vs. Ш^S (needs solubility at every good place) | rebuilt | C | 15 |
 | Thm 22.2 collision, Thm 29.1 constant c_{X,F} independent of M, K, P; §30 contradiction, Cors 30.1–30.2 | checked | C | 27 |
-| §§21, 23–28 (tensorisation, common model, Taylor/complex places, transport, counting sections), Prop 2.4 | outline | C | 15 |
+| §21.6 Lemma 21.12 (two bits, table packing exact) and the balanced refinement for (21.4) | rebuilt | C | 92 |
+| §§21.1–21.5 (tensorisation, extremal degree bounds, orthogonality), §23 (common model), Prop 2.4 | outline | C | 15 |
+| §24 Taylor packets: Lemma 24.3 surjectivity (curve over F₁₀₁, margin control), Lemmas 24.5, 24.7, 24.8–24.11, Thm 24.12 (ramified 7-adic example), Lemmas 24.13–24.14 | rebuilt | C | 49, 84, 85 |
+| §25.5–25.7 bins, third reading (25.13), descent Lemma 25.13, Thm 25.5 exponent chain; §§25.1–25.4 | rebuilt; §§25.1–25.4 outline | C | 86 |
+| §26.5 Lemma 26.9 (Pascal blocks (26.8) exact), §§26.7–26.8 (two centers, charged reading, end of Prop 26.3); §§26.1–26.4, 26.6 | rebuilt; rest outline | C | 87, 88 |
+| §27 Thm 27.6: Lemma 27.8, Example 27.9, Def 27.10, (27.9)–(27.12) in a linear model | rebuilt | C | 89, 90 |
+| §28 Thm 28.4: tests (28.1), Lemma 28.5 in an arithmetic model (reduction mod 3 on Q⁴), Example 28.6 | rebuilt | C | 91 |
 | Cor 1.10 (Brauer class with invariant sum 1/m) | consistent with Manin + Cassels–Tate | C | 15 |
 | §§7.3, 7.5, 13–18 (imported by BSD) | untouched | – | – |
 
