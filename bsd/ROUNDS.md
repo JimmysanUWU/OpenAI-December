@@ -2166,7 +2166,7 @@ the working rules say. HUNT round 26 and the T0 node had already enumerated G(2,
 B_{r+s} ≤ B_r + B_s on random maps into R⁵ and trees with an ℓ¹ control, and noted that Grassmann distance is not a
 squared Euclidean distance. HUNT round 27 had checked that ATG's proof of Thm 12.1 uses only the three stated
 properties of Nov24 Lemma 9.5, and the six-point motif inequality (J = 31/16, ATG §10.2) was scripted there too
-(`tools/motif_cat0_check.py`). So round 108 is a second pass of the Grassmannian step and round 109 a second pass of
+(the Dec 14 review's `../tools/motif_cat0_check.py`, at the repo root). So round 108 is a second pass of the Grassmannian step and round 109 a second pass of
 Thm 12.1's coordinate step. What is new in them: the sharp Hilbert constants 2 − 2^{1−r} on G(m, 2m) for m up to 8,
 the counting inequalities of Thm 12.1 written out at general k with the actual W thresholds, and the PDF reading of
 the mean-data-distance bound. Those earlier rounds were framed around the plane; their arguments are k-general, which
