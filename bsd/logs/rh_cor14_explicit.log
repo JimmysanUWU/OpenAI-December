@@ -1,0 +1,12 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+11a1      N=     11 r_known=0 r_pari=0  x=9.2:-0.032  x=11.5:-0.021  x=13.8:-0.016  x=16.1:-0.011  PASS
+          negative control (c1 dropped): 0.232  0.190  0.160  0.140
+37a1      N=     37 r_known=1 r_pari=1  x=9.2:0.970  x=11.5:0.981  x=13.8:0.986  x=16.1:0.990  PASS
+          negative control (c1 dropped): 1.103  1.087  1.074  1.066
+389a1     N=    389 r_known=2 r_pari=2  x=9.2:1.982  x=11.5:1.987  x=13.8:1.993  x=16.1:1.995  PASS
+          negative control (c1 dropped): 1.859  1.889  1.911  1.924
+5077a1    N=   5077 r_known=3 r_pari=3  x=9.2:2.984  x=11.5:2.993  x=13.8:3.002  x=16.1:3.000  PASS
+          negative control (c1 dropped): 2.582  2.671  2.734  2.770
+234446a1  N= 234446 r_known=4 r_pari=4  x=9.2:4.050  x=11.5:4.014  x=13.8:4.004  x=16.1:4.006  PASS
+          negative control (c1 dropped): 3.232  3.360  3.459  3.539
+OVERALL PASS

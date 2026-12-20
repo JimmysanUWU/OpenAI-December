@@ -1,0 +1,84 @@
+== OAI.NumberTheory.BSD.WeakBSD: 14694 local files, 2088968 lines (comments stripped); external roots: {'Mathlib': 1073, 'Lean': 17, 'Std': 1}
+   sorry           0
+   axiom           0
+   opaque          31
+         OAI.NumberTheory.BSD.RADCOM.EC.AG.Relative.Defs:98: opaque choice : Choice L r :=
+         OAI.NumberTheory.EllipticRank.ScaleEj:12: private opaque ejBitsSpec :
+         OAI.NumberTheory.BSD.RADCOM.EC.H.Groups:86: opaque hcModel (V : Bundle X m) (T : ι → X.Sub) (n : ℕ) : HCModel V T n := {
+         OAI.NumberTheory.BSD.RADCOM.EC.H.Groups:149: opaque useRef (V : Bundle X m) (h : Refines S T g) (n : ℕ) :
+         OAI.NumberTheory.BSD.RADCOM.EC.H.Groups:169: opaque usePull (V : Bundle X m) (T : ι → X.Sub) (u : Y ⟶ X) (n : ℕ) :
+         OAI.NumberTheory.BSD.RADCOM.EC.H.Groups:189: opaque useBase (V : Bundle X m) (T : ι → X.Sub) (φ : A →+* B) (n : ℕ) :
+         OAI.NumberTheory.BSD.RADCOM.EC.H.Groups:209: opaque useMap (T : ι → X.Sub) (hf : f ∈ V.hom W) (n : ℕ) :
+         OAI.NumberTheory.BSD.RADCOM.EC.H.Groups:225: opaque useSection (V : Bundle X m) (T : ι → X.Sub) : SectionModel V T :=
+   extern          0
+   implemented_by  0
+   native_decide   0
+   unsafe          0
+   skipKernel      0
+   trustCompiler   0
+   elab/macro      87
+         OAI.NumberTheory.RankCircuits.Mist.Trigger:20: syntax (name := _root_.mist_rule) "mist_rule" (ppSpace (&"lhs" <|> &"rhs"))? : attr
+         OAI.NumberTheory.RankCircuits.Cash.Rule:62: syntax (name := «cash_rule») "cash_rule" (&"rhs")? (&"lhs")? (&"atField")? : attr
+         OAI.NumberTheory.EllipticRank.Ambient.Blues.Dyestuff:34: macro_rules
+         OAI.NumberTheory.BSD.RADCOM.C10.Actual.Apart:10: macro "kit_apart" : tactic => `(tactic|
+         OAI.NumberTheory.RankCircuits.Trop.NatChain:19: syntax (name := _root_.trop_nat_chain) "trop_nat_chain " ident : attr
+         OAI.NumberTheory.EllipticRank.Geo.Yards:19: syntax &"rises" optConfig (" [" term,* "]")? (colGt " unfold" " [" ident,* "]")? : tactic
+         OAI.NumberTheory.EllipticRank.Geo.Yards:20: macro_rules
+         OAI.NumberTheory.BSD.RADCOM.C05.Frames.Tactic:36: syntax (name := gtropTac) "gtrop" Lean.Parser.Tactic.optConfig
+   csimp           0
+== OAI.NumberTheory.ShaFiniteness.Comparator: 4946 local files, 632242 lines (comments stripped); external roots: {'Mathlib': 484, 'Lean': 11}
+   sorry           0
+   axiom           0
+   opaque          8
+         OAI.NumberTheory.EllipticRank.ScaleEj:12: private opaque ejBitsSpec :
+         OAI.NumberTheory.ShaFiniteness.ActData:34: opaque upDySpec (x : ℝ) :
+         OAI.NumberTheory.RankCircuits.ScaleSeq:15: private opaque qBitsSpec :
+         OAI.NumberTheory.RankCircuits.NSA.Coefficient:28: opaque coefficientChoice (G : Scale) : {K : Subfield ℝˢ //
+         OAI.NumberTheory.RankCircuits.NSA.Runtime:32: opaque sealImpl {α : Sort u} (a : α) : {x // x = a} := ⟨a,rfl⟩
+         OAI.NumberTheory.RankCircuits.Aero.Asset:61: opaque venue (P : Market S K) (A : Type) [AddCommMonoid A] [Module K A] : Floor P A := {
+         OAI.NumberTheory.ShaFiniteness.Base:33: opaque pow2Aux (n : ℕ) : { x : ℕ // x = 2 ^ n } := ⟨_, rfl⟩
+         OAI.NumberTheory.Transcendence.Tensor.Diagonal.BoundCore:37: opaque evalBundle : {f : G → ℕ // ∀ g, f g = g.c * s.T^g.t * s.B g.b * s.N^g.n} :=
+   extern          0
+   implemented_by  0
+   native_decide   0
+   unsafe          0
+   skipKernel      0
+   trustCompiler   0
+   elab/macro      55
+         OAI.NumberTheory.RankCircuits.Mist.Trigger:20: syntax (name := _root_.mist_rule) "mist_rule" (ppSpace (&"lhs" <|> &"rhs"))? : attr
+         OAI.NumberTheory.RankCircuits.Cash.Rule:62: syntax (name := «cash_rule») "cash_rule" (&"rhs")? (&"lhs")? (&"atField")? : attr
+         OAI.NumberTheory.EllipticRank.Ambient.Blues.Dyestuff:34: macro_rules
+         OAI.NumberTheory.RankCircuits.Trop.NatChain:19: syntax (name := _root_.trop_nat_chain) "trop_nat_chain " ident : attr
+         OAI.NumberTheory.EllipticRank.Geo.Yards:19: syntax &"rises" optConfig (" [" term,* "]")? (colGt " unfold" " [" ident,* "]")? : tactic
+         OAI.NumberTheory.EllipticRank.Geo.Yards:20: macro_rules
+         OAI.NumberTheory.EllipticRank.Inv.Quote.Mix:94: macro "do_blend" : tactic =>
+         OAI.NumberTheory.EllipticRank.FQ.Input:30: macro_rules
+   csimp           0
+== OAI.NumberTheory.ShaAV.Comparator: 5493 local files, 694620 lines (comments stripped); external roots: {'Mathlib': 570, 'Lean': 11}
+   sorry           0
+   axiom           0
+   opaque          11
+         OAI.NumberTheory.EllipticRank.ScaleEj:12: private opaque ejBitsSpec :
+         OAI.NumberTheory.ShaFiniteness.ActData:34: opaque upDySpec (x : ℝ) :
+         OAI.NumberTheory.StrongArtin.Arithmetic.Place:112: opaque model (v : Place K p) : Model v := Classical.choice <| by
+         OAI.NumberTheory.StrongArtin.Arithmetic.Sub:66: opaque qbarModel : QbarModel := @QbarModel.mk (AlgebraicClosure ℚ) _ _ (AlgebraicClosure.instIsAlgCl
+         OAI.NumberTheory.RankCircuits.ScaleSeq:15: private opaque qBitsSpec :
+         OAI.NumberTheory.RankCircuits.NSA.Coefficient:28: opaque coefficientChoice (G : Scale) : {K : Subfield ℝˢ //
+         OAI.NumberTheory.RankCircuits.NSA.Runtime:32: opaque sealImpl {α : Sort u} (a : α) : {x // x = a} := ⟨a,rfl⟩
+         OAI.NumberTheory.RankCircuits.Aero.Asset:61: opaque venue (P : Market S K) (A : Type) [AddCommMonoid A] [Module K A] : Floor P A := {
+   extern          0
+   implemented_by  0
+   native_decide   0
+   unsafe          0
+   skipKernel      0
+   trustCompiler   0
+   elab/macro      55
+         OAI.NumberTheory.RankCircuits.Mist.Trigger:20: syntax (name := _root_.mist_rule) "mist_rule" (ppSpace (&"lhs" <|> &"rhs"))? : attr
+         OAI.NumberTheory.RankCircuits.Cash.Rule:62: syntax (name := «cash_rule») "cash_rule" (&"rhs")? (&"lhs")? (&"atField")? : attr
+         OAI.NumberTheory.EllipticRank.Ambient.Blues.Dyestuff:34: macro_rules
+         OAI.NumberTheory.RankCircuits.Trop.NatChain:19: syntax (name := _root_.trop_nat_chain) "trop_nat_chain " ident : attr
+         OAI.NumberTheory.EllipticRank.Geo.Yards:19: syntax &"rises" optConfig (" [" term,* "]")? (colGt " unfold" " [" ident,* "]")? : tactic
+         OAI.NumberTheory.EllipticRank.Geo.Yards:20: macro_rules
+         OAI.NumberTheory.EllipticRank.Inv.Quote.Mix:94: macro "do_blend" : tactic =>
+         OAI.NumberTheory.EllipticRank.FQ.Input:30: macro_rules
+   csimp           0

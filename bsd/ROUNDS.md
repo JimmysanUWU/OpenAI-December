@@ -1,0 +1,101 @@
+# Rounds (family 386 review)
+
+Clone: openai/math at 25d68c071 (merge of 19 Dec, 17:19 PST). Mathlib pinned at d13f23b (24 Sep 2026).
+
+**Round 1, release scope.** history.md entry of 19 Dec: four papers (family 386), ~2,570 pp. Claims as in
+PROOF_MAP. The BSD paper proves the two inequalities separately (Thm 1.2 points ⇒ vanishing, Thm 15.2
+vanishing ⇒ points). RH for L(E,s) is proved first and used for the explicit-formula limit.
+
+**Round 2, imports and cross-references.** tools/imports.py, tools/hlcites.py list every citation of an
+OpenAI paper with locator. tools/xref386.py checks 255 numbered references (Theorem/Lemma/Proposition/
+Corollary/Definition) against the cited PDF's text: all resolve. Two flags were false alarms: "(11.8)"
+is an equation tag after "Lemma 11.13", and the Tate paper's bibliography window mis-associated the
+external arXiv item Zhou with a preprint path. The RH paper is the hub (216 cites from BSD); BSD cites ATG
+and ERH once each. RH cites ERH internals 35 times, AC 38, Prices/SA 21, ATG 17, ET 13, HC 3.
+
+**Round 3, Lean.** lean/docs/386.md lists six Comparator challenges. BSD.lean (Formal Conjectures text) asks
+for some L meromorphic on ℂ agreeing with Mathlib's `E.LSeries` on Re s > 3/2 and with
+`meromorphicOrderAt L 1 = finrank ℤ E.Point`. Mathlib's LFunction.lean (Browning) uses the minimal model at
+each prime: 1 − aT + qT² good, 1 − T split, 1 + T nonsplit, 1 additive; |W(κ)| counts the point at
+infinity. Order is independent of the continuation (identity theorem on connected ℂ, punctured-neighbourhood
+definition). Faithful to Clay's weak BSD. ShaFiniteness/ShaAV define Ш as the kernel of
+H¹(G_K, E(K̄)) → ∏_v H¹(G_{K_v}, E(K̄)) (module E(K̄), not E(K̄_v)). This equals the usual kernel: the
+kernel of H¹(G_v,E(K̄)) → H¹(G_v,E(K̄_v)) is the image of (E(K̄_v)/E(K̄))^{G_v}; a class there is
+represented by σ ↦ σx′ − x′ with n x′ = z ∈ E(K_v), i.e. the Kummer class of z, which dies in
+H¹(G_v,E(K̄)) because E(K_v ∩ K̄) is dense and nE(K_v) is open, so z ≡ algebraic point mod n. Same argument
+for abelian varieties. AbVar = proper, geometrically integral group scheme over k (smooth in char 0).
+Static closure audit (tools/lean_closure_audit.py, logs/lean_closure_audit.log): weak BSD solution reaches
+14,694 OAI files, 2.09M lines; Sha 4,946 files; ShaAV 5,493. No sorry/axiom/extern/implemented_by/
+native_decide/unsafe/kernel-skip options. 31 `opaque` definitions (values supplied; Comparator's axiom list
+would catch any axiom). The proof includes a formal modularity theorem for E/Q (RankCircuits.LT.modularity:
+q-expansion matching all Euler factors, Fricke sign). Not built (Mathlib cache blocked; skip per Jimmy).
+No outside build or human review found (web, 20 Dec 04:00Z).
+
+**Round 4, RH Cor 1.4 numerically.** tools/rh_cor14_explicit.py with PARI ellap to 10^7: for 11a1, 37a1,
+389a1, 5077a1, 234446a1 (ranks 0–4), (S(x) − (log(2π/√N)+γ)x)/(x²/2) at x = 16.1 is −0.011, 0.990, 1.995,
+3.000, 4.006. Dropping the linear constant (negative control) spoils the fit by 0.14–0.47. PASS.
+
+**Round 5, BSD Ch. 2 rebuilt; far rectangles numerically.** Checked by hand: Lemma 2.10 (θ_p/π irrational
+for a_p ≠ 0, p ≥ 5; Cramér–Wold via dense directions); Lemma 2.13 (four-term cycle at trace zero, even lags
+(−1)^{j/2}); (2.7)–(2.8) cut averages (E f = 2J, E g = βJ, mixtures ψ_k); Prop 2.16 coefficients 1, 4, 4η²/3;
+(2.9) sign: self-overlap gives −r/2 via Cor 1.4, cross term I₁→I₀ gives −rP⁻¹ via (11.9) ⇒ (1+P⁻¹)²;
+final E Q = r(1+P⁻¹)²(1+η²/3) + o(1). No gap. The ingredient that the cross term is r|I||J| however far
+apart the intervals are is a strong consequence of RH; tools/bsd_ch2_crossterm.py confirms it on ranks 0–3
+for separations 6–13 (W/L² = −r ± 0.1), while the same sum with random Sato–Tate angles wanders ±2.
+So the RH and BSD arguments must use E's arithmetic beyond Hasse and Sato–Tate statistics: in the papers this
+enters only through Thm 9.1's Frobenius phase h_p and crossing rule (9.2).
+
+**Round 6, RH endgame.** Thm 11.17 from (11.12): bounded B_m ⇒ Laplace transform holomorphic on Re z > 0;
+transform = −(2 sinh(hz/2)/z)²(L_m'/L_m − e_m ζ'/ζ)(1/2+z); sinh zeros imaginary ⇒ no zero/pole of L_m/ζ^{e_m}
+in Re > 1/2; reflection. Lemma 11.15 from (11.4) with P = 0, energy ≥ 0 and scalar bound (11.8) (RH for ζ,
+via ERH Thm 1.1 and the Lean proof cited as [AAC]/[Sernau]). Checked; no gap. What remains load-bearing and
+unread: Lemma 11.9's savings (9.42)/Prop 9.46, Lemma 11.11's position-uniform short-band cost, Thm 9.1, and
+Thm 10.19(iii) (energy nonnegativity from transposition symmetry).
+
+**Round 7, RH Thm 9.1 (Frobenius phase) and Prop 9.46 (local savings).** Prop 9.23: h = π/√p for the
+p-power Frobenius π of the reduction, viewed in End(Ē) ⊗ R ⊂ H; 2√p Re h = tr π = a_p, as (9.1) states. In
+the CM case h ∈ T at split (ordinary) primes and h ∈ Tj at inert (supersingular) primes, so h² = −1 there,
+matching π² = −p. The graph quotient is the graph of π^j on Ē × Ē lifted through the vanishing filtration
+(I^i/pI^{i−1} ≅ O(−iZ), symmetric ample lines, Nakayama): classical, read, no gap. Lemma 9.21 (residue
+category): the length bookkeeping (9.22) is the classical one for finite Z_p-modules; tools/rh_922_toy.py
+checks ∫h = length, h_{X⊗Y} = h_X h_Y, the monotone first step and residue length = dim X/pX on 300 random
+modules (PASS; additive rule rejected). Prop 9.46: the area argument for (9.43) re-derived and checked
+(tools/rh_943_area.py, 500 random rows plus Figure 6: area 3, triangles 3/2 and 5/2, excess 1; with rates in
+decreasing order convexity fails in 200/200, so the ordering by frequency is essential and is what the proof
+uses). The first run of that script failed on my own junction-pairing bug, fixed. The inclusions
+J_i(t,d) ⊆ J_j(t + d/η_i, d) are the arithmetic input; they rest on (6.4) and the crossing rule (9.2). Not
+rebuilt.
+
+**Round 8, RH Thm 10.19 (symmetry and energy ≥ 0).** The reversal identity R(x)P̌(xy⁻¹) = R(y)P(yx⁻¹) behind
+"the same rectangles define D_ji(P̌)" checked (multiplicativity of R). Energy ≥ 0 (10.15) follows formally
+from (10.44) H(K_w(P),v) = H(K_v(P̌),w) (ranks in (10.13)) plus convexity, vanishing at w = μ and the
+(v−ν)-Lipschitz bound; checked. Also (10.28) H(K(F),ν(F)) = 0 already gives −d(K_w(F)) ≥ (w−μ)ν by testing
+the whole kernel. So the global positivity is not where the real risk sits: it comes from semistability of the
+neutral bundles (no subcut of positive degree), Lemma 10.23 and the germ estimate (10.7), which in turn comes
+from Prop 9.43's local interpolation. The load-bearing unchecked inputs for RH are therefore: (10.7)/Prop 9.43,
+the crossing rule (9.2) with (6.4), and the existence of the arithmetic system with tensor exactness (Thms
+5.62, 6.66, 8.2). No gap found in what was read.
+
+**Round 9, RH Prop 9.43 / Lemma 6.55 / crossing rule.** Prop 9.43's two inclusions are proved from exact
+inclusions on aligned cells via the crossing rule (9.2) and Lemma 6.55(2), whose content is that two packets at
+thicknesses a, b on bands a prime shift apart meet in length C_I·ab (an intersection multiplicity) and their sum
+contains the triangle of level a+b. The classical model is Hermite interpolation at points congruent mod p:
+tools/rh_hermite_toy.py checks on 200 random configurations that the cokernel of the joint jet map (a confluent
+Vandermonde matrix) has length exactly Σ_{i<j} a_i a_j v_p(x_i − x_j), pairwise and with no triple
+over-count, and that (T−x)^a(T−y)^c ≡ 0 mod ((T−x)^{a+c−b+1}, p^b) when x ≡ y mod p; points distinct mod p give
+zero saving (control). So the shape of (9.43) and Lemma 6.55(2) matches the classical theory. The crossing maps
+themselves, and the radix rule 4 of Section 6.1 ((p^s, q^w): T(w) ⊕ T(s) → T(w+s) an isomorphism), are axioms
+of a restriction family; that E's system satisfies them is the job of Thms 6.50, 7.2, 8.2 and Section 9.5. Not
+rebuilt.
+
+**Round 10, BSD Prop 3.1 ⇒ Thm 2.8 and the weights of Section 3.1.1.** Checked against the LaTeX (pdftotext drops
+the large parentheses in (3.2), which first made the deduction look off; the source reads
+N W_j ≤ 2h_j(r A_λ + Q + O(L^{−2/25}))). tools/bsd_prop31_bookkeeping.py: 2Σh_j = N + 5; (3.3) follows (brute force
+on random feasible data; the misparsed form would fail in 11 cases, control); A_λ → 1; Example 3.2's expected cost
+(u + v − uv) log p; (3.4) gives the coefficient h²g(x)g(x + k log p)w_{p,k} and the gain coefficient h N ℓ (fs);
+row main term 2 r e^{−r/λ} from ∫_I f = 2. One script failure was my own tolerance (A_λ at λ = 1000 is 1.001), fixed.
+
+**Round 11, BSD Ch. 15 sample.** Definition 15.3's point packets: the Koszul sequence of the base-point-free
+pencil, kernel degree (w − 2c + r)K > 0 for c < (w + r)/2, H¹ vanishing on genus one, common annihilator = jets
+at rK[P]: classical, correct. Thm 15.1's criterion (Gram(μ) ⪰ 200a·diag(R) ⇒ a independent points) and the
+point-rationality argument (Lemmas 15.14–15.17) read in outline only.

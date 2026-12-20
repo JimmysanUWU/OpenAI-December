@@ -1,0 +1,26 @@
+# Queue for a second reader (ranked by load and by how little has been checked)
+
+Each item: where, why it carries weight, what a second read should test. Status at the end of each line.
+
+1. **RH Chs. 5–8, existence of the restriction system for E (Thms 5.62, 6.50, 6.66, 7.2, 8.2; Section 6.1 rules 1–9).**
+   Every later step is formal once a system with these rules exists: energy ≥ 0 (Thm 10.19) and the local savings
+   (Prop 9.46) are derived from the rules. Test: does the system built from E really satisfy rule 4 (two-prime radix
+   isomorphism), rule 9 / (6.4) (crossings through duration log p·ν₀δ) and fullness (6.3) at every good prime at once?
+   Look for a definition that makes "length" or "degree" multiplicative or semistable by fiat in an ultralimit.
+   Status: read in outline only.
+2. **RH Thm 9.1 / Section 9.5–9.7: crossing rule (9.2), phase γ ↦ γh_p^j at every crossing.** The only place E's
+   Frobenius enters. Prop 9.23 (graph of π^j) is classical and checked; the passage from the special-fibre graph to
+   the transport of projections at all evaluations simultaneously (Props 9.29, 9.30, Lemmas 9.35–9.39) is not.
+   Test: a proves-too-much check, e.g. whether the same steps go through with h_p replaced by the Frobenius of a
+   different curve. Status: read only.
+3. **RH Lemma 11.11 (11.5): position-uniform bound for short-band costs A(1_J R⁻¹ H).** Lemma 11.15 needs it uniform
+   in the interval's position; a hidden dependence on log frequency would break RH. Status: statement read.
+4. **BSD row and column estimates: Thms 3.85, 4.16, 6.8, Lemma 7.13, Prop 7.51–7.52 (proof of Prop 3.1, §7.8).**
+   The whole "points ⇒ vanishing" direction. Test: where exactly r_alg enters (translation by points, height
+   pairing) and that the 2r from the auxiliary register is not double counted with the column's r term.
+   Status: deduction and weights checked; estimates themselves unread.
+5. **BSD Thm 15.1 core (Lemmas 15.9–15.17): vanishing ⇒ independent rational points.** Test: rationality of P*
+   (Lemma 15.15) and independence from the Gram condition (15.1). Status: point packets checked; rest outline.
+6. **Sha paper, Thm 1.1 via §§22–30 (packing of multiples of one class).** No reader. Lean Comparator exists.
+7. **Prices (Dec 14) core §§B–N, used by RH via Thm 10.6, Cor 15.21, Thm 15.5.** Read only in dec14.
+8. **Tate paper (79 pp).** See ROUNDS for the round on it.

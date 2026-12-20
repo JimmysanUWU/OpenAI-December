@@ -1,0 +1,4 @@
+Figure 6: {1: True, 2: True, 3: True, 4: True} area 3.0 triangles [1.5, 2.5]
+random increasing-rate rows (500): PASS
+negative control (decreasing rates break convexity/containment): PASS (200/200 broken)
+OVERALL PASS

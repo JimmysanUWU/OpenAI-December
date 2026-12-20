@@ -1,0 +1,2 @@
+confluent-Vandermonde saving = sum of pairwise a_i a_j v_p (200 cases), Hermite step (200): PASS
+negative control (distinct mod p): zero saving: PASS
