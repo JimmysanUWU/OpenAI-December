@@ -1,0 +1,19 @@
+PASS theta model: Gram of 18 jet functionals is Hermitian (err 1.1e-15) and has rank exactly n = 8, so the periodization gives the sections of a degree-8 line bundle
+PASS diagonal entries are 1 (unit jets) up to the lattice tail at this tiny N, max deviation 1.4e-03
+PASS (25.6) Gaussian decay of the Gram entries: |G_xy| <= exp(3J - N dist^2/2) on the 6x6 grid, N = 509, J = 8
+PASS (25.7): 0 of 288 source eigenvalues below 2e^-T0 (T0 = 25.0); average log+ 1/sigma = 0.05
+  relative rank of the error above e^-12: global 0.125, cells 3x3 0.424, single points 0.750; kernel fraction (n - m)/m = 0.125
+PASS (25.8) global: V - Q G_+^-1 U has relative rank at most (kernel of u0) + (small eigenvalues), rest of norm < e^-6
+PASS control: cells of a single grid point leave a much larger error than 3x3 cells, which leave more than the global inverse; the cells must be large compared with the Gaussian width
+PASS log ||B*|| = 0.4 <= T0 + O(J) = 49 with the regularization; without it log||B|| = 0.7
+PASS translation by a grid vector t in X[d] acts on the jets by the grid permutation (up to the unit frame phases)
+  cells 1x1: excess relative rank 0.748, boundary-strip fraction 1.000
+  cells 2x2: excess relative rank 0.500, boundary-strip fraction 1.000
+  cells 3x3: excess relative rank 0.410, boundary-strip fraction 0.889
+  cells 4x4: excess relative rank 0.325, boundary-strip fraction 0.750
+  cells 6x6: excess relative rank 0.226, boundary-strip fraction 0.556
+  cells 12x12: excess relative rank 0.000, boundary-strip fraction 0.000
+PASS 12x12 grid, J = 4: the global error has relative rank 0.250 = kernel fraction 0.250
+PASS excess x cell side is nearly constant (1.23, 1.30, 1.35): the excess is a boundary layer of fixed width (about a third of a spacing), i.e. O(perimeter/area) as in the proof
+PASS (25.8) localization: the excess relative rank is at most the boundary-strip fraction for every cell size and vanishes for a single cell; it decreases as the cells grow
+ALL PASS

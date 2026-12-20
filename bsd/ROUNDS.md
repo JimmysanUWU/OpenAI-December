@@ -1748,3 +1748,30 @@ Script: `tools/sha_28_tests_pairings.py`. PASS.
   refinement argument of [31, Prop 4.23], cited. No gap.
 - *My error:* the first run overflowed converting the huge integer S to a float; I computed the bound in units of S.
 Script: `tools/sha_2112_two_bits.py`. PASS.
+
+**Round 93, Sha §25.3: approximating jets at a complex place, (25.6)–(25.8), on an actual elliptic curve.**
+- *Checked* (`tools/sha_253_theta_localization.py`, numpy): sections of a degree-n line bundle on E = C/(Z + iZ) with
+  the canonical (Gaussian) metric, built as in the paper's reproducing-kernel paragraph: the Fock kernel for the
+  weight e^{−2N|ζ|²}, periodized by magnetic translations (2N·covol = πn, n even), with jet functionals in the unit
+  Gaussian frame e_x. Self-check: 18 jet functionals on a degree-8 bundle give a Hermitian Gram matrix of rank exactly
+  8, so the model is the space of sections and not an artefact.
+  - (25.6): on a 6×6 torsion grid with J = 8 jets (n = 324, N = πn/2) every Gram block satisfies
+    |G_xy| ≤ exp(3J − N·dist(x, y)²/2).
+  - (25.8) globally: for a translation t off the grid, V − QG₊⁻¹U has relative rank 0.125 above e^{−6} in norm, which
+    is exactly the kernel fraction (n − m)/m of the source evaluation (and 0.250 = 0.250 on a 12×12 grid with J = 4).
+    So the "kernel of infinitesimal relative dimension" is the whole error, as the proof says.
+  - Localization on the 12×12 grid with cells c×c: the extra relative rank is 0.75, 0.50, 0.41, 0.33, 0.23, 0 for
+    c = 1, 2, 3, 4, 6, 12. It is below the fraction of points with a neighbour in another cell, and c × excess is
+    nearly constant (1.23, 1.30, 1.35 for c = 3, 4, 6), i.e. a boundary layer of fixed width (about a third of a grid
+    spacing). That is the O(perimeter/area) behaviour the proof uses when it takes cells of side ρ/ε.
+  - Translation by a grid vector permutes the jet rows (up to frame phases), the last clause of Prop 24.9.
+  - Honest limit: in this instance the source Gram matrix is well conditioned (no eigenvalue below 2e^{−25}), so the
+    regularization G₊ and the bound (25.7) are not stressed; this model only shows that they are harmless here.
+- Read: (25.7) from the product formula on a nonzero integral minor plus the exterior-power inequality, and its
+  transfer from the average to every embedding (the full source grid makes the left side constant above each
+  embedding of F); the identity QG₊⁻¹ − B* = (Q − Q̌)G₊⁻¹ + Q̌G₊⁻¹(Ǧ₊ − G₊)Ǧ₊⁻¹ (re-derived); min-max for Ǧ₊ − Ǧ.
+  No gap.
+- *My errors:* a first version had a diagonal self-check that could not fail and a weak 3×3-cell check on a 6×6 grid
+  where every point is a boundary point. I replaced both before committing (the diagonal check now reports the
+  lattice tail, 1.4·10⁻³ at N = 4π, and the cell sweep runs on a 12×12 grid).
+Script: `tools/sha_253_theta_localization.py`. PASS.
