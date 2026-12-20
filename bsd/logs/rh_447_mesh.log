@@ -1,0 +1,8 @@
+2(2-sqrt2)/sqrt(2pi) = 0.4674 > 0.46
+eta=0.01 m=    100: sum D sqrt p = 0.450 sqrt(eta), sum D dp = 1.357 eta/b, total/sqrt m = 0.1086 (sqrt eta + eta + h = 0.1600)
+eta=0.01 m=  10000: sum D sqrt p = 0.344 sqrt(eta), sum D dp = 1.334 eta/b, total/sqrt m = 0.0977 (sqrt eta + eta + h = 0.1600)
+eta=0.01 m=1000000: sum D sqrt p = 0.334 sqrt(eta), sum D dp = 1.333 eta/b, total/sqrt m = 0.0968 (sqrt eta + eta + h = 0.1600)
+eta=0.0001 m=    100: sum D sqrt p = 0.450 sqrt(eta), sum D dp = 1.357 eta/b, total/sqrt m = 0.0546 (sqrt eta + eta + h = 0.0601)
+eta=0.0001 m=  10000: sum D sqrt p = 0.344 sqrt(eta), sum D dp = 1.334 eta/b, total/sqrt m = 0.0536 (sqrt eta + eta + h = 0.0601)
+eta=0.0001 m=1000000: sum D sqrt p = 0.334 sqrt(eta), sum D dp = 1.333 eta/b, total/sqrt m = 0.0535 (sqrt eta + eta + h = 0.0601)
+PASS

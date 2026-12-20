@@ -849,3 +849,20 @@ Script: `tools/rh_4178_classical_gain.py`. PASS.
 - Not rebuilt: the passage from U to P (lowering the extra scores step by step, so that the per-copy error does not
   grow linearly in m), §4.48 clipping and interpolation, §4.49 literal rays.
 Script: `tools/rh_447_transposition.py`. PASS.
+
+**Round 41, RH §4.47 continued: from the bare wires U to the comparison tensor P, and (4.188).**
+- *Why the passage is delicate.* A fixed volume error per copy would cost m·f(0) on the m-th power, which divided by
+  √m blows up; the gain to be kept is only of order √m. So the extra scores are lowered along a mesh and each step's
+  error is charged through the gain triangle inequality (4.180).
+- *Checked:*
+  - the product subgradient (4.186): −p(q) is a subgradient of the convex f, so 0 ≤ p(q) ≤ f(q − 1) ≤ η_D(1 + q)⁻⁸
+    (u = −1 in f(q + u) ≥ f(q) − u p(q), with f ≥ 0) and p is nonincreasing;
+  - (4.187) from (4.180) with the pointwise-minimum intermediate tensor: the Bernoulli deviation gives Δ√(m p(q)), and
+    f(q) − f(q′) ≥ Δ p(q′) gives the drift term mΔ(p(q) − p(q′));
+  - the mesh (b = ⌈√m⌉, (1 + q)⁻¹ from 1 to 1/b in steps 1/b): Δ ≤ 2(1 + q)²/b and 1 + q′ ≤ 2(1 + q) at every step;
+    ΣΔ√p ≈ 0.33√η and ΣΔ(p − p′) ≈ 1.33 η/b for the worst admissible p = η(1 + q)⁻⁸ (m up to 10⁶); the last-point term
+    m f(b − 1) and the O(bh) step errors; total over √m stays below √η + η + h;
+  - 2(2 − √2)/√(2π) = 0.4674 > 0.46, so (4.178) gives d(P, SP) ≥ 0.46 − o(1), and the tests occupy a fraction δ of the
+    rows at cost ≤ δM², giving (4.188) d(G, τG) ≥ 0.46 − o(1).
+- With rounds 39–40 this closes §4.47 except Lemma 3.150's scored sector formula (used, not rebuilt). No gap.
+Script: `tools/rh_447_mesh.py`. PASS.
