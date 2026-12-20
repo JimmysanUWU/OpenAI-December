@@ -8,3 +8,14 @@ PASS 3: H=4 B=3 k=1: (1-z)^{h+h'}<out|Y_I(1)Y_J(z)|in> supported in |s|<=B+H
 PASS 3: H=4 B=3 k=1: value at one = sign*det[C(i+j,i)]*delta, sign ratio set {1}
 PASS 3: H=5 B=3 k=2: (1-z)^{h+h'}<out|Y_I(1)Y_J(z)|in> supported in |s|<=B+H
 PASS 3: H=5 B=3 k=2: value at one = sign*det[C(i+j,i)]*delta, sign ratio set {1}
+PASS 3: H=6 B=2 k=2: (1-z)^{h+h'}<out|Y_I(1)Y_J(z)|in> supported in |s|<=B+H
+PASS 3: H=6 B=2 k=2: value at one = sign*det[C(i+j,i)]*delta, sign ratio set {1}
+PASS 4: H=6 k=1 (6 states): G = U U^T, U unit lower triangular, det G = 1
+PASS 4: H=8 k=2 (16 states): G = U U^T, U unit lower triangular, det G = 1
+PASS 4: H=12 k=2 (36 states): G = U U^T, U unit lower triangular, det G = 1
+PASS 4: H=12 k=3 (31 states): G = U U^T, U unit lower triangular, det G = 1
+PASS 4: H=16 k=3 (83 states): G = U U^T, U unit lower triangular, det G = 1
+PASS 4 control: a non-down-closed family of states gives det 2368325 != +-1
+PASS 5 control (a): the plain product's contraction diverges with the mode count ([45, 4950, 499500])
+PASS 5 control (b): with (1-z)^{h+h'-1} the support bound fails
+ALL PASS

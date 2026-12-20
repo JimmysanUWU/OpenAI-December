@@ -1255,3 +1255,21 @@ Script: `tools/rh_3221_local_maxima.py`. PASS.
 - Read: compactness (Tychonoff on closed conditions), independence of the residue lift (a lift of zero has quotient
   → −∞), the ultrafilter specialization. No gap. With this round all of RH §3.2 has been read with scripted steps.
 Script: `tools/rh_3211_functionals.py`. PASS.
+
+**Round 66, RH Thm 4.41: §4.51 (passage to Busemann functions), §4.53, §4.55 (Prop 4.142), §4.56 (completion).**
+- *Checked* (`tools/rh_451_grades.py`):
+  - successive grades T_j = pr_{I_j}{z ∈ T : pr_{I_h} z = 0, h < j}: dimensions add up to dim T, and for a tensor
+    product with lexicographically ordered blocks the grades are exactly T_j ⊗ U_k (150 random subspaces over F₇);
+    a non-lexicographic order breaks this (control), so the paper's "ordering its blocks lexicographically" matters;
+  - every projection with zero conditions on disjoint rows is a grade once the vanishing rows come first;
+  - the stationary-factor convolution E(Z+Y)² − EZ² = 2EZEY + EY², leaving only the cross term after division by 2u;
+    clipping error η(A) → 0; gaps Au/3 > 2B; strings missing a grade have weight (1−p)^n;
+  - Definition 4.141 in H²: d(x(t), m(t))/t nondecreasing, [x(s), m(t)]/(st) nonincreasing in s (constant in R², the
+    equality case), and the diagonal limit equal to ½(|x(1)|² + |m(1)|² − lim d²/t²) (→ −v₁v₂ for distinct rays in H²).
+- Read and checked by hand: in §4.56 the weights match: (4.194) bounds E[ct − B] by F₀/W with place weights n_v/W,
+  which is Σ n_v E_v[c − B] ≤ F₀ as (4.203) needs; B_x(m(t)) ≤ ct gives ⟨x, m⟩∞ ≥ −c, hence I ≥ −c.
+  λ_i = exp(−i²) has λ_{i+1}/λ_i → 0. §4.53's factorization (4.199) by induction on the test operations, the triple
+  indexing of rows, and replacing separating rays by asymptotic literal rays (Busemann differences unchanged).
+  The Stone-space/Riesz argument in §4.51 and the mean-square closure in Prop 4.142. No gap.
+- With rounds 39–43, 52 and this one, all of Thm 4.41's proof (§§4.45–4.56) has been read.
+Script: `tools/rh_451_grades.py`. PASS. (Round 63's full log `logs/rh_3214_fermion_crossing.log` is now complete: ALL PASS.)

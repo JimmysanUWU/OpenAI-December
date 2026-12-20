@@ -1,0 +1,14 @@
+PASS G1: dimensions of successive grades add up to dim T (150 random subspaces over F_7)
+PASS G1: grades of T (x) U for lexicographic blocks are the products T_j (x) U_k
+PASS G1 control: a non-lexicographic order of the product blocks breaks the product formula
+PASS G2: projection with zero conditions on disjoint rows = a grade (vanishing rows placed first)
+PASS G3: E(Z+Y)^2 - EZ^2 = 2EZ EY + EY^2 for independent Z, Y (Monte Carlo)
+PASS G3: after division by 2u only the cross term v_Z EY survives (0.9100 -> 0.9100)
+PASS G4: clipping error per unit time eta(A) -> 0 (['0.6631', '0.3022', '0.0472', '0.0001'])
+PASS G4: gap between successive shifted blocks jAu - Au/3 - ((j-1)Au + Au/3) = Au/3 > 2B once u > 6B/A
+PASS G5: (1-p)^n -> 0
+PASS G6: in H^2, d(x(t), m(t))/t is nondecreasing (convexity)
+PASS G6: in H^2, [x(s), m(t)]/(st) is nonincreasing in s (squared-distance convexity)
+PASS G6: in R^2 the quotient is constant (equality case of the monotonicity)
+PASS G6: <x,m>_inf via the diagonal = 1/2(|x(1)|^2+|m(1)|^2 - lim d^2/t^2) (-1.4525, H^2 limit -v1 v2 = -1.50)
+ALL PASS
