@@ -1,0 +1,8 @@
+PASS real restriction of a Hermitian PSD form of complex rank k has real rank <= 2k, via real and imaginary parts
+PASS control: the bound 2k is attained for generic directions (500 of 500)
+PASS (10.90): unit-invariant, nonnegative, diagonal h_i|z_i|^2, mixed terms vanish with a zero coordinate
+PASS conditional-mean identity E|V - U|^2 = EV^2 - EU^2
+PASS control: a non-conditional-mean U breaks it (2000 of 2000)
+PASS trace on a piece of rank delta <= sqrt(delta E s^2) (worst pieces)
+PASS grades of the 2L and 3L pencils: [-5, -1, 1, 5] contains 1 (= L)
+ALL PASS

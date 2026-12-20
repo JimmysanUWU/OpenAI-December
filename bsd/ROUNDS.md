@@ -3408,3 +3408,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the limit in K along the product filter, the identification of X_∞ with Y (τ ⪯ 0 with tr(Aτ) ≥ 0 forces τ = 0, then µ = 0), the charged energy E(t) and the escape function, and the step E v = r_an|J| from (10.41).
 - **My errors:** my first control (−D_N without interchanging the axes) was not a control, because the two writings agree; I replaced it by the single-sign control.
 - **Script:** tools/bsd_10_28_moment_limit.py (log in logs/). No gap.
+
+## Round 175 — BSD §10.29, the Gram matrices under restriction: the checkable steps
+
+- **Grep first:** no earlier script on §10.29 (round 124 covered §10.30's spectral concentration).
+- **Checked:** the rank bound d = 4r_an: restricting a PSD Hermitian form of complex rank k to one real direction per row gives real rank at most 2k, and the real Gram representation is exactly the real and imaginary parts of the complex one (500 cases); the bound is attained for generic directions in all 500, so 4r_an cannot be lowered to 2r_an this way. The conditional-mean identity E|V − U|² = EV² − EU², so second moments increase along inclusions (a non-conditional U breaks it, 2000 of 2000). The recovery estimate: a piece of rank δ carries trace at most √(δ·E s²) (worst pieces of heavy-tailed samples). The grade trick: the pencils for 2L and 3L have grades ±2L ± 3L, which include L. A consistency check of (10.90)'s shape (unit invariance, nonnegativity, diagonal h_i|z_i|², mixed terms vanishing with a zero coordinate) on forms built with that shape; this one is close to circular and is recorded as a consistency check only.
+- **Read:** the derivation of (10.90) from transverse vanishing, the cylinder projectors and their commutation with event projectors, (10.91) by interval presentations, the block construction of Figure 8 with the rank ultraproduct, and the recovery of degrees through the ±2L ± 3L filtration leading to (10.92).
+- **My errors:** none.
+- **Script:** tools/bsd_10_29_gram_restriction.py (log in logs/). No gap.
