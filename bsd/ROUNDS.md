@@ -836,8 +836,9 @@ Script: `tools/rh_4178_classical_gain.py`. PASS.
   size D^m and volume √m/√(2π); the second endpoint has size D^{2m} and volume √(2m)/√(2π); convexity in the four
   transverse coordinates gives the original volume ≥ 2·mid − end = (2 − √2)√m/√(2π), the constant of (4.184).
   Monte Carlo at R = 50, 400 and m = 4, 16 agrees to three decimals. The PDF text extraction drops the radical in
-  "2/√2π at the second endpoint"; the value must be √2/√(2π) (with 2/√(2π) the bound would be 0). Almost certainly an
-  extraction artefact, so not logged as an issue.
+  "2/√2π at the second endpoint"; the value must be √2/√(2π) (with 2/√(2π) the bound would be 0). Confirmed from the PDF
+  bounding boxes (page 462: radicals at x = 489.8 before "2/" and at x = 509.8 before "2π"), so it reads √2/√(2π);
+  an extraction artefact, not an issue (checked in round 51).
 - *So the separating flags come from the ATG spectral points.* The "geometric tensor functionals" of RH §3.10 have
   switch volumes growing like √(log d), the Gaussian behaviour of the Euclidean asymptotic spectrum (Nov 24, ET).
   That √(log d) is what round 39 showed no rank functional has, and what round 29 showed no Hilbertian model can carry.
