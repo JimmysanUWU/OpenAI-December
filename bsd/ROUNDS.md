@@ -554,3 +554,37 @@ logarithms.
   (existential closure), the comparison at inert primes (§§8.6–8.9).
 Script: `tools/rh_prop813_noncrossing.py`. PASS. The first run failed on my own over-tight absolute threshold for
 the 4 × 4 control; I replaced it with a relative rank test.
+
+**Round 29, RH separating flags (Def 4.19 / 6.18, used in Thm 7.2): they are impossible in ordinary linear algebra.**
+This is a proves-too-much test on queue item 1.
+- *What is required.* For every ε = 1/j there is a threshold D₀(ε) such that for all D ≥ D₀ and *every* list of at
+  most log D pairs (k, g), g ∈ GL_{kD}(Z), there is a flag X on D copies of an object of rank 1/D with scores in
+  [−20, 20], d(X^{⊕k}, gX^{⊕k}) ≤ ε + 2√(log k/log D) for each listed pair, and d(X^{⊕D}, τX^{⊕D}) ≥ 0.10, where τ
+  transposes the D × D array.
+- *Claim (mine).* No such flag exists in a rank category whose lengths are normalized dimensions of vector spaces
+  over Q (or an ultraproduct of such) with the copy changes acting linearly. The argument:
+  1. List three permutation matrices s₁, s₂, s₃ of the copies with k = 1 (the k = 1 bound is just ε). For random
+     permutations the action on ordered pairs is, with high probability, 2-transitive with a uniform spectral gap
+     γ. So conjugation on End(R^D) has invariants span{I, J} and gap γ (computed: γ = 1.38, 1.61, 1.57, 1.27 at
+     D = 12, 16, 24, 32).
+  2. For a cut V of U ⊗ R^D with projection P, ‖sPsᵀ − P‖²_HS ≤ 2(dim V − dim V ∩ sV). Integrating over the levels,
+     d(X, sX) ≤ ε bounds Σ_s ∫‖[s ⊗ 1, P_t]‖² by O(ε)·dim.
+  3. The gap then puts P_t within O(ε/γ) (normalized HS) of span{I, J} ⊗ End(U). The J part has rank at most
+     dim U = dim/D, so X is O(√(ε/γ))-close to a repetition Y^{⊕D}.
+  4. Repetitions are τ-invariant, so d(X^{⊕D}, τX^{⊕D}) = O(√(ε/γ)) < 0.10 for small ε. This contradicts (4.16).
+  The script checks the gap, the projection inequality on random projections, and that τ fixes repetitions and
+  moves non-repetitions.
+- *What this means.* It is not a gap. The paper's generic category is an abstract Q-linear abelian category with
+  real rank (Def 6.2, Def 6.27), and it builds the separating flags in a non-classical realization: §4.45,
+  Prop 4.130, from "equality of two volumes on one tensor" of a tensor functional, and Thm 4.41's lift into
+  Gaussian flags, which "can change the law even of an indicator function" (§6.4 guide). The paper never says
+  that the property is classically impossible. My claim shows it must be, so the step from honest geometry
+  (Riemann–Roch dimension counts, Taylor coefficients, Frobenius graphs, all in ordinary linear algebra) to the
+  system carrying separating flags cannot be an exact rank-preserving functor. It has to be the metric embedding
+  of Thm 4.41 plus the agreement check of §6.40 ("the two realizations agree on all the rank, degree and local
+  comparisons needed"). By Prop 4.21 the flags are preserved by exact length-preserving functors, so no such
+  functor can take the system back to vector spaces.
+- *Consequence for the queue.* The weight in RH's existence claim sits on Thm 4.41, Prop 4.130 and §6.40: whether a
+  non-classical category with these flags can at the same time carry every honest rank, degree and length used in
+  Chs. 9–11. This sharpens queue item 1 and is the first thing I would ask Astra to read.
+Script: `tools/rh_separating_flags_vect.py`. PASS.

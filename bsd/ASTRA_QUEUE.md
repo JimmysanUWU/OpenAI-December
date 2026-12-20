@@ -12,6 +12,14 @@ Each item: where, why it carries weight, what a second read should test. Status 
    fixed dimension"); Cor 5.9's frame/cluster-point step needs no uniformity in d, but RH Thm 3.5(2) claims an
    O_S(log m) bound "uniformly in the dimensions". Check where that uniformity comes from. Then (3.1) on a two-leg
    matrix test, where H = s log rank. Status: statement checked (round 20), proof unread.
+1a. **NEW, round 29: RH Thm 4.41, Prop 4.130 (§§4.45–4.46) and §6.40, where the system becomes non-classical.**
+   Separating flags (Def 4.19 / 6.18), needed for Thm 7.2's κ > 0, cannot exist in any rank category whose lengths
+   are normalized dimensions of vector spaces with copy changes acting linearly (round 29: three random
+   permutations already force near-repetition by a spectral-gap argument). So the RH system's generic category is
+   necessarily exotic, and the honest geometry (Riemann–Roch counts, Taylor coefficients, Frobenius graph lengths)
+   enters it only through the metric embedding of Thm 4.41 and the agreement check of §6.40. Test: that every rank,
+   degree or length used in Chs. 9–11 (Prop 9.23's graph quotient length d(Ap^j + B), the packet lengths, (9.22))
+   is one that §6.40 proves agrees between the two realizations. Status: unread, highest value per page.
 1. **RH Chs. 5–8, existence of the restriction system for E (Thms 5.62, 6.50, 6.66, 7.2, 8.2; Section 6.1 rules 1–9).**
    Every later step is formal once a system with these rules exists: energy ≥ 0 (Thm 10.19) and the local savings
    (Prop 9.46) are derived from the rules. Test: does the system built from E really satisfy rule 4 (two-prime radix
