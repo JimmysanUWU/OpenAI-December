@@ -895,4 +895,4 @@ Script: `tools/rh_448_segment.py`. PASS.
   numerical steps checked. Not rebuilt: Lemma 3.150's scored sector formula and Prop 3.154 itself (used as stated).
   Queue item 1a narrows to Thm 4.41's proof (§§4.50–4.56: transfer along scales, Busemann limits, adjoining the tests)
   and §6.40's Prop 6.123.
-Script: `tools/rh_449_joins.py`. PASS.
+Script: `tools/rh_449_joins.py`. PASS (first run overflowed in the D⁴⁰⁰ check; fixed by working in logs, 8e320e7).
