@@ -1,0 +1,6 @@
+PASS R1/R2: Pr{u + sum U_i/V_i < 1} = V_0 E(1 - u - sum U_i R/B_i)_+ (MC [(0.1472, 0.1476), (0.0363, 0.0363), (0.0927, 0.0944), (0.2772, 0.2776), (0.0386, 0.0386), (0.0081, 0.0083)]); ratio to the original tail (1-e^-l)/l
+PASS R2: subdividing the band into k parts makes the factor (1 - e^{-l/k})/(l/k) -> 1
+PASS R1: B^3 e^{-z} = e^{-z} (max rel. err 2.5e-07)
+PASS R3: call superadditivity, 2 int (s-a)_+ da = s_+^2, and the parallelogram identity forcing equality
+PASS R4: gap with slack eta <= E(difference^2)/eta^2
+ALL PASS

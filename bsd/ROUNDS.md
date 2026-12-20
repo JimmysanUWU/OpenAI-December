@@ -1462,3 +1462,16 @@ Script: `tools/rh_631_chebotarev_heights.py`. PASS.
   contraction of directed gaps under specialization, the lower height bound on subcuts via the auxiliary ramp, (6.120)
   by submodularity, and (6.121) by adjoining old levels in descending order with telescoping decreases. No gap.
 Script: `tools/rh_632_rank_comparison.py`. PASS.
+
+**Round 79, RH §§6.33–6.34: recovering the law of a test score (6.125)–(6.128) and then the pair laws.**
+- *Checked* (`tools/rh_633_test_laws.py`): averaging over [u, u + 1/V] is a uniform increment, and the iterated bound
+  (6.127) has the stated form: Pr{u + ΣU_i/V_i < 1} = V₀E(1 − u − ΣU_iR/B_i)₊ (Monte Carlo agreement to 0.002 on six
+  random configurations), whose ratio to the original upper tail is exactly (1 − e^{−ℓ})/ℓ (6.128), and subdividing the
+  band drives it to one; B (the tail integral in z) fixes e^{−z}; call superadditivity on nonnegative tests;
+  2∫(s − a)₊ da = s₊²; the parallelogram identity that turns the two one-sided second-moment inequalities into
+  equalities; Lemma 6.135's Chebyshev step.
+- Read: split flags (Def 6.134: digit flags via complemented radix kernels, simplex flags via disjoint boxes and
+  reverse prefixes), Lemma 6.135's construction reaching the upper flag by a bounded number of nonnegative additions,
+  the one-step inequality (6.126) (the coefficient −1 + (1/V_i)Σn_vα_v/M = o(1) cancels the intersection term), and the
+  induction over joins (monotonicity, marginal laws, then pair laws from all positive combinations). No gap.
+Script: `tools/rh_633_test_laws.py`. PASS.
