@@ -1,6 +1,6 @@
-# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–33)
+# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–43)
 
-**Bottom line.** After 33 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
+**Bottom line.** After 43 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
 press reports say Andrew Sutherland (MIT) built OpenAI's Lean from source at the commit this review reads and all
 40 checks passed on standard axioms, covering weak BSD over Q, finite Ш for abelian varieties, full BSD over
 function fields and Tate in dimension ≤ 2. The weak BSD proof also contains a full Lean proof of RH for L(E,s),
@@ -53,6 +53,10 @@ paper's non-classical step (round 29, queue item 1a) rest on prose alone.
   - The restriction-family rules are mutually consistent.
   - The packet calculus, the minimal-flat homogeneity in Thm 3.27 and the Stone–Weierstrass contradiction.
   - The tripod case of Thm 3.43 is consistent with Strassen's asymptotic spectrum.
+  - Prop 4.130 (the separating flags) read through, §§4.45–4.49, with its constants: the Gaussian two-wire law gives
+    a √m gain (2 − √2)√m/√(2π), hence d(G, τG) ≥ 0.46, then 0.46² − 0.002 ⇒ 0.45 ⇒ 0.1125 > 0.10 (rounds 31, 39–43).
+  - Lemma 6.101 lands the flags in Thm 5.29's abstract neutral category, consistent with round 29 (round 34).
+  - Lemma 7.12's counts and Walsh identities (round 35); the m ≥ 2 path and its representation theory (round 38).
 - **Ш.**
   - Lemma 1.3, with the proves-too-much test against Ш^S.
   - The packing theorem: its sharpness example, and the fact that it is trivial on classical families.
@@ -63,42 +67,45 @@ paper's non-classical step (round 29, queue item 1a) rest on prose alone.
   - Part I (Lemma 2.12), Lemma 5.5 and (6.1).
   - All of §12: the scales, the template list (polynomial in t, as needed) and the direction of reduction.
   - The pole-order argument.
-- **Scripts.** 32 in `tools/`, each printing PASS or FAIL against a control. The logs are in `logs/`.
+  - Everything above surfaces is published reduction: Morrow/de Jong, Ambrosi Cor 1.2.3 (smooth proper over finitely
+    generated fields), Kummer (round 37).
+- **Lean route (round 33).** RH for L(E,s) is proved inside the weak BSD build (statement read, faithful), by a route
+  with no quaternions and heavy use of the Dec 14 SA machinery.
+- **Scripts.** 44 in `tools/`, each printing PASS or FAIL against a control. The logs are in `logs/`.
 
-## The one structural finding (round 29)
+## The structural finding (rounds 29, 34, 39–42)
 Thm 7.2 needs a positive mixed term κ > 0, and gets it from RH's separating flags (Def 4.19 / 6.18). These flags
-cannot exist in any category whose lengths are ordinary dimensions with the copy changes acting linearly. A
-spectral-gap argument with three random permutations forces every almost-invariant flag to be nearly a repetition,
-and transposition fixes repetitions.
+cannot exist in any Hilbertian model: ordinary dimensions with linear copy changes, their ultraproducts, or finite
+von Neumann algebras. Three random permutations have a spectral gap that forces near-repetition, and transposition
+fixes repetitions (rounds 29, 34).
 
-This is not a gap. The paper builds the flags in a non-classical "lifting metric system" (Thm 4.41, Prop 4.130).
-But it means that RH's contact with honest geometry runs through one agreement check between two realizations.
-That check is the hypothesis of Prop 6.100, supplied in §6.40, and it is now the first item for a second reader.
-
+This is not a gap. The paper builds the flags from tensor functionals whose two-wire switch volume grows like
+w√(log d) (a Gaussian-width law, the Euclidean asymptotic spectrum of ATG/ET), which gives a √m gain on concatenated
+tensor powers; every rank functional gains at most log 2 (rounds 39–42). Lemma 6.101 then realizes them in an abstract
+category, never in honest bundles (round 34). What a second reader should check is that no step of Chs. 6–11 quietly
+treats the band variable as honest (a basis, inner product or trace on it), and Thm 4.41's proof (§§4.50–4.56).
 ## Not checked
-- RH Chs. 4–8 in detail:
-  - Prop 4.130 and the separating-flag construction;
-  - the proof of Thm 4.41;
-  - §§6.4–6.40;
-  - the proofs of Thm 7.2 and Thm 8.2.
-- The local laws behind RH Thm 3.5 (§§3.2.1.3–3.2.2.2, §§3.3.2–3.3.7).
-- BSD Chs. 5 and 8–14.
+- RH: the proof of Thm 4.41 (§§4.50–4.56); §§6.4–6.39 and Prop 6.123; the proofs of Thm 7.2 (beyond Lemma 7.12) and
+  Thm 8.2; the local laws behind Thm 3.5 (§§3.2.1.3–3.2.2.2, §§3.3.2–3.3.7); Lemma 3.150 and Prop 3.154 (used as
+  stated).
+- BSD Chs. 5 and 8–14 (beyond rounds 22, 32).
 - Ш §§21 and 23–28.
-- Tate §§8–11.
-- The Lean build.
+- Tate §§8–11 (now covered by the Lean surface theorem, if one trusts the build).
+- The Lean build myself (cache blocked here; Sutherland's reported build covers it).
 
-## Odds (updated after round 37: outside Lean build reported)
+## Odds (updated after round 43)
 | Claim | First pass | After r30 | Now |
 |---|---|---|---|
 | Weak BSD over Q is true (Lean, checked outside: 40/40, Sutherland) | ~85% | ~85% | ~97% |
 | RH for L(E,s), m = 1 (proved inside the same build, statement read) | ~85% | ~85% | ~97% |
 | Ш finite for abelian varieties over number fields (ShaAV challenge) | ~80% | ~80% | ~95% |
-| RH for all symmetric powers, as written (no Lean) | ~60% | ~62% (~70% local repairs) | ~62% (~70%) |
+| RH for all symmetric powers m ≥ 2 (paper only; same route as m = 1, round 38) | ~60% | ~62% (~70% local repairs) | ~66% (~74%) |
 | BSD paper's own proof as written | ~55% | ~60% (~68%) | ~65% (~72%) |
 | Sha paper as written | | ~58% | ~60% |
 | Tate for divisors in full generality is true (Lean surfaces + Ambrosi 2018, round 37) | ~60% | ~65% | ~92% |
 | BSD formula over function fields (FunctionFieldBSD challenge) | | | ~95% |
-| RH paper as written (m = 1 by its own route) | | | ~70% |
 
 The Lean's RH route is not the paper's (round 33): no quaternions in the RH branch, heavy use of the Dec 14 SA machinery.
 So the build certifies the theorems, not the papers' routes. Round 29's finding is about the RH paper's route only.
+The Sym^m row rose after rounds 39–43 rebuilt Prop 4.130, the step where the paper's route is least classical. Since
+m ≥ 2 uses exactly the m = 1 machinery (round 38), that row is also my estimate for the RH paper's route as written.
