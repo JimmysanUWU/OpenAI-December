@@ -1,0 +1,7 @@
+PASS J1: Taylor coefficients at P1 = P2 mod p^k of a section vanishing to order j at P2: p^{k(j-l)} | c_l
+PASS J1 control: at a point not congruent mod p the low coefficients are not divisible
+PASS J2: (6.79) k d' - delta >= k B (s-t) whenever delta <= h(d'/B - (s-t)), d' > B(s-t), h <= B
+PASS J3: over F_p (p = 11..19, three curves) jets of total length < N at distinct points have full rank
+PASS J3: at total length N the rank drops for some point (N.P ~ N.O, a torsion relation), as allowed
+PASS J4: simplex-flag thickness h(1 - s - sum y/B) grows by h(s - t) from level s to level t
+ALL PASS

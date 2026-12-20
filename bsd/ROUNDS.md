@@ -1309,3 +1309,20 @@ Script: `tools/rh_450_transfer.py`. PASS.
   of k(L), the sum wall containing the intersection by the group law, H¹ vanishing for the kernel line bundle.
   No gap.
 Script: `tools/rh_624_sections.py`. PASS.
+
+**Round 69, RH §6.21 (Lemma 6.118: Taylor coefficients under Frobenius and changes of point; digit flags) and §6.22 to (6.84).**
+- *Checked* (`tools/rh_621_frobenius_jets.py`):
+  - case 2's divisibility: for P₁ ≡ P₂ mod p^k, a section vanishing to order j at P₂ has l-th Taylor coefficient at
+    P₁ divisible by p^{k(j−l)} (the entries of J₁J₂⁻¹ above the diagonal); control: at a point not congruent mod p the
+    low coefficients are not divisible;
+  - (6.79): k d′ − δ ≥ kB(s−t) from δ ≤ h(d′/B − (s−t)), d′ > B(s−t), h ≤ B ≤ … (k ≥ 1 ≥ h/B);
+  - the Riemann–Roch input "simultaneous jets of total length < N at points with distinct reductions have full rank"
+    on actual reduced curves (y² = x³ + 1, x³ − 2, x³ + 2x + 3 over F₁₁ … F₁₉, up to three points, N ≤ 8): always full
+    rank; at total length N the rank can drop (a torsion relation), exactly the boundary the lemma excludes;
+  - simplex-flag thickness grows by h(s − t) between levels (case 1's containment).
+- Read: case 1 (Frobenius on color and labels together, so vertical points on matched components coincide), the
+  comparison of specializations via the join of generating reductions, the colength bound by cost/n_v with
+  n_v ≥ 1/[K₀:Q], digit flags (6.80) by a period of boxes; §6.22 through (6.84): (6.81) by replication over cells
+  (Fatou plus a common relative sampling position), (6.82) from the radix kernel length, and the monotone bounded
+  difference D_w (0 ≤ D_w(B′) ≤ D_w(full box) = O(1)). No gap.
+Script: `tools/rh_621_frobenius_jets.py`. PASS.
