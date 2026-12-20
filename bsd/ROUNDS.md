@@ -3424,3 +3424,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the conditioning on the first pencil (the quotient grid of mass c, the surjection onto compatible sections of the quotient), the cohomology vanishing via an isogeny to an external product of positive lines (genus-one Riemann–Roch and Künneth), the two-step rotation through (4x+3y)/5, and Lemma 7.81's maximization of (7.85).
 - **My errors:** removed two junk lines from the first draft.
 - **Script:** tools/rh_7_11_volume_determinant.py (log in logs/). No gap.
+
+## Round 177 — RH Lemma 7.71 (bounds for the score, (7.77)–(7.78)): algebra and the interpolation step
+
+- **Grep first:** no earlier script on Lemma 7.71; round 176's κ > 0 step uses (7.77).
+- **Checked:** exactly, the tensor product value b′h + i₀c + aj₀ − i₀j₀ = ac + b′h − (a − i₀)(c − j₀) and the final chain h(a + b′ − i₀) + i₀(c + h − j₀) + aj₀ − |AH| = ac + b′h − (a − i₀)(c − j₀) + ah − |AH|, which gives (7.77) after subtracting the tensor value. a + b′ − i₀ in the two eigenvalues is λ₁ + λ₂ − λ₁λ₂ with corner values 0 and 1. The interpolation step: a function separately convex in two variables lies below the bilinear interpolation of its corner values (400 random maxima of bilinear pieces plus convex terms); a function concave in one variable exceeds it (control, 400 of 400). For normalized lengths the product bound is below both trivial bounds.
+- **Read:** the identification of the intersection with compatible sections on full faces, the joint monicity of wall pencils on the quotient, the three subobjects in the kernel defining s₀, and the map to H/AH.
+- **My errors:** the first draft's interpolation test used functions built to satisfy the bound (circular); replaced by generic separately convex functions compared with their own corner interpolation.
+- **Script:** tools/rh_7_71_score_bound.py (log in logs/). No gap.

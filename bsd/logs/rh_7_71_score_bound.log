@@ -1,0 +1,5 @@
+PASS tensor product value and the final chain of Lemma 7.71 (exact)
+PASS separately convex functions stay below the bilinear interpolation of their corner values (worst excess 0.0e+00)
+PASS control: concavity in one variable breaks the bound (400 of 400)
+PASS for lengths normalized to [0,1] the product bound h*g is at most both trivial bounds
+ALL PASS
