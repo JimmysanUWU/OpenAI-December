@@ -1,0 +1,6 @@
+PASS T1: lambda_{i+1}/lambda_i -> 0 and tail sums / lambda_i -> 0 (1.03e-10 at i=10)
+PASS T1 control: geometric scales 2^{-i} keep a tail ratio ~1 (1.000), so super-geometric decay is needed
+PASS T2: excess over the first comparison's error, in units of lambda_{i0}, -> 0 as i0 grows (['7.8e-02', '1.3e-03', '3.2e-06', '1.1e-09'])
+PASS T3: choosing each occurrence within eps/m of its infimum costs at most eps in a list of length m
+PASS T4: excess C(I) - P(I) in [0, M] for every marking distance a (independent of a)
+ALL PASS

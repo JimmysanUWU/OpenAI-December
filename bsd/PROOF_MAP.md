@@ -117,6 +117,6 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | ET, HC (Nov 24) | read in Dec 12 review | C | |
 | RH Lemma 6.101 (separating flags realized in Thm 5.29 neutral category, abstract over G) | read; realizes the flags in the abstract category (HS gap uniform in dim U) | C | 34, 47 |
 | RH Prop 4.130 proof §§4.45–4.49 (separating flags from Gaussian-width volumes) | rebuilt (numerics; Lemma 3.150, Prop 3.154 used as stated) | C | 31, 39–43 |
-| RH Thm 4.41 completion §§4.50–4.56 (transfer, Busemann passage, enlarged scheme, Prop 4.142 synchronization, final assembly) | read; grades/convolution/pairing steps scripted | C | 52, 66 |
+| RH Thm 4.41 completion §§4.50–4.56 (transfer hypotheses, Busemann passage, enlarged scheme, rescaling, Prop 4.142 synchronization, final assembly) | read; grades/convolution/pairing/scale steps scripted | C | 44, 50, 66, 67 |
 | RH Thm 11.17 m ≥ 2 path (Peter–Weyl, (11.5) degree, CM ε_K) | rebuilt | C | 14, 38 |
 | Tate Cor 14.1 above surfaces (Morrow, Ambrosi Cor 1.2.3, Kummer) | read; reductions published | C | 37 |

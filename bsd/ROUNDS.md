@@ -1271,5 +1271,20 @@ Script: `tools/rh_3211_functionals.py`. PASS.
   λ_i = exp(−i²) has λ_{i+1}/λ_i → 0. §4.53's factorization (4.199) by induction on the test operations, the triple
   indexing of rows, and replacing separating rays by asymptotic literal rays (Busemann differences unchanged).
   The Stone-space/Riesz argument in §4.51 and the mean-square closure in Prop 4.142. No gap.
-- With rounds 39–43, 52 and this one, all of Thm 4.41's proof (§§4.45–4.56) has been read.
+- With rounds 39–44, 50 and this one, §§4.45–4.49 and §§4.51–4.56 of Thm 4.41's proof are read; §4.50 (transfer
+  along successive arithmetic scales, Prop 4.136's statement) is next.
 Script: `tools/rh_451_grades.py`. PASS. (Round 63's full log `logs/rh_3214_fermion_crossing.log` is now complete: ALL PASS.)
+
+**Round 67, RH §4.50 (transfer along successive arithmetic scales: the hypotheses of Prop 4.136) and the start of its proof.**
+- Read: the initial scheme (array symmetries imply bare symmetries), the common functional, aligned rays with a common
+  displacement law with all exponential moments, Definition 4.135 (nonconstant and constant contractions and their
+  subtractions), boundedness of Φ via conversions at the center, the joint convexity requirement, (4.193), the
+  identity hypothesis of Lemma 4.117 (C(I) = P(P) + M − a log r, excess in [0, M] independent of a), (4.195), the
+  infimum over repeated occurrences (ε/m each), and convexity of the adjusted value in L for fixed J.
+- *Checked* (`tools/rh_450_transfer.py`): with λ_i = exp(−i²) the later costs Σ_{j>i} λ_j/λ_i → 0 (1e−10 at i = 10),
+  so in units of λ_i only the first comparison's error (F₀+δ)/W survives, as the proof of Prop 4.136 says; geometric
+  scales 2^{−i} would leave a tail ratio 1 (control: the super-geometric choice is needed and is what §4.56 makes).
+  My first toy measured the excess from i = 1, where λ₂/λ₁ = e^{−3} is not small, and failed; the claim is
+  asymptotic in the starting scale, and measured that way the excess falls to 1e−8 by i = 10.
+- §4.50 is set-up and bookkeeping; no gap. With this round every section of Thm 4.41's proof (§§4.45–4.56) has a round.
+Script: `tools/rh_450_transfer.py`. PASS.
