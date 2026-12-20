@@ -1,0 +1,12 @@
+chains in F_2^4: 696
+PASS Lemma 8.26: max over all 696 chains and decreasing scores of d(F) - |F|^2/2 = sigma^2/2 (40 degrees, max error 8.0e-15)
+PASS control: arbitrary (not supermodular) degrees break the formula (29 of 40)
+PASS (8.10): slope law from the capacity has mass n, first moment d(A), H = int (lambda + w)_+
+PASS grading weakly increases the degree of a cut, with equality on the grading chain
+PASS modular law C ^ (A v (B ^ S)) = A v (C ^ S) for A <= C <= B, exhaustive over F_2^4
+PASS (8.8) for flags within eps of the supremum, against random flags (3591 exceedances of the eps = 0 bound)
+PASS joint score masses from |A_i ^ B_j| are nonnegative and total n
+PASS four-point Cauchy inequality on random flags in F_2^4 (worst ratio 0.985)
+PASS pole degrees in a filtered chart: p >= 0, subadditive under composition and addition (300 triples)
+PASS integral maps send strict slope prefixes into strict prefixes (198 integral maps)
+ALL PASS
