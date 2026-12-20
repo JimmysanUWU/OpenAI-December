@@ -978,3 +978,8 @@ for honest separating flags has a hole.**
   - No effect on any verdict or odds: round 29 never found a gap in the paper, and the paper does not claim the
     impossibility.
 - Also corrected: SUMMARY's structural section, METHODS bullet 2, ASTRA_QUEUE item 1a, PROOF_MAP row 78.
+- *Addendum (same round).* One natural route to rescue round 29 for twisted repetitions would be an L¹ embedding
+  of the rank metric (L¹ metrics satisfy the expander Poincaré inequality). It fails: in R², the three lines, 0 and R²
+  have d(L_i, L_j) = 2, d(L_i, 0) = d(L_i, R²) = 1, d(0, R²) = 2, a K_{2,3} pattern; in L¹ three points between a and b
+  at |a − b| = 2 have pairwise distances summing to at most 4, not 6. So the rank metric is not L¹-embeddable and the
+  question stays open.
