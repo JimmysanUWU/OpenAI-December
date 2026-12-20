@@ -1047,3 +1047,20 @@ item Zhou); log in `logs/xref386.log`.
   below the exact L¹ cut maximum 1.80. So on this small case the rank metric did not beat the L¹ Poincaré bound.
   This says nothing about the asymptotic question (D → ∞, large subspaces), which stays open; logged only so that
   a later reader does not redo it. Script: `tools/rank_metric_poincare_probe.py` (exploratory, no PASS line).
+
+**Round 53, RH Ch. 8: the reference object B and the edge law on invariant intervals (L43700–43830).**
+- *What it does.* Among neutral objects B carrying an extension of the edge cocycle, maximize
+  E(B) = Σ_l (c_l/d_l) Re tr E π_l(Z_BB) over a countable family of unitary representations (8.10); show every invariant
+  rational interval then has the same edge law as B (Gram vectors and convexity), and condition two copies of B on
+  E_ε = {dist(Z_{B₁B₂}, 1) < ε}, which has positive probability.
+- *Checked* (`tools/rh_ch8_edge_laws.py`, model Z_ij = g_i⁻¹g_j with g_i in SU(2), representations Sym¹–Sym³):
+  - the kernel (8.11) (distinct positions on the diagonal) is positive semidefinite, as the pointwise Gram argument
+    says (min eigenvalue ≥ 0 up to Monte Carlo error);
+  - ‖v(V)‖² ≤ 1 by unitarity, with equality only at a coincident position (a first version of my script used the same
+    sample on the diagonal and got exactly 1; fixed to distinct positions);
+  - the variance identity Σt_i‖v_i − v̄‖² = Σt_i‖v_i‖² − ‖v̄‖², which forces every piece to carry v(B) once the mean
+    is maximal;
+  - the pigeonhole step: with more edges from a common position than cells of an ε/2-net, two labels share a cell
+    and their ratio, the edge between the two copies, is within ε of 1 (bi-invariant metric).
+- Not rebuilt: attainment of the maximum (Consequence 2 of §8.4, Theorem 5.62 trimmed limits) and Theorem 8.21.
+Script: `tools/rh_ch8_edge_laws.py`. PASS.

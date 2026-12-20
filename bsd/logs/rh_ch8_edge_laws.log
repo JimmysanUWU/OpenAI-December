@@ -1,0 +1,5 @@
+(a) kernel sum_l (c_l/d_l) Re tr E pi_l(Z_UV) on 4 types: min eigenvalue 5.39e-03 >= 0
+(b) ||v(V)||^2 at distinct positions [0.467 0.259 0.106 0.008] <= 1 (same position would give exactly 1)
+(c) variance identity sum t_i||v_i - v||^2 = sum t_i||v_i||^2 - ||v||^2
+(d) with 833 copies and a 832-cell eps/2-net, two labels share a cell and their edge is within eps of 1
+PASS
