@@ -1342,3 +1342,20 @@ Script: `tools/rh_621_frobenius_jets.py`. PASS.
   by a classical model with the stated conventions. It does not check that the paper's construction (§§8.6–8.9, via
   Thm 7.2 and Thm 8.21) produces them; those sections remain read-only.
 Script: `tools/rh_ch8_brackets.py`. PASS.
+
+**Round 71, queue item 0: where "uniformly in the dimensions" in RH Thm 3.5(2) comes from.**
+- Traced in the text: §3.3.8 (L9017–9025). For a finite set S in no common apartment, the width is bounded by the
+  length of a spanning tree (product of binary diagonals on its edges, restricted to equal indices), and folding a
+  direct sum bounds an ordinary sum of m tensors by the largest summand plus (tree length)·log m. Inside an
+  apartment the coefficient is the Gaussian width. Both constants depend only on the metric on S.
+- *Checked* (`tools/rh_thm35_uniformity.py`): the Gaussian width is intrinsic (pathwise identity
+  max⟨G, shift + Vx⟩ = ⟨G, shift⟩ + max⟨VᵗG, x⟩ with VᵗG standard, 50 random embeddings into up to 23 dimensions),
+  w(S) ≤ spanning-tree length, a segment's width is its length, and w log Σe^{h_i/w} ∈ [max, max + w log m].
+  My first version compared two Monte Carlo estimates and failed on noise (a 4% difference); the pathwise identity
+  is the right test.
+- Consequence for the queue: the d-dependence of ATG's internal constants (Astra's "h^{O(1)} load bins at fixed
+  dimension") does not reach RH. RH uses ATG Thm 5.8 only for the existence of a rational modular d-flat for each d
+  (§3.2.2), proves the constant-free inequality (3.4) in each dimension (rounds 61–64), and passes to products of
+  stars by consistency and compactness (§3.3). What remains for a second reader in item 0 is ATG Thm 5.8's existence
+  above the plane itself.
+Script: `tools/rh_thm35_uniformity.py`. PASS.

@@ -1,0 +1,5 @@
+PASS U1: max<G, embedded S> = <G,shift> + max<V^T G, S> pathwise, V^T G standard: the width is intrinsic
+PASS U2: w(S) <= spanning tree length (intrinsic metric bound)
+PASS U3: segment of length 5 has width 4.941
+PASS U4: w log sum exp(h_i/w) in [max, max + w log m], so O_S(log m) = w(S) log m
+ALL PASS
