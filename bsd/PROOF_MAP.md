@@ -114,3 +114,4 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | ERH | rebuilt; Lean-checked by Sutherland | C, Astra | RH for ζ used in (11.8) |
 | Prices/SA core §§B–N | read only (dec14) | C | not load-bearing for RH: all citations are comparisons (round 20) |
 | ET, HC (Nov 24) | read in Dec 12 review | C | |
+| RH Lemma 6.101 (separating flags realized in Thm 5.29 neutral category, abstract over G) | rebuilt (consistency with round 29; obstruction uniform in dim U) | C | 34 |

@@ -703,3 +703,29 @@ Script: `tools/bsd_ch13_14_checks.py`. PASS.
   - BSD/C02–C16 mirror the BSD paper's 16 chapters by name (C10 auxiliary curve is quaternion-heavy, C15 `Independent`,
     C16 `Analytic`), which suggests the point construction follows the paper's own Part II. Small upward nudge for the BSD
     paper as written: 60% → 65%.
+
+**Round 34, RH Lemma 6.101 (realization and change of system, §6.40): where the separating flags land.**
+- *What the lemma does.* It realizes each array of the second ambient (a dense metric system from Thm 4.41(3), with
+  integral matrix graphs, separating flags and binary permutations) by Thm 5.29, restricts to a saturated subbundle at a
+  cut of finite height, and passes to an ultralimit; "every weak level of a flag of height zero has height zero. Thus
+  such flags are realized in the neutral category with their ranks unchanged, giving the separating and binary data by
+  Proposition 4.21."
+- *Test against round 29.* If "the neutral category" were honest arithmetic bundles, separating flags would sit on D
+  copies of an honest space with linear copy changes, which round 29 rules out, and the lemma would be false. It is
+  not: Thm 5.29's category is a "full coherent arithmetic category" built over the generic category G by the abelian
+  envelope (Prop 5.32), and its neutral objects (semistable bundles of slope zero) have generic fibres in G, which
+  comes from the metric system and is abstract. So the lemma is consistent with round 29. Smaller checks: the
+  1/3–2/3 level argument (rank error ≤ 9 × squared distance, Chebyshev) and the slope integral (nonpositive slopes,
+  so ∫|slope| = −degree → 0, uniform integrability with unbounded ranks) are right.
+- *Sharper statement of round 29 (new script).* The spectral gap behind round 29 is the gap of the permutation
+  superoperator on End(R^D) alone; tensoring with End(U) leaves it unchanged for every dim U (checked n = 1, 2, 3 at
+  D = 8: gap 0.6710 each time, kernel exactly span{I,J} ⊗ End(U)). So the obstruction also covers ultraproducts of
+  normalized-dimension subspace lattices over subfields of R, continuous geometries over Q, and projection lattices
+  of finite von Neumann algebras M ⊗ M_D. In plain terms, G must be genuinely non-Hilbertian: no trace-normalized
+  inner-product model of the bare register can carry the separating flags.
+- *What a second reader should check (added to queue 1a).* That nothing in Chs. 6–11 treats the bare register or its
+  copies as honest, for instance by choosing a basis, an inner product, a Gram determinant or a trace on the register,
+  or by realizing it inside the spaces of sections. 17 occurrences of "bare register" (all in Chs. 4, 5, 17–18-thousand
+  lines, 27k, 32–33k); I found none of these moves, but have not read all uses in Chs. 7–9.
+- The Lean (round 33) proves RH m = 1 without this machinery, so this concerns the paper's route and m ≥ 2 only.
+Script: `tools/rh_separating_flags_uniform.py`. PASS.

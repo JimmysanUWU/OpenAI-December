@@ -25,6 +25,11 @@ Item 7 (SA, Dec 14) is not load-bearing for the RH paper but appears to be for t
    enters it only through the metric embedding of Thm 4.41 and the agreement check of §6.40. Test: that every rank,
    degree or length used in Chs. 9–11 (Prop 9.23's graph quotient length d(Ap^j + B), the packet lengths, (9.22))
    is one that §6.40 proves agrees between the two realizations. Status: unread, highest value per page.
+   *Round 34 addition:* Lemma 6.101 lands the separating flags in Thm 5.29's abstract neutral category, which is
+   consistent. Round 29's obstruction is uniform in dim U, so it also rules out ultraproducts, continuous geometries and
+   finite von Neumann algebras: G must be non-Hilbertian. Check that no step of Chs. 6–11 picks a basis, inner product,
+   Gram determinant or trace on the bare register or its copies, or realizes the register inside spaces of sections.
+
 1. **RH Chs. 5–8, existence of the restriction system for E (Thms 5.62, 6.50, 6.66, 7.2, 8.2; Section 6.1 rules 1–9).**
    Every later step is formal once a system with these rules exists: energy ≥ 0 (Thm 10.19) and the local savings
    (Prop 9.46) are derived from the rules. Test: does the system built from E really satisfy rule 4 (two-prime radix

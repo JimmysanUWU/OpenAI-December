@@ -1,0 +1,5 @@
+n=1: kernel dim 2 (expected 2), gap 0.670955
+n=2: kernel dim 8 (expected 8), gap 0.670955
+n=3: kernel dim 18 (expected 18), gap 0.670955
+control (one cyclic shift): kernel dim 8 > 2, so near-invariance under it alone does not force a repetition
+PASS
