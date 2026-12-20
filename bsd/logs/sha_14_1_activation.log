@@ -1,0 +1,9 @@
+PASS slot scores minus probe score = (z_y - c)^2 - (z_y - c')^2
+PASS difference > 0 across bins, = 0 within a bin (2000 random layouts)
+PASS Example 14.2: (3,2) gives (1,1),(1,1),(2,1),(2,2),(3,2),(3,2) [(1, 1), (1, 1), (2, 1), (2, 2), (3, 2), (3, 2)]
+PASS each input index occurs V times, each output U times, and the pairs overlap (U, V <= 8)
+PASS Bernoulli bound and 0 < multiplier width <= c a t with the 2E/t correction
+PASS control: without the correction the multiplier can be too wide 2735/5000
+PASS on each box interior its affine piece strictly dominates all others
+PASS M/L = 1 + t and (M - L)B >= LA with B/A = 1/t
+ALL PASS

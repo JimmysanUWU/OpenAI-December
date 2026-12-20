@@ -3521,3 +3521,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the transport of cuts to critical sections by regrouping kr radix digits into r blocks of k, the score D through evaluation at critical width, monotonicity of W + kh, and §15.4.1's descent of the degree calculus (the rebate with coefficient one once h(X) is Middle-moderate).
 - **My errors:** the draft's fifth check only confirmed that a finite maximum exists, which says nothing; removed. Fixed a duplicated line and a wrong comment on the shear's direction.
 - **Script:** tools/sha_15_21_scores.py (log in logs/). No gap.
+
+## Round 189 — Ш Thm 14.1 (activation cost): bin separation, Example 14.2, window bookkeeping
+
+- **Grep first:** no earlier script on Ш §14.
+- **Checked:** the bin-separating scores (x: 2cz, y: 2c′z − c′², probe: 2cz − c²) with momentum addition give slot scores minus probe score = (z_y − c)² − (z_y − c′)² exactly, positive across bins whenever z_y is nearest c′ and identically zero within a bin (2000 random layouts). Example 14.2's six pairs for (U, V) = (3, 2), and in general each input index occurs V times and each output index U times, with overlapping subintervals (U, V ≤ 8). The shrink loss 1 − (1 − σ)^{p+1} ≤ (p + 1)σ, and with σ = e₁₀⁻¹ + 2E/t the multiplier width ca(1 − σ)(t + ξ) lies in (0, cat] for |ξ| ≤ E < t; without the 2E/t correction it can exceed cat (2735 of 5000, control). The separable convex piecewise-affine X-scores: on each box interior its own piece strictly dominates every other (300 random functions, up to 3 axes). The group sizes give M/L = (m/l)(V/U)^k = 1 + t rows per column for k = g + 1, as the Wishart condition with B/A = 1/t needs (bookkeeping only).
+- **Read:** the box localization of the vertical share δ, the Wishart penalty comparison (log Q ≥ .9e⁸ against the volume ratio), the gradient distribution over [1, H′]^k with each row–column pair used once, and the final loss estimate (1 − U/H′)^k.
+- **My errors:** none.
+- **Script:** tools/sha_14_1_activation.py (log in logs/). No gap.
