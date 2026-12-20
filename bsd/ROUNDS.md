@@ -2171,3 +2171,33 @@ Thm 12.1's coordinate step. What is new in them: the sharp Hilbert constants 2 �
 the counting inequalities of Thm 12.1 written out at general k with the actual W thresholds, and the PDF reading of
 the mean-data-distance bound. Those earlier rounds were framed around the plane; their arguments are k-general, which
 these two rounds confirm. The verdict (no gap) is unchanged.
+
+## Round 110 — BSD Ch. 5: Prop 5.16 (Moreau envelope) and the proof of Thm 5.18 (variational criterion)
+
+Ch. 5 had no round before this one. Thm 5.18 is how the BSD paper turns a family of points indexed by positive
+definite forms into upper and lower bounds on the displacement of the main return.
+- *Checked* (`tools/bsd_518_variational.py`, 16 checks):
+  - Prop 5.16 in Hilbert space with exact proximal maps (soft thresholding and block soft thresholding, 500 convex
+    J ≥ 0): the excess at a competitor is at least d(z, w)²/(2τ), H is convex, √(2τH) is 1-Lipschitz, and the
+    minimizing map contracts. Control: a double-well J breaks the excess bound, so convexity of J is used.
+  - The projection argument: τH(u) = τJ(w) + d²/2, the two variance inequalities at z = Πw and J(Πw) ≤ J(w) give
+    D(u) − D(w) ≥ (d − e)²/2; |D(w′) − D(w)| ≤ √(2D(u))δ + δ²/2; −e²/2 + dq ≤ q²/2 + (d² − e²)/2.
+  - The matrix step, with d² = ½Σ log²(generalized eigenvalues): two forms with the same first column are cleared by
+    one change of basis and then diagonalized together, so they lie on a log-affine diagonal line with the first
+    entry fixed; that line is a geodesic and the distance is congruence invariant; with blocks RI and the
+    complementary coordinates divided by √R the distance between forms with different first columns tends to 0.
+    So the envelope's standard part depends only on the first entry, as the paper says.
+  - The combined test on y² = x³ + 3x + 7 over F₁₀₀₉ (k = 1, 2, 3): the chord formula; the function with divisor
+    2k[−S] + [2kS] − (2k + 1)[O] (built by Miller's algorithm) lies in L((2k + 1)[O]) = span(Xⁱ, i ≤ k; XⁱY, i < k),
+    vanishes at −S and its one remaining zero is 2kS; and (X(R + S) − X(2b))^k times it lies in the same space as a
+    function of R. So the combined test is a quotient of polynomials of degree ≤ k in A with at most one Y(R), as
+    claimed. The exclusions R ≠ −S, 2kS come from B ≠ 0 and (4k + 1)B ≠ 0 modulo grid torsion.
+  - The leakage count: for W_j = V + AV + … + A^jV the increments are nonincreasing from j = 1, so each is at most
+    the cut leakage of A (200 random cases over F₇).
+- Read: the upper bound via contraction under Π; the pulse estimate surviving projection; removing the auxiliary
+  direction (zero leakage of fixed Weierstrass data at Z from the torsion depth estimates; the ring localization
+  that turns spectral identities into operator identities); the limits ξ → 0 then k → ∞; competitors at g through
+  [34, §7.3]. No gap.
+- *My errors:* the first Prop 5.16 test used a numerical minimizer of a nonsmooth J, too inexact for the 10^{−5}
+  tolerance, and failed; replaced by exact proximal maps.
+Script: `tools/bsd_518_variational.py`. PASS.

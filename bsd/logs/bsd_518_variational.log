@@ -1,0 +1,17 @@
+PASS Prop 5.16: the excess over the minimum at a competitor z is at least d(z, w)^2/(2 tau) (500 convex J >= 0 with exact proximal maps)
+PASS Prop 5.16: sqrt(2 tau H) is 1-Lipschitz
+PASS Prop 5.16: H is convex (midpoint test) and the minimizing map contracts
+PASS control: for a nonconvex J the strong-convexity excess bound fails (so convexity of J is used)
+PASS D(u) - D(w) >= (d - e)^2/2 follows from tau H(u) = tau J(w) + d^2/2, the two variance inequalities at z = Pi w, and J(Pi w) <= J(w)
+PASS |D(w') - D(w)| <= sqrt(2D(u)) delta + delta^2/2 when sqrt(2D) is 1-Lipschitz and D(w) <= D(u); and -e^2/2 + dq <= q^2/2 + (d^2 - e^2)/2
+PASS two SPD forms with the same first column: one change of basis clears both first columns, then simultaneous diagonalization of the remaining blocks (200 pairs)
+PASS the diagonal line with affine logarithms and fixed first entry is a geodesic for d^2 = (1/2) sum log^2(gen. eigenvalues), and the distance is congruence invariant
+PASS forms [[c11, c], [c, R I]] with different c: their distance tends to 0 as R -> infinity (so the value depends only on the first entry)
+PASS chord formula (Y(R) - Y(T))^2 = (X(R) - X(T))^2 (X(R + T) + X(R) + X(T)) on y^2 = x^3 + 3x + 7 over F_1009
+PASS the function with divisor 2k[-S] + [2kS] - (2k+1)[O] lies in L((2k+1)[O]) = span(X^i, i <= k; X^i Y, i < k) (k = 1, 2, 3; 18 cases)
+PASS that denominator vanishes at -S and at 2kS (its one remaining zero, by the divisor law) and not at S
+PASS (X(R + S) - X(2b))^k times the denominator lies in L((2k+1)[O]) as a function of R: the combined test is a quotient of two polynomials of degree <= k in X with at most one Y
+PASS pole orders 0, 2, ..., 2k and 3, 5, ..., 2k + 1 are distinct, 2k + 1 of them (Riemann-Roch dimension)
+PASS R = -S or R = 2kS would force B = 0 or (4k + 1)B = 0 modulo grid torsion (classes B and -2B)
+PASS W_j = V + AV + ... + A^j V over F_7: increments are nonincreasing from j = 1 on, so each is at most the first (the cut leakage of A) (200 random cases)
+ALL PASS
