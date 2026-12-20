@@ -734,7 +734,7 @@ Script: `tools/rh_separating_flags_uniform.py`. PASS.
 - *Thm 7.2 needs less than (4.16).* Its "weaker hypothesis" asks only for three integral unimodular tests fixed before
   the flag (Lemma 7.12: a Walsh shear on two repeats, a permutation of bit-string copies, a direct sum of parity signs),
   with D = 2^{n r0}, displacement ≤ 10/√n + 10√(log j/log D) and transposition displacement ≥ 0.01. Round 29's
-  obstruction used three *random* permutations, which are not among these tests. So round 29 shows that the full
+  obstruction used three *random* permutations, which are not among these tests. So round 29 shows [round 47: only in an HS metric] that the full
   (4.16) is non-classical, not that Thm 7.2's hypothesis is. Whether an honest vector-space flag can pass the three
   structured tests is open (I could not settle it tonight). If it can, the non-classical step could be bypassed for
   Thm 7.2, which would be a real simplification; if it cannot, nothing changes. Logged for Astra under queue 1a.
