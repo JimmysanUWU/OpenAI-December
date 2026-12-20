@@ -3135,3 +3135,26 @@ Script: `tools/bsd_12_splitting_tools.py`. PASS.
 - *My errors:* my first noise model added non-unitary noise, so Q was not a projector; the tests take values in
   U(d), so I switched to unitary noise exp(iA). My first control noise was too small to break the gap; raised.
 Script: `tools/bsd_12_spectral_cocycle.py`. PASS.
+
+## Round 151 — BSD §§12.9, 12.11–12.12: nearest clear cuts (Lemma 12.12), Lemmas 12.17–12.18
+
+- *Grep first:* rounds 48 (§12.13) and 131 (§12.10) are the only earlier Ch. 12 rounds besides 149–150.
+- *Checked* (`tools/bsd_12_basis_and_curve.py`, 3 checks, sympy):
+  - Lemma 12.12 on subspace lattices of F₂⁴ with degree −Σcⱼ|Y : Fⱼ| (clear = degree 0): L_n equals the
+    displayed |X| − n·sup(d(Y) − |Y|/n + 2|X ∩ Y|/n), increases with n, and reaches the distance from X to the
+    nearest clear cut (600 cases).
+  - Lemma 12.17: (1 + ε⁻¹)(x − y)² + εy² − (x² − y²) = ε⁻¹(x − y − εy)², the dominating-width step of the
+    semistability proof.
+  - Lemma 12.18's widths, symbolically and as PSD matrices: D₀ + x² − u²/2 = (2x − u)²/2; W_t dominates the block
+    width with test coefficients t/2 − c and c; with c = t/4 and U = t(x² + I), W_t ⪰ (t/4)I_all (cofinality); and
+    for 0 < ε < t the difference from the semistable block width is (t − ε)(x − u)² + ε(2x − u)²/2.
+- *Read:* §12.9's passage to the trimmed ultralimit and to the closure extension, the descent of a common HN
+  prefix with Lemma 12.12 and the triangle inequality ρ(Y⁰, Y) ≤ 2ρ(X, Y); §12.11's division by [N] (projection
+  formula, N^{2b} torsion lines of score zero, new Gram matrix of C/N, widths scaled by N² so W[C] is
+  level-independent), conditioning at a spanning point with N = n!, and (12.16); Lemma 12.17's proof (constant
+  rank, linear degree, splitting rule, common quaternionic space, semistability via W ⊕ (−W)); Lemma 12.18's rank
+  and slope on the ray, the periodic-and-convex kernel argument, the conflation of cokernels, the extension to all
+  widths and the two operations giving H(v, y) = qH(x, y). No gap.
+- *My errors:* two checks in my first draft tested nothing (a Gram identity true by construction and a random
+  search that never met its hypothesis); both removed before logging.
+Script: `tools/bsd_12_basis_and_curve.py`. PASS.

@@ -1,0 +1,4 @@
+PASS Lemma 12.12: L_n formula, L_n increasing, limit = distance to the nearest clear cut (600 cases)
+PASS Lemma 12.17: dominating difference is eps^-1 (x - y - eps y)^2
+PASS Lemma 12.18 widths: (2x-u)^2/2 identity, block lower bound, W_t >= (t/4)I_all for c = t/4, U = t(x^2 + I), and the dominating block width for 0 < eps < t
+ALL PASS
