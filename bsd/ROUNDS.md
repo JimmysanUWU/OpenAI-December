@@ -2223,3 +2223,30 @@ Script: `tools/bsd_518_variational.py`. PASS.
   No gap.
 - *My errors:* none in the checks; a leftover placeholder line was removed before committing.
 Script: `tools/bsd_520_insertion.py`. PASS.
+
+## Round 112 — BSD Prop 5.21 (choice of the insertion data), §§5.4.2.1–5.4.2.4
+
+- *Checked* (`tools/bsd_521_stage.py`, 7 checks):
+  - The adjunction e(x, t)e(y, jπt) = e(x + jVy, t) with V the dual of π, in the model E[n] = (Z/n)² with the
+    determinant pairing (V = adjugate, πV = deg π): it is the dual Frobenius that acts on the spectral coordinate.
+  - j = nearest integer to θB√u with B√u = √(d_h/(Q₀d_v)) gives j²q d_v/d_h ≤ (|θ| + 1/(B√u))² q/Q₀ = O(1), so the
+    second normalized degree is O(η_h).
+  - Advancing the clock: the affine-invariant midpoint of the two sheared row forms [[h + vθ², ±vθ], [±vθ, v]] with
+    vθ² = h(e^{2δ} − 1) is their arithmetic mean times e^{−δ}, namely diag(he^δ, ve^{−δ}) (1000 cases).
+  - Decreasing the marker by rank-one steps: unit-diagonal matrices with off-diagonal ±√(1 − d²) have product d²I and
+    geometric midpoint dI; after congruence by diag(1, d^{−1/2}) the endpoints keep the old entry and the midpoint is
+    diag(d, 1).
+  - The lift matrix: a rotation of the live space (determinant fixed in a spare direction) turns a₀ = C^{1/2} into a
+    with aa^⊤ = C and a^⊤ι = ι√C_active; the pulled columns a^⊤κι with κ = K*e^{−s₀/2} are K*ι√(e^{−s₀}C_active).
+    The extracted text of Def 5.22 lost the square root ("target K*ιZ"); the PDF (printed page 345) has K*ι√Z, which
+    is what (5.7) needs.
+  - The choice of prefix: T = O(W^{1.956}) and |t| + depth = O(W^{2.456}) ≤ W³; ⌊W^{0.0005}⌋ advances with error
+    W^{−0.98} each move √T by O(W^{−0.9795}) and T by O(W^{−0.0015}); the penalty changes by W^{0.0005−0.5}; and
+    W^{−0.98}·W^{0.978} = o(1) at the midpoint. Rounding to mesh 1/J = o(1/W) keeps C positive definite.
+- Read: placing the horizontal markers (label change as a marker permutation), the two orders of shear and
+  insertion and the splitting of the high gate through Lemma 3.24, the biextension coherence for the M-th power
+  trivialization, the cost at the center (D = O(W^{0.978}) before squaring), the exceptional frames (orthogonal
+  idempotents, g-negligible rank), the potential on prefixes and its monotonicity through Prop 5.14 Part 5, the
+  initial flags and the horizontal and vertical leakage. No gap.
+- *My errors:* none.
+Script: `tools/bsd_521_stage.py`. PASS.

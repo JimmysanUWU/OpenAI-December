@@ -1,0 +1,8 @@
+PASS e(x, t) e(y, j pi t) = e(x + j V y, t) with V the adjugate of pi (det pairing on (Z/n)^2): the dual Frobenius acts on the spectral coordinate
+PASS j = nearest integer to theta B sqrt(u), B sqrt(u) = sqrt(d_h/(Q0 d_v)): j^2 q d_v/d_h <= (|theta| + 1/(B sqrt u))^2 q/Q0 = O(1)
+PASS advancing the clock: the geometric midpoint of the two sheared row forms is their arithmetic mean times e^-delta = diag(h e^delta, v e^-delta) (1000 cases)
+PASS rank-one decrease: unit-diagonal matrices with off-diagonal +-sqrt(1 - d^2) have product d^2 I and geometric midpoint dI; after congruence by diag(1, d^-1/2) the endpoints keep entry 1 and the midpoint is diag(d, 1)
+PASS lift matrix: a = a0 R^T with a rotation R (determinant fixed in a spare direction) gives a a^T = C and a^T iota = iota sqrt(C_active); the pulled columns a^T kappa iota equal K* iota sqrt(e^-s0 C_active) (500 cases)
+PASS prefix choice: T = O(W^1.956) and |t| + depth = O(W^2.456) <= W^3; W^0.0005 advances with error W^-0.98 each move sqrt T by O(W^-0.9795) and T by O(W^-0.0015); penalty change W^{0.0005-0.5}; W^-0.98 x W^0.978 = o(1)
+PASS rounding the upper triangle to mesh 1/J with 1/J = o(1/W) keeps a form with smallest eigenvalue >= 1/W positive definite
+ALL PASS
