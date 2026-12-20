@@ -59,7 +59,8 @@ Item 7 (SA, Dec 14) is not load-bearing for the RH paper but appears to be for t
    *Rounds 133–135:* the elementary content of Lemma 3.150, Lemma 3.152 and Prop 3.154 (the Gaussian two-wire law
    that gives the √m gain) is now checked numerically: (3.26), the block sign, the halving induction for (3.29) with
    C₀ = 2C₁, the logistic scale mixture, and the final O(w) error uniform in d and s (constant ≤ 0.33 on d ≤ 10⁶).
-   The one input still taken on trust there is [AR, Thm B.1], the scored exterior-power formula.
+   The one input not rechecked there is [AR, Thm B.1], the scored exterior-power formula. [AR] is ATG (Dec 11), and
+   that theorem is node T1d of the Dec 12 review, read by both C and Astra (nodes/T3B.md, checked:2).
 
 1. **RH Chs. 5–8, existence of the restriction system for E (Thms 5.62, 6.50, 6.66, 7.2, 8.2; Section 6.1 rules 1–9).**
    Every later step is formal once a system with these rules exists: energy ≥ 0 (Thm 10.19) and the local savings

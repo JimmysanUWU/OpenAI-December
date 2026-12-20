@@ -2782,3 +2782,6 @@ Script: `tools/rh_3154_two_wire.py`. PASS.
   [AR, Thm B.1] and the block comparison's appeal to it has now been checked numerically.
 - *My errors:* none.
 Script: `tools/rh_3154_transverse.py`. PASS.
+- *Note after round 135:* [AR] in the RH paper is ATG (Arithmetic tensor geometry, Dec 11). Its Thm B.1, the scored
+  exterior-power formula that Prop 3.154 takes as given, is node T1d of the Dec 12 review and has two readers there
+  (C and Astra, `nodes/T3B.md`, checked:2). So Prop 3.154 now rests only on checked material.
