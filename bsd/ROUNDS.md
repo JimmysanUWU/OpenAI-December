@@ -2678,3 +2678,23 @@ Script: `tools/bsd_9_critical_lengths.py`. PASS.
   capacity at t ↓ 0, negative part from the infinite-width loss bounded by a secant via Prop 8.47), and (9.13). No gap.
 - *My errors:* two leftover no-op lines removed before commit.
 Script: `tools/bsd_9_covariance_rule.py`. PASS.
+
+## Round 131 — BSD Lemma 12.15 (slope law of a word) and the identification of the metric (§12.10)
+
+- *Grep first:* round 48 did Ch. 12's quaternion split (§12.13); §12.10 had no round.
+- *Checked* (`tools/bsd_12_slope_law.py`, 6 checks):
+  - The cube expansion Σε_ℓθ(x_ℓ) = Σε_ℓθ(x_ℓ − x) + P(x, Σε_ℓx_ℓ) when Σε_ℓ = 0, for θ quadratic plus linear.
+  - The lower Khintchine inequality with constant 1/√3, exactly over all signs for random coefficient vectors up to
+    n = 12 (worst ratio 0.71), together with E Z⁴ ≤ 3(E Z²)² and the interpolation ‖Z‖₂ ≤ ‖Z‖₁^{1/3}‖Z‖₄^{2/3} the
+    paper derives it from.
+  - The chain 2E|Sₙ| ≥ E|ΣDₗ| ≥ √(n/3)·E|X − EX| on three simulated laws.
+  - The choice n = ⌈1/δ⌉ in (12.15) gives E|Sₙ| ≤ 5C_w, hence E|X − EX| ≤ 10√3·C_w·√δ.
+  - Detection: a spread law with Y = −X in law has E|Sₙ| ≈ 1.13√n, so (12.15) at small δ really does force
+    concentration; the argument needs only first moments, as the paper notes.
+  - The metric step: 2∫₀^∞(x − u)₊du = x², and with E[Z | Z₀] = Z₀ the calls of Z dominate those of Z₀ (Jensen),
+    with equality only when Z = Z₀; so equal calls give E(Z − Z₀)² = 0.
+- *Read:* the splitting of the cocycle R₁₂ = U₁⁻¹U₂ via Thm 12.6, the commutation of U with Y, the extension of the
+  label to elliptic families by a fresh neutral factor, the passage to Borel events (closed conditions in rank), and
+  the final polarization (U isometric, Y spanning). No gap.
+- *My errors:* one check had an "or" escape clause; replaced by the exact inequality before commit.
+Script: `tools/bsd_12_slope_law.py`. PASS.

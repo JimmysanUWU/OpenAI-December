@@ -1,0 +1,7 @@
+PASS cube expansion sum eps theta(x_l) = sum eps theta(x_l - x) + P(x, sum eps x_l) when sum eps = 0
+PASS lower Khintchine with 1/sqrt 3 (exact over all signs, n <= 12; worst ratio 0.7116 >= 0.5774), fourth moment <= 3 x square of the second, Holder interpolation
+PASS 2E|S_n| >= E|sum D_l| >= sqrt(n/3) E|X - EX| on three laws (Monte Carlo, 3% slack)
+PASS n = ceil(1/delta): 1 + n^2 delta^2 <= 5, so E|X - EX| <= 10 C sqrt(3)/sqrt(n) = O(sqrt delta)
+PASS detection: a spread law gives E|S_n| ~ sqrt(n) (ratios E|S_n|/sqrt n = 1.095, 1.123, 1.129, 1.129), which (12.15) forbids at small delta
+PASS 2 int (x - u)_+ du = x^2; with E[Z | Z0] = Z0 the calls of Z dominate those of Z0 (Jensen), with equality only if Z = Z0
+ALL PASS
