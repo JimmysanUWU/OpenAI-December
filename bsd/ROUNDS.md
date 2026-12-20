@@ -3720,3 +3720,10 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** locality as a first-order condition, compactness for the elementary diagram over countable substructures, agreement of prescriptions on common queries, and countable saturation by a nonprincipal ultrapower with Łoś's theorem.
 - **My errors:** my first test of the recursion started at log S = 10⁸, where twenty halvings already outrun the margin; moved the test to 10⁴⁰ and kept 10⁸ as the finite-scale failure.
 - **Script:** tools/sha_7_6_simultaneous_selection.py (log in logs/). No gap.
+
+## Round 214 — Ш §7.3.3 (Defs 7.8, 7.10, Example 7.9): legal families and the family axioms (reading round)
+
+- **Grep first:** §7.3.3 was on the not-checked list; round 211 used its axioms for the strictified category.
+- **Read:** the uniform-moderation argument for legal scalar families (an unbounded internal family would exceed G^G; a positive internal supremum is moderate because some term exceeds half of it), and the closure list that follows from it; Example 7.9 (u_i = 2^{i−m}: the set of indices of class zero cannot be internal, since a first term of nonzero class would be twice a term of class zero); the bound on total size of an internal family of allowed fibers by the maximum fiber; axioms (i)–(iii), where the Kronecker rule and both universal properties of the sum are required jointly in the summand index and the parameters; and the equivalence with the pseudofunctor formulation through named evaluations (I, V, i). Each step is a standard argument stated with the right quantifiers; nothing here is numerical, so there is no script.
+- **My errors:** none.
+- **Script:** none (reading round). No gap.

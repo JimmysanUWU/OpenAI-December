@@ -1,0 +1,17 @@
+bsd_3_19_translation_tests ALL PASS
+bsd_3_21_division_points ALL PASS
+bsd_3_23_collision_depth ALL PASS
+bsd_3_24_shift_choice ALL PASS
+bsd_3_26_parameters ALL PASS
+bsd_3_27_cost_comparison ALL PASS
+bsd_3_short_band_rounding ALL PASS
+rh_11_11_short_intervals ALL PASS
+rh_6_59_canonical_height ALL PASS
+rh_6_62_packet_join ALL PASS
+rh_9_39_modular_step ALL PASS
+sha_15_2_basis_change ALL PASS
+sha_7_3_5_strictification ALL PASS
+sha_7_3_9_pooling ALL PASS
+sha_7_6_simultaneous_selection ALL PASS
+
+[exited with code 0]
