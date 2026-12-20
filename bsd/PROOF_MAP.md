@@ -89,7 +89,7 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Lemma 11.11 (11.5) | read; uniformity reduced to Thm 10.19(i) translation rule | C | 14 |
 | (11.12) bounded B_m, m = 1..4, CM and non-CM; pole rule of Thm 1.3 | rebuilt (numerics with sharp controls) | C | 14 |
 | Section 6.1 rules: mutual consistency (degree/length windows), Example 6.23, Lemma 6.52, Thm 6.66 start, Example 7.3 | checked | C | 23 |
-| Thm 7.2: Example 7.3 and the probabilistic steps of Lemma 7.38 (from a permutation to a gap) | rebuilt (simulation with controls); rest of Thm 7.2 read | C | 136 |
+| Thm 7.2: Example 7.3 and the probabilistic steps of Lemma 7.38 (from a permutation to a gap); §7.11 volume determinant (7.87) and the functional equation (7.89) forcing p = (t − κ)₊, with two-shape controls | rebuilt (simulation and exact checks with controls); rest of Thm 7.2 read | C | 136, 176 |
 | Separating flags (4.16): HS-version impossible classically; rank-metric version open (round 47 correction) | proves-too-much test: no gap either way | C | 29, 47 |
 | Prop 4.130 entropy step and (4.180); Prop 9.14 bridge (honest counts × ρ₀, concavity, Schur complement) | rebuilt | C | 31 |
 | Section 6.1 rules satisfied by E's system (Thms 5.62, 6.50, 6.66, 7.2, 8.2) | outline | C | – |

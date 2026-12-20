@@ -1,0 +1,7 @@
+PASS p = (t - kappa)_+ satisfies (7.89); t(1 - h) = min(t, kappa) nondecreasing with D* = kappa
+PASS controls: a second kink and a smooth convex p both violate (7.89)
+PASS pencil numbers: 3.2 > 2, 14.4 > 10, rotation rational orthogonal with y = (3x' + 4y')/5
+PASS (7.87): diagonal product formula, invariance under dual changes of basis, A = I case, padding by Schur complement
+PASS Lemma 7.81's convexity step, with equality only for constant factors
+PASS kappa > 0 step: a h - (a h - kappa/(L l)^2)_+ <= kappa/(L l)^2
+ALL PASS

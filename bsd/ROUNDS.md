@@ -3416,3 +3416,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the derivation of (10.90) from transverse vanishing, the cylinder projectors and their commutation with event projectors, (10.91) by interval presentations, the block construction of Figure 8 with the rank ultraproduct, and the recovery of degrees through the ±2L ± 3L filtration leading to (10.92).
 - **My errors:** none.
 - **Script:** tools/bsd_10_29_gram_restriction.py (log in logs/). No gap.
+
+## Round 176 — RH §7.11, the volume determinant (Def 7.80, Lemma 7.81's convexity step, Prop 7.82)
+
+- **Grep first:** Thm 7.2 beyond Lemma 7.12 and Lemma 7.38 was on the read-only list; nothing on (7.86)–(7.90).
+- **Checked:** p(t) = (t − κ)₊ satisfies the functional equation (7.89), (p(s) − 2p(s−δ) + p(s−2δ))·p(s−40δ) = 0, for all s > 40δ (20000 cases), and then t(1 − h(t)) = min(t, κ) is nondecreasing with D* = κ. Controls: a continuous nondecreasing p with 0 ≤ p ≤ t and p/t → 1 but a second kink, and a smooth convex p, both violate (7.89), so the equation really forces the shape. The pencil numbers 5(4/5)² = 3.2 > 2 and 40(3/5)² = 14.4 > 2·5, with the rotation rational orthogonal. (7.87): Δ of the block matrix [[A, √κP], [√κP^T, B]] (det on the positive definite cone, 0 off it) equals Π(a_ib_i − κ)₊ at diagonal widths, is invariant under the dual changes of basis A → UAU^T, B → U^{−T}BU^{−1}, equals det(B − κI) for A = I when B ≻ κI, and with padding equals det(padding block) times Δ of the Schur complement. Lemma 7.81's convexity step (equality only for constant factors) and the κ > 0 inequality.
+- **Read:** the conditioning on the first pencil (the quotient grid of mass c, the surjection onto compatible sections of the quotient), the cohomology vanishing via an isogeny to an external product of positive lines (genus-one Riemann–Roch and Künneth), the two-step rotation through (4x+3y)/5, and Lemma 7.81's maximization of (7.85).
+- **My errors:** removed two junk lines from the first draft.
+- **Script:** tools/rh_7_11_volume_determinant.py (log in logs/). No gap.
