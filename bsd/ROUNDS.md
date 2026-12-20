@@ -1008,3 +1008,16 @@ Script: `tools/bsd_ch12_quaternion_split.py`. PASS.
 - Not rebuilt: Lemma 24.3's surjectivity proof (Koszul restriction along the Bertini flag, the isogeny x ↦ t_x*H^b ⊗ H^{−b},
   vanishing by pullback along [l]); it is standard in shape. Ш is in any case covered by the Lean check.
 Script: `tools/sha_24_taylor_packets.py`. PASS.
+
+**Round 50, RH §4.52 (adjoining the separating tests in an enlarged scheme of registers).**
+- *What it does.* Prop 4.130's rays are placed in every outer sample with the same Y* and finite list. To take
+  products with them one must interchange extra legs on single copy blocks, which Prop 4.123 only allows on a whole
+  tensor; so registers are enlarged by words of extra leg types, with copies indexed by assignments of occurrences to
+  named indices, arrows required to be equivariant, and the new origin o_initial ⊗ P* (4.198).
+- *Checked* (`tools/rh_452_enlarged.py`): Example 4.138's trick (on points fixed by the joint swap σ, the copy exchange
+  equals the factor exchange, and the blockwise exchange commutes with σ); faithfulness, i.e. an arrow commuting with a
+  simply transitive action is a sum over matchings and is recovered from one column of blocks (S₃ on itself); the
+  reversed (4.179) via annihilators, which exchange sums and intersections. All standard; read the rest
+  (associativity, distributivity, local lattice operations on the fixed-point spaces) without finding a problem.
+- Remaining unread in Thm 4.41's proof: §4.51 (Busemann limits), §4.53 (comparing all products), §§4.55–4.56.
+Script: `tools/rh_452_enlarged.py`. PASS.

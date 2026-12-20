@@ -1,0 +1,4 @@
+Example 4.138: copy exchange = factor swap on invariant points; blockwise exchange commutes with sigma
+equivariant arrow = sum over matchings, recovered from one column of blocks (S_3, simply transitive)
+annihilators exchange sums and intersections (dimension check, 50 random pairs in R^6)
+PASS
