@@ -1,0 +1,7 @@
+PASS installation: K'^-1 = K^-1 - diag(0, I/c) (300 random cases, max rel err 7.5e-14)
+PASS (9.25) installs to (9.27) exactly: old block +(delta/r)BYY*B*, cross block 0, inverse shifted by I/c; r = 1-eps gives (9.19)
+PASS (9.26): pivot r eps/(r+eps); (eps/p)^(ran d) - 1 <= (1-eps)^-(ran d) - 1, and <= 1.02 ran d eps for eps <= 1e-2
+PASS eps H(H+eps)^-1 = H - H(H+eps)^-1 H <= eps I; last pivots <= diagonal entries; Woodbury (9.11)
+PASS (p-1)/(1+s(p-1)) <= p-1 for p > 0, s in [0,1]; control s = 2 fails
+PASS Lemma 9.26 modularity: join rank m+Lv-(v-b), image m, kernel (L-1)v+b (losses b seen: [0, 1, 2])
+ALL PASS

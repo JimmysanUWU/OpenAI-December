@@ -2895,3 +2895,29 @@ Script: `tools/sha_266_branches.py`. PASS.
 - *My errors:* the first version had two checks that were true by construction (a composite-target sum and a
   limit of m′/(m′+1)) and an unused line; removed before logging.
 Script: `tools/bsd_13_conservation.py`. PASS.
+
+## Round 141 — BSD §§9.7–9.8: accumulated loss (Lemma 9.26) and decoupling (Prop 9.28), the matrix algebra
+
+- *Grep first:* rounds 123, 129 and 130 did §§9.2–9.4 and the pair interval; §§9.7–9.8 had no round.
+- *Checked* (`tools/bsd_9_restrictions.py`, 6 checks):
+  - Example 9.27's installation: for K = [[X, C],[C*, cI − S]], S > 0, the installed matrix (9.24) satisfies
+    K′⁻¹ = K⁻¹ − diag(0, I/c) exactly (300 random cases). So installation subtracts the same positive matrix from the
+    inverse covariance and from the inverse floor, which is the paper's reason the strict margin persists.
+  - (9.25) installs to (9.27) exactly: old block X + (δ/r)BYY*B*, old–individual cross block CU* − CU* = 0,
+    individual block (D − 1/r_an)I + (1 − ε)UU*; and at r = 1 − ε the block without auxiliary anchors is (9.19).
+  - (9.26): conditioning on the individuals leaves the pivot rε/(r + ε); the divisor ratio (ε/p)^{r_an d} − 1 is at
+    most (1 − ε)^{−r_an d} − 1, about r_an d·ε for small ε (the O(ε) of the text, constant depending on r_an, d).
+  - Equality for kernels: H − H(H + εI)⁻¹H = εH(H + εI)⁻¹ ⪯ εI, last pivots of principal submatrices are at most
+    the diagonal entries, and the Woodbury form (9.11).
+  - (p − 1)/(1 + s(p − 1)) ≤ p − 1 for p > 0, s ∈ [0, 1] (the smaller portions fit; control s = 2 fails).
+  - Lemma 9.26's modularity step in a concrete model (W₀ = R^L with a rank-one head quotient, C a graph of the old
+    output): join rank m + Lv − (v − b), image m, kernel (L − 1)v + b, losses b = 0, 1, 2 all occurring.
+- *Read:* the joint exit equals the intersection of cylinders (successive projection to heads), excess length
+  A₀/N giving penalty A₀/δ and product rank ≤ e^{dA₀}, (9.22) by submodularity and F_i(C) = 0, the two lower bounds
+  (9.23) by u-Lipschitz truncation, the summation with τN = δ (finite and infinite g_i), the commuting square of
+  Figure 7 giving T⁺(V) ⊆ P(V), (9.30) by the cancellation, and the step sizes: ε = δ² makes both O(ε)/δ and
+  the δ/(1 − ε) → δ change O(δ³)/δ vanish, which is why ε is chosen that way. The extension of
+  Σh_{xᵢ}(K) from the positive cone to a Hermitian form is the standard additive-functional argument. No gap.
+- *My errors:* my first bound on the divisor ratio was linear in ε for ε up to 0.1, where (1 + ε/r)^{r_an d} is
+  not close to linear; replaced by the exact worst case (1 − ε)^{−r_an d} − 1 and the small-ε constant.
+Script: `tools/bsd_9_restrictions.py`. PASS.
