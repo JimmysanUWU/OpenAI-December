@@ -2828,3 +2828,18 @@ Script: `tools/rh_738_gap.py`. PASS.
   square steps (direct sum of the kernels of nonproportional pencil combinations, k infinite), and Def 13.13. No gap.
 - *My errors:* a first version of the convexity check ended in a vacuous "or True"; replaced by a direct simulation.
 Script: `tools/bsd_13_change_of_center.py`. PASS.
+
+## Round 138 — Ш §25.1: a cross-section consistency check of the constants, and two structural facts
+
+- *Checked* (`tools/sha_25_1_constants.py`, 3 checks):
+  - With D ≍ P^B, h = .01L/g and y encoded by 2g log₂ D bits, Lemma 3.22 gives ‖f_y‖² = 2g log D/h = 200Bg²,
+    independent of P (as §25.1 says, "stays bounded"), and this is exactly k* = 200Bg², the number of base-r digits
+    in a symbol of Γ that §23.1 uses. The two sections were written separately; their constants agree.
+  - Example 25.2: recodings compose additively, U_{−βz}U_{β(z+t)} = U_{βt}, independent of the position z.
+  - Def 25.4: a lower-triangular invertible T in the degree basis maps each final interval of degrees into, hence onto,
+    itself, so it preserves every nondecreasing offset.
+- *Read:* (25.1) from (21.4) (equal marginal entropies), the controlled transfer S⁻¹VU⁻¹S, Def 25.3's two tests and the
+  statement of Thm 25.5. No gap. The proof of Thm 25.5 (§§25.2–25.4) was covered in rounds 93–96 except §25.2's
+  bounds on evaluation matrices, which stay read only.
+- *My errors:* a bookkeeping "check" of the parameter chain tested nothing and was removed before commit.
+Script: `tools/sha_25_1_constants.py`. PASS.

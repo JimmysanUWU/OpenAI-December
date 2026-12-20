@@ -1,0 +1,4 @@
+PASS ||f_y||^2 = 2g log D/h = 200 B g^2, independent of P, and equal to k* = 200 B g^2 of §23.1
+PASS Example 25.2: U_{-beta z} U_{beta(z+t)} = U_{beta t} for every z
+PASS Def 25.4: a lower-triangular invertible T maps each final interval of degrees into (hence onto) itself
+ALL PASS
