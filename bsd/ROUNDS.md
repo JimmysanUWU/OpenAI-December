@@ -1406,3 +1406,16 @@ Script: `tools/bsd_ch14_calls.py`. PASS.
   and fourth relations via Lemma 6.118's two cases (contact depth D = kP), and the reduction after adding walls. No gap.
   With rounds 68, 69 and this one, Prop 6.123's proof (§§6.23–6.28) has been read with the classical steps checked.
 Script: `tools/rh_627_weighted_orders.py`. PASS.
+
+**Round 75, RH Prop 6.128 set-up (§§6.29–6.30): small simplices, auxiliary scales, high Gaussian levels.**
+- *Checked* (`tools/rh_6128_gaussian_levels.py`): (6.104) τF = V/(D+1)! and ‖F‖² = 2m/(D+2) exactly (Beta integrals,
+  D = 1…11); (6.105) K_i = TΛ/(σv_i) = (D+2)T²/(2v_i); the high level U(F, z) has rank (1+o(1))qe^{−z} uniformly for
+  |z| ≤ 2 (deviation 0.14, 0.04, 0.01, 0.003 at T = 5, 10, 20, 35); √(v₀⋯v_g) ~ N^{−2−g/2} as (6.101) says; and the
+  scales s_i = ε^{−4j_i} are N^{o(1)}. That last o(1) is real but slow: log s_i / log N ≤ 4 log log N/√(log N) is
+  still 0.86 at log N = 10³ and 0.06 at log N = 10⁶. Nothing in the proof needs a rate, so this is not a gap, but any
+  numerical illustration of Prop 6.128 at a feasible N would not be in the asymptotic regime. (My first version of
+  this check used N up to 10³⁰⁰ and a threshold that assumed faster decay; it failed for that reason.)
+- Read: Lemma 6.129 (simultaneous scores on a common flat = Lemma 2.54), the joint centered Gaussian law of lifted
+  scores in a Euclidean cone, rank of a join of threshold cuts = probability of the union, and the ultrafilter on
+  (N, scales) containing every sequence of events of probability → 1 (union bound). No gap.
+Script: `tools/rh_6128_gaussian_levels.py`. PASS.

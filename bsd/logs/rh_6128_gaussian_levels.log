@@ -1,0 +1,8 @@
+PASS H1: tau F = V/(D+1)! and ||F||^2 = 2m/(D+2) (exact, D = 1..11)
+PASS H1: numeric integral agrees (0.00308333 vs 0.00308333)
+PASS H2: K_i = T Lambda/(sigma v_i) = (D+2) T^2/(2 v_i)
+PASS H3: P(G >= T + z/T)/(q e^{-z}) -> 1 uniformly for |z| <= 2 (max deviations ['0.1411', '0.0387', '0.0099', '0.0033'])
+PASS H4: log s_i / log N <= 4 log log N / sqrt(log N) -> 0, but slowly (log N = 1e3..1e40: ['8.57e-01', '5.53e-02', '1.11e-04', '3.68e-18'])
+PASS H4: sqrt(v_0 v_1 ... v_g) ~ N^{(-4-g)/2} = N^{-2-g/2}, the order in (6.101)
+PASS H5: rank of the join of threshold cuts = P(union) = P(A)+P(B)-P(A and B) in the Gaussian model
+ALL PASS
