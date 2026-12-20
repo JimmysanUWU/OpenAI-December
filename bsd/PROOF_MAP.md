@@ -12,7 +12,8 @@ Astra has not read family 386. Round numbers refer to ROUNDS.md.
 | Lean Ш over Q and for AVs over number fields (kernel into H¹(G_v,E(K̄)) = usual Ш) | rebuilt (faithfulness) | C | 3 |
 | Lean Tate for surfaces over F_q, function-field BSD (structures pinned; integral ⇔ rational; Kato–Trihan formula) | rebuilt (faithfulness) | C | 12 |
 | Lean closures (14,694 / 4,946 / 5,493 / 3,585 files; no sorry, axiom, unsafe, native_decide) | static audit | C | 3, 12 |
-| Lean build / Comparator run | untouched (cache blocked; outside build not yet published) | – | – |
+| Lean build / Comparator run | outside build reported 40/40 at commit 25d68c071b48 (Sutherland, 20 Dec; press reports) | outside | 33 |
+| Lean `EllipticRH` (inside the weakBSD closure via `EllipticRank.upper` ← `arithmetic`) | statement read, faithful; route differs from paper (no quaternions, SA vocabulary) | C | 33 |
 
 ## Level 1. BSD over Q (BSD paper) = Thm 1.2 (points ⇒ vanishing) + Thm 15.2 (vanishing ⇒ points)
 ```

@@ -1,10 +1,12 @@
-# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–30)
+# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–33)
 
-**Bottom line.** After 30 rounds I have found no gap. The frame and most of the new BSD argument are now
-rebuilt. The narrowest unread point has moved. It is now the construction of the RH paper's arithmetic system, in
-particular the step where that system becomes non-classical (round 29). The strongest evidence is still the
-2.1-million-line Lean proof. Its Comparator statement is faithful and its closure has no sorry or axioms, but
-nobody has built it yet.
+**Bottom line.** After 33 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
+press reports say Andrew Sutherland (MIT) built OpenAI's Lean from source at the commit this review reads and all
+40 checks passed on standard axioms, covering weak BSD over Q, finite Ш for abelian varieties, full BSD over
+function fields and Tate in dimension ≤ 2. The weak BSD proof also contains a full Lean proof of RH for L(E,s),
+whose statement I read and judge faithful. What stays open is the papers' own routes. The Lean's RH route is not the
+paper's (it barely touches quaternions and leans on the Dec 14 SA machinery), so symmetric powers m ≥ 2 and the
+paper's non-classical step (round 29, queue item 1a) rest on prose alone.
 
 ## What rests on what
 - **BSD** rests on the new RH paper (216 citations) and the new Ш paper (260 citations). From the Ш paper it uses
@@ -85,15 +87,17 @@ That check is the hypothesis of Prop 6.100, supplied in §6.40, and it is now th
 - Tate §§8–11.
 - The Lean build.
 
-## Odds (updated after round 30)
-| Claim | First pass | Now |
-|---|---|---|
-| Weak BSD over Q established by this release (mainly via the Lean) | ~85% (~97% with a clean outside build) | ~85% (~97% with a clean outside build) |
-| RH for L(E,s), m = 1 | ~85% | ~85% |
-| RH for all symmetric powers, as written | ~60% | ~62% (~70% with local repairs) |
-| BSD paper's own proof as written | ~55% | ~60% (~68% with local repairs) |
-| Ш finite for all abelian varieties | ~80% | ~80% (paper as written ~58%) |
-| Tate for divisors in full generality, as written | ~60% | ~65% |
+## Odds (updated after round 33: outside Lean build reported)
+| Claim | First pass | After r30 | Now |
+|---|---|---|---|
+| Weak BSD over Q is true (Lean, checked outside: 40/40, Sutherland) | ~85% | ~85% | ~97% |
+| RH for L(E,s), m = 1 (proved inside the same build, statement read) | ~85% | ~85% | ~97% |
+| Ш finite for abelian varieties over number fields (ShaAV challenge) | ~80% | ~80% | ~95% |
+| RH for all symmetric powers, as written (no Lean) | ~60% | ~62% (~70% local repairs) | ~62% (~70%) |
+| BSD paper's own proof as written | ~55% | ~60% (~68%) | ~65% (~72%) |
+| Sha paper as written | | ~58% | ~60% |
+| Tate for divisors in full generality, as written (Lean covers dim ≤ 2) | ~60% | ~65% | ~65% |
+| RH paper as written (m = 1 by its own route) | | | ~70% |
 
-The odds moved less than the amount of checking might suggest. The checking went around the RH construction
-rather than into it, and round 29 shows how much rests there.
+The Lean's RH route is not the paper's (round 33): no quaternions in the RH branch, heavy use of the Dec 14 SA machinery.
+So the build certifies the theorems, not the papers' routes. Round 29's finding is about the RH paper's route only.

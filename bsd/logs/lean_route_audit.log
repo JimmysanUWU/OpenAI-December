@@ -1,0 +1,23 @@
+files: EllipticRank 2124  RankCircuits 4691  BSD 11816  BSD/RADCOM 6383
+imports of OAI.NumberTheory.BSD from EllipticRank/RankCircuits: 0
+term                    EllRank RankCirc   RADCOM  BSDrest
+Quaternion                    0        1      431      383
+Haar\|haar                    5       59       67       45
+Bose                         14       88       41       32
+Witt                          0        1       82        1
+Momentum\|momentum           38       23       78       46
+Frobenius                     0       62       53      194
+unitary                       0        4       12        8
+dependency chain:
+10:public theorem upper : Upper :=
+11:  upper_of_arithmetic OAI.NumberTheory.RankCircuits.LT.modularity.completion arithmetic
+55:def EllipticRH : Prop :=
+56-  ∀ L Λ : ℂ → ℂ, IsCompletion E L Λ → ∀ s : ℂ, Λ s = 0 → s.re = 1
+57-
+--
+70:def Arithmetic : Prop :=
+71-  ∀ E : WeierstrassCurve ℚ, E.IsElliptic →
+72:    HW.RankBound E ∧ HW.EllipticRH E ∧ HW.Radial E
+73-
+74-def CompletionExistence : Prop :=
+26:  independent_of_short EllipticRank.upper Join.LowerShort E hE L hL m hm

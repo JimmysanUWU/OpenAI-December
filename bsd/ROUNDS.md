@@ -669,3 +669,37 @@ check that only holds asymptotically; both were fixed (logs; the monotone test a
 - Not rebuilt: the proofs of Thm 13.18 (conservation and amplification), Thm 14.3 (recurrence via packing of subset
   sums, Lemma 14.29), and Chs. 10–12 beyond the rank bound.
 Script: `tools/bsd_ch13_14_checks.py`. PASS.
+
+**Round 33, the Lean route and the outside build (13:00–13:40Z).**
+- *Outside build.* Two press write-ups (i10x.ai, superpowerdaily.com, read 13:30Z; secondary sources, not Sutherland's own page)
+  report that Andrew Sutherland (MIT) checked commit 25d68c071b48, the same commit this review reads, on 20 Dec at 05:24 CET:
+  40 of 40 checks passed across the five comparator challenges (BSD, ShaFiniteness, ShaAV, FunctionFieldBSD,
+  TateDivisorsSurface), each built from source with no cache, four kernels plus Comparator, axioms only propext,
+  Classical.choice and Quot.sound. The BSD challenge statement is the Formal Conjectures `weakBSD` (read in round 1).
+- *RH m = 1 is inside that build.* `weakBSD` ← `RADCOM.independent` ← `EllipticRank.upper` ←
+  `upper_of_arithmetic _ arithmetic`, and `Arithmetic` is `RankBound ∧ EllipticRH ∧ Radial` for every E/Q. So the
+  kernel checks of the BSD challenge recheck a full proof of `EllipticRH`. I read the statement (RankCircuits/Arithmetic.lean
+  L37–56): Λ = N^{s/2}(2π)^{−s}Γ(s)L(s) on Re s > 0, entire, Λ(2−s) = ±Λ(s), L the entire continuation of the true Euler
+  product (Mathlib local polynomials), conclusion every zero of Λ has Re s = 1. It quantifies over all such completions, so it is
+  at least as strong as RH for L(E,s). Faithful. It is OAI-written, not a Formal Conjectures statement, and was not its own
+  challenge, so it rests on my reading of six lines.
+- *The Lean's RH route is not the paper's.* (`tools/lean_route_audit.sh`, log `logs/lean_route_audit.log`.)
+  - The RH branch (EllipticRank 2124 files + RankCircuits 4691) imports nothing from BSD/. It reuses the ERH and Schanuel Lean
+    price and tensor libraries (the trunk in Lean).
+  - It uses Mathlib's `Quaternion` in one file (in the modularity part), while the paper's critical line (Thm 11.17, uniform in m,
+    m = 1 included) runs through Ch. 8 (quaternionic forms) and Ch. 9 (Haar laws on the quaternion unit groups). Quaternions in
+    the Lean live in BSD/ (814 files, the point construction). Caution: ℍ is also the upper half plane, so I counted only
+    `Quaternion`.
+  - It is full of SA (Dec 14) vocabulary: `Bose` 88 files, taps, windows, probes, momentum. The RH paper only says "compare" for
+    SA (round 20). So the Lean seems to prove RH m = 1 along an SA-style route, as the Schanuel and Beal Lean did.
+  - This is from names and imports, not a proof-by-proof map. Not confirmed.
+- *What this changes.*
+  - Weak BSD over Q and RH for L(E,s) (m = 1) are now kernel-checked by an outside party, on standard axioms, against
+    statements I have read. Odds ~97% each.
+  - Ш finite for abelian varieties over number fields (ShaAV), full BSD over function fields, Tate in dimension ≤ 2: also
+    reported passed. ~95% each, the residue being the statements (ShaAV statement not re-read tonight; it was read in round 1).
+  - The papers are a separate question. The Lean does not certify the RH paper's Chs. 4, 6, 8–9 (queue items 1a, 0, 1, 2),
+    nor symmetric powers m ≥ 2, nor Tate beyond dimension 2. Round 29 stands for the paper, not for the theorem m = 1.
+  - BSD/C02–C16 mirror the BSD paper's 16 chapters by name (C10 auxiliary curve is quaternion-heavy, C15 `Independent`,
+    C16 `Analytic`), which suggests the point construction follows the paper's own Part II. Small upward nudge for the BSD
+    paper as written: 60% → 65%.
