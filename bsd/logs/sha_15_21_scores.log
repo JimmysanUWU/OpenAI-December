@@ -1,0 +1,7 @@
+PASS leakage submodular, >= 0, zero at 0 and whole (all 67 subspaces of F_2^4, 15 lists)
+PASS additive on direct sums
+PASS splitting into projection and kernel never increases leakage (blockwise f)
+PASS control: a block-mixing map can increase it 300/600
+PASS shear by the identity between copies of the same tape preserves the score
+PASS control: if the endomorphism lists differ, the shear changes it 60/300
+ALL PASS
