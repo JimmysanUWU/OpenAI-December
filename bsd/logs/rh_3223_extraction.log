@@ -1,0 +1,20 @@
+PASS A: max <= P(U^m+V^m)/m <= max + W/m (equality ratio max 0.9967, attained at pu=pv)
+PASS B: one common C and one k realise both rational combinations exactly
+PASS C: interpolated pairs keep all six inequalities after 1/4 approximation (violations 0)
+PASS C control: error 1.1 breaks sD<0 outside U (margin there is exactly 1)
+PASS D: nN/J(h-md+2+2L log r*) + nkM < nkM(h-5) for large J (margin = md-8-2L log r* > 13)
+PASS E: every integer cone point = integer comb. of ray vectors + bounded integral remainder (remainder/bound max 0.917)
+PASS F: #histograms of l letters over r* summands <= (l+1)^{r*}
+PASS G: with b0 independent of q the choices close (q=262144)
+PASS G control: if b0 grew like 2*alpha*q no q works
+PASS G: log #terms per bundle small (0.0101)
+PASS H: E out = 0 and E|out|^2 = sum |X_i|^2 prod E|d|^2 exactly (signed digits, conditional mean 0)
+PASS H control: deterministic binary digits have nonzero mean
+PASS H: chunk bound <= n(log||B||+1) for C2=4 C3=3
+PASS H: chunk bound <= n(log||B||+1) for C2=100 C3=10
+PASS H: chunk bound <= n(log||B||+1) for C2=1e+06 C3=50
+PASS I: z = z0 + sum z_v with z0 integral, z_v in I_v^{-1}J_v, z_v - z integral at v (CRT)
+PASS J: 2*2^{-(c+2)nM} + 2*2^{-(c+1)nM} < 2^{-cnM} once nM >= 3
+PASS J: (c+1)nM - c(nM+j) = nM - cj -> infinity uniformly in 0<=j<M
+PASS K: (3.9) holds for large J and leaves a margin ~nM in the Minkowski volume comparison
+ALL PASS
