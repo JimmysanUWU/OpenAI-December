@@ -2250,3 +2250,23 @@ Script: `tools/bsd_520_insertion.py`. PASS.
   initial flags and the horizontal and vertical leakage. No gap.
 - *My errors:* none.
 Script: `tools/bsd_521_stage.py`. PASS.
+
+## Round 113 — BSD §5.1.1: Lemma 5.3 (mass of the common quotients) and its prime-number input
+
+- *Checked* (`tools/bsd_53_prime_mass.py`, 6 checks):
+  - The lens integral ∫_{PI} s⁻¹ d log s = (e^r − 1)/(Pb), and the ratio of lens to bridge length
+    (1 + t/(Pw))(1 − w/t)⁻¹(e^r − 1)/r = 1 + O(ε) with ε = r/R′ + w/t + t/(Nw) + N^{−2/5}/r (worst |ratio − 1|/ε = 0.91
+    over 2000 parameter sets).
+  - The prime sum over s/b < q < s/u equals (s/u)(1 − e^{−r}) + O(N^{0.6}) on actual primes (sieve to 2·10⁷), and
+    weighting by 1/s turns it into the constant r/u up to 1 + O(r + N^{−2/5}/r) across the band. That is the
+    cancellation that converts horizontal length into ordinary length.
+- *Dependency made explicit.* The proof cites [36, Lemma 3.20]: Σ_{p≤x} log p = x + O(x^{3/5}). An O(x^{3/5}) error
+  for Chebyshev's θ is not known unconditionally (it would exclude zeta zeros with real part above 3/5). RH Lemma 3.20
+  takes it from the ERH paper of the Dec 12 family ([ERH, Thm 1.1], with a Lean proof cited; Sutherland's build of
+  the ERH family passed, per the Dec 18 check-up). So this step of the BSD paper rests on ERH for ζ itself. On real
+  primes |θ(x) − x|/x^{0.6} stays below 0.7 up to 2·10⁷, which is only a consistency check. Ch. 7 uses the weaker
+  O(x^{2/3}) (L21576), which follows.
+- Read: the boundary strips (at most 2ltr of ordinary length), the subdivision into pieces of log length ≤ r with
+  fixed contributing primes, the omission of at most N^{1/2} crossings. No gap.
+- *My errors:* none.
+Script: `tools/bsd_53_prime_mass.py`. PASS.

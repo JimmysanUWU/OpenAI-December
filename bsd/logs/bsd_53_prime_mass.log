@@ -1,0 +1,7 @@
+PASS lens: int_{PI} s^-1 d log s = (e^r - 1)/(P b)
+PASS lens/bridge ratio (1 + t/(Pw))(1 - w/t)^-1 (e^r - 1)/r = 1 + O(eps), worst |ratio - 1|/eps = 0.91 (2000 random parameter sets)
+   |theta(x) - x|/x^0.6 at x = 1e+03: 0.693, 1e+04: 0.414, 1e+05: 0.315, 1e+06: 0.381, 1e+07: 0.304, 2e+07: 0.173
+PASS theta(x) = x + O(x^0.6) holds with constant < 1 on real primes up to 2e7 (consistent with RH Lemma 3.20, which takes it from ERH)
+PASS sum over s/b < q < s/u of log q = (s/u)(1 - e^-r) + O(N^0.6) on real primes (worst error/N^0.6 = 0.357), and (1 - e^-r) = r(1 + O(r))
+PASS the prime sum cancels the weight 1/s: (1/s) sum log q = (r/u)(1 + O(r + N^{-2/5}/r)) uniformly across the band
+ALL PASS
