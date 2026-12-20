@@ -3505,3 +3505,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the adjacent-exchange argument for bit order (at most k² exchanges, a moderate number), the distance telescoping that turns each step into equality of root cuts, padding by zeros to a dyadic size and projecting back.
 - **My errors:** the first control (counting one-layer permutations) was only arithmetic; replaced by the breadth-first search.
 - **Script:** tools/sha_17_5_benes.py (log in logs/). No gap.
+
+## Round 187 — Ш Thm 17.15 (matrix invariance): the leakage estimates in the proof
+
+- **Grep first:** no earlier script on §17.3; round 169's leakage is Ш §7.3.7's (Def 7.24), a different quantity.
+- **Checked (cuts = subspaces of F₁₀₁ⁿ, scalars = linear maps, L(f) = dim((fC + C)/C)):** leakage is subadditive under sums and composites (60 cases with leakage 0–2 built in). The block lower-triangular map with diagonal D = q!p(x) and subdiagonal E has leakage at least qL(D) on C^{⊕q}, the telescoped |I_j| − |I_{j−1}| ≥ L(D) bound (q = 2–4); q(L(D) + 1) fails as a lower bound in 56 of 60 (control). Symbolically, in Taylor coordinates about x the degree-j coefficient of p(z)Y(z) is p(x)Y_j + p′(x)Y_{j−1} (q ≤ 5). The scaled Lagrange basis q!ℓᵢ = (−1)^{q−i}C(q, i)∏_{j≠i}(z − j) is integral and interpolates q!f for deg f ≤ q (q ≤ 8). The replacement factor ((q + 1)/q)^q < e, so q replacements cost a bounded factor, a polynomial in q as claimed.
+- **Read:** the modular matrix action at width a (lifts, radix compatibility, composition), the generator tests (1)–(2) and their necessity, small integers acting with zero leakage and invertibly (odd part a unit mod R^a, power of two through the radix shift), and the remark that 2^{ab} is not an external iteration of doublings.
+- **My errors:** cleaned two confused sentences from the docstring.
+- **Script:** tools/sha_17_15_leakage.py (log in logs/). No gap.

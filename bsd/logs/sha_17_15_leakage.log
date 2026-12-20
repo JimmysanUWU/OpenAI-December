@@ -1,0 +1,7 @@
+PASS leakage subadditive under sum and composition (60 cases)
+PASS block lower-triangular map: leakage >= q L(diagonal)
+PASS control: q(L(D) + 1) is not a valid lower bound 56/60
+PASS Taylor coordinates: degree j coefficient = p(x)Y_j + p'(x)Y_{j-1}
+PASS q! l_i = (-1)^(q-i) C(q,i) prod (z - j), integral, and interpolates q! f
+PASS ((q+1)/q)^q < e for q = 1..1000
+ALL PASS
