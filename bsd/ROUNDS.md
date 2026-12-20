@@ -810,3 +810,21 @@ Script: `tools/rh_thm72_classical_model.py`. PASS.
      checked. Consistent, not circular (the RH paper uses ERH only in Ch. 3's interpolation and Lemma 11.13 for ζ).
 - Odds unchanged: RH for Sym^m as written ~62% (~70% with local repairs).
 Script: `tools/rh_thm1117_reps.py`. PASS.
+
+**Round 39, RH Prop 4.130 hypothesis 2, (4.178): exactly where the separating flags stop being classical.**
+- Prop 4.130 (§4.45) builds the separating flags from one comparison tensor P and a row permutation S = S⁻¹, under
+  three hypotheses on the shifted lattice of a tensor functional. Hypothesis 1 says, among other things, that every
+  invertible rational copy change fixes a repetition and that a point fixed by signed permutations is a repetition, so
+  the flag must be far from a repetition. Hypothesis 2, (4.178), is the lower bound
+  d(P, SP) ≥ liminf_m (2/√m)[v(P^{⊗m} ∗ (SP)^{⊗m}) − m v(P)], with v′ ≥ v and equality on P.
+- *Classical test.* For any rank-type volume (log rank of the center flattening, or sup_u [u + log rank of the span of
+  center slices of score ≥ u]) concatenation obeys v(A ∗ B) ≤ max(v(A), v(B)) + log 2, and S preserves v. So the
+  bracket is at most log 2 and the right side of (4.178) is 0. Checked on 30 random tensors, m ≤ 3: worst gain
+  exactly log 2. So (4.178) only bites for a volume whose gain on concatenated tensor powers grows like √m, the
+  Gaussian (pressure) scale of §§4.43–4.47 (h = R^{−1/2}, R = log D, the variance term in the proof of (4.172)).
+- *What this adds to round 29.* Round 29 showed separating flags cannot live in any Hilbertian rank model; here is
+  the mechanism the paper uses instead: a √m fluctuation gain that no rank functional has. A second reader should
+  check §4.47 (L24126–24296), where (4.178) is supplied for the actual functional of Prop 4.115. This is now the most
+  specific pointer in queue item 1a.
+- No gap; consistent with rounds 29, 34.
+Script: `tools/rh_4178_classical_gain.py`. PASS.

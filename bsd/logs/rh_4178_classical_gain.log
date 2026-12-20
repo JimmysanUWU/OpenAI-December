@@ -1,0 +1,3 @@
+max gain over 30 random tensors, m <= 3: 0.6931 <= log 2 = 0.6931
+so (2/sqrt m) * gain -> 0: (4.178) gives d(P, SP) >= 0 only, for rank-type volumes
+PASS

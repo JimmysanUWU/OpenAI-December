@@ -34,6 +34,10 @@ Item 7 (SA, Dec 14) is not load-bearing for the RH paper but appears to be for t
    (Walsh shear, bit-string permutation, parity signs), not all of (4.16). Can an honest vector-space flag pass them
    with transposition displacement ≥ 0.01? If yes, Thm 7.2 does not need the non-classical system at all.
 
+   *Round 39 pointer (most specific):* RH §4.47 (L24126–24296), where (4.178) is supplied. For every rank-type
+   volume the bracket in (4.178) is ≤ log 2, so the bound is vacuous classically; the paper needs a gain growing like √m
+   on concatenated tensor powers. Check that the functional of Prop 4.115 really has it.
+
 1. **RH Chs. 5–8, existence of the restriction system for E (Thms 5.62, 6.50, 6.66, 7.2, 8.2; Section 6.1 rules 1–9).**
    Every later step is formal once a system with these rules exists: energy ≥ 0 (Thm 10.19) and the local savings
    (Prop 9.46) are derived from the rules. Test: does the system built from E really satisfy rule 4 (two-prime radix
