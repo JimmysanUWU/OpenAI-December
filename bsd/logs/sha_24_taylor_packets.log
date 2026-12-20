@@ -1,0 +1,4 @@
+|I_J| = e C(J-1, g) for g <= 3, J <= g+5, e <= 3
+m/N = prod (1 - i/J); kernel fraction ~ g(g+1)/(2J)
+Example 24.2: packet is u2^j (j<2e), u1 u2^j (j<e)
+PASS

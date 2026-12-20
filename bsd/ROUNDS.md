@@ -996,3 +996,15 @@ for honest separating flags has a hole.**
   translate, which is why exactly r_an points come out.
 - Not rebuilt: the realization of the two actions in the ultralimit (§12.13's diagram category, Lemma 12.18).
 Script: `tools/bsd_ch12_quaternion_split.py`. PASS.
+
+**Round 49, Sha §24.1: Taylor packets on the torsion grid (Def 24.1, Example 24.2, Lemma 24.3's counts).**
+- *Checked* (`tools/sha_24_taylor_packets.py`, exact arithmetic):
+  - |I_J| = e·C(J − 1, g) by brute force (g ≤ 3, J ≤ g + 5, e ≤ 3), so the evaluation matrix has m = d^{2g}e·C(J − 1, g)
+    rows over the d^{2g} grid points;
+  - N = h⁰([d]*H^J) = d^{2g}eJ^g/g! (Riemann–Roch on an abelian variety) and m/N = Π_{i≤g}(1 − i/J) exactly, so the
+    kernel has dimension N(1 − Π) ≈ g(g + 1)N/(2J) = O_g(N/J), as §24 says ("length zero after normalization");
+  - Example 24.2 (g = 2, J = 4): the packet is u₂^j (j < 2e), u₁u₂^j (j < e), 3e monomials; for e > 1 swapping the
+    parameters would trade the retained u₂² for the omitted u₁², as remarked.
+- Not rebuilt: Lemma 24.3's surjectivity proof (Koszul restriction along the Bertini flag, the isogeny x ↦ t_x*H^b ⊗ H^{−b},
+  vanishing by pullback along [l]); it is standard in shape. Ш is in any case covered by the Lean check.
+Script: `tools/sha_24_taylor_packets.py`. PASS.
