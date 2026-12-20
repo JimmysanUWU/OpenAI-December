@@ -1,0 +1,18 @@
+PASS Lemma 21.12 table, rho = 2^-6, n = 2: sum of square sides 0.2656 S <= S: True; text's bound 0.5273 S
+PASS Lemma 21.12 table, rho = 2^-8, n = 4: sum of square sides 0.2729 S <= S: True; text's bound 0.5457 S
+PASS Lemma 21.12 table, rho = 2^-10, n = 8: sum of square sides 0.2782 S <= S: True; text's bound 0.5564 S
+PASS Lemma 21.12 table, rho = 2^-12, n = 16: sum of square sides 0.2810 S <= S: True; text's bound 0.5621 S
+PASS Lemma 21.12 table, rho = 2^-14, n = 32: sum of square sides 0.2825 S <= S: True; text's bound 0.5650 S
+PASS Lemma 21.12 table, rho = 2^-16, n = 64: sum of square sides 0.2833 S <= S: True; text's bound 0.5665 S
+PASS Lemma 21.12 table, rho = 2^-18, n = 128: sum of square sides 0.2836 S <= S: True; text's bound 0.5673 S
+PASS Lemma 21.12 table, rho = 2^-20, n = 256: sum of square sides 0.2838 S <= S: True; text's bound 0.5677 S
+PASS the packing works from rho = 2^-6 on (the lemma assumes rho small); 2(e^(1/4) - 1) = 0.568 < 1 is the limit
+PASS gate identity: A, B, A, B takes (h, x) to (h, x + I g(row)) = (h, x + D), auxiliary bit restored
+PASS two chambers differing in one bit's sign are 2 sqrt(log 2) apart; B moves the original by <= 4 sqrt(log 2), the composite (B twice) by <= 8 sqrt(log 2)
+PASS rho = 2^-8: distance <= 3.3302 = 13.32 rho^(1/4)
+PASS rho = 2^-12: distance <= 1.6651 = 13.32 rho^(1/4)
+PASS rho = 2^-16: distance <= 0.8326 = 13.32 rho^(1/4)
+PASS rho = 2^-20: distance <= 0.4163 = 13.32 rho^(1/4)
+PASS nested readings 3 of 7 bits: d^2 = H(K) - H(X)
+PASS (21.4) for balanced readings of equal size reduces to d <= 2 sqrt(H(Y|X)), i.e. (25.1)
+ALL PASS

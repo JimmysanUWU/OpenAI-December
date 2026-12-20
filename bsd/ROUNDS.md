@@ -1730,3 +1730,21 @@ Script: `tools/sha_2747_mask_flags.py`. PASS.
 - *My error:* my first control (same cuts, shifted scores, random X) never violated (28.8); the explicit example above
   does.
 Script: `tools/sha_28_tests_pairings.py`. PASS.
+
+**Round 92, Sha §21.6: Lemma 21.12 (two bits with small disagreement) and the balanced refinement behind (21.4).**
+- *Checked* (`tools/sha_2112_two_bits.py`):
+  - The table packing, exactly in integers: with ρ = 2^{−a}, n the largest even integer ≤ 1/(4√ρ), M = 2^a and
+    S = M^{n/2}, the squares of side ⌈√c_D⌉ for the nonzero disagreement vectors D (c_D = (ρM)^j((1 − ρ)M)^{n−j})
+    have total side 0.27–0.28 S ≤ S for every a = 6, …, 20, inside the text's bound
+    2S((√(1 − ρ) + √ρ)ⁿ − √(1 − ρ)ⁿ) → 2(e^{1/4} − 1)S = 0.568S.
+  - The gate identity: A (h ← h + I) and B (x ← x + h·g(row)) applied as A, B, A, B take (h, x) to (h, x + I·g) =
+    (h, x + D) for 2000 random bit vectors, restoring the auxiliary bit.
+  - The distance bookkeeping: one sign flip moves a chamber by 2√log 2, so B moves the original by ≤ 4√log 2 and the
+    composite by ≤ 8√log 2; the one-bit distance 8√(log 2/n) is 13.3·ρ^{1/4} for n ≍ ρ^{−1/2}/4, i.e. O(ρ^{1/4}).
+  - Bookkeeping only: for balanced readings of equal size (21.4) reduces to d ≤ 2√H(Y | X), the form (25.1) uses.
+- Read: the typical-set rounding to multiples of 2^{−k} (loss e^{−nε/2} on likely outcomes, exponential Markov for the
+  rest), restoring both marginals by pairing missing units, Lemma 21.12 applied bit by bit with
+  d(P + Z, Q + Z) ≤ d(P, Q), and the triangle inequality through F[K] with the nested formula. This is the balanced
+  refinement argument of [31, Prop 4.23], cited. No gap.
+- *My error:* the first run overflowed converting the huge integer S to a float; I computed the bound in units of S.
+Script: `tools/sha_2112_two_bits.py`. PASS.
