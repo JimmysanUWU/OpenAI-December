@@ -1,0 +1,8 @@
+PASS direct-sum limit: max_p (sum p_i P_i + w H(p)) = soft_w(P_i), attained at p ~ e^{P_i/w}
+PASS (1/n) log multinomial -> H(p) with error O(log n/n) (Stirling)
+PASS (3.26): log volume of a tagged direct sum = sum p_i v(T_i) + W H(p), p_i = d_i/d
+PASS unscored identity to (0, t): sqrt(J^2 + t^2) log d - J log d -> 0
+PASS logistic: Pr(X < -a) = p for a = log((1-p)/p), E max(X, -a) = log(1 + e^{-a}), mu = d p = 1/4
+PASS (3.27) by Monte Carlo (dependent Y): F_J - JL = 0.1826 vs mu(r + E_a f) = 0.1825 (control without the conditioning 0.1655); F_J - JL = 0.0943 vs mu(r + E_a f) = 0.0942 (control without the conditioning 0.1277)
+PASS sharpness: d = 1, s = 0 gives w log 2 against Gaussian term 0; w = 0 gives (-s)_+
+ALL PASS

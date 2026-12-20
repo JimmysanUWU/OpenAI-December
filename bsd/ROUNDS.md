@@ -2717,3 +2717,28 @@ Script: `tools/bsd_12_slope_law.py`. PASS.
   slope cuts, monotone convergence as n → ∞). No gap. Not read: §§11.4–11.9.
 - *My errors:* none.
 Script: `tools/bsd_11_extension_algebra.py`. PASS.
+
+## Round 133 — RH §§3.10–3.11: the elementary parts of Lemma 3.150, Lemma 3.152 and the set-up of Prop 3.154
+
+- *Grep first:* rounds 39–43 used Lemma 3.150 and Prop 3.154 as stated (lines 868 and 896 above). This round checks the
+  parts of their proofs that can be checked without the exterior-power formula of [AR].
+- *Checked* (`tools/rh_310_sector_volume.py`, 7 checks):
+  - The direct-sum limit max_p(ΣpᵢPᵢ + wH(p)) = soft_w(Pᵢ), attained at p ∝ e^{Pᵢ/w}; and (1/n) log multinomial →
+    H(p) with error O(log n / n), the Stirling step in Lemma 3.150's proof.
+  - (3.26): from exp(P_J(Tᵢ)/w_J) = dᵢ(1 + (v(Tᵢ) − W log dᵢ)/w_J + o(1/w_J)) with w_J = J + W, summing, taking logs
+    and subtracting J log d gives Σpᵢv(Tᵢ) + WH(p) with pᵢ = dᵢ/d (numerically at J = 10⁶).
+  - An unscored identity wire to (0, t) has volume zero (√(J² + t²) − J → 0).
+  - Prop 3.154's logistic facts: Pr(X < −a) = p for a = log((1 − p)/p), E max(X, −a) = log(1 + e^{−a}), µ = dp = 1/4.
+  - (3.27) by Monte Carlo with a logistic X and a Y that depends on X: F_J(r) − JL = 0.1826 against
+    µ(r + E_a f(Y)) = 0.1825, and 0.0943 against 0.0942; the control without conditioning on X < −a gives 0.1655 and
+    0.1277. So the conditional expectation, not the plain one, is the right constant term.
+  - Sharpness at d = 1, s = 0 (w log 2 against a Gaussian term of 0) and the w = 0 value (−s)₊ (arithmetic only).
+- *Read:* Lemma 3.150's superadditivity, the comparison of statistics (refinement costs O(log(n + 1))), the product,
+  local-matrix and minimum-weight rules; Lemma 3.152's proof (monotone in J, bounded below by moving legs to the
+  origin, convexity forcing the row-score term to be the mean); Prop 3.154's exterior tensor (ordered partitions of
+  colours, signs from concatenation) and the start of the block comparison. No gap. Still used as stated: the
+  scored exterior-power formula [AR, Thm B.1] and the uniform error Cw of Prop 3.154.
+- *My errors:* two, both mine and fixed: the wire check used J = 10⁴ with too tight a tolerance; and the first
+  (3.27) estimate subtracted the exact J·L from a Monte Carlo average, which adds a sampling error of order J/√T
+  (it reported −0.68 and 1.84); computing both terms on the same samples gives the agreement above.
+Script: `tools/rh_310_sector_volume.py`. PASS.
