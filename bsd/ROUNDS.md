@@ -639,3 +639,33 @@ Script: `tools/rh_prop6100_det.py`. PASS.
   All checked.
 Script: `tools/rh_bridge_checks.py`. PASS. The first runs failed on my own overflow at R³⁰ and on a monotonicity
 check that only holds asymptotically; both were fixed (logs; the monotone test applies for log R > 30).
+
+**Round 32, BSD Chs. 10–14: why one rational point per quaternionic axis and not four (proves-too-much test).**
+- *Setup.*
+  - Ch. 10 bounds the multiplicity space by complex rank 2r_an (r ≤ 2/β with β = 1/r_an, L36910), i.e.
+    quaternionic rank r_an and real dimension 4r_an (d = 4r_an, L37354).
+  - Thm 12.1 builds r_an quaternionic axes, each with four horizontal marks representing 1, i, j, ij (Def 11.18),
+    with real Gram matrix the identity on all 4r_an marks, and every external product semistable (Thm 13.6(1)).
+  - Thm 15.1's hypothesis (15.1) and its hypothesis 1 would therefore hold for all 4r_an marks.
+  - If Chs. 13–15 worked for every mark, the paper would extract 4r_an independent rational points. That is false:
+    37a1 has r_an = 1 = rank.
+  So some step has to use the first mark (the "real direction") specially.
+- *Where the asymmetry is.* Thm 13.6(2) (L41204) translates horizontal markers only along µ₁, through the bundles
+  c_i(z_i − t_iµ₁)², and the matched cones of Def 13.3 pair a vertical label g ∈ E[2^∞] with the horizontal label
+  ±g + τ. So the matching is realised by Z-endomorphisms of E (±1, plus a translation), which is the real direction
+  1 ∈ H, since the vertical/horizontal pairing is s_j = Re(s ē_j). For a non-CM curve, End E = Z, so the marks i, j, ij
+  have no torsion-label matching and the translation machinery of Ch. 13 does not exist for them. For a CM curve
+  D = C, and i is the CM endomorphism (embedded by the tangent action, RH Ch. 8). A translation along i would
+  produce αP ∈ E(K) \ E(Q), and Lemma 15.15's count of degree-one places (round 18) rejects such a point: only half
+  the primes split in K. So the argument as written extracts exactly one rational point per axis, which is
+  consistent. Test passed structurally, though I have not read Thm 13.6's proof line by line to confirm that nothing
+  else would let the i-direction through.
+- Algebra checked:
+  - Example 13.5 (rank density linear in the two widths);
+  - Def 13.4's simplex probability s^d/(d!∏H_i) (Monte Carlo);
+  - (13.2) ⇒ e < H_i(ν) for ν ≥ ν₋;
+  - the match between (13.12) and (13.4): a = b + (r₀ + 1)β = g + nh′, and the deficit factor ≤ (1 + .3/d)^{2d} < e^{0.6} < 2;
+  - the bracket identity in (14.1).
+- Not rebuilt: the proofs of Thm 13.18 (conservation and amplification), Thm 14.3 (recurrence via packing of subset
+  sums, Lemma 14.29), and Chs. 10–12 beyond the rank bound.
+Script: `tools/bsd_ch13_14_checks.py`. PASS.

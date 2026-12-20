@@ -31,7 +31,8 @@ Thm 1.1 ── Thm 1.2 ── Ch.2 mean of score → r_an ───────�
 | Thm 4.16(3)–(4) form metric, Example 4.17, coefficient 1/(6τ) in (4.4) | algebra checked | C | 17 |
 | Lemma 7.13 leading term via (7.12) (row-form eigenvalues, 2 log h* log(a′/h*), four-point estimate = Sha Lemma 3.12) | rebuilt (leading term) | C | 17 |
 | Thm 4.16 existence (Ch. 5 choice of stage), Thms 3.82, 3.85, 6.8, Props 7.51–7.52; error terms of (7.5) | outline | C | – |
-| Chs. 8–14 | outline | C | – |
+| Chs. 10–14: one point per quaternionic axis (real direction via ±1 torsion matching; CM i-direction rejected by Lemma 15.15) | proves-too-much test passed | C | 32 |
+| Chs. 8–14 proofs (Thm 13.18, Thm 14.3, Lemma 14.29, Ch. 12 splitting) | outline | C | – |
 | Def 15.3 point packets | rebuilt | C | 11 |
 | Thm 15.1: Lemmas 15.11, 15.12 ((15.8), Koszul), 15.15 (rationality, ideal count) | rebuilt | C | 18 |
 | Thm 15.1: Lemma 15.16 and the independence conclusion ((15.13)–(15.15), scaling v → kv) | rebuilt | C | 19 |
