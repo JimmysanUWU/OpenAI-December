@@ -1138,3 +1138,19 @@ Script: `tools/rh_337_additive.py`. PASS.
   formula that both classical and Euclidean functionals obey; it is not where non-classicality enters. Consistent with
   the text, which derives it for the Euclidean functional by the same domination-plus-product-formula argument.
 Script: `tools/rh_332_height_condition.py`. PASS.
+
+**Round 59, RH §§3.3.3–3.3.4 (metric extension for integral restrictions; recovering all the wire distances).**
+- *Checked* (`tools/rh_333_334_checks.py`):
+  - the Pascal Gram matrix C(i + j, i) = (LLᵀ)_{ij} with L_{ij} = C(i, j) unit lower triangular, on every leading block
+    (the energy cutoff), so the inverse at the final pairing is integral, which is what the crossing over the valuation
+    ring needs;
+  - the midpoint-insertion arithmetic: variants at 1/(8d)…1/(4d) of the target plus one unit stay below a target of
+    prescribed value > 2 (the text takes > 4);
+  - the resampling step: with a local metric dominated by the product metric (toy: a Euclidean contraction along one
+    direction), the single-coordinate deficits sum to at most the all-coordinate deficit (10.79 ≤ 11.13 by Monte
+    Carlo), as superadditivity from E_{I∪J} ≤ E_I + E_J gives;
+  - the bound D₀λ√m/n_v for the total deficit, hence a mean single-coordinate deficit O(m^{−1/2}).
+- Read: the strict-comparison localizer argument (1/n ≤ S⁻¹ ≤ 1, extremal functionals multiplicative), and the
+  residue-field ultralimit giving uniqueness of segments. No gap. With rounds 55–59 all of §3.3 is read; §3.2's local
+  laws remain for queue item 0.
+Script: `tools/rh_333_334_checks.py`. PASS.

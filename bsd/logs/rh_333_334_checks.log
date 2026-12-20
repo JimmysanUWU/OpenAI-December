@@ -1,0 +1,5 @@
+Pascal P = L L^T with L unit lower triangular, also on every leading block; inverses integral
+supplier value <= v/2 + 1 < v once v > 2 (the text takes v > 4)
+sum of single-coordinate deficits 10.789 <= all-coordinate deficit 11.128 (Monte Carlo)
+decrease bound lambda/(2 n_v) * 2 D0 sqrt m = D0 lambda sqrt(m)/n_v; mean single deficit O(m^{-1/2})
+PASS
