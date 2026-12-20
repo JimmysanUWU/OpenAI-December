@@ -31,7 +31,8 @@ Thm 1.1 ── Thm 1.2 ── Ch.2 mean of score → r_an ───────�
 | Def 3.35–3.36, Thm 3.38 probe estimates (Newton matrix unit-triangular over Z_p) | algebra checked | C | 16 |
 | Thm 4.16(3)–(4) form metric, Example 4.17, coefficient 1/(6τ) in (4.4) | algebra checked | C | 17 |
 | Lemma 7.13 leading term via (7.12) (row-form eigenvalues, 2 log h* log(a′/h*), four-point estimate = Sha Lemma 3.12) | rebuilt (leading term) | C | 17 |
-| Thm 4.16 existence (Ch. 5 choice of stage), Thms 3.82, 3.85, 6.8, Props 7.51–7.52; error terms of (7.5) | outline | C | – |
+| Ch. 5: Lemma 5.3 (prime mass; uses θ(x) = x + O(x^{3/5}) from ERH via RH Lemma 3.20), Prop 5.14 (1)–(3), Prop 5.16, Thm 5.18 (combined test on a real curve), Prop 5.20 (pencil sequence, scalar reduction z²/(6τ)), Prop 5.21 (midpoints, lift matrix) | rebuilt; §5.1.2 and Prop 5.12 read | C | 110–114 |
+| Thms 3.82, 3.85, 6.8, Props 7.51–7.52; error terms of (7.5) | outline | C | – |
 | Chs. 10–14: one point per quaternionic axis (real direction via ±1 torsion matching; CM i-direction rejected by Lemma 15.15) | proves-too-much test passed | C | 32 |
 | Ch. 14 §§14.2–14.10: Prop 14.12, Cor 14.13, Lemmas 14.16, 14.19, Props 14.21, 14.23, Lemma 14.24 (§14.6 Gaussian limit and cost of the join), Prop 14.27, Lemma 14.29 (projectors computed on a real curve), Lemmas 14.30–14.31, completion of Thm 14.3 | rebuilt (numbers, lattice steps, controls); §14.1 and the generic-category steps read | C | 73, 97–100, 105–107 |
 | Chs. 8–13 proofs (Thm 13.6, Thm 13.18, Ch. 12 splitting) | outline | C | – |
@@ -119,7 +120,7 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Node | Status | Readers | Notes |
 |---|---|---|---|
 | ATG, AC | rebuilt (Dec 12 review) | C, Astra | no gap in 165 rounds; ATG planar case narrowest |
-| ATG Thm 5.8 for k + 1 ≥ 3 (induction step above the plane) and Cor 5.9 | rebuilt by C only (Dec 12 rounds 12, 45); Astra read d = 2 only | C | newly load-bearing: RH Thm 3.5 needs flats in every dimension (round 20) |
+| ATG Thm 5.8 for k + 1 ≥ 3 (induction step above the plane) and Cor 5.9 | rebuilt by C only (Dec 12 rounds 12, 45; Dec 14 HUNT 26–27); the two direct uses of cube exclusion (§10.3 Grassmannian port graphs, Thm 12.1 coordinates) checked at general k; Astra read d = 2 only | C | newly load-bearing: RH Thm 3.5 needs flats in every dimension (round 20); 108, 109 |
 | ERH | rebuilt; Lean-checked by Sutherland | C, Astra | RH for ζ used in (11.8) |
 | Prices/SA core §§B–N | read only (dec14) | C | not load-bearing for RH: all citations are comparisons (round 20) |
 | ET, HC (Nov 24) | read in Dec 12 review | C | |
