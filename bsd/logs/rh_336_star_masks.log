@@ -1,0 +1,11 @@
+mask permutation is a bijection on (mask, position) for words of one type; in row e the two ends differ only at (e, c)
+N=8, log d=1e+02: log M0/m = 2.10e-01, bundle term/m = 3.66e-01
+N=8, log d=1e+04: log M0/m = 2.12e-02, bundle term/m = 7.37e-03
+N=8, log d=1e+06: log M0/m = 2.12e-03, bundle term/m = 1.11e-04
+N=8, log d=1e+08: log M0/m = 2.12e-04, bundle term/m = 1.47e-06
+N=16, log d=1e+02: log M0/m = 1.49e-01, bundle term/m = 7.33e-01
+N=16, log d=1e+04: log M0/m = 1.50e-02, bundle term/m = 1.47e-02
+N=16, log d=1e+06: log M0/m = 1.50e-03, bundle term/m = 2.21e-04
+N=16, log d=1e+08: log M0/m = 1.50e-04, bundle term/m = 2.95e-06
+(the bundle ratio is N log(1+L)/L, which tends to 0 only as d grows with N fixed, as the text chooses)
+PASS

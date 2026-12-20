@@ -1093,3 +1093,19 @@ Script: `tools/rh_lemma937_checks.py`. PASS.
 - Read, not rebuilt: the CAT(0) limit argument that the moved vertex and the flat span a Euclidean set (Ps(z)
   construction) and the minimax/strict-comparison step producing µ.
 Script: `tools/rh_335_cube_tensor.py`. PASS.
+
+**Round 56, RH §3.3.6 (adding a star by permutations of tensor copies), the combinatorial step behind (3.21).**
+- *What it does.* To get t(F) = r(r − 1) for the product F of binary wires between the r pages of a star, it folds each
+  page onto the cube flat, uses the cube tensor of round 55 along each folded bundle, and permutes bundles by masks
+  so that the two ends of every edge land on positions with the same symbol.
+- *Checked* (`tools/rh_336_star_masks.py`): for r = 3 pages, oriented K₃, two symbols and random words of one type,
+  the rule "flip Q(e, c) for every edge e entering the page, and send the j-th occurrence of c in the fixed word to the
+  j-th occurrence in the prescribed word" is a bijection on (mask, position) on every page, and in the row of each
+  edge the masks at its two ends differ exactly at (e, c), as the text says ("reversed at the head alone"). The growth
+  condition (3.20): with m = NBJL, log M₀ ≤ rBJ(r − 1)log D and the bundle term m·N log(1 + L)/L, both ratios to m
+  tend to 0 as d → ∞ at fixed N (shown for N = 8, 16 with log D = √(N log d)). A first version of my script used a
+  fixed numeric threshold at one modest d and failed; the statement is asymptotic, so the check is now that the ratios
+  decrease to 0.
+- Not rebuilt: Example 3.49 onward, the type-restriction bound H_n(V*) ≥ J(r − 1)H_n(V) − o(JN log d) via at most
+  (1 + J)^{|A|} types (the ordinary sum bound).
+Script: `tools/rh_336_star_masks.py`. PASS.
