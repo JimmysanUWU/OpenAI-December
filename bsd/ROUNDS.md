@@ -3529,3 +3529,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the box localization of the vertical share δ, the Wishart penalty comparison (log Q ≥ .9e⁸ against the volume ratio), the gradient distribution over [1, H′]^k with each row–column pair used once, and the final loss estimate (1 − U/H′)^k.
 - **My errors:** none.
 - **Script:** tools/sha_14_1_activation.py (log in logs/). No gap.
+
+## Round 190 — Ш §13.2.5, "Overlap forced by the Fano plane"
+
+- **Grep first:** no earlier script on §13.2.
+- **Checked:** the step's final contradiction is the classical fact that the Fano plane has no linear realization when 2 is invertible. Exhaustive search over P²(F_p) with the coordinate vectors fixed to the standard basis: a realization with all seven Fano lines collinear exists over F₂ (exactly one) and none exists over F₃, F₅ or F₇, so the invertibility of two that the proof uses is exactly what is needed (F₂ is the control). The paper's diagonal argument symbolically: x + y − z kills the 101 and 011 diagonals and doubles the 110 diagonal, and the 110 diagonal lies in the sum of the other two over F₂ but not over Q. The additivity C_{U+V} = C_U ⊕ C_V for independent U, V holds for the span assignment (129 pairs).
+- **Read:** the choice of a threshold θ ∈ (.3, .7) with no atom in standard part, basis independence of C_U up to infinitesimal lattice distance, the reading rectangle and quadrilateral gap, the Serre quotient by infinitesimal length, and the sector construction (Def 13.13) with the L^q bound O(j^{3/4}).
+- **My errors:** removed a duplicated line and a dead expression from the draft.
+- **Script:** tools/sha_13_fano_overlap.py (log in logs/). No gap.

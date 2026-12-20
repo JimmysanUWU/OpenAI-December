@@ -1,0 +1,7 @@
+PASS the Fano plane has 7 lines
+PASS realization over F_2 exists 1
+PASS no realization over F_3, F_5, F_7 (2 invertible) {3: 0, 5: 0, 7: 0}
+PASS x + y - z kills the 101 and 011 diagonals and doubles 110
+PASS 110 diagonal lies in 101 + 011 over F_2 but not over Q
+PASS C_(U+V) = C_U + C_V for independent U, V (129 pairs)
+ALL PASS
