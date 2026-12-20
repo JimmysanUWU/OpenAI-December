@@ -1,0 +1,7 @@
+PASS Lemma 26.6: each move lowers the squared distance by >= P^{-16A}/5, so fewer than P^{17A} moves, matching the ceil(P^{17A}) reserved words of §26.3
+PASS Lemma 26.6 per-entry cost O((J_O + m)L/n) <= s L^4 Delta R + s P^{-21A} (J_O/n ~ sP^{C-2B}, kL/n ~ sL^3, m/k <= Delta R/r0 + delta)
+PASS per-move errors O(sP^{-21A}) over < P^{17A} moves sum to O(sP^{-4A}); the pairing increments b sum to O(1), so D(Z) >= -O(sL^4) (cost s L^4 nu <H, R>)
+PASS floor below -C0 outside a weight strip of width k/32 = 2 (k = 64)
+PASS floor below -C0 outside a weight strip of width k/32 = 20 (k = 640)
+PASS strip of weight width W occupies a fraction <= 1.5 g (W+1)/J of the packet (worst ratio 0.77); with k ~ ns L^2, J_F ~ ns L^5 this is O(L^-3)
+ALL PASS

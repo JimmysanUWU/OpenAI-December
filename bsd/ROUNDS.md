@@ -1816,3 +1816,21 @@ Script: `tools/sha_259_colors.py`. PASS.
 - Read: Assumption 26.1, Def 26.2, Prop 26.3's four parts, (26.3), the d₁ facts (join contracts, two transports
   differ by at most twice the range times the relative rank, a shift by ε moves d₁ by ≤ 2ε), Lemma 26.5's proof. No gap.
 Script: `tools/sha_262_degree_integral.py`. PASS.
+
+**Round 96, Sha §§26.3–26.4: one flag for all changes of center (Lemma 26.6) and the floor on the coarse packet
+(Def 26.7).** Mostly bookkeeping, recorded because §§26.1–26.4 were the outline-only part of the Sha queue item.
+- *Checked* (`tools/sha_263_one_flag.py`):
+  - Lemma 26.6's descent: with threshold P^{−8A*} on the displacement and error O(P^{−20A*}) in (25.14), each move
+    lowers the squared distance to the comparator by ≥ P^{−16A*}/5, so fewer than P^{17A*} moves, which is exactly
+    the ⌈P^{17A*}⌉ spare marker words reserved at the start of §26.3.
+  - The per-move pole: an entry raising the degree by m costs O((J_O + m)L/n) ≤ sL⁴ΔR + sP^{−21A*}, using
+    J_O/n ≍ sP^{C−2B}, kL/n ≍ sL³ and m/k ≤ ΔR/r₀ + δ (exponent comparison). Over < P^{17A*} moves the errors total
+    O(sP^{−4A*}), and the width change contributes sL⁴ν⟨H, R⟩, whose increments are the bounded b's of Lemma 25.13,
+    giving D(Z) ≥ −O(sL⁴).
+  - Def 26.7: with r₀ = 64C₀ the floor score C₀ − (r₀/k)(j − w(α)) is below −C₀ outside a weight strip of width
+    k/32 = O(k + 1). By brute-force count over packets (g ≤ 3, e ≤ 6) a strip of weight width W occupies at most
+    1.5·g(W + 1)/J of the packet (worst ratio 0.77), so O(L⁻³) with k ≍ nsL², J_F ≍ nsL⁵.
+- Read: the construction of Z on spare words with fresh factors, the interchange with the actual marker word after a
+  test needing no move, the temporary widths µ + sL⁴R (integral identity since R ≤ 0), the products T(z) of conjugated
+  transfers and their commutation over K[X]/(X^k). No gap.
+Script: `tools/sha_263_one_flag.py`. PASS.
