@@ -1,0 +1,8 @@
+PASS Busemann convexity of midpoints in the 3pi cone (20000 quadruples)
+PASS control: midpoints on the sphere violate it (10066 times)
+PASS barycenters unique (spread 4.5e-08), variance inequality, stay in convex sectors
+PASS barycenters contract matched lists: d(b(P), b(Q)) <= sum w_i d(p_i, q_i)
+PASS homogeneity bound d(Z_s, Z_t) <= 2R(1 - s/t) for R-Lipschitz flags from the apex
+PASS translation invariance of grid means: errors 0.2596, 0.0716, 0.0167 at m = 10, 40, 160
+PASS bad-scale weight <= average/21 <= 2/21 < 1/10
+ALL PASS
