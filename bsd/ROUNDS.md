@@ -3545,3 +3545,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the diagonalizing isogeny, vanishing of higher cohomology by pullback along [m], the Hermitian case over Q(i) with the degree |z|², and the remaining bullets of Lemma 6.62 ((6.18)–(6.21)).
 - **My errors:** none; the expansion-independence check is weak (reordering and signs only), and I say so here.
 - **Script:** tools/rh_6_62_section_count.py (log in logs/). No gap.
+
+## Round 192 — Ш Thm 18.5 (simultaneous intervals): the minimax step
+
+- **Grep first:** no earlier script on Ш §18.
+- **Checked:** for any distribution q on m slots, aⱼ = ⌈Qqⱼ/2⌉ has Σaⱼ/Q ≤ ½ + m/Q < 1 when Q > 2m, and completing it and averaging with the uniform vector gives a menu row with ρᵢⱼ ≥ qⱼ/4 (2000 cases); with Q ≤ 2m there can be no room (825 of 2000, control). In the paper Q ≍ e_{.5} while m is polynomial in B₀ ≍ e_{.48}, so Q > 2m holds with room. Hence Σqⱼuᵢⱼ ≤ 4·3000 = 12000, and 4·3250 = 13000 internally. On 60 random instances built from the full menu (all denominator-Q vectors averaged with uniform, rows scaled so Σρᵢⱼuᵢⱼ ≤ 3000), the LP minimax value is at most 12000 (largest 1734); a basic optimal π has at most m + 1 nonzero weights (Carathéodory), discarding weights below 1/(2(m + 1)) removes at most half the mass, and after renormalizing every column is at most twice the optimum.
+- **Read:** the weighted product of diagrams (weights cᵢ = πᵢ/Lᵢ, sums with both universal properties, faithful local length), and §18.4's preservation of the joint flag laws under the product.
+- **My errors:** none.
+- **Script:** tools/sha_18_5_minimax.py (log in logs/). No gap.

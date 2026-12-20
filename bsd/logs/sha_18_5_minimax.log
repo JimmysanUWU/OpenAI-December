@@ -1,0 +1,5 @@
+PASS a_j = ceil(Q q_j/2) fits and the menu row has rho_j >= q_j/4 (Q > 2m, 2000 cases)
+PASS control: Q <= 2m can leave no room 825/2000
+PASS minimax value <= 12000 on random instances (60 LPs) largest value 1734
+PASS basic optimum has <= m+1 rows; discarding small weights costs at most a factor 2
+ALL PASS
