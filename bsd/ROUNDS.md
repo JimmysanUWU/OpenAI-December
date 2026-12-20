@@ -2270,3 +2270,24 @@ Script: `tools/bsd_521_stage.py`. PASS.
   fixed contributing primes, the omission of at most N^{1/2} crossings. No gap.
 - *My errors:* none.
 Script: `tools/bsd_53_prime_mass.py`. PASS.
+
+## Round 114 — BSD Prop 5.14 (minimization of the cost of a lift), parts (1)–(3)
+
+Prop 5.14 is the tool rounds 111–112 lean on: when D is nearly constant along a motion, the midpoint gap forces Π
+to preserve distances.
+- *Checked* (`tools/bsd_514_lift_cost.py`, 7 checks), in Hilbert-space models where D is the Moreau envelope of a
+  convex, nonnegative, positively 1-homogeneous g (weighted ℓ¹, Euclidean norm, one-sided linear; exact proximal
+  maps; 60000 random pairs):
+  - (1) D(x) = (|x|² − |Πx|²)/2 ≥ d(x, Πx)²/2 (this is the Euler identity ⟨x − Πx, Πx⟩ = g(Πx)), and the objective at
+    any competitor is at least D(x) + d(Z, Πx)²/2.
+  - (2) Π contracts. (3) D is convex, √(2D) is 1-Lipschitz, and the convexity gap at the midpoint is at least
+    (d(x, y) − d(Πx, Πy))²/8 + d(Πm, mid(Πx, Πy))²/2 (minimum slack −2·10^{−15}, i.e. exact up to rounding).
+  - The consequence used in §5.4: a midpoint gap ε forces |d(x, y) − d(Πx, Πy)| ≤ √(8ε).
+  - Control: for the 2-homogeneous g(z) = c|z|² the identity in (1) fails. So (1) depends on the scaled height being
+    positively 1-homogeneous in the scores, which it is (degrees integrate the scores linearly); that is the
+    structural fact behind the formula.
+- Read: (4) cheap automorphisms preserve affordability and D; (5) D at a pool minimizer is at most the mean of D on
+  the inputs; (6) agreement with the remote return. These are statements about the paper's own categories and were
+  read, not modelled. No gap.
+- *My errors:* none.
+Script: `tools/bsd_514_lift_cost.py`. PASS.

@@ -1,0 +1,8 @@
+PASS (1) D(x) = (|x|^2 - |Pi x|^2)/2 >= d(x, Pi x)^2/2 for 1-homogeneous g >= 0 (Moreau envelope, Euler identity <x - Pi x, Pi x> = g(Pi x))
+PASS (1) the objective at any competitor Z is at least D(x) + d(Z, Pi x)^2/2
+PASS (2) Pi contracts
+PASS (3) D is convex (midpoint) and sqrt(2D) is 1-Lipschitz
+PASS (3) convexity gap at the midpoint >= (d(x,y) - d(Pi x, Pi y))^2/8 + d(Pi m, mid(Pi x, Pi y))^2/2 (60000 random pairs; min slack -1.8e-15)
+PASS control: for the 2-homogeneous g(z) = c|z|^2 the identity in (1) fails, so 1-homogeneity of the scaled height is what (1) uses
+PASS consequence used in rounds 111-112: a midpoint gap of eps forces |d(x, y) - d(Pi x, Pi y)| <= sqrt(8 eps)
+ALL PASS
