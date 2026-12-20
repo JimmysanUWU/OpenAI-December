@@ -1,0 +1,8 @@
+PASS Def 7.24 formulas, bounds and duality under (f^T, B^perp, A^perp) (1500 cases)
+PASS joint submodularity of both leakages
+PASS approximately commutative squares, both directions (1500 squares, 18 tight)
+PASS control: dropping the 2s term breaks the square bound (2 of 1500)
+PASS grading: lengths kept, leakages do not increase, rho(A, gr A) <= 2 sum_j r(E_j A | A) (600 cases)
+PASS integrated leakage: interval-free, 1-Lipschitz for d1, L(X,X) = d1(fX,X)/2; truncated <= c rank f, composition
+PASS truncated distance = sum of the two truncated leakages of the identity; triangle inequality; clipping contracts to d_{1,c}
+ALL PASS

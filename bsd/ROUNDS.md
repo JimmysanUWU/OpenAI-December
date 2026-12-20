@@ -3359,3 +3359,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** §§7.5.1–7.5.2 (extended legal families, the axioms of an internal weak curve), the strictification by the quotient by objects of length zero, and the concavity of flag degree on an apartment via §7.3.6.
 - **My errors:** removed four junk lines from the first draft (an unused kernel helper, a dead loop, two dead assignments).
 - **Script:** tools/sha_7_5_bundles_clipping.py (log in logs/). No gap.
+
+## Round 169 — Ш §7.3.7 (imported by BSD as [34, §7.3.7], 8 times): leakage, squares, grading, truncated distance, clipping
+
+- **Grep first:** no earlier script on Defs 7.24–7.30 (see round 168: Ш §7.3 was untouched apart from Lemma 3.12).
+- **Checked (exact linear algebra over F₂, dimension ≤ 4):** Def 7.24's two formulas for each leakage, the bounds ρ(fA,B) + e_f ≤ D_f ≤ ρ(fA,B) + 2e_f, and invariance under (f^T, B^⊥, A^⊥) (1500 cases); joint submodularity of both leakages; the approximately commutative square D_g(uA,vB) ≤ D_f(A,B) + 2s + 2e_g and its dual (1500 squares, 18 tight, so the constants are sharp; dropping the 2s term fails twice, control). Def 7.25's grading keeps lengths, does not increase either leakage for componentwise maps, and satisfies ρ(A, gr A) ≤ 2Σ_j r(E_jA | A) with bit-labelled summands. Integrated leakage (Def 7.26) is independent of the interval, 1-Lipschitz in each flag for d₁, and L_f(X,X) = d₁(fX, X)/2 for automorphisms; truncated leakage (Def 7.27) is at most c·rank f and subadditive under composition. The truncated distance (Def 7.29) equals the sum of the two truncated leakages of the identity, computed independently from the pair law by inclusion–exclusion; it satisfies the triangle inequality; clipping around a flag (Def 7.30) contracts d₁ to d₁,c.
+- **Read:** convexity of the integrals under interpolation (the inclusion f[X₀,X₁]_θ[t] + [Y₀,Y₁]_θ[t] ⊆ [Z₀,Z₁]_θ[t] by the rectangle formula), the layer-cake formula L_f(X,X) = −½⟨X⊕X, B_f⟩, and the persistence-module argument (kernel and cokernel lengths integrate equally).
+- **My errors:** the first draft counted the kernel twice in e_f and e_g, which loosened the square bound; with e = k + coker the bound still holds and is attained 18 times. Removed an unused helper.
+- **Script:** tools/sha_7_3_leakage.py (log in logs/). No gap.
