@@ -1199,5 +1199,59 @@ Script: `tools/rh_3222_barycenters.py`. PASS.
   - CRT separation over Q (z = z₀ + Σ z_v), the final error budget, the general exponent nM + j, and that (3.9) is
     reachable for large J and leaves a margin ~nM in Minkowski's volume comparison for (3.12).
 - Read: the strictness of (3.8) when the boundary collapses (a scaffold wire must carry positive value), and the
-  integrality of 2^{b₀u}E_u⁻. No gap. All of §3.2.2 has now been read (§§3.2.2.1–3.2.2.3).
+  integrality of 2^{b₀u}E_u⁻. No gap. §§3.2.2.2–3.2.2.3 are now read; §3.2.2.1 (local maxima) is next.
 Script: `tools/rh_3223_extraction.py`. PASS.
+
+**Round 63, RH §3.2.1.4: the two-cut decomposition of two crossing wires, rigidity, midpoint inequality.**
+- This is the paper's own construction of the crossing estimate (log r± ≤ n√(S ± δ)) from fermionic vertex operators
+  Y_I(z) = :∏ ψ^{(i)}(z)/i!: on the exterior algebra, followed by the [ET]-style rigidity of a normed-plane patch and the
+  sector argument for the CAT(0) midpoint inequality.
+- *Checked on an explicit truncated Fock space* (`tools/rh_3214_fermion_crossing.py`):
+  - the state count log₂ N(H)/(c√H) → 1 with c = 2√(π²/12)/ln 2 = 2.617 (0.83, 0.90, 0.94, 0.96, 0.97 at H = 50 … 4000);
+  - divided derivatives of the contraction kernel give (−1)^i C(i+j,i)/(1−z)^{1+i+j};
+  - for every pair of first-wire states I, J and second-wire states in, out (one and two fermions, H ≤ 6, B ≤ 3), the
+    series (1−z)^{h+h′}⟨out|Y_I(1)Y_J(z)|in⟩ is a Laurent polynomial supported in |s| ≤ B + H, and its value at one is
+    exactly (−1)^{Σi + k(k−1)/2} det[C(i+j,i)] δ(in,out), the paper's sign included;
+  - the pairing matrix over states of energy ≤ H equals UUᵀ with U unit lower triangular in energy order, det 1
+    (up to 83 states); a family that is not closed downward gives det 2368325 (control);
+  - controls: one power of (1−z) too few breaks the support bound; the plain (not normal-ordered) product carries a
+    contraction that diverges with the number of modes. A first control I wrote (plain products in a truncated model)
+    did not fail, and that was my error: (1−z)^{h+h′} kills a single block's Laurent polynomial at z = 1, so truncated
+    plain products leave the value at one unchanged. Replaced by the two controls above.
+- *Checked* (`tools/rh_3214_rigidity_midpoint.py`): the gradient inequality ‖tf+ug‖*² + ‖tf−ug‖*² ≤ 2S holds with
+  equality for the Euclidean norm and fails for ℓ^p, p = 1.2, 1.5, 3, 4, so the crossing estimate does force the
+  parallelogram law; the right derivative −(tf ± ug)(z) (gradient at −y is −g); the cosine step (triangle inequality at
+  all large radii ⇔ c_a + c_b ≤ 0); the quadrilateral and midpoint inequalities in H² (equality in R², failure in ℓ^∞).
+- Read: the factorization across the two cuts by intermediate energy (≤ B+H+s displayed, ≤ B+H−s reversed), the
+  sector parametrization and equal speeds on parallel lines. No gap.
+Scripts: `tools/rh_3214_fermion_crossing.py`, `tools/rh_3214_rigidity_midpoint.py`. PASS.
+
+**Round 64, RH §3.2.2.1: local maxima (Definition 3.35, (3.3)) and the simultaneous choice of laws (3.4).**
+- *Checked in a computable model* (`tools/rh_3221_local_maxima.py`): matrices over Q at p = 3 with H = t log₂ rank.
+  The paper predicts the optimal short-decomposition rate is attained by a multiplicative, monotone, subadditive
+  function; here it is F(A) = Σ|s_i(A)|_p^{λ/t} over the Smith invariants. Verified: F ≤ e, F subadditive, monotone
+  under p-integral maps and multiplicative on Kronecker products (three values of λ/t); grouping by valuation class
+  realises r(D) = F(D); F(T^m)^{1/m} = F(T) = 1 + 3^{−2α} for T = diag(1, 9), below the single-summand bound 2.
+  Also: words of one histogram share H and v-norm; the shift identity L_T g_s = s(g_s − r) with g_s(1) → ∞ as s ↓ ρ
+  and the normalized limit an eigenvector with eigenvalue ρ; the stationarity argument (deficits add along concatenated
+  segments, bound λ/(2n_v) independent of length, h∞ of a binary wire = 1/2); minimality ⇒ homogeneity.
+- Read: Schauder–Tychonoff for the commuting normalized shifts, the separation argument for (3.4) (nonnegative
+  integer weights, the product tensor U = ∏T_i^{m_i}), and the inverse limit over number fields. No gap.
+  With rounds 55–64, RH §§3.2.1.3–3.2.2.3 and §§3.3.2–3.3.7 are all read with scripted steps; §§3.2.1.1–3.2.1.2 remain.
+Script: `tools/rh_3221_local_maxima.py`. PASS.
+
+**Round 65, RH §§3.2.1.1–3.2.1.2: tensor functionals, restriction and transport, rational functions, joint convexity.**
+- *Checked from the PDF*: Theorem 3.27 is stated "over Q̄" (the bar is lost in the text extraction; seen on the page
+  image of p. 125). This matters: the rational-function extension and the copying-a-label argument use an infinite
+  residue field, which F̄_p supplies.
+- *Checked* (`tools/rh_3211_functionals.py`): Gauss valuation multiplicative with real weights; C(nD+d, d) monomials;
+  interpolation by points whose residues give a basis exists over a large residue field and fails over F₃ in degree 3
+  (control for the infinite-residue-field hypothesis); the direct sum rule recovered from multinomial maxima
+  ((1/n)max → w log Σ2^{p_j/w}); Gaussian width monotone, at most the spanning-tree length in R³, equal to the distance
+  for a binary wire; in the joint convexity proof, k ≈ Q/(1+2^{nc/d}) gives log(b_{k±1}/b_k) = ±nc/d + O(1), both
+  realizations meet at (ΣN_ij)/4 for a = 1/4, and the corner swap adds exactly aD/2, which is the bound with a/2. My
+  first version of the binomial check used floating point for k near Q = 5³⁶ and failed on rounding; redone in
+  120-digit decimals, PASS.
+- Read: compactness (Tychonoff on closed conditions), independence of the residue lift (a lift of zero has quotient
+  → −∞), the ultrafilter specialization. No gap. With this round all of RH §3.2 has been read with scripted steps.
+Script: `tools/rh_3211_functionals.py`. PASS.

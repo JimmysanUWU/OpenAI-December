@@ -1,0 +1,10 @@
+PASS F1: Gauss valuation multiplicative (2000 random products, real weights t)
+PASS F2: #monomials of degree <= N in d variables = C(N+d, d)
+PASS F3: over a large residue field C(N+d,d) random points give an invertible evaluation matrix
+PASS F3 control: over F_3 no point set interpolates degree 3 in one variable (rank 3 < 4)
+PASS F4: (1/n) max_a [sum a_j p_j + w log multinom] -> w log sum 2^{p_j/w} (n=400, within 0.1, never above)
+PASS F5: Gaussian width <= minimal spanning tree length in R^3 (max ratio 0.995)
+PASS F5: binary wire width = distance (1.353 vs 1.375)
+PASS F6: log(b_{k+1}/b_k) = nc/d + O(1), log(b_{k-1}/b_k) = -nc/d + O(1)
+PASS F6: both realizations give (N00+N01+N10+N11)/4 at the midpoint (a = 1/4); corner swap adds aD/2, which is exactly the bound with a/2
+ALL PASS

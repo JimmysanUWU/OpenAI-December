@@ -1,0 +1,13 @@
+PASS R1: Euclidean norm: gradient inequality holds with equality (max excess 5.33e-15)
+PASS R1: l^1.5: gradient inequality violated (max excess 3.832 > 0), so such a patch is excluded
+PASS R1: l^3.0: gradient inequality violated (max excess 3.755 > 0), so such a patch is excluded
+PASS R1: l^4.0: gradient inequality violated (max excess 6.022 > 0), so such a patch is excluded
+PASS R1: l^1.2: gradient inequality violated (max excess 8.864 > 0), so such a patch is excluded
+PASS R2: right derivative of t||x-ez|| + u||+-y-ez|| at 0 is -(tf +- ug)(z) (gradient at -y is -g)
+PASS R3: the triangle inequality at all large radii is equivalent to ca + cb <= 0
+PASS R4: quadrilateral inequality in H^2 (min slack 2.06e-04 >= 0)
+PASS R4: equality in R^2 (Euler's quadrilateral theorem, max |slack| 5.68e-14)
+PASS R4 control: fails in the l^inf plane (min slack -40.436 < 0)
+PASS R5: CAT(0) midpoint inequality in H^2 (min slack 1.85e-08)
+PASS R5 control: fails in l^inf (min slack -8.077)
+ALL PASS

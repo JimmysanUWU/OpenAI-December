@@ -1,0 +1,20 @@
+PASS M1/M3: alpha=0.3: F <= e, F subadditive, F monotone under p-integral maps
+PASS M3: alpha=0.3: F multiplicative on Kronecker products
+PASS M1/M3: alpha=1.0: F <= e, F subadditive, F monotone under p-integral maps
+PASS M3: alpha=1.0: F multiplicative on Kronecker products
+PASS M1/M3: alpha=2.5: F <= e, F subadditive, F monotone under p-integral maps
+PASS M3: alpha=2.5: F multiplicative on Kronecker products
+PASS M2: alpha=0.5: grouping by valuation class gives sum e = F(D), so r(D) = F(D)
+PASS M2: alpha=1.7: grouping by valuation class gives sum e = F(D), so r(D) = F(D)
+PASS M4: F(T^m)^{1/m} = F(T) = 1 + 3^{-2 alpha} for all m (1.172427 vs 1.172427)
+PASS M4: the short-decomposition rate beats a single summand (F(T) < e(T) = 2)
+PASS M5: words of one histogram share H and v-norm, so e(sum over the type) <= sum of e
+PASS M5: #histograms of a block is polynomial: C(m+r-1,r-1) <= (m+1)^r
+PASS M6: L_T g_s = s(g_s - r)
+PASS M6: g_s(1) increases without bound as s -> rho (['9', '21', '91', '1708'])
+PASS M6: normalized cluster point has L_T f = rho f (ratio 1.6990 -> 1.7000)
+PASS M7: h_inf of a binary wire = log2 ||I_2||_F = 1/2
+PASS M7: deficit over m concatenated segments >= sum of segment deficits
+PASS M7: E deficit per segment <= lambda/(2 n_v m) -> 0
+PASS M8: phi(r)/r nondecreasing, so the rescaled flats decrease as r decreases
+ALL PASS

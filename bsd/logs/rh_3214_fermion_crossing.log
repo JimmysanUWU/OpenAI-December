@@ -1,0 +1,10 @@
+   log2 N(H) / (c sqrt H): ['0.8319', '0.9017', '0.9439', '0.9617', '0.9714']
+PASS 1: log2 N(H) ~ c sqrt(H) with c = 2 sqrt(pi^2/12)/ln 2 = 2.6168 (ratio -> 1, increasing)
+PASS 1: A = int ln(1+e^-x) = pi^2/12 (num 0.822467 vs 0.822467)
+PASS 2: contraction with derivative orders i,j is (-1)^i C(i+j,i)/(1-z)^{1+i+j}
+PASS 3: H=3 B=2 k=1: (1-z)^{h+h'}<out|Y_I(1)Y_J(z)|in> supported in |s|<=B+H
+PASS 3: H=3 B=2 k=1: value at one = sign*det[C(i+j,i)]*delta, sign ratio set {1}
+PASS 3: H=4 B=3 k=1: (1-z)^{h+h'}<out|Y_I(1)Y_J(z)|in> supported in |s|<=B+H
+PASS 3: H=4 B=3 k=1: value at one = sign*det[C(i+j,i)]*delta, sign ratio set {1}
+PASS 3: H=5 B=3 k=2: (1-z)^{h+h'}<out|Y_I(1)Y_J(z)|in> supported in |s|<=B+H
+PASS 3: H=5 B=3 k=2: value at one = sign*det[C(i+j,i)]*delta, sign ratio set {1}

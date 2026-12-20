@@ -71,7 +71,8 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Thm 3.5 statement: w(S) = first intrinsic volume (segment, half perimeter, cube V₁ = 3); direct-sum rule is a spectral point | checked | C | 20 |
 | Thm 3.27 minimal-flat homogeneity, §3.2.2.3 lattice/Stone–Weierstrass contradiction, rounding; §3.3.8 normalisation | read (steps checked) | C | 21 |
 | Thm 3.43 on stars: consistency with Q̃(⟨2,2,2⟩) = 4, ω < 2.3714, quantum functionals | proves-too-much test passed | C | 21 |
-| §§3.2.1.3–3.2.2.2, §§3.3.2–3.3.7 (local laws, grids, cube tensor, adding a star) | outline | C | 21 |
+| §§3.2.1.3–3.2.2.3 (modular spectrum, two-cut wire decomposition, CAT(0), local maxima, grids, extraction) and §§3.3.2–3.3.7 | read, steps scripted (fermionic vertex-operator identity checked on an explicit Fock space) | C | 55–64 |
+| §§3.2.1.1–3.2.1.2 (tensor functionals, transport, Gauss valuation, joint convexity); Thm 3.27 is over Q̄ (PDF image) | read, steps scripted | C | 65 |
 | Lemma 11.11 (11.5) | read; uniformity reduced to Thm 10.19(i) translation rule | C | 14 |
 | (11.12) bounded B_m, m = 1..4, CM and non-CM; pole rule of Thm 1.3 | rebuilt (numerics with sharp controls) | C | 14 |
 | Section 6.1 rules: mutual consistency (degree/length windows), Example 6.23, Lemma 6.52, Thm 6.66 start, Example 7.3 | checked | C | 23 |
