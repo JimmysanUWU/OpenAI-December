@@ -1897,3 +1897,22 @@ condition, (14.15)–(14.17)), Def 14.22 (balanced readings on torsion orbits).*
   vanishing after undoing g and projecting off X; the final d₁ bound 2Σb_i/T + mθ − |V| + Δ. No gap.
 - *My error:* an overflow evaluating d = P¹⁰⁰ directly; I compared exponents divided by d.
 Script: `tools/bsd_144_balanced_readings.py`. PASS.
+
+**Round 100, BSD Prop 14.23 (a common comparison for all the shifts): boxes, age bins, score gains, the rank and
+pairing bookkeeping.**
+- *Checked* (`tools/bsd_1423_common_comparison.py`), at the parameters (14.4):
+  - The box choice: v₀ ∈ [10cdA, 20cdA], 5dv₀ ≤ Δ₀ ≤ 10dv₀, A′ = A(1 + 1/(4d)) give 1/v₀ < (1/A − 1/A′)/c and
+    v₀/Δ₀, A′/A − 1 ≤ 0.3/d; I evaluated the actual (13.4) factor Π n_i(g_i + h′_i)(c_i + δ_i)/(a_i c_i) (read from
+    Thm 13.6(5)) for d up to 10⁶ and j up to 1000: at most 1.57 ≤ 2, as the proof needs. (1 + cA′/a₀)^d ≤ e^{1/40}.
+  - The translation error e^{b*}/2 = 0.61 < 1; (1/(Pb*) + s₀)·log₂(d(a₀/c + A′)/s₀) → 0 (6·10⁻²² at P = 2²⁰⁰).
+  - Age bins: n′τ = 2/P = o(s₀); the second inclusion of (14.22) gains cPs₀/4 ≥ cTL⁵; (14.21)'s P^{−1/10} ≤ L⁻⁵ holds
+    from P = 2⁴⁰⁸ on (another "for large P", harmless since P → ∞).
+  - (14.23): (W′/W₀)^d ≤ 1 + 3η and the three-bin shift adds ≤ 3η; ηH ≤ c reduces to Pd²A/D² = o(1), which is (14.18).
+  - (14.24)'s set-up: B₁ = 2cT ≥ cT + h log p, Δ/m ≤ 1/(b*P) → 0, r(V) ≤ e^{b*}|V|/c ≤ 2m/c.
+- Read: the cut (14.20) with cone thresholds e ∈ [s₀, 2s₀], the vertical depth-bin splitting with an auxiliary
+  point of E[2^∞] per packet (nested complements give commuting projectors), the scores z₀ by depth, the inclusions
+  (14.22) via Lemma I.9.8(3) transported by Thm 13.6, grading before intersecting for the upper bound and the
+  cancellation of the mean of g₀ within each age bin, and the replacement of I by I_r at average d₁ error o(cT) via
+  Prop 14.12(1) and Cor 14.13. No gap.
+- *My errors:* a float overflow at P = 2^{10⁴}, and a first test of (14.21) at P = 2²⁰⁰, below its threshold.
+Script: `tools/bsd_1423_common_comparison.py`. PASS.
