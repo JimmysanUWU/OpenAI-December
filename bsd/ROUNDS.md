@@ -2971,3 +2971,25 @@ Script: `tools/bsd_9_quadratic_recovery.py`. PASS.
 - *My errors:* a first control in the loss-identity check compared against a garbled formula, and a check that
   integrated derivative inequalities I had built in by construction; the first was rewritten, the second removed.
 Script: `tools/bsd_9_visible_stability.py`. PASS.
+
+## Round 144 — BSD §§9.13–9.15: recovery on products and subquotients, (9.45), Lemma 9.36
+
+- *Grep first:* no earlier round on §§9.13–9.15.
+- *Checked* (`tools/bsd_9_return_parameter.py`, 4 checks):
+  - Lemma 9.36: with covariance [[X₀ + BZB*, B],[B*, cI]] and R = U·diag(√(zᵢ/(1 + czᵢ))) on the new rows,
+    S = I − R*XR = diag(1/(1 + czᵢ)) does not depend on Z or the sample, RS⁻¹R* = Z*, and (9.32) turns the upper
+    block into X₀ + B(Z + Z*)B*; det S is the product of the exit pivots (300 complex Hermitian cases, 200
+    quaternionic ones in 2×2 complex form; for the latter I diagonalized with a complex unitary, so this tests the
+    identity, not the quaternionic structure of R, which the quaternionic spectral theorem supplies).
+  - §9.13 centering: q₀(xr) = |r|²q₀(x) for quaternionic Hermitian q₀ (500 cases).
+  - Rank distance |A| + |B| − 2|A ∩ B| = |A + B| − |A ∩ B| with the triangle inequality (all triples in F₂³, 20000
+    in F₂⁴), the form used in (9.46) and to finish (9.45).
+- *Read:* the diagonal choice of stages in §9.13 (one stage per outer index, independent of the query, so
+  translation equivariance survives), lower semicontinuous derivatives approximated from below by continuous
+  ones, centered intervals and boxes (meet/join to make endpoints nested), §9.14's auxiliary cut Z_l (penalty
+  realized on the v anchors, compared with visible cuts through the h anchors, using the vanishing v–h cross
+  block), (9.46) via the small-penalty formula, (9.47)–(9.48) by transport along the selection ultrafilter, the
+  passage to arbitrary visible targets and to intervals, and the proof of (9.6). No gap.
+- *My errors:* my first check expected S to be diagonal in the U basis; it is diagonal in the basis of R's
+  columns, as the paper says. Fixed; I also removed a dead line.
+Script: `tools/bsd_9_return_parameter.py`. PASS.

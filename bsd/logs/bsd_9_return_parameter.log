@@ -1,0 +1,5 @@
+PASS Lemma 9.36: S = diag(1/(1+c z_i)), RS^-1R* = Z*, upper block X0 + B(Z + Z*)B*, det S = product of pivots
+PASS Lemma 9.36 for quaternionic Z* (2x2 complex form)
+PASS q0(x r) = |r|^2 q0(x) for quaternionic Hermitian q0 (500 random cases)
+PASS rank distance |A|+|B|-2|AnB| = |A+B|-|AnB| and the triangle inequality (all triples in F_2^3, 20000 in F_2^4)
+ALL PASS
