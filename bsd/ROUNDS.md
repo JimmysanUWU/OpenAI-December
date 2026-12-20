@@ -1834,3 +1834,28 @@ Script: `tools/sha_262_degree_integral.py`. PASS.
   test needing no move, the temporary widths µ + sL⁴R (integral identity since R ≤ 0), the products T(z) of conjugated
   transfers and their commutation over K[X]/(X^k). No gap.
 Script: `tools/sha_263_one_flag.py`. PASS.
+
+**Round 97, BSD §14.2: Prop 14.12 (a separating cut) and Cor 14.13 (rare shifts).** Round 73 gave Ch. 14 only a light
+pass; this is the first full read of §14.2.
+- *Checked* (`tools/bsd_1412_separating_cut.py`): every numerical claim in the proof.
+  - E|clip₁ G| = 2(φ(0) − φ(1)) + 2(1 − Φ(1)) = 0.6313 > 0.5, and E|clip G − clip G′| = 0.825 for an independent copy
+    (conditional Jensen), so the combined flag moves by ≥ 0.3 and one generator t by ≥ 0.15.
+  - Grid enlargements: with H ≍ m/(log₂ m)¹⁰⁰ and n₀ ≥ m (so (log n₀)¹⁰⁰/n₀ decreasing, l₀ > 145): disagreement
+    ≤ l₀⁻⁹⁸, conditional entropy ≤ 5l₀⁻⁹⁷, flag distances ≪ l₀⁻⁴⁰, block means ≪ l₀⁻³⁰, and the h(a*) = O(l₀⁻³) losses
+    sum to 2.4·10⁻⁵ from l₀ = 146 on, uniformly in D.
+  - Controlled shifts: at most four new bins, so the displacement is ≤ 2√(log 4)/β → 0.
+  - (14.9) by the Vitali covering: violating centers have measure ≤ 10·Σradii ≤ 0.001, and some level then loses
+    ≥ (0.05 − 0.001)/2 = 0.0245 of the rank (the text needs only 0.001). Also tested on an atomic law.
+  - The tree summation: η ≤ Σs_k + Σ2^{2d′(k+1)}exp(−2^{k/4}A′^{0.2}) ≤ 13A′^{−0.08} for d′ = A′^{0.01}; strike
+    s_k against RMS σ_k = 2^{−k/4}A′^{−0.2} gives the call bound exp(−2^{k/4}A′^{0.2}) once A′^{0.04} ≥ 2
+    (A′ ≥ 2²⁵), and disagreement 2^{−k}A′^{−0.48} gives that RMS from about A′ = 10²⁰. These are the "for large A′"
+    of the text; the actual A′ is a power of P far beyond this.
+  - Part 1's trim error is O(L⁻²) by (14.9); (14.4)'s exponents give d, M ≤ A^{0.01}, D ≥ A and dA/D² → 0; Cor 14.13's
+    entropy h₂(1/P) + log D²/P = O(L/P).
+- Read: combining archimedean flags by Harder–Narasimhan of the modified bundle (monotone, mean-preserving, contracts
+  calls), the jet inclusion (14.7) with the allowance divisor and the vanishing on distant blocks, (14.8) on a full
+  coset via Lemma I.6.62, the midpoint–grade–subtract modification with the max-recursion
+  D_j(U) ≤ max{D_{j−1}(U), D_{j−1}(S_j⁻¹U)}, the choice of s′. No gap.
+- *My errors:* my first numerics used natural-log H in the grid step (off by (1/ln 2)¹⁰⁰, a constant the O absorbs)
+  and tested the tree bounds at A′ = 10⁶, below where "large A′" starts.
+Script: `tools/bsd_1412_separating_cut.py`. PASS.

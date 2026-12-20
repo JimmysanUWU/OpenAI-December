@@ -1,0 +1,17 @@
+PASS E|clip G| = 0.6313 > 0.5 (exact), E|clip G - clip G'| = 0.8250 >= it (conditional Jensen); so the combined flag moves by >= 0.3 and some generator t by >= 0.15
+PASS grid enlargement: disagreement O(l0^-98), conditional entropy O(l0^-97), distances O(l0^-40), block means O(l0^-30) (for l0 > 145, where (log n0)^100/n0 decreases)
+PASS sum over enlargements of O(l0^-3) from l0 = log2 m on: 2.36e-05 = o_m(1), uniformly in D
+PASS m = 2^20: displacement bound 2 sqrt(log 4)/beta = 0.447 -> 0
+PASS m = 2^60: displacement bound 2 sqrt(log 4)/beta = 0.258 -> 0
+PASS m = 2^200: displacement bound 2 sqrt(log 4)/beta = 0.141 -> 0
+PASS (14.9): Vitali covering gives measure <= 0.001; a level losing >= 0.0245 of the rank exists (the text claims 0.001)
+PASS on an atomic law the centers violating (14.9) at the tested radii have measure 0.0000 <= 0.001 (+ grid error)
+PASS tree summation: eta <= 13 A'^-0.08 for A' = 1e30, 1e60 with d' = A'^0.01; strikes beat the Gaussian RMS so each call is <= exp(-2^{k/4} A'^0.2) (this needs A'^0.04 >= 2, i.e. A' >= 2^25)
+PASS disagreement O(2^-k A'^-0.48) -> score difference RMS <= 2^{-k/4} A'^-0.2 for large A' (holds from about A' = 1e20 with constant 1)
+PASS Part 1: the trim error is O(L^-2) by (14.9)
+PASS (14.4) exponents C0=40000, C1=4e+06, C2=4e+06: d, M <= A^0.01, D >= A, dA/D^2 -> 0
+PASS (14.4) exponents C0=40000, C1=5e+06, C2=8e+06: d, M <= A^0.01, D >= A, dA/D^2 -> 0
+PASS Cor 14.13 at P = 1000: h2(1/P) + log D^2 / P = O(L/P)
+PASS Cor 14.13 at P = 1e+06: h2(1/P) + log D^2 / P = O(L/P)
+PASS Cor 14.13 at P = 1e+09: h2(1/P) + log D^2 / P = O(L/P)
+ALL PASS
