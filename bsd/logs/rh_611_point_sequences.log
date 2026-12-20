@@ -1,0 +1,8 @@
+   hhat(P1) = 0.227287, hhat(P2) = 0.712509 (half-x normalization)
+   quadraticity residuals: 8.4e-05, 3.9e-04, 1.4e-04
+PASS canonical height (Tate limit at k = 7, tolerance 1e-3): h(2P) = 4h(P), h(3P) = 9h(P), parallelogram law, |h(P + R) - h(P) - h(R)| <= 2 sqrt(h(P)h(R)) on combinations aP1 + bP2
+PASS for P - Q = nV with |x(nV)| < 10 at infinity, the finite contacts (1/2) log den x(nV) equal h(nV) + O(1) and the archimedean term stays bounded (27 values of n up to 39; e.g. n = 4: finite/height = 0.8622)
+PASS v_p(den x(kW)) = v_p(den x(W)) for W in the formal group at p and p not dividing k (p = 5, 7, 11, 13; 26 cases): contact depths stay equal under multiplication by 1..m0 when p > m0
+PASS control: multiplication by k = p raises the p-adic contact depth, so p > m0 is needed
+PASS since N s > cA + C one can pick 0 < e < C/3 with N(s - e) > cA + C, and m0 with m0 e > d0
+ALL PASS

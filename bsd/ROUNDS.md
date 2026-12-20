@@ -2291,3 +2291,27 @@ to preserve distances.
   read, not modelled. No gap.
 - *My errors:* none.
 Script: `tools/bsd_514_lift_cost.py`. PASS.
+
+## Round 115 — RH §§6.10–6.11: the arithmetic inputs of the diagonal rank bound, on y² = x³ + 17
+
+§§6.4–6.20 of the RH paper were on the not-checked list. This round takes the part of §§6.10–6.11 that is ordinary
+arithmetic of points: the sequences P_i = Q + inV with nV → V at every place, which supply (6.32) and (6.40), and the
+contact bookkeeping of the interpolation at one prime.
+- *Checked* (`tools/rh_611_point_sequences.py`, 7 checks, exact rational arithmetic on the rank-2 curve
+  y² = x³ + 17 with P₁ = (−2, 3), P₂ = (−1, 4)):
+  - Canonical heights by Tate's limit (half-x normalization, as RH §6.6 uses): ĥ(2P) = 4ĥ(P), ĥ(3P) = 9ĥ(P), the
+    parallelogram law (residuals ≤ 4·10^{−4} at depth 7), and |ĥ(P + R) − ĥ(P) − ĥ(R)| ≤ 2√(ĥ(P)ĥ(R)), which is the
+    paper's "adding a fixed point gives height H + O(√H + 1)".
+  - For P − Q = nV with x(nV) bounded at infinity, the finite contacts ½ log den x(nV) carry the height up to O(1) and
+    the archimedean term stays bounded (27 values of n up to 39). That is why omitting a fixed finite set of places
+    leaves (6.32) and (6.40) intact along the paper's sequences, whose limits at each fixed place are nonzero.
+  - Formal multiplication by k with p ∤ k keeps the p-adic contact depth: v_p(den x(kW)) = v_p(den x(W)) for W in
+    the formal group (p = 5, 7, 11, 13). Control: k = p raises it. So the pairwise contact depths among Q, P₁, …,
+    P_{m₀} all equal L at a place above a prime p > m₀, as the interpolation needs.
+  - The parameter choices 0 < e < C/3 with N(s − e) > cA + C, and m₀e > d₀.
+- Read: Lemma 6.74's proof (filtration by depth, the excess-intersection inequality (6.34)–(6.35), the slope
+  polygon), the finite set of centres (6.39) and the estimate (6.41)–(6.42), the compactness argument in the product
+  of local groups (thinning so that index differences tend to infinity). No gap.
+- *My errors:* the first height test used a 10^{−6} tolerance, below the accuracy of Tate's limit at depth 7
+  (about 4·10^{−4}); the tolerance now matches the method.
+Script: `tools/rh_611_point_sequences.py`. PASS.
