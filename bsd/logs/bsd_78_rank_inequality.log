@@ -1,0 +1,10 @@
+PASS jitter (2v+1)/n - 1: mean 0, second moment exactly (1 - n^-2)/3 (standard part 1/3), so the mixed term in (7.21) vanishes
+PASS 8 C0i <= 16 R e^.05 = 16.8 R < B/4 = 2500 R
+   log(tau^2)/log L at L = 1e10, 1e40, 1e100, 1e200: 0.028, 0.005, -0.004, -0.046
+PASS clipping error: log(tau^2)/log L decreases without bound as L grows (Gaussian tail at R e^-.025 with R = L^{1/200}), so max tau_i = O_A(L^-A)
+PASS (7.25): B^2 N^2 L^{1/20}/(alpha L) = 10^8 L^{-81/100} and B^2/N = 10^8 L^{-1/200} with B = 10^4 L^{1/200}, N ~ L^{3/200}, alpha = L^{-1/10}
+PASS |numerator of a_i| <= C + eta (C/eta) + C j/K <= 3 C0i, and with 3C0i <= b(S_i) = N sqrt(S_i) D_i this gives 0 <= m_i <= 2 D_i
+PASS w+ x^2 + w- y^2 - w+ w- (x - y)^2 = (w+ x + w- y)^2 for w+ + w- = 1
+PASS y^2 = x^3 + 1 at P = 5, 11, 17, 23 (P = 2 mod 3): a_P = 0 by point count, and the normalized Hecke coefficients satisfy lambda(P^{k+2}) = -lambda(P^k), which is U(s/P^2) = -U(s) in log frequency
+PASS control: at the ordinary prime 7 (a_7 = -4) the relation fails, so the trace-zero choice of P is what makes the two sides cancel
+ALL PASS

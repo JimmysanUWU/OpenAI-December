@@ -2392,3 +2392,30 @@ Script: `tools/rh_666_evaluations.py`. PASS.
 - *My errors:* a "selection" arrow in the first version was the identity by construction (a probability-zero branch),
   so it was removed; the control's wording was made accurate.
 Script: `tools/rh_6112_subspaces.py`. PASS.
+
+## Round 120 — BSD §7.8 (proof of the rank inequality, Prop 3.1): the explicit numbers in (7.20)–(7.28)
+
+Queue item 4 (BSD row and column estimates) had its deduction checked (round 10) and Lemma 7.13's leading term
+(round 17), but not §7.8 itself. This round checks every explicit quantity in §7.8.
+- *Checked* (`tools/bsd_78_rank_inequality.py`, 9 checks):
+  - The insertion jitter (2v + 1)/n − 1 has mean 0 and second moment exactly (1 − n^{−2})/3 (standard part 1/3), so
+    the mixed term in (7.21) vanishes as the paper says.
+  - Displacement caps: 8C₀ᵢ ≤ 16Re^{0.05} ≈ 16.8R < B/4 = 2500R.
+  - The clipping error τᵢ² ≤ e^{0.05}E[Z²1{|Z| > Re^{−0.025}}], Z ~ N(0, 2), R = L^{1/200}: log τ²/log L decreases
+    without bound (0.028, 0.005, −0.004, −0.046 at L = 10^{10}, 10^{40}, 10^{100}, 10^{200}), so max τᵢ = O_A(L^{−A}).
+    The decay only sets in for very large L, which is consistent with the paper taking L → ∞ last.
+  - The error orders in (7.25): B²N²L^{1/20}/(αL) = 10⁸L^{−81/100} and B²/N = 10⁸L^{−1/200}, exactly the O(L^{−81/100})
+    and O(L^{−1/200}) stated.
+  - The label bound |numerator of aᵢ| ≤ C + η(C/η) + Cj/K ≤ 3C₀ᵢ, hence 0 ≤ mᵢ = Dᵢ − aᵢ ≤ 2Dᵢ (20000 random cases).
+  - The interpolation identity w₊x² + w₋y² − w₊w₋(x − y)² = (w₊x + w₋y)².
+  - The cancellation at the supersingular prime: on y² = x³ + 1 at P = 5, 11, 17, 23 (P ≡ 2 mod 3), a_P = 0 by point
+    count, and the normalized Hecke coefficients satisfy λ(P^{k+2}) = −λ(P^k), which I read as the paper's
+    U(s/P²) = −U(s) from (2.1). Control: at the ordinary prime 7 (a₇ = −4) the relation fails, so the trace-zero choice
+    of P is what makes the two sides cancel.
+- Read: one array for both estimates (S fixed before P; master level a power of two, auxiliary order with prime
+  factors 5 and 7), the gains (7.22) and their finiteness, the sum (7.23)–(7.24) giving (3.1) with the f-masses 2 and
+  2/P, the bin construction for Prop 7.51 with zero tolerance. §7.8.4 (from a common quotient to a prime coefficient)
+  was read only to its start. No gap.
+- *My errors:* none in the checks; the interpretation of (2.1) as the Hecke relation at a trace-zero prime is mine
+  and is stated as such.
+Script: `tools/bsd_78_rank_inequality.py`. PASS.
