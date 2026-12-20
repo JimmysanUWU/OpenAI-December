@@ -3440,3 +3440,12 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the separate formal copies for the mixed degree, the integral version by L¹ approximation and the gap inequality, the grading refinement with X + εI, the bound ‖B‖ ≤ ‖P_x‖ + AM, and the change of variables that handles singular covariance.
 - **My errors:** none.
 - **Script:** tools/rh_7_32_gaussian_estimate.py (log in logs/). No gap.
+
+## Round 179 — Ш Def 3.20, Lemma 3.22, Example 3.23 (Gaussian family, reading flags) and Def 13.3 (ray certificate)
+
+- **Grep first:** the Def 13.3 in rounds 125 and 137 is the BSD paper's cone; no earlier script on Ш §3.6 or Ш §13.1.
+- **PDF image:** the extracted text of Def 13.3 reads "c = log 2" with a stray √; the page image (p. 350) shows c = √(log 2). This matches Def 3.20 (norm scaled by √(log 2)), line 366 (variance d log 2) and the proof's own "√(log 2) times the norm" in the score tests.
+- **Checked:** reading flags modeled by entropies (pairing I(x;y), squared distance H(x|y) + H(y|x), natural logs). Lemma 3.22's three formulas hold exactly on 20 random recodings; on one recoded apartment the Gram of readings is log 2 times the Euclidean Gram of block indicators. Example 3.23: the stated pairing and distances hold, and the Gram of z, b, t = z + b, (z, b) has a negative eigenvalue (−0.21), so these flags have no common Gaussian realization, as the example says; without t it is positive semidefinite (control). The same over Z/4 with log 4. The constant: c = √(log 2) gives ‖F‖² = H for indicators; c = log 2 would not. A Gaussian process X_v = c⟨v, G⟩ meets the score, distance and permutation tests of Def 13.3. Proof steps: W₂² of a mixture against a fixed Gaussian is at most the average W₂² (30 cases, strict each time); (x − y)² ≤ 2f²|x − y| on [−f², f²]; the quantile coupling's E|X − Y| equals ∫|F − G|.
+- **Read:** the Lindeberg replacement with Σ|aᵢ|^q ≲ f^{q+1}J^{1−q/2}, smoothing the half-line indicator, and the description-length condition on packet permutations (Example 13.4).
+- **My errors:** used np.trapz, removed in this numpy; switched to np.trapezoid.
+- **Script:** tools/sha_3_13_gaussian_flags.py (log in logs/). No gap.

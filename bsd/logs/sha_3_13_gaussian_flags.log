@@ -1,0 +1,16 @@
+PASS Lemma 3.22 formulas on 20 random recodings
+PASS MI Gram = log2 x indicator Gram (12 coordinate readings)
+PASS Ex 3.23 same partition H(zb)=H(zt)=H(zb,zt)
+PASS Ex 3.23 <F[t],F[zb]> - <F[t],F[z]> = log 2
+PASS Ex 3.23 d(F[zb],F[z])^2 = log 2, d(F[b],F[t])^2 = 2log2
+PASS Ex 3.23 Gram of z,b,t,(z,b) is NOT PSD (no common realization) min eig -0.2099
+PASS control: without t the Gram is PSD min eig 1.56e-16
+PASS Ex 3.23 over Z/4: log 2 replaced by log 4
+PASS Z/4 Gram not PSD either
+PASS c = sqrt(log2) gives ||F||^2 = H for indicators (Def 3.20); c = log 2 does not
+PASS Gaussian realization: std c|v|, distance c|v-v'| (MC rel err) 0.0031
+PASS permutation test exactly 0
+PASS W2^2(mixture, N) <= avg W2^2 (30 cases) strict in 30/30 (reverse fails)
+PASS (x-y)^2 <= 2f^2|x-y| on [-f^2,f^2]
+PASS quantile coupling E|X-Y| = int|F-G| 0.23706 vs 0.23706
+ALL PASS
