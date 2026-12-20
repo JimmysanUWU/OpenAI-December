@@ -1,0 +1,5 @@
+PASS ker phi: order m^2/2, in E[m], contains E[2], index 2, sums to zero (m = 4, 8, 16)
+PASS control: m = 6 (m/2 odd) does not contain E[2]
+PASS the m^2 solutions of m s = b map in pairs to d = m^2/2 points
+PASS character table of ker phi is d x d with inverse (1/d) conj transpose (Fourier inversion)
+ALL PASS

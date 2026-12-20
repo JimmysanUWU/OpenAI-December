@@ -3641,3 +3641,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the height bookkeeping (constant line height h(z), pencil height h(2w)/2), the Bézout coefficients with loss 2H placed above 2 or 3, and the leading-coefficient comparison at p − b + w = 0.
 - **My errors:** none.
 - **Script:** tools/bsd_3_19_translation_tests.py (log in logs/). No gap.
+
+## Round 204 — BSD Lemma 3.21 (evaluation on division points): the group theory of the proof
+
+- **Grep first:** no earlier round names Lemma 3.21.
+- **Checked (torus model E = R²/Z², ψ the quotient by ⟨(½, 0)⟩, φ = ψ ∘ [m/2]):** for m = 4, 8, 16, ker φ has order d = m²/2, lies in E[m] with index 2 (the two halves of each fiber), contains E[2], and its elements sum to zero, which is what makes Θ′(φt) = dΘ(t) isometric. For m = 6 (m/2 odd) it does not contain E[2] (control), so the lemma's power-of-two m matters. The m² solutions of ms = b map under ψ in pairs to d distinct points, as the proof's count of the αs needs. Fourier inversion on ker φ: its d characters form a d × d matrix with inverse (1/d) times the conjugate transpose, the factor 1/d the proof absorbs since log d = O(log L).
+- **Read:** injectivity of evaluation at d slots by Riemann–Roch and the point-sum argument, the translation correction by H(r), the sections s_α and the line identification Θ′ + P′(α, u) + P′(ψp, u) = H(t) + P(p, ψ̂u), and the cardinal-section bounds.
+- **My errors:** cleaned the docstring and comments of the draft.
+- **Script:** tools/bsd_3_21_division_points.py (log in logs/). No gap.
