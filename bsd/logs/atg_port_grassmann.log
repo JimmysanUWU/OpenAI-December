@@ -1,0 +1,16 @@
+G(2,4) over F_2: 35 subspaces
+G(3,6) over F_2: 1395 subspaces
+PASS subspace counts match the Gaussian binomials [4,2]_2 = 35, [6,3]_2 = 1395
+PASS quadrilateral K + R_i + S_j: sides at Grassmann distances r and s, both diagonals at r + s (m = 2, 3, all r, s)
+PASS GL(4, F_2) has exactly one orbit on ordered pairs of 2-planes at each Grassmann distance 0, 1, 2 (so averaging the quadrilateral over the group gives B_{r+s} <= B_r + B_s)
+PASS random maps into weighted metric trees (CAT(0)): B_r <= r B_1 and B_(r+s) <= B_r + B_s on G(2,4) and G(3,6) (worst B_r/(r B_1) = 1.000)
+PASS random and structured maps into Hilbert space: B_r <= r B_1 on G(2,4) and G(3,6)
+   control m = 2: l1 map gives B_m/B_1 = 2.250 > m = 2
+   control m = 3: l1 map gives B_m/B_1 = 3.062 > m = 3
+PASS control: the l1 (Hamming) map U -> 1_U violates B_m <= m B_1 (l1 is not CAT(0)), so the quadrilateral inequality is what is used
+PASS intersection numbers b_i = q^{2i+1}[d-i][n-d-i], c_i = [i]^2 reproduce the brute-force spectra and valencies of G(2,4), G(3,6)
+PASS G(2,4): sharp Hilbert constants max B_r/B_1 = 1.000, 1.500 (<= r); B_m = m B_1 is not attained in Hilbert space
+PASS G(3,6): sharp Hilbert constants max B_r/B_1 = 1.000, 1.500, 1.750 (<= r); B_m = m B_1 is not attained in Hilbert space
+PASS G(4,8): sharp Hilbert constants max B_r/B_1 = 1.000, 1.500, 1.750, 1.875 (<= r); B_m = m B_1 is not attained in Hilbert space
+PASS G(8,16): sharp Hilbert constants max B_r/B_1 = 1.000, 1.500, 1.750, 1.875, 1.938, 1.969, 1.984, 1.992 (<= r); B_m = m B_1 is not attained in Hilbert space
+ALL PASS

@@ -2098,3 +2098,35 @@ Script: `tools/bsd_1429_detection.py`. PASS.
 - *My errors:* none in the script; the constants were set to admissible values (ℓ = 10^{−801}, h = 10^{−900}), not
   scanned over their whole ranges, which only makes the inequalities easier.
 Script: `tools/bsd_1430_frobenius.py`. PASS.
+
+## Round 108 — Queue item 0: where cube exclusion in dimension k + 1 enters ATG's induction (§10.3, port graphs via Nov24 Lemma 11.3)
+
+ATG Thm 5.8's induction step (§§9–15) is written for general k; the only place the missing (k + 1)-flat is used
+directly is "restoring the degree" (§10.3), which borrows the port graphs of Nov24 Prop 11.2 and their Grassmannian
+Lemma 11.3, re-justified for complete geodesic modular spaces. Earlier reads of §§6–15 (Astra and C, Dec 12–14) were
+at d = 2. This round checks the Grassmannian step at every m it is used with.
+- *Checked* (`tools/atg_port_grassmann.py`, 11 checks):
+  - On G(2, 4) (35 planes) and G(3, 6) (1395 spaces) over F₂: the quadrilateral K + R_i + S_j has sides at Grassmann
+    distances r and s and both diagonals at r + s; GL(4, F₂) has one orbit on ordered pairs at each distance, so
+    averaging the quadrilateral inequality gives B_{r+s} ≤ B_r + B_s and B_r ≤ rB₁.
+  - Random maps into weighted metric trees (CAT(0)) and into Hilbert space satisfy both inequalities.
+    Control: the ℓ¹ map U ↦ 1_U gives B_m/B₁ = 2.25 > 2 and 3.06 > 3, so the CAT(0) quadrilateral inequality is
+    exactly what the lemma needs.
+  - The intersection numbers of the Grassmann graph reproduce the brute-force spectra; from them, the sharp Hilbert
+    constants on G(m, 2m) for m = 2, 3, 4, 8 are max B_r/B₁ = 2 − 2^{1−r} (1, 1.5, 1.75, 1.875, …). So in Hilbert
+    space B_m = mB₁ never happens and the uniform gap is large. The lemma's equality case is therefore never met in
+    Hilbert space; the lemma only claims equality ⇒ cube, so this is consistent.
+- Read: ATG's change of class (the proof of Nov24 Lemma 11.3 uses only the quadrilateral inequality (4.5), its
+  equality case, and an ultralimit). ATG's version ends with "the forced cube contradicts uniform exclusion already
+  along the sequence": the limit array contains an exact cube among finitely many image points, so for large n the
+  modular spaces contain δ-approximate cubes after rescaling, against Prop 5.7's uniform exclusion at every scale.
+  That argument needs no closure of the modular class under ultralimits, which is the right way round. The cube
+  has ℓ = k + 1 < m vertices' worth of coordinate pairs, as the lemma requires (b a power of two above k + 1).
+  The rest of §§9–15 uses k only through Θ_k constants (p/P ∈ [1/(128k), 1/(64k)], E = kpT, Cor 8.5's O_k(1)),
+  all fixed before h → ∞. No gap.
+- What this does not cover: the existence of the flat itself still rests on the whole contradiction of §§9–15 at
+  general k, which has one reader above the plane. This round only confirms that the dimension enters where the
+  paper says and nowhere silently.
+- *My errors:* none; the tree test's worst ratio is 1.000, so random tree maps are a weak test of the upper bound
+  (the ℓ¹ control and the sharp Hilbert constants are the informative checks).
+Script: `tools/atg_port_grassmann.py`. PASS.
