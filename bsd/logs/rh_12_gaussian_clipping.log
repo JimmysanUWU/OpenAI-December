@@ -1,0 +1,8 @@
+PASS |g|^2/4 ~ x e^-x; tail E[|g|^2 1{|g|>R}] = 4(u^2+2u+2)e^-u (quadrature, Monte Carlo); ratio to both bounds <= 15.0
+PASS projections onto gamma and gamma h^j: variance 2, covariance 2 cos(j theta); <gamma, gamma h^j> = Re h^j
+PASS C_id,id = 2 cos; clipping invisible for |g| <= R and odd; |C_psi,phi - 2cos| <= 4(u+1)e^-u (worst ratio 0.36)
+PASS sum_j j L_p w_pj = (log p)^2 sqrt p/(sqrt p - 1)^2, max 3.96; sums over p <= 1e6: 7.960 (first moment), 4.950 (TV)
+PASS Cor 12.4 second primitive: four endpoint differences = r area{y > x} + c |I n J| (5000 interval pairs)
+PASS Cor 12.5 inequalities for L >= 1; Example 12.6 area L^2/2 and overlap L
+PASS control: sum of w_pj over jL_p <= d grows like 2e^(d/2) (d=6.0: 38, d=9.0: 177, d=12.0: 804, d=13.8: 1982)
+ALL PASS

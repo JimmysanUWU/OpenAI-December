@@ -95,7 +95,7 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Section 6.1 rules satisfied by E's system (Thms 5.62, 6.50, 6.66, 7.2, 8.2) | outline | C | – |
 | Props 9.29–9.30, Lemmas 9.35–9.42, Prop 9.40 (phase in G, Haar law) | outline | C | – |
 | Chs. 2–4 (filtrations, AC divisibility, simultaneous approximation) | untouched | – | – |
-| Ch. 12 (Thm 12.3 Gaussian clipping, Cor 12.5) | outline | C | – |
+| Ch. 12 (Thm 12.3 Gaussian clipping: tail formula, quaternion projections, clip bounds; Cor 12.4 prime facts and second primitive; Cor 12.5; Example 12.6), with a control on the growth of the prime weights | rebuilt; §12.1's proof of Thm 11.4 read | C | 167 |
 
 ## Level 3. Finite Ш (Sha paper), used by BSD 260 times
 | Node | Status | Readers | Rounds |
