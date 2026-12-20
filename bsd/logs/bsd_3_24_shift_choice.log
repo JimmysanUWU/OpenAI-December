@@ -1,0 +1,4 @@
+PASS each prime excludes a = 0 and exactly one more class
+PASS CRT: a good shift a mod 35 exists for every d, z'
+PASS control: for q = 2 both classes can be excluded
+ALL PASS

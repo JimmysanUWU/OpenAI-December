@@ -3665,3 +3665,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Checked (exact rationals on y² = x³ + 17, generators R₁ = (−2, 3), R₂ = (−1, 4)):** with ĥ the limit of h(x(2ⁿP))/(2·4ⁿ), the steps satisfy |h_{n+1} − h_n| ≤ C/4ⁿ with C < 0.4 (the 1/4 contraction applied to a bounded difference of metrics); ĥ(2P) = 4ĥ(P) and the parallelogram law hold to the accuracy of the limit (ĥ(R₁) ≈ 0.2274, ĥ(R₂) ≈ 0.7124 in this half-naive normalization); and |ĥ(P) − h(x(P))/2| ≤ 0.72 over all 24 points aR₁ + bR₂ with |a|, |b| ≤ 2, the "bounded amount" of the definition. With 2ĥ in place of ĥ the difference reaches 5.8 and grows with the height (control), so the paper's factor 1/2 is the consistent one.
 - **My errors:** my first test asked for a difference ratio near 1/4 at every step, which the O(1) error term does not give; the right statement is the 4ⁿ-scaled bound now tested. The first run also took too long at |a|, |b| ≤ 3 with seven doublings; reduced.
 - **Script:** tools/rh_6_59_canonical_height.py (log in logs/). No gap.
+
+## Round 207 — BSD Lemma 3.24 (comparison by coordinate polynomials): the choice of shifts in step (2)
+
+- **Grep first:** Lemma 3.24 appears in an earlier round only as a cited step; its shift choice had no check.
+- **Checked (cyclic model of the q-power torsion, q = 5, 7, exponents 1 and 2):** with the first shift ab and the sum s₁ + s₂ = −db − z′ prescribed, full order of the first shift excludes exactly a ≡ 0 mod q and full order of the second excludes exactly one residue class, so for every d and z′ some a mod 35 works for both primes at once (exhaustive), as the proof's Chinese-remainder argument says. For q = 2 both classes can be excluded (control), which is why the auxiliary primes are 5 and 7.
+- **Read:** the cancellation of mixed terms by theta factors with arguments uᵢpᵢ − uⱼpⱼ − b, the third line's class 2Θ(p) + P(p, ψ̂α + τ) via ker ψ = {0, τ}, and the coefficient and degree bounds (2)–(3).
+- **My errors:** dropped a tautological "degree bookkeeping" check from the draft.
+- **Script:** tools/bsd_3_24_shift_choice.py (log in logs/). No gap.
