@@ -3516,7 +3516,7 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 
 ## Round 188 — Ш Prop 15.21 (optimization over nested cuts): the leakage part of the score B
 
-- **Grep first:** no earlier script on Ш §15 (round 316's "Cor 15.21" mention is a citation audit of another paper).
+- **Grep first:** no earlier script on Ш §15 (the only other "15.21" in this file is SA's Cor 15.21, in an earlier citation audit).
 - **Checked (subspace lattices over F₂; h and D not modelled):** the leakage term X ↦ Σ_f |(X + fX)/X| is submodular, so −e²¹ times it is supermodular as the proposition needs, nonnegative and zero at 0 and on the whole object (exhaustive over all 67 subspaces of F₂⁴ for 15 endomorphism lists); it is additive on external direct sums. Splitting a cut into its projection onto a subword and its kernel on the complement never increases the leakage when f acts tape by tape (600 cases in F₂⁴ and F₂⁶), so each split score is at least the original; a block-mixing map increases it in 300 of 600 (control). The shear by the identity between two copies of the same tape preserves the score; when the two copies carry different endomorphisms the shear changes it in 60 of 300 (control), which is why the proposition requires the arrows to intertwine the lists.
 - **Read:** the transport of cuts to critical sections by regrouping kr radix digits into r blocks of k, the score D through evaluation at critical width, monotonicity of W + kh, and §15.4.1's descent of the degree calculus (the rebate with coefficient one once h(X) is Middle-moderate).
 - **My errors:** the draft's fifth check only confirmed that a finite maximum exists, which says nothing; removed. Fixed a duplicated line and a wrong comment on the shear's direction.
