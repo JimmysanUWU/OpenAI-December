@@ -35,7 +35,12 @@ Thm 1.1 ── Thm 1.2 ── Ch.2 mean of score → r_an ───────�
 | Thms 3.82, 3.85, 6.8, Props 7.51–7.52; error terms of (7.5) | outline | C | – |
 | Chs. 10–14: one point per quaternionic axis (real direction via ±1 torsion matching; CM i-direction rejected by Lemma 15.15) | proves-too-much test passed | C | 32 |
 | Ch. 14 §§14.2–14.10: Prop 14.12, Cor 14.13, Lemmas 14.16, 14.19, Props 14.21, 14.23, Lemma 14.24 (§14.6 Gaussian limit and cost of the join), Prop 14.27, Lemma 14.29 (projectors computed on a real curve), Lemmas 14.30–14.31, completion of Thm 14.3 | rebuilt (numbers, lattice steps, controls); §14.1 and the generic-category steps read | C | 73, 97–100, 105–107 |
-| Chs. 8–13 proofs (Thm 13.6, Thm 13.18, Ch. 12 splitting) | outline | C | – |
+| §7.8 proof of Prop 3.1 (r_alg ≤ r_an): numbers in (7.20)–(7.28), supersingular cancellation on y² = x³ + 1, column bound (Def 7.54, (7.29)), final chain | rebuilt | C | 120–121 |
+| Ch. 8 determinant side of Thm 8.21: (8.5) as Moore-minor germ, positivity and monotonicity on the PSD cone, (8.46), (8.48), §8.14 propagation logic, block limit (8.6) (quaternionic, 10 digits; control diverges) | rebuilt; volume side §§8.2–8.13, 8.15–8.16 read in part | C | 122 |
+| Ch. 9: C(q) in (9.1), Π = (1/55)[[13, 2], [2, 13]], pair interval §§9.16–9.18 ((9.49)–(9.61)) | rebuilt (algebra, with Ch. 8's volume); §§9.2–9.15, 9.19–9.23 outline | C | 123 |
+| Ch. 10: rank bound r ≤ 2r_an (end of §10.25), Lemma 10.80 and the 8C/m step, bases of a common space | rebuilt (moments, proves-too-much test with Example 10.79); Prop 10.78's proof outline | C | 124 |
+| Ch. 13: Example 13.5, (13.2), (13.4), Thm 13.6(5) factor 2, Def 13.8, §13.5 mixed square, Def 13.20 defect lemma (toy model) | algebra checked; Thms 13.12, 13.18 outline | C | 125 |
+| Chs. 11–12 proofs (Thm 11.16, Ch. 12 splitting beyond round 48) | outline | C | 48 |
 | Def 15.3 point packets | rebuilt | C | 11 |
 | Thm 15.1: Lemmas 15.11, 15.12 ((15.8), Koszul), 15.15 (rationality, ideal count) | rebuilt | C | 18 |
 | Thm 15.1: Lemma 15.16 and the independence conclusion ((15.13)–(15.15), scaling v → kv) | rebuilt | C | 19 |
@@ -125,6 +130,7 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Prices/SA core §§B–N | read only (dec14) | C | not load-bearing for RH: all citations are comparisons (round 20) |
 | ET, HC (Nov 24) | read in Dec 12 review | C | |
 | RH Lemma 6.101 (separating flags realized in Thm 5.29 neutral category, abstract over G) | read; realizes the flags in the abstract category (HS gap uniform in dim U) | C | 34, 47 |
+| RH Ch. 6 set-up: §§6.10–6.11 arithmetic on y² = x³ + 17, Def 6.61/Lemma 6.62 jet flag (Riemann–Roch on five curves over F₁₀₀₉), Lemma 6.55, Thm 6.58 sharpness calculus, Thm 6.66 four-lattice inequality (split-prime control), Lemma 6.69, (6.74), Lemma 6.112 | rebuilt (arithmetic inputs); rest of §§6.4–6.20 read | C | 115–119 |
 | RH Prop 4.130 proof §§4.45–4.49 (separating flags from Gaussian-width volumes) | rebuilt (numerics; Lemma 3.150, Prop 3.154 used as stated) | C | 31, 39–43 |
 | RH Thm 4.41 completion §§4.50–4.56 (transfer hypotheses, Busemann passage, enlarged scheme, rescaling, Prop 4.142 synchronization, final assembly) | read; grades/convolution/pairing/scale steps scripted | C | 44, 50, 66, 67 |
 | RH Thm 11.17 m ≥ 2 path (Peter–Weyl, (11.5) degree, CM ε_K) | rebuilt | C | 14, 38 |

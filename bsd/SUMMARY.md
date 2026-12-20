@@ -1,6 +1,6 @@
-# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–107)
+# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–125)
 
-**Bottom line.** After 107 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
+**Bottom line.** After 125 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
 Andrew Sutherland (MIT) checked OpenAI's Lean exports at the commit this review reads, on standard axioms. His
 page, as I could fetch it (04:15 UTC), showed 31/40 checks passed and none failed, with Ш over Q complete (8/8);
 later write-ups report the weak BSD challenge 8/8 and the family at 38/40 or 40/40 with no failure (round 46). The
@@ -56,6 +56,23 @@ paper's non-classical step (queue item 1a) rest on prose alone.
     point of three curves.
   - Lemmas 14.30–14.31 and the completion of Thm 14.3 in exact arithmetic: the relative gap comes out at 0.006
     against the needed 0.02, and (14.34) is the inequality that carries it.
+- **BSD, Ch. 5 (the insertion machinery behind Ch. 7), rounds 110–114.**
+  - Prop 5.14 (cost of a lift), Prop 5.16 (the Moreau envelope, with exact proximal maps) and the proof of Thm 5.18,
+    with the combined test run on an actual curve.
+  - Prop 5.20 (height and projection after insertion, with a pencil/Bézout control) and Prop 5.21 (choice of data).
+  - Lemma 5.3 uses θ(x) = x + O(x^{3/5}), which the paper takes from RH Lemma 3.20 and hence from ERH (Dec 12
+    family, Lean-checked). This bound is not known unconditionally; Ch. 7 needs only the weaker x^{2/3}.
+- **BSD, §7.8 (the proof of r_alg ≤ r_an), rounds 120–121.** The explicit numbers in (7.20)–(7.28), the supersingular
+  cancellation on y² = x³ + 1, the column bound and the final chain 2r e^{−r/λ} ≤ ((N + 5)/N)(rA_λ + Q).
+- **BSD, Chs. 8–10 and 13 (the "vanishing ⇒ points" machinery), rounds 122–125.**
+  - Ch. 8's determinant law F(D) = [u₁⋯uₙ] det(I + diag(u)D)^r (quaternionic Moore determinants): positivity,
+    monotonicity, (8.46), (8.48), the logic of §8.14's propagation, and the block limit (8.6), checked to 10 digits
+    with quaternions, with a control that diverges.
+  - Ch. 9's pair construction: every constant (10I, 2I, 1/2, 4I − A, 3I) is consistent with Ch. 8, the slope law
+    concentrates at r x*(S + A⁻¹)⁻¹x, and q → rΠ = (r/55)[[13, 2], [2, 13]] with second variation C(q).
+  - Ch. 10's Lemma 10.80 (the trace spreads over 4r_an eigenvalues): every moment in its proof, and a
+    proves-too-much test (Example 10.79's sign matrices violate the bound, as they must).
+  - Ch. 13's cone numbers and the factor-2 claim in Thm 13.6(5) (worst case e^0.6 ≈ 1.82).
 - **RH.**
   - Cor 1.4 against LMFDB curves of ranks 0–4.
   - The endgame, energy ≥ 0, and Props 9.43 and 9.46.
@@ -85,6 +102,12 @@ paper's non-classical step (queue item 1a) rest on prose alone.
   - Props 6.123 and 6.128 (the two diagrams of the restriction system, §§6.21–6.39), read through with their
     classical and probabilistic steps checked, including on real data: Chebotarev sums to 2·10⁷ and congruence
     depths against heights on the rank-2 curve y² = x³ + 17 (rounds 68–69, 74–82).
+  - RH Ch. 6 set-up (rounds 115–119): §§6.10–6.11's arithmetic on y² = x³ + 17, the jet flag of Def 6.61 against
+    Riemann–Roch on five curves over F₁₀₀₉, the sharpness calculus (Lemma 6.55, Thm 6.58), the four-lattice
+    inequality of Thm 6.66 with a split-prime control, and Lemma 6.112.
+  - ATG above the plane (rounds 108–109): both places where cube exclusion in dimension k + 1 enters §§9–15
+    directly, at general k, with the sharp Hilbert constants 2 − 2^{1−r} on G(m, 2m). (These partly repeat Dec 14
+    HUNT rounds 26–27.)
   - The "uniformly in the dimensions" of Thm 3.5(2) is the spanning-tree bound of §3.3.8; ATG's dimension-dependent
     constants never reach RH (round 71).
 - **Ш.**
@@ -117,7 +140,7 @@ paper's non-classical step (queue item 1a) rest on prose alone.
     generated fields), Kummer (round 37).
 - **Lean route (round 33).** RH for L(E,s) is proved inside the weak BSD build (statement read, faithful), by a route
   with no quaternions and heavy use of the Dec 14 SA machinery.
-- **Scripts.** 105 in `tools/` (104 Python, 1 shell), each printing PASS or FAIL against a control. The logs are in `logs/`.
+- **Scripts.** 123 in `tools/` (122 Python, 1 shell), each printing PASS or FAIL against a control. The logs are in `logs/`.
 
 ## The structural picture (rounds 29, 39–42, 47)
 Thm 7.2 needs a positive mixed term κ > 0, and gets it from RH's separating flags (Def 4.19 / 6.18). The paper builds
@@ -130,22 +153,24 @@ Correction (round 47): round 29 claimed that separating flags cannot exist in ho
 argument works for a Hilbert–Schmidt metric but not for the paper's rank metric, so that claim is withdrawn and the
 question is open. If honest separating flags do exist, Part II might be simplified. Neither way is there a gap.
 ## Not checked
-- RH: §§6.4–6.20 (the set-up before Props 6.123 and 6.128; both of those proofs are now read, rounds 68–69, 74–82); the proofs of Thm 7.2 (beyond
-  Lemma 7.12) and Thm 8.2 (Ch. 8 §§8.6–8.9 read only); Lemma 3.150 and Prop 3.154 (used as stated); ATG Thm 5.8
-  above the plane (existence of the flat itself).
-- BSD Chs. 5 and 8–13 (beyond rounds 22, 32), and the generic-category steps of Ch. 14 (read, not scripted).
+- RH: the rest of §§6.4–6.20 (rounds 115–119 cover its arithmetic inputs); the proofs of Thm 7.2 (beyond Lemma 7.12)
+  and Thm 8.2 (Ch. 8 §§8.6–8.9 read only); Lemma 3.150 and Prop 3.154 (used as stated); ATG Thm 5.8 above the plane
+  beyond its two direct uses of cube exclusion (existence of the flat itself).
+- BSD: the volume side of Ch. 8 (§§8.2–8.13, 8.15–8.16), most of Ch. 9 (§§9.2–9.15, 9.19–9.23), Prop 10.78's
+  cohomological proof (§§10.26–10.28), Chs. 11–12 (beyond round 48) and §§13.3–13.10; the generic-category steps of
+  Ch. 14 (read, not scripted).
 - Ш §§21.1–21.5, 23, 25.1–25.2 and 26.6 (read in outline only).
 - Tate §§8–11 (now covered by the Lean surface theorem, if one trusts the build).
 - The Lean build myself (cache blocked here; Sutherland's reported build covers it).
 
-## Odds (updated after round 107)
+## Odds (updated after round 125)
 | Claim | First pass | After r30 | Now |
 |---|---|---|---|
 | Weak BSD over Q is true (Lean, checked outside by Sutherland: BSD challenge 8/8 per write-ups) | ~85% | ~85% | ~97% |
 | RH for L(E,s), m = 1 (proved inside the same build, statement read) | ~85% | ~85% | ~97% |
 | Ш finite for abelian varieties over number fields (ShaAV challenge) | ~80% | ~80% | ~95% |
 | RH for all symmetric powers m ≥ 2 (paper only; same route as m = 1, round 38) | ~60% | ~62% (~70% local repairs) | ~68% (~75%) |
-| BSD paper's own proof as written | ~55% | ~60% (~68%) | ~69% (~76%) |
+| BSD paper's own proof as written | ~55% | ~60% (~68%) | ~71% (~77%) |
 | Sha paper as written | | ~58% | ~68% |
 | Tate for divisors in full generality is true (Lean surfaces + Ambrosi 2018, round 37) | ~60% | ~65% | ~92% |
 | BSD formula over function fields (FunctionFieldBSD challenge) | | | ~95% |
@@ -164,3 +189,9 @@ Rounds 93–107 raised the Sha-paper row by three more points and the BSD-paper 
 proof of the packing theorem, which both papers use, the rest of Ш §§25–26, and all of BSD Ch. 14, the chapter
 that turns the packing bound into the Frobenius comparison at a second prime. The RH rows did not move, because
 these rounds did not touch the RH paper and its non-classical step (queue 1a) is still open.
+Rounds 108–125 raised the BSD-paper row by two more points. They rebuilt Ch. 5 and §7.8, which finish the
+"points ⇒ vanishing" direction, and the checkable core of Chs. 8–10 and 13 on the other side: the determinant law,
+its block limit, the pair construction and the spectral concentration that makes the 4r_an directions exist. All of
+it is consistent to many digits, and the one proves-too-much test there (Example 10.79) behaves as it must. The
+volume-side inequalities of Ch. 8 and the cohomology of Prop 10.78 are still read only, so the row stays well below
+the Lean-backed ones. The Sym^m row did not move: rounds 115–119 touched RH's set-up, not its non-classical step.

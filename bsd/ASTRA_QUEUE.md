@@ -75,9 +75,12 @@ Item 7 (SA, Dec 14) is not load-bearing for the RH paper but appears to be for t
 4. **BSD row and column estimates: Thms 3.85, 4.16, 6.8, Lemma 7.13, Prop 7.51–7.52 (proof of Prop 3.1, §7.8).**
    The whole "points ⇒ vanishing" direction. Test: where exactly r_alg enters (translation by points, height
    pairing) and that the 2r from the auxiliary register is not double counted with the column's r term.
-   Status: deduction and weights checked; estimates themselves unread.
+   Status: deduction and weights checked (round 16); Ch. 5's insertion machinery rebuilt (rounds 110–114) and §7.8's
+   numbers, column bound and final chain rebuilt (rounds 120–121). Thms 3.85, 6.8 and Props 7.51–7.52 still outline.
+   Second-reader value: low to medium.
 5. **BSD Thm 15.1 core (Lemmas 15.9–15.17): vanishing ⇒ independent rational points.** Test: rationality of P*
-   (Lemma 15.15) and independence from the Gram condition (15.1). Status: point packets checked; rest outline.
+   (Lemma 15.15) and independence from the Gram condition (15.1). Status: every lemma of Thm 15.1 rebuilt with
+   exact constants (rounds 11, 18, 19, 72). Second-reader value: low.
 6. **Sha paper, §4 packing theorem (Thm 4.4, also BSD Thm 14.26 — shared by Ш and BSD, round 22), §22 packing step and §§26–29 increment bound δ_e ≥ c/P (with Prop 2.4).** The contradiction
    |δ_e| ≤ P⁻⁴ vs δ_e ≥ c/P. Test: that c is independent of M and of the auxiliary field K, and that every use of
    local solubility is at a good place (round 15's proves-too-much test). Lean Comparator exists.
@@ -96,6 +99,12 @@ Item 7 (SA, Dec 14) is not load-bearing for the RH paper but appears to be for t
    limit in Lemma 14.24 that feeds Thm 14.26), rebuilt; no gap. Everything in this item now has one C pass and no
    second reader. Best single place for a second reader: the passage to Gaussian pair laws and the common rank
    lattice in BSD §14.6 (read, not scripted), then Sha §4.3 (grading at the center, ultrafilter limits).
+9. **NEW, rounds 122–124: BSD Ch. 8 volume side and Prop 10.78.** The determinant law (8.5), its block limit (8.6),
+   the pair construction of §§9.16–9.18 and Lemma 10.80 are now checked to many digits, so what is left there is the
+   analytic side: the inequalities (8.32) and (8.45) for the volume V itself (§§8.8–8.13) and the middle-cohomology
+   argument for (10.81) (§§10.26–10.28). These are single-reader "read" items. Second-reader value: medium. Best
+   single spot: §8.13's proof of (8.45) (two pages), because §8.14 uses it to start the induction in size two.
+
 7. **(Demoted, round 20.) Prices/SA (Dec 14).** RH cites it 24 times, 20 with 'compare/see'; the other four only
    say what SA proves in the plane. Nothing in RH rests on it. Lowest priority.
 8. **Tate Thm 3.11(iv) via §§10–12 (Lemma 12.1 interpolation, (12.2), rounding in §12.2, sampling in §12.3).**
