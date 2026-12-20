@@ -1,0 +1,9 @@
+PASS 1. d1 <= sqrt|V| d and d^2 <= 2B d1
+PASS 2. aggregate distance: triangle inequality and d1 <= sqrt(total length) d
+PASS 3. grid rounding moves a flag by at most delta sqrt|V| (worst ratio 0.499, at most 1/2)
+PASS 4. joined lifts are nested with the same images (8643 chains; raw lifts not nested in 7231)
+PASS 5. Example 7.37: distance 1/G, cuts at 1/(2G) are zero and whole
+PASS control: scores up to 3B break d^2 <= 2B d1
+PASS control: the number of lines in place of |V| breaks d1 <= sqrt(.) d
+PASS control: raw lifts are not always nested
+ALL PASS

@@ -3704,3 +3704,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the Gabriel–Serre quotient theorem as cited, faithfulness of the induced functor into the product of strictified categories (it reflects zero objects), and the descent of direct sums, repetition and the adjunction triangle identities to the quotient.
 - **My errors:** my first draft tested additivity on short exact sequences, but in this model the quotient's dimensions are differences, so that test could not fail; I removed it. Extension closure follows from additivity, so it is not tested separately.
 - **Script:** tools/sha_7_3_5_strictification.py (log in logs/). No gap.
+
+## Round 212 — Ш §7.3.9 (Def 7.36 pooling, comparison at a coarser scale, grid rounding, Example 7.37)
+
+- **Grep first:** §7.3.9 was on the not-checked list (read in passing); no earlier round scripts it.
+- **Checked (apartment model: scores sᵢ on basis lines of mass mᵢ, d the mass-weighted L² distance, d₁ the L¹ one):** d₁ ≤ √|V| · d and d² ≤ 2B·d₁ for scores bounded by B (2000 random flags), so the two distances identify the same flags at the coarser scale; the aggregate distance of a pool obeys the triangle inequality and bounds the aggregate d₁ by √(total length) times itself; rounding to a grid of mesh δ moves a flag by at most δ√|V| (in fact by at most half that). The nested-lift step: over F₂³ (exhaustive) and F₂⁴ (sampled) with a one-dimensional null subspace, raw lifts of a decreasing chain of cuts fail to be nested in 7231 of 8643 cases, while replacing each lift by the join of the lifts at its level and above is always nested with the same images, as the text says. Example 7.37's two flags at distance 1/G with cuts zero and whole at 1/(2G). Controls: scores up to 3B break d² ≤ 2B·d₁, and the number of lines in place of |V| breaks d₁ ≤ √|V| · d once masses exceed one.
+- **Read:** the family axioms for the pool, the descent of the Lipschitz operations of §§7.3.6–7.3.8 to the metric quotient, and the completion by countable saturation (the 2g^{−j} bounds, finite subsets satisfied by a late representative).
+- **My errors:** my first draft checked the mixture formula for the pooled pair law, which is an identity by construction; removed and listed as read.
+- **Script:** tools/sha_7_3_9_pooling.py (log in logs/). No gap.
