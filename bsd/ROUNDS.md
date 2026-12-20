@@ -3752,3 +3752,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the proof's down-set coefficients a_k = g(I_k) − g(I_{k−1}), the telescoping bound Σ_{k∈I} a_k ≤ g(I) for every down set with equality on initial sets, and integration over superlevel sets.
 - **My errors:** my equality check g(F + F) = 2g(F) holds for any g, so it only tests the construction of the sum flag; relabelled as a sanity check.
 - **Script:** tools/rh_2_15_layer_cost.py (log in logs/). No gap.
+
+## Round 218 — RH Lemma 5.24 (loss of degree on reduction), (5.8), cited by BSD five times
+
+- **Grep first:** RH Ch. 5 had no round on §§5.1, 5.3–5.9 (round 215). Round 195 checked the Ш paper's version of the same inequality (separation with rebate, §7.5.5) in the same lattice model, so this round is partly a second pass on the mechanism, now in RH's own form with intersections and deeper intervals.
+- **Checked (Q³ and Q⁴ with the lattice Zⁿ and the Euclidean metric, d(X) = −log covol(X ∩ Zⁿ), the interval at p of depth k is reduction mod p^k, ℓ is log of cardinality):** Σ_v n_v ℓ_v((X[I_v] ∩ Y[I_v])/(X ∩ Y)[I_v]) ≤ d(X + Y) + d(X ∩ Y) − d(X) − d(Y) for 383 place checks over 60 random pairs (p = 2, 3, 5, 7, depths 1 and 2), also summed over the four places with the worst depth at each; the loss is positive in 60 of them, so the inequality has content; and the right side is at least log [L_{X+Y} : L_X + L_Y], the covolume inequality behind it. Control: counting one place twice exceeds the right side in 6 cases, so the lemma's "pairwise coprime places" is needed.
+- **Read:** the generically invertible case (the cokernel is torsion of degree d(B) − d(A), shifted on each interval) and the reduction of the general case to it through the image.
+- **My errors:** my first saturation routine was a brute-force search that failed on sympy's domains; replaced by the Smith decomposition from round 195. My first sum over places used depth 1 only; it now takes the worst depth at each place.
+- **Script:** tools/rh_5_24_loss_on_reduction.py (log in logs/). No gap.

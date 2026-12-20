@@ -100,7 +100,8 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Props 9.29–9.30, Lemmas 9.35–9.42, Prop 9.40 (phase in G, Haar law) | Props 9.29–9.30 and the Sato–Tate part of 9.40 rebuilt (round 24); Lemma 9.37 (round 54); Lemma 9.39's frame-independence step is the modular law, checked over F₂⁴ with a pentagon control (round 209); the rest read in outline | C | 24, 54, 209 |
 | Ch. 2 §2.1 Lemma 2.15 (layer cost: submodular g gives g(F + G) ≤ g(F) + g(G); grid of two flags distributive in a modular lattice) | rebuilt (F₂⁴ subspace flags, supermodular control) | C | 217 |
 | Thm 3.24 (localized packet estimate): leading term Q_I = ½mMR_K + O(mM log(2/l)), no prime powers for l < log 2, sector-step constants | checked (explicit formula on 1500 zeros of ζ, l > log 2 control); proof §§3.4–3.9 unexamined | C | 216 |
-| Rest of Ch. 2; §§3.4–3.9 (pressure, projections, height: the proof of Thm 3.24, cited 151 times by Ш); about 40 of Ch. 4's 56 sections; Ch. 5 §§5.1, 5.3–5.9 | unexamined (round 215 audit; see DEPENDENCIES.md) | – | – |
+| Ch. 5 Lemma 5.24 (5.8) loss of degree on reduction (lattices in Qⁿ mod p and p², coprime-places control) | rebuilt | C | 218 (cf. 195) |
+| Rest of Ch. 2; §§3.4–3.9 (pressure, projections, height: the proof of Thm 3.24, cited 151 times by Ш); about 40 of Ch. 4's 56 sections; Ch. 5 §§5.1, 5.3–5.9 (except Lemma 5.24, round 218) | unexamined (round 215 audit; see DEPENDENCIES.md) | – | – |
 | Ch. 12 (Thm 12.3 Gaussian clipping: tail formula, quaternion projections, clip bounds; Cor 12.4 prime facts and second primitive; Cor 12.5; Example 12.6), with a control on the growth of the prime weights | rebuilt; §12.1's proof of Thm 11.4 read | C | 167 |
 
 ## Level 3. Finite Ш (Sha paper), used by BSD 260 times

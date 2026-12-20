@@ -1,0 +1,5 @@
+PASS 1. (5.8) at each prime, depths 1 and 2, and summed over the places with the worst depth at each (383 place checks)
+PASS 2. the loss is positive in some cases (60)
+PASS 3. right side >= log [L_{X+Y} : L_X + L_Y]
+PASS control: counting a place twice exceeds the right side (6 cases)
+ALL PASS
