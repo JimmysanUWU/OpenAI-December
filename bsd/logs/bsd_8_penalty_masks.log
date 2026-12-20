@@ -1,0 +1,6 @@
+PASS (8.22) by brute force over all 2825 subspaces of Y (x) Q: pressure = |Q| W(Y, t + lam) (60 cases)
+PASS one-cell bound: |J|d(X) + (1-|J|)d(X n C) + d(J)|X:C| >= d(X) - h|X:C| - (1 + B*)h^2
+PASS L1 error C h of B*-Lipschitz maxima gives a pointwise error O(sqrt h)
+PASS one portion, zero target, neutral object: pressure = (w - b)_+
+PASS control: a spike that is not Lipschitz breaks the pointwise bound
+ALL PASS

@@ -3262,3 +3262,11 @@ Script: `tools/bsd_8_elimination.py`. PASS.
   with total error ω(η), the several-column Schur complements (pivot product det C₀) and the derivative bounds in
   the spreading limit. No gap.
 Script: `tools/bsd_8_repeated_pivot.py`. PASS.
+
+## Round 157 — BSD §8.7, penalties by vanishing conditions (Def 8.40, (8.22)–(8.23), the one-cell error)
+
+- **Grep first:** no earlier round or script on §8.7 (grep of ROUNDS, PROOF_MAP and tools/ for "8.40", "8.22", "vanishing condition").
+- **Checked:** (8.22) by brute force over all 2825 subspaces of F₂⁶ = Y ⊗ Q (Y = F₂³ with a weighted two-step flag, a penalty cell C and coefficient b; Q = F₂² of slope λ): the pressure on Y ⊗ Q is exactly |Q|·W(Y, t+λ) in all 60 cases, so no non-cylinder cut beats the cylinders. The one-cell bound |J|d(X) + (1−|J|)d(X∩C) + d(J)|X:C| ≥ d(X) − h|X:C| − (1+B*)h² under (8.23), d(X∩C) ≥ d(X)+d(C), −d(C) ≤ 1 and |X:C| ≤ B* (20000 random cases at the extremes). The L¹-to-pointwise step: an L¹ error Ch between B*-Lipschitz maxima gives a pointwise error (C+O(B*))√h after averaging over [w, w+√h]; a control spike that is not Lipschitz breaks it. One portion with zero target on a neutral object gives (w−b)₊.
+- **Read:** the telescoping that sums the per-cell O(h²) errors to O(h) in L¹ (O(1/h) cells), and the choice of J in (8.23) via Prop 8.39's capacity rules (checked in round 155).
+- **My errors:** the first draft's docstring promised a fourth check that the code did not run; added it (and a control for the third check) before committing.
+- **Script:** tools/bsd_8_penalty_masks.py (log in logs/). No gap.
