@@ -2742,3 +2742,26 @@ Script: `tools/bsd_11_extension_algebra.py`. PASS.
   (3.27) estimate subtracted the exact J·L from a Monte Carlo average, which adds a sampling error of order J/√T
   (it reported −0.68 and 1.84); computing both terms on the same samples gives the agreement above.
 Script: `tools/rh_310_sector_volume.py`. PASS.
+
+## Round 134 — RH Prop 3.154 (two-wire estimate): the combinatorics and probability inside its proof
+
+- *Checked* (`tools/rh_3154_two_wire.py`, 8 checks):
+  - The block sign: for colours in consecutive blocks spread over three columns, the sign of the global concatenation
+    equals the product of the block signs times (−1)^{Σ_{b<b′, i>i′} k_{bi}k_{b′i′}} (400 random configurations), so
+    the destinations really can correct the sign after exchanging block cardinalities.
+  - At most 2^{ℓ+m} lists of ℓ nonnegative integers summing to m (the wire cost ℓb + cK).
+  - The halving step: the hypergeometric weights q_j, E_q j = kd₁/d, H(q) ≤ log(k + 1), and the same-block pair count
+    k(k − 1)(d₁(d₁ − 1) + d₂(d₂ − 1))/(d(d − 1)) ≤ k(k − 1)/2, all in exact rationals for d ≤ 60.
+  - The induction for (3.29), run as a worst-case recursion with error C₁wk per step: the ratio |D_k(d)|/(k(k − 1))
+    stays at most 1.905 for d ≤ 64, so C₀ = 2C₁ suffices, as the "half the bound" argument says (and it is nearly
+    tight).
+  - The binomial weights e^{−L}binom(d, k)e^{−ak} = binom(d, k)p^k(1 − p)^{d−k}, mean µ = 1/4, second factorial moment
+    ≤ µ², entropy ≤ (1 + µ) log 2; and d/dW[W log Σe^{x_k/W}] = entropy of the weights, which gives the w/2·H term.
+  - The logistic law as a normal scale mixture √U·G with U = 2ΣE_j/j² (Kolmogorov distance 0.002 in 4·10⁵ samples),
+    Π(1 + z²/j²)⁻¹ = πz/sinh(πz), and −u/2 − a²/(2u) + a = −(u − a)²/(2u).
+- *Read:* (3.28) from the two restrictions with the error absorbed into r = ±c, v₁ = V₁(s) by the score bound, the
+  averaging over selected colours, and the start of the transverse-coordinate estimate. No gap. With round 133 this
+  covers the elementary content of Prop 3.154's proof; still used as stated: [AR, Thm B.1] and the final Gaussian
+  comparison of E_a f(Y) (the step that produces E(w√(log d)G − s)₊).
+- *My errors:* none (one unused variable removed).
+Script: `tools/rh_3154_two_wire.py`. PASS.

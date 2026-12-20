@@ -1,0 +1,9 @@
+PASS block sign: global sign = product of block signs x (-1)^{sum_{b<b', i>i'} k_bi k_b'i'}
+PASS lists of l nonnegative integers summing to m: at most 2^{l+m}
+PASS halves: hypergeometric q_j, E j = k d1/d, same-block pairs = k(k-1)(d1(d1-1)+d2(d2-1))/(d(d-1)) <= k(k-1)/2, H(q) <= log(k+1)
+PASS (3.29) induction: worst |D_k(d)|/(k(k-1)) = 1.905 <= 2 C1 over d <= 64 (C0 = 2 C1 suffices)
+PASS binomial weights e^{-L} binom(d,k) e^{-ak} = binom(d,k) p^k (1-p)^{d-k}; mean 1/4, second factorial moment <= mu^2, entropy <= (1 + mu) log 2
+PASS d/dW [W log sum e^{x_k/W}] = entropy of the normalized exponential weights
+PASS logistic = normal scale mixture with U = 2 sum E_j/j^2 (Kolmogorov distance 0.0018); prod (1 + z^2/j^2)^-1 = pi z/sinh(pi z)
+PASS -u/2 - a^2/(2u) + a = -(u - a)^2/(2u)
+ALL PASS
