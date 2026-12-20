@@ -1,0 +1,9 @@
+n=4: Gamma(cube) = 4.004 vs 2 sqrt n = 4.000; |E[g|vertex]| = 1.597 vs sqrt(2n/pi) = 1.596; max cond. variance 0.368; worst ratio to bound 0.586
+n=9: Gamma(cube) = 5.999 vs 2 sqrt n = 6.000; |E[g|vertex]| = 2.393 vs sqrt(2n/pi) = 2.394; max cond. variance 0.367; worst ratio to bound 0.474
+n=16: Gamma(cube) = 7.998 vs 2 sqrt n = 8.000; |E[g|vertex]| = 3.191 vs sqrt(2n/pi) = 3.192; max cond. variance 0.369; worst ratio to bound 0.489
+n=10: M/(bN) >= 0.7162 (-> 1), a/(bN) = 0.1132 (-> 0)
+n=100: M/(bN) >= 0.8886 (-> 1), a/(bN) = 0.0444 (-> 0)
+n=1000: M/(bN) >= 0.9619 (-> 1), a/(bN) = 0.0152 (-> 0)
+n=10000: M/(bN) >= 0.9876 (-> 1), a/(bN) = 0.0049 (-> 0)
+log(1 + 2^z) has positive second derivative on [-30, 30]
+PASS

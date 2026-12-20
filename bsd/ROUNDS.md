@@ -1076,3 +1076,20 @@ Script: `tools/rh_ch8_edge_laws.py`. PASS.
 - Read, not rebuilt: the duration formula e^Y ρ_p (P(Y − L_p, gh_p⁻¹) − 2δ − h)₊ via crossing (6.4) and the sharp depth
   bound of Lemma 6.55 (round 9 checked Lemma 6.55's shape).
 Script: `tools/rh_lemma937_checks.py`. PASS.
+
+**Round 55, RH §3.3.5 (a tensor on the vertices of a cube), part of Thm 3.5's proof (queue item 0).**
+- *What it does.* Builds V = Σ_c e_c ⊗ ⊗_i v_ic with one leg at the origin and legs at the N = 2ⁿ cube vertices
+  u_i ∈ {±1/√n}ⁿ, with log D = o(N log d) yet H(V) ≥ (1 − o(1))N log d: a short common index nearly saturates the
+  transport bound. Via a minimax over spectral points it reduces to (3.16), a·w({o, y_i}) + bΣd(y_i, u_i) ≤ M, and
+  then to the width-decrease bound (3.18).
+- *Checked* (`tools/rh_335_cube_tensor.py`, Γ(S) = √(2π) E max⟨g, x⟩):
+  - Γ(cube) = √(2π) E Σ|g_j|/√n = 2√n (n = 4, 9, 16 by Monte Carlo);
+  - given that a vertex maximizes ⟨g, x⟩, E[g | event] has length √(2n/π) and covariance ≤ I (half-normal variance
+    1 − 2/π); hence E[(−⟨g, v⟩)₊ | event] ≤ |v|(√(2n/π) + 1), with one extra coordinate allowed (200 random v per n);
+  - times √(2π) and the selection probability 1/N this gives (3.18)'s coefficient (2√n + √(2π))/N;
+  - with b/a just above it, M ≥ 2a√n = (1 − o(1))bN and a/(bN) → 0 (2√n/(bN/a) = 0.72, 0.89, 0.96, 0.99 at
+    n = 10, 10², 10³, 10⁴);
+  - log(1 + 2^z) is strictly convex, which is what forces Z to be almost surely constant in the measure step.
+- Read, not rebuilt: the CAT(0) limit argument that the moved vertex and the flat span a Euclidean set (Ps(z)
+  construction) and the minimax/strict-comparison step producing µ.
+Script: `tools/rh_335_cube_tensor.py`. PASS.
