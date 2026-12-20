@@ -1,0 +1,5 @@
+PASS (9.8): lengths in (0, 1], increasing in r, product -> r^{r_an}, O(n^-2) from (p_{s+1/n}/p_s)^{r_an}; exact telescoping for r_an = 1
+PASS Lemma 9.12: new pivot r = 1 - v*Xv (rank x r^{r_an}), covariance X + Xvv*X/r, X the anchor block of the inverse
+PASS (9.9) at c = r: spread entry p_s and zero Schur complement for every s; l_i(r, N) <= 1 + r_an(c - 1)/N for r <= c
+PASS Lemma 9.12's kernel calculation on Ch. 8's volume: kernel -> 0 at the last pivot, not elsewhere: r_an=2 c=0.6: 0.0146 vs ctrl 0.187; r_an=2 c=0.9: 0.0001 vs ctrl 0.192; r_an=2 c=pair: 0.0014 vs ctrl 0.287; r_an=3 c=0.6: 0.0517 vs ctrl 0.260; r_an=3 c=0.9: 0.0003 vs ctrl 0.277; r_an=3 c=pair: 0.0041 vs ctrl 0.411
+ALL PASS

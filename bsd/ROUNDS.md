@@ -2635,3 +2635,25 @@ Script: `tools/bsd_8_volume_side.py`. PASS.
 - *My errors:* none. (The "adjoin" part of the supermodularity check is the identity dist = |C| + |G| − 2|C ∩ G|
   written out, so it is arithmetic, not a test.)
 Script: `tools/bsd_10_moment_comparison.py`. PASS.
+
+## Round 129 — BSD §9.2: spreading, the critical lengths (9.8) and Lemma 9.12, with the kernel calculation run on Ch. 8's volume
+
+- *Checked* (`tools/bsd_9_critical_lengths.py`, 4 checks):
+  - (9.8): for 0 < r ≤ 1 and large n the lengths lᵢ(r, n) lie in (0, 1] and increase with r; their product tends to
+    r^{r_an}; |lᵢ − (p_{s+1/n}/p_s)^{r_an}| = O(n⁻²); for r_an = 1 the product telescopes exactly to r (Example 9.10).
+  - Lemma 9.12's formulas: adjoining a spread column v to the positive definite base multiplies the rank by r^{r_an}
+    with r = 1 − v*Xv, and the covariance becomes X + Xvv*X/r (Sherman–Morrison; X is the anchor block of the inverse).
+  - (9.9) at c = r: the spread entry is p_s and the Schur complement on the individual index is 0 for every s; and
+    lᵢ(r, N) ≤ 1 + r_an(c − 1)/N when r ≤ c, so the length fits inside the actual width.
+  - The kernel calculation itself, with the volume F of Ch. 8 at finite numbers of copies: expand the index into n
+    copies (block I/r_an + (c − 1)[u]), evaluate the copies in decreasing order and shorten copy i by lᵢ/r_an. The
+    normalized kernel sum Σᵢ F(shortened)·Π_{j>i} lⱼ / F(full) tends to zero roughly like 1/n when r is the last pivot
+    (0.0146 and 0.0001 at n = 12 for r_an = 2, c = 0.6 and 0.9; 0.0014 for an index coupled to a second expanded
+    index), and stays at 0.19–0.41 when r is 0.85–0.9 times the pivot. So "it is the linear term in (9.8) that makes
+    the diagonal vanish" is visible numerically, not only in the limit formula.
+- *Read:* Def 9.7's two properties of the spread volume (zero off the positive definite cone of the spread block,
+  local uniformity), Def 9.8's wave realization of (9.7), Def 9.9 (exits commute), Def 9.11 (full exits are monic),
+  and the proof of Lemma 9.12 including the scaling of the last row by √n and the composition bound. No gap.
+- *My errors:* a monotonicity check on the product error also ran at r_an = 1, where the error is exactly zero up to
+  rounding and so not monotone; restricted it to r_an > 1.
+Script: `tools/bsd_9_critical_lengths.py`. PASS.
