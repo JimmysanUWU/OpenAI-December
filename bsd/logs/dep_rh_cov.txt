@@ -1,0 +1,176 @@
+section  cited  rounds naming it   title
+2.1         16                                 2.1. Ranks, depths and heights. In our arithmetic systems a subobject 
+2.2          0                                 2.2. Filtration spaces and joint laws on flats. The relative law of (2
+2.3          0                                 2.3. From tests on coordinates to subobjects. To describe a subspace b
+2.4          0                                 2.4. Entropy and the lattice of subobjects. Using the description of e
+2.5          0                                 2.5. Euclidean boxes and changes of basepoint.
+2.6          0                                 2.6. Metric systems and the height of a filtration. A generic filtrati
+3.1         11  58,64,113,133,202              3.1. Sections with prescribed divisibility. Fix a number field K of de
+3.2          0  21,60,61,62,63,64,65,202       3.2. The arithmetic product formula on Euclidean spaces. We turn to th
+3.3          1  55,56,57,58,59,64,71,133       3.3. Branching, conditioning and the product formula. We next extend t
+3.4        151                                 3.4. Pressure, projections and height. The product formula compares th
+3.5          0                                 3.5. Gaussian bounds with terminal observations. For order one we need
+3.6          5                                 3.6. Packets of every order. For the angular tags and gates compare [E
+3.7          0                                 3.7. The completed zeta function. We return to Lemma 3.20 to give the 
+3.8          0                                 3.8. Prime ideals in a fixed field. To count prime ideals we write D(s
+3.9         17  20,21,71                       3.9. Angular localization and simultaneous digit conditions.
+3.10         0  40,133                         3.10. Scores and normalized log volume. We distinguish the two possibl
+3.11         0  133                            3.11. The Gaussian law for two wires. In (3.26) the row index determin
+4.1          0  20                             4.1. Lengths, filtrations and metric systems. We use the real lengths 
+4.2          0                                 4.2. Metric and height rules. For cuts on separate tensor factors the 
+4.3          3  29                             4.3. Separating flags, binary permutations and integral matrix graphs.
+4.4          0                                 4.4. A second lattice obtained from addition of labels. Besides the la
+4.5          0                                 4.5. The local model over the Witt ring. We now describe the local int
+4.6          0                                 4.6. The simultaneous approximation theorem. We want a single generic 
+4.7          0                                 4.7. What must be constructed at finitely many primes. For a long init
+4.8          0                                 4.8. Translating along height-zero directions.
+4.9          0                                 4.9. A common Gaussian lift preserving minimizers. We now seek a commo
+4.10         0                                 4.10. The local categories and the width adjustment. We return to the 
+4.11         0                                 4.11. Passage to all finite places. As we enlarge the initial segment,
+4.12         0                                 4.12. Local metrics from tensor functionals. We return to the case of 
+4.13         0                                 4.13. Contractions and increasing differences.
+4.14         0                                 4.14. Valuations on subspaces defined by row equations. Fix either sid
+4.15         0                                 4.15. Making the valuation additive on tensor products. Why the order 
+4.16         0                                 4.16. Recovery of the metric and the displacement law. We return to th
+4.17         0                                 4.17. Controlled permutations on large index sets. We return to the co
+4.18         0                                 4.18. Orthogonal invariance of the tensor functionals. In Sections 4.1
+4.19         0                                 4.19. Polynomial observations of labels. A record at a point determine
+4.20         0                                 4.20. Cutting and transporting an observation. We now use polynomial o
+4.21         0                                 4.21. Digit and branch conditions. To test divisibility modulo powers 
+4.22         0                                 4.22. Imposing several conditions at once. A repeated equation contrib
+4.23         0                                 4.23. Copying an arbitrary finite abelian p-group symbol. A second hol
+4.24         0                                 4.24. Records and branch conditions on an integral box. For a symbol r
+4.25         0                                 4.25. The arithmetic estimate needed for simultaneous observations. Pr
+4.26         0                                 4.26. Integral bases in a nearly maximizing sector.
+4.27         0                                 4.27. Ordered limits and the division of height. The heights we introd
+4.28         0                                 4.28. Archimedean norm bounds with matrix observations. To obtain a sm
+4.29         0                                 4.29. The half-space estimate and operations on sectors. Choose a mini
+4.30         0                                 4.30. Excess height in a sector. When we cut a packet into sectors, th
+4.31         0                                 4.31. Simultaneous bounds for narrow planar angles. To deduce Proposit
+4.32         0                                 4.32. Comparison of branch tests across finite places. To apply (4.107
+4.33         0                                 4.33. Finite tensors realizing depth conditions. We shall use the same
+4.34         0                                 4.34. Local rays obtained by repetition. By Lemma 4.107 we can compare
+4.35         0                                 4.35. The distance between local lattices. For part 3 of Proposition 4
+4.36         0                                 4.36. The local addition test. We can now finish the comparison with t
+4.37         0                                 4.37. Simultaneous arithmetic comparisons. Proposition 4.109 gives a l
+4.38         0                                 4.38. The comparison with two holdings. To finish the proof of Proposi
+4.39         0                                 4.39. An additive functional with distinguished factors. The additiona
+4.40         0                                 4.40. The cost of shortening the marking distance. We now shorten the 
+4.41         0                                 4.41. The local construction with extra legs. The two marking distance
+4.42         0                                 4.42. Second moments for the pairing with extra legs. To prove convolu
+4.43         0                                 4.43. Busemann functions from contractions at varying separation. The 
+4.44         0                                 4.44. The space of fixed tensors. We now compare the points defined by
+4.45         0  134,135                        4.45. A single comparison tensor for separating flags. We return to th
+4.46         0                                 4.46. Upper bounds for the displacement tests. To bound the volume of 
+4.47         0  40,41                          4.47. The lower bound on the transposition. To bound the displacement 
+4.48         0  42,167                         4.48. The separating segment. So far we have bounded the displacement 
+4.49         0  43                             4.49. Realizing the tests by finite joins. We now work in the desired 
+4.50         0  29,31,39,43,67                 4.50. Transfer along successive arithmetic scales. To apply Propositio
+4.51         0  66                             4.51. Passage to Busemann functions. We keep the arithmetic scale fixe
+4.52         0  50                             4.52. Adjoining the separating tests. For each extra leg type we apply
+4.53         0  66                             4.53. Comparing all products in the enlarged scheme. To apply (4.196) 
+4.54         0  44                             4.54. Rescaling the local metrics and the test rays. We now let i tend
+4.55         0                                 4.55. Determining a common generic space. At each measured place Propo
+4.56         0                                 4.56. The arithmetic system at finitely many places.
+5.1         13                                 5.1. Generic subobjects, degree and saturation. All our categories are
+5.2         11  20,71                          5.2. Slopes and filtrations. We use a continuous version of the Harder
+5.3         15                                 5.3. Interval quotients and changes of lattice. Let us return to reduc
+5.4          0                                 5.4. The abelian envelope and its completion. We first construct the b
+5.5          3                                 5.5. Extending tensor compatibility. We now turn to the tensor product
+5.6          0                                 5.6. Realization of the simultaneous height.
+5.7          0                                 5.7. Reversal of the bundle category. It is often convenient to descri
+5.8          3                                 5.8. Matrices over number fields. In applying the realization to space
+5.9         16                                 5.9. Extensions and limits. We will repeatedly enlarge the arithmetic 
+5.10         6  20,23,29,30,66,82,115,117,119  5.10. Splitting after tensoring. The extension in Theorem 5.39 concern
+6.1          4  68                             6.1. Evaluation on a band of frequencies. We first consider evaluation
+6.2          1  74,75,79,81                    6.2. Vanishing conditions on powers of an elliptic curve. To impose va
+6.3          1  82                             6.3. Evaluation at points and the diagonal bound. We now take the obje
+6.4          0  117                            6.4. Degrees of evaluation bundles and intersections at a prime. We tu
+6.5          1  117                            6.5. Exactness of evaluation in the limit.
+6.6          1  115,116,206                    6.6. Height bounds for Taylor expansion at a point. In the diagonal bo
+6.7          0                                 6.7. Decomposing local length into evaluations. Ordinary local length 
+6.8          0  119                            6.8. Recovering evaluation maps from their kernels. We return to the c
+6.9          0                                 6.9. A criterion for the grid and diagonal estimates. We will deduce t
+6.10         0  115                            6.10. Slopes at points of large height. The height bound (6.28) gives 
+6.11         0                                 6.11. Bounding the rank of evaluation along the diagonal.
+6.12         0                                 6.12. Passing cuts and local data through limits. Before realizing the
+6.13         0                                 6.13. Recovering heights and charges on strict levels. Suppose we have
+6.14         0                                 6.14. Finite diagrams of cuts and profiles. We now specify the cuts de
+6.15         0  30,119                         6.15. Realizing commuting maps between bundles. To assemble the diagra
+6.16         0                                 6.16. Vanishing conditions at arbitrary widths.
+6.17         1  34                             6.17. Restriction to subbundles before passing to the limit. For the r
+6.18         0  76                             6.18. Restriction to sets of coefficient embeddings. To compare the ke
+6.19         3  9,117                          6.19. Global restriction bundles and joint ranks. We continue the proo
+6.20         0                                 6.20. Subspaces spanned by Taylor coefficient functionals. We want eac
+6.21         1  69                             6.21. Taylor coefficients under Frobenius and changes of point. We com
+6.22         0                                 6.22. Asymptotic additivity of the integrated height. We turn to the a
+6.23         0                                 6.23. Projections dual to multiplication by sections. We turn to the w
+6.24         0  68                             6.24. Multiplication by sections with prescribed divisors. After impos
+6.25         0                                 6.25. Testing vanishing along a divisor by evaluation at points. A sec
+6.26         0                                 6.26. Vanishing along the intersection of two divisors. We now apply t
+6.27         0  74,79                          6.27. Profiles on the residual coordinates. On the residual tape we ca
+6.28         0  69                             6.28. Independence and local conditions in the residual coordinates. T
+6.29         0  75                             6.29. Restricting the common Gaussian lift. We have constructed the je
+6.30         0  76                             6.30. Ranks of joins of high levels of flags. To compute the rank of a
+6.31         0  77                             6.31. Moving the comparison levels one coordinate at a time. In D step
+6.32         0  78                             6.32. Comparing ranks before and after moving a level. We shall bound 
+6.33         0  79                             6.33. Recovering the distribution of a test score. Assuming Lemma 6.13
+6.34         0                                 6.34. Recovering the laws of pairs and their joins. Assuming Lemma 6.1
+6.35         0  80                             6.35. A lower bound for the rank of a join of high levels. We turn to 
+6.36         0  81                             6.36. Chains of tests for different point labels. The search may test 
+6.37         0                                 6.37. Selecting labels one variable at a time. We now try labels in su
+6.38         0  82                             6.38. Probability of selecting prescribed candidates. We compute path 
+6.39         0  80                             6.39. Choosing the probe lists for a prescribed test. The probability 
+6.40         0  29,34,68,74,75,83,136          6.40. Completion of the construction of the evaluation maps.
+7.1          4  20                             7.1. Distinguishing permutations by flags.
+7.2          0  178,180                        7.2. An energy inequality for matrix degrees. We return to absolute ra
+7.3          0  136,180                        7.3. Correlations of Gaussian frames. We shall use the energy inequali
+7.4          0                                 7.4. Variation of lengths with the widths. We now construct the data f
+7.5          0                                 7.5. A degree from two endpoint evaluations. Transport in a directed c
+7.6          0                                 7.6. Comparing mixed moments of quadratic forms. To use the difference
+7.7          0                                 7.7. Sections on curves and the kernel of a pencil. We distinguish two
+7.8          0  177                            7.8. Bounding the length of compatible sections. For the steps of a fi
+7.9          0                                 7.9. Detecting a loss of rank by a mixed moment. By the upper bound ju
+7.10         0  177                            7.10. Compatible sections on a product. Suppose the axes are partition
+7.11         0  176,177                        7.11. The determinant formula for the volume. To compute the volume at
+7.12         0  165                            7.12. Commuting actions on the same variables. Letting one width tend 
+8.1          2                                 8.1. Extending the action of sections to vector bundles. An action of 
+8.2          6  28,70,164                      8.2. Quaternionic pairings by mixed derivatives. When the width splits
+8.3          1  29,35                          8.3. Transferring the action of sections along the diagonal. We return
+8.4          1                                 8.4. Realizing diagrams in a single arithmetic system. In comparing di
+8.5          1                                 8.5. Splitting a cocycle and descending cuts. In splitting a relative 
+8.6          0  164                            8.6. Comparison of conjugate actions at inert primes. We now begin the
+8.7          0  164                            8.7. Expressing Euler polynomials as averages. In Proposition 8.35 we 
+8.8          0  166                            8.8. Choosing compatible quaternionic coordinates. We now use the mult
+8.9          0  165                            8.9. Tests for arbitrary unit quaternions.
+8.10         7  7,8                            8.10. The action of sections on evaluation bundles. We return to the c
+9.1          1  116,191,198                    9.1. The diagonal defined by matching torsion points. We work in the d
+9.2          0  24,83                          9.2. Pencil sequences and the degree of the diagonal. We will use the 
+9.3          0  31                             9.3. Cross terms in the polarization and ranks of multiplication maps.
+9.4          0                                 9.4. Quaternionic changes of variables. Chapter 8 associates a quatern
+9.5          1  25                             9.5. The graph of Frobenius on the special fiber. We want to realize t
+9.6          0  24                             9.6. Recovering the phase from paired restrictions. The graph of Frobe
+9.7          0                                 9.7. The action of Frobenius on the phase.
+9.8          3  25,54                          9.8. Variable thickness and approximation in degree. The Borel project
+9.9          4  209                            9.9. The phase group and its Haar law. To determine the distribution o
+9.10         0                                 9.10. Kernels before and after reduction at a prime. In applying inter
+9.11         2  7,118                          9.11. The gain in degree from intersections at a prime. Conditions dis
+10.1         8  8                              10.1. Translation of evaluation conditions in log frequency. For a pro
+10.2        60  8,9                            10.2. Sections with prescribed vanishing and exchange of factors.
+10.3        13                                 10.3. Extension of sections and approximation of slopes. Before provin
+10.4         1                                 10.4. Excess intersection under specialization.
+10.5         0                                 10.5. Degree gain from successive tests. We now use the excess for a f
+10.6         0                                 10.6. Limiting slopes of evaluation quotients. Let F run through a foc
+10.7         0                                 10.7. The rank of the solution space for finitely many tests. We first
+10.8         0                                 10.8. How the least and greatest maximizing cuts translate. We return 
+10.9         0                                 10.9. Sections subject to prior vanishing conditions. Let A be a core 
+10.10        1                                 10.10. Symmetry of the vanishing conditions along the diagonal. To com
+10.11        1                                 10.11. Recovering the degree of the kernel from ranks of sections. We 
+11.1         6  20,38                          11.1. The contribution of the central zero to the energy. We fix the f
+11.2         4  208                            11.2. The degree of evaluation on a short interval. To estimate the ch
+11.3         1  6,38                           11.3. The explicit formula on rectangles. For the application of (11.4
+11.4         0                                 11.4. Cancellation on two short intervals. We now apply the scalar est
+11.5         1  6                              11.5. The critical line for the L-functions of symmetric powers. To ap
+12.1         0                                 12.1. Recovering the analytic rank from arithmetic degrees.
+12.2         4  167                            12.2. Gaussian truncation in prime sums. At a good prime the power tra
+12.3         3                                 12.3. The prime sum above the diagonal. For the linear sum we can keep

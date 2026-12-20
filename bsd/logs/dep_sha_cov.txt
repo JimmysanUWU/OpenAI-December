@@ -1,0 +1,147 @@
+section  cited  rounds naming it   title
+2.1          0                                 2.1. Bounding the index of a torsor by the degrees of equations. Let k
+2.2          1                                 2.2. Discriminant and height estimates for points on a torsor.
+2.3          0                                 2.3. Transverse sections at the exceptional primes. To find an origin 
+2.4          0                                 2.4. An auxiliary origin of small height and controlled discriminant. 
+2.5          0                                 2.5. Making the intersection a single Galois orbit. For the auxiliary 
+2.6          0                                 2.6. How a large period gives a spanning family of small sections. Hav
+2.7          0                                 2.7. Lifting the marked intersections at the split prime. At each plac
+2.8          0                                 2.8. Ramification in the fields of definition of the points. It remain
+2.9          0                                 2.9. A common field for all differences of multiples. The field over w
+3.1          1                                 3.1. The joint law of two scores from ranks of intersections. We write
+3.2          1  17                             3.2. When flags admit a joint law.
+3.3          1                                 3.3. How the joint law varies with the flags.
+3.4          0                                 3.4. Computing the pairing by integration over levels. We can recover 
+3.5          0                                 3.5. When a pair of opposite flags splits a third flag. We saw in the 
+3.6          5  22,101,103,179,199             3.6. Flags associated to readings of finite words. We return to readin
+4.1          2  22,104                         4.1. Independence of flags and the cost of a displacement. We first gi
+4.2          0                                 4.2. Minimizing the average cost through a common center. We first min
+4.3          0                                 4.3. Comparing incoming and outgoing masses at the center. By (4.2) th
+4.4          0  103                            4.4. How the prediction estimate gives two nearby flags. Assuming Lemm
+4.5          0                                 4.5. The second variation of the cost at a test flag. We return to Lem
+4.6          0  104                            4.6. Comparing the mixed term with the pairing. If the mixed term in E
+4.7          0                                 4.7. Comparing predictions at successive scales. At a small scale c, t
+5.1          2                                 5.1. Degrees of subobjects and reduction at a place. Consider a subobj
+5.2          0                                 5.2. Sections and evaluation maps on the arithmetic square. On the pro
+5.3          0                                 5.3. Ranks and degrees from the growth of sections. Suppose we prescri
+5.4          0                                 5.4. Following a subobject through the evaluation maps. We have constr
+5.5          0                                 5.5. How digit conditions constrain the values of sections. A move of 
+6.1          0                                 6.1. The vertical filtration of a modified lattice. We fix the structu
+6.2          0                                 6.2. Computing the modified degree from local indices. We use the bund
+6.3          0                                 6.3. Reconstructing the square from successive quotients. Recall that 
+6.4          0                                 6.4. Rank and degree bounds for quotients after evaluation. To apply r
+6.5          0                                 6.5. Reconstruction of the square in the limit.
+6.6          0                                 6.6. Limits of flags and their score distributions. By Proposition 6.1
+6.7          1  17,168,169,200                 6.7. Conditioning and twisting by passage to the associated graded. Fo
+6.8          0                                 6.8. A second change of lattice before and after grading. Let C be as 
+6.9          0                                 6.9. Distances between Gaussian flags after grading. On the folded squ
+7.1          0                                 7.1. Size bounds for simultaneous measurements. Suppose, for instance,
+7.2          0                                 7.2. Existence of the square with bounds on horizontal degrees.
+7.3         90  17,168,169,170,171,180,187,194 7.3. Choosing lengths consistently and comparing flags.
+7.4          2  213                            7.4. A criterion for choosing witnesses simultaneously. Suppose we hav
+7.5         44  168,195,196                    7.5. Degree inequalities for families of subobjects and lattices. In D
+8.1          0                                 8.1. Sectors that can contribute to a product. We work in a Euclidean 
+8.2          1  20                             8.2. The saving in height from compatible congruences. We wish to exte
+8.3          0                                 8.3. Projecting onto sectors with integral representatives. The same s
+8.4          0                                 8.4. Entropy after successive observations. We now study the entropy o
+8.5          0                                 8.5. Entropy bounds for sums of projected products. In the successive 
+8.6          0                                 8.6. From observations of digits to the Wishart bound.
+8.7          0                                 8.7. Shifting the observation depths of a family of signals. We wish t
+9.1          0                                 9.1. Near additivity of the optimal entropy score. The score is a diff
+9.2          0                                 9.2. Imposing bounds on heights and test values simultaneously. We wis
+9.3          0                                 9.3. Solving the inequalities for heights and test values. We turn to 
+9.4          1                                 9.4. A single choice of multipliers for all the tests. We now construc
+9.5          0                                 9.5. Proof of simultaneous arithmetic realization. In the proof of The
+10.1         0                                 10.1. Combining tests with repeated variables. We combine the tests in
+10.2         4                                 10.2. From linear conditions to lengths of subobjects. We now construc
+10.3         1                                 10.3. Using the same tests for lengths and optimization. To apply Theo
+11.1         0                                 11.1. Sampling linear maps by assigning signs to labels. Suppose a map
+11.2         0                                 11.2. A rank criterion for maps to shorter intervals. In a terminal ba
+11.3         0                                 11.3. Reversing the direction of convolution. We prove Theorems 11.23 
+12.1         0                                 12.1. When a map of nearly full rank becomes an isomorphism. Theorem 1
+12.2         0                                 12.2. Constructing a length on the graded pieces. In proving Theorem 1
+12.3         0  167                            12.3. Choosing boxes that force the graph inequality to fail. We retur
+12.4         0                                 12.4. Comparing kernels by means of binary idempotents. For the proof 
+13.1         7  179,199                        13.1. A criterion for constructing flags with Gaussian scores. Theorem
+13.2         1  190                            13.2. From distances on a graph to a Gaussian law on one interval. We 
+13.3         0                                 13.3. Choosing intervals and Gaussian flags simultaneously. The preced
+14.1         2                                 14.1. Choosing the multipliers over a fixed number field. Fix a finite
+14.2         1  189                            14.2. Bounding the cost of testing fresh multipliers. By Theorem 8.45 
+14.3         0                                 14.3. Bounding the ranks with the original multipliers. The preceding 
+14.4         0                                 14.4. Finding an interval for each objective. We return to the interva
+15.1         4                                 15.1. Interpolation of sections at the critical width. We state the in
+15.2         6  197                            15.2. Proof of the interpolation theorem. We prove the two comparisons
+15.3         3  188                            15.3. The degree of a restriction space as the width varies. By interp
+15.4         2                                 15.4. Constructing the bundles on restriction spaces. Evaluation at la
+16.1        24  184,200                        16.1. Computing degrees on subquotients from local data. To compute th
+16.2         2                                 16.2. Degrees and specialization under changes of lattice. We prove Th
+16.3         9  172                            16.3. Computing lengths of quotients in the Witt ring. We return to th
+16.4         3                                 16.4. Intersection lengths on invariant subquotients. We now prove The
+17.1        39  173,185,186,201,214            17.1. Averaging lengths over arrays of subobjects. We call an index of
+17.2         0  173                            17.2. Factoring a direct sum of identical matrices. We return to the p
+17.3         2                                 17.3. From bit operations to arbitrary matrices. In the preceding fact
+17.4         6  187,201                        17.4. Extending invariant subobjects to restriction spaces. We now app
+18.1         5                                 18.1. Measuring the degree increment on an interval. We work in the mo
+18.2         3                                 18.2. Bounding the mean degree increment for one distribution.
+18.3         3  192,199                        18.3. A single interval for all restrictions on the mesh. So far we ha
+18.4         2                                 18.4. Preserving the joint laws of the flags under minimax.
+18.5         0                                 18.5. Extending the degree bound to real parameters. The degree bound 
+19.1         0                                 19.1. A degree bound independent of the number field. We return to the
+19.2         0                                 19.2. Binomial interpolation with prescribed orders of vanishing. For 
+19.3         0                                 19.3. Bounding the index on the full local modules. We first prove the
+19.4         0                                 19.4. Passing the index bound to a subquotient. Consider the filtratio
+19.5         0                                 19.5. Lifting matrices over local rings of integers. We used matrices 
+20.1         0  200                            20.1. The arithmetic square over a fixed number field.
+20.2         0                                 20.2. Evaluating subobjects on restriction spaces. Recall how the firs
+20.3         1                                 20.3. The shift in width for sections required to vanish. We next show
+20.4         0                                 20.4. Realizing Gaussian flags on the vertical sections. It remains to
+21.1         0  162                            21.1. Choosing a model whose degree bounds survive slicing. By Theorem
+21.2         0  126                            21.2. Equality in the comparison of squared norms. Fix a model realizi
+21.3         0                                 21.3. Orthogonality of flags on disjoint blocks.
+21.4         0                                 21.4. Independence of scores on disjoint blocks. Orthogonality gives t
+21.5         0  163                            21.5. Constructing the mean flag by averaging over scales. We turn to 
+21.6         0  92                             21.6. Conditional entropy and the distance between reading flags. The 
+22.1         0  126                            22.1. Adjoining a pair of flags on a disjoint block. To apply the pack
+22.2         1                                 22.2. Applying the packing theorem to the mean flags.
+23.1         0  160                            23.1. The degree bounds needed to compare the pairings. Fix the data o
+23.2         0  27,160                         23.2. Choosing the model before choosing the pair.
+24.1         0  49,84                          24.1. Taylor coefficients on the torsion grid. Let X/F be an abelian v
+24.2         0                                 24.2. A basis and a denominator common to all centers. To compare the 
+24.3         0  85                             24.3. Bounding denominators along a truncated path. We now let the cen
+24.4         0  85                             24.4. The graph of a change of center and its specialization. We now r
+24.5         0                                 24.5. Interpolating conjugate centers on one inertia component. To app
+24.6         0                                 24.6. Comparing Taylor expansions at an unramified place. At p we have
+25.1         0  138                            25.1. Translations by torsion points and by formal arcs. We keep the v
+25.2         0  161                            25.2. Bounding the evaluation matrices in a common frame. For a fixed 
+25.3         1  93                             25.3. Approximating jets at a complex place. We would like to approxim
+25.4         0  86,93,94                       25.4. Transferring evaluations between grids at each complex place. Th
+25.5         0  86                             25.5. Reading torsion points on a partition of the complex torus. To a
+25.6         1                                 25.6. Approximating the complex readings by one arithmetic flag. The b
+25.7         0  86                             25.7. An almost invariant flag for formal translations. For the formal
+26.1         0  95                             26.1. Realizing the translations on one space of values.
+26.2         0  96                             26.2. The degree of a flag under transport and specialization. For the
+26.3         0  96                             26.3. A single flag for all the changes of center. The path estimates 
+26.4         0  88                             26.4. Changing the centers of ordinary and coarse jets. For ordinary j
+26.5         0  87                             26.5. The degree loss at ramified primes. Since the torsion offsets en
+26.6         0  139                            26.6. The degree bound on branches fixing the ground field. To retain 
+26.7         0  88                             26.7. Expanding the same path at two centers. For part (4) we first co
+26.8         0                                 26.8. Accounting for the shift from the charged reading.
+27.1         0  89,90                          27.1. Realizing the vertical filtration on a space of sections. We wor
+27.2         0                                 27.2. Imposing a condition on the values of sections. We now impose a 
+27.3         0  90                             27.3. Counting sections on overlapping blocks. To translate a block by
+27.4         0  90                             27.4. Pairing with a height-zero state. We repeat the calculation of t
+27.5         0  90                             27.5. The saving in degree from adjoining the reference cuts. We now e
+27.6         0                                 27.6. Bounding the height and the error after reduction together. We r
+27.7         0                                 27.7. Comparing the two flags after reduction.
+28.1         0  91                             28.1. Two tests for each translation. The property of reduction we wil
+28.2         0  91                             28.2. The error in the difference of two pairings. Recall that two fla
+28.3         0                                 28.3. Passing from the comparison flags to their mean.
+28.4         0  27                             28.4. The increase in the pairing over one block of digits.
+29.1         0                                 29.1. The effect of repetition on the pairing. Recall that g = dim X, 
+29.2         0  95                             29.2. Testing both reductions at the same threshold. At a good leaf we
+29.3         0                                 29.3. Realizing both tests on the same space of sections. Fix P, N and
+29.4         0                                 29.4. The uniform lower bound for one digit.
+30.1         0                                 30.1. Finite descent, Selmer groups and parity. Let A be an abelian va
+30.2         0                                 30.2. Cassels–Tate duality and the order of the Tate–Shafarevich group
+30.3         0                                 30.3. A Brauer class obstructing rational points on a torsor. For a lo
+30.4         0                                 30.4. Approximating adelic points by rational points. We now ask which

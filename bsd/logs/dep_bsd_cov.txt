@@ -1,0 +1,168 @@
+section  cited  rounds naming it   title
+2.2          0                                 2.2. Reduction of the rank inequality to a mean value. To deduce Theor
+2.3          0                                 2.3. Cancellation at primes of trace zero. Fix the exceptional set S a
+2.4          0                                 2.4. Averaging over subdivisions of the intervals. To obtain the same 
+2.5          0                                 2.5. The analytic rank as the limit of the mean. The scalar correction
+3.1          0  10,120                         3.1. The row and column estimates. We translate in N rounds. On slot i
+3.2          0  14                             3.2. Evaluating sections on a translated torsion grid. We begin with a
+3.3          0  200,202,204,205,207,210,213    3.3. A common field for the division points. For a single transfer we 
+3.4          0  200                            3.4. The restriction maps and the contribution at the prime two. Recal
+3.5          0                                 3.5. Uniformity over the field of division points. We turn to the cons
+3.6          0  179                            3.6. Matrix operations on flags at finite precision. To compare flags 
+3.7          0  199                            3.7. Uniform degree bounds on a common interval. For each choice of we
+3.8          0                                 3.8. Congruences between values of sections. For a suitable width we c
+4.1          0  22,101                         4.1. Translation by division points. Assume ralg > 0. We keep the arit
+4.2          0  101                            4.2. Filtrations induced by evaluating sections. For each flag on the 
+4.3          0                                 4.3. Translated filtrations on three frequency ranges. We want to choo
+4.4          0                                 4.4. Arithmetic bounds for the translation matrices. We return to the 
+4.5          0                                 4.5. Interpolation energy on a torsion grid.
+4.6          0  199                            4.6. Distances between Gaussian flags.
+4.7          0  201                            4.7. Displacement of flags under translation.
+4.8          0                                 4.8. Preservation of minima on local quotients.
+4.9          0                                 4.9. The point translations on common quotients. We will compare the h
+4.10         0                                 4.10. Crystalline interpolation on a product of elliptic curves. At a 
+4.11         0                                 4.11. Bounds for multipliers on thick intersections. We return to the 
+4.12         0                                 4.12. The effect of a Frobenius shear on distances. We want to compute
+5.1          0  110,113                        5.1. Compatibility of the filtrations as the width varies. We first pr
+5.2          0  110                            5.2. A criterion for comparing minima at different frequencies. By The
+5.3          0                                 5.3. Comparison of the three minimizations. We work in the common lega
+5.4          0  111,112,114                    5.4. Preserving distances when projecting translated flags. A rational
+6.1          0                                 6.1. Translations at pairs of frequencies. In (2.5) we take x = log s 
+6.2          0                                 6.2. Comparing translations at different frequencies.
+6.3          0                                 6.3. Interpolation independent of the prime.
+6.4          0                                 6.4. Truncating the velocities of flags.
+6.5          0  17                             6.5. The Frobenius recurrence on a common quotient. To compare two mot
+7.1          0  202,213                        7.1. Comparing local filtrations with a flag on sections. Assume ralg 
+7.2          0                                 7.2. Specialization to common quotients. At a hit the reductions of th
+7.3          0  17,168,169,170,171             7.3. Interpolation on a single space of sections. We return to the pri
+7.4          0  171                            7.4. Proof of the interpolation theorem.
+7.5          0  168,195,196,203                7.5. The effect of translation on the height of a flag. To apply the i
+7.6          0                                 7.6. Stability of the minimum height on sections. We apply the calibra
+7.7          0                                 7.7. The local contributions of translated flags. We apply the transla
+7.8          0  120,121                        7.8. Proof of the rank inequality. We can now prove Proposition 3.1, s
+8.1          0  122,127,154,155,156,157,158,15 8.1. The dimension formula for sections on a product. We work in the f
+8.2          0  158                            8.2. Degrees on flags and their gradings. To express a variation of de
+8.3          0                                 8.3. Arithmetic degrees on direct sums and subquotients. To apply Lemm
+8.4          0  159                            8.4. Degrees of tensor products in the limit. For bundles presented by
+8.5          0  155                            8.5. Eliminating one variable from the dimension count. To compute the
+8.6          0  155                            8.6. Varying the width of the eliminated variable. In the volume probl
+8.7          0  157                            8.7. Approximating penalties by vanishing conditions. For Theorem 8.21
+8.8          0  127                            8.8. The loss of dimension from a condition on two variables. We retur
+8.9          0  127,154                        8.9. The loss of dimension on adding one variable. We study the loss o
+8.10         0                                 8.10. Uniform bounds as the auxiliary width grows. We have proved conv
+8.11         0  154                            8.11. Integration along a rank-one direction. We will express the chan
+8.12         0  154                            8.12. The order on Hermitian matrices and the left differential. We kn
+8.13         0                                 8.13. An inequality in three variables. For the determinant formula we
+8.14         0                                 8.14. The determinant formula. We continue with zero background and de
+8.15         0  156                            8.15. Elimination in the presence of other conditions. The elimination
+8.16         0  156                            8.16. Uniform estimates as the number of variables grows. We return to
+9.1          0                                 9.1. Statement of the variation theorem. We sample one real parameter 
+9.2          0  129,141,142                    9.2. Sections with auxiliary coordinates. To construct the neutral obj
+9.3          0  130,144                        9.3. Dependence on the covariance. We will vary the auxiliary indices 
+9.4          0                                 9.4. Comparing the degree with the derivative of rank. Fix a matrix B 
+9.5          0  145                            9.5. Samples, degrees and endpoint penalties. The continuity just prov
+9.6          0  146                            9.6. Adding coordinates to approximate a subobject. A template at a fi
+9.7          0  141                            9.7. The loss of rank from several vanishing conditions. For a single 
+9.8          0                                 9.8. Decoupling the new variables. To compare the accumulated loss wit
+9.9          0  142                            9.9. The degree as a quadratic form. We have computed the rank derivat
+9.10         0                                 9.10. Lifting the images before taking limits. We have approximated th
+9.11         0  143                            9.11. Two realizations on the same ambient object. So far we have chos
+9.12         0  142,143                        9.12. Stability of pressure on adjoining a factor.
+9.13         0  144                            9.13. Recovering degrees on products and subquotients. For a regular v
+9.14         0                                 9.14. Comparing the two slope filtrations. For the comparison of slope
+9.15         0                                 9.15. A positive change of covariance on split systems. We will need t
+9.16         0                                 9.16. The interval attached to a matched pair. We now construct the in
+9.17         0                                 9.17. A bound on the slopes of the interval. The derivative of the ran
+9.18         0  129,143                        9.18. Concentration and the rank formula for one pair. By the convolut
+9.19         0  145,146                        9.19. A common interval for the different matchings. Fix a density and
+9.20         0  146                            9.20. Averaging the mixed second derivatives. The first derivatives of
+9.21         0                                 9.21. Varying the covariance along the path. We now choose a query rea
+9.22         0                                 9.22. The endpoint contribution to the second variation. The auxiliary
+9.23         0                                 9.23. The bilinear forms in the variation theorem.
+10.1         0                                 10.1. Subquotients and their maps in the limit. Fix for now an arithme
+10.2         0                                 10.2. Families on ordinary products of curves. To construct a family o
+10.3         0                                 10.3. The inner product from degrees on an auxiliary curve. Standing h
+10.4         0  171                            10.4. Testing one flag in several directions. We turn to the construct
+10.5         0                                 10.5. Comparison of two suprema. We use the full second moment in (10.
+10.6         0                                 10.6. An additive correction to the second variation. We seek a correc
+10.7         0                                 10.7. From the graded estimate to the energy inequality. We pass to th
+10.8         0                                 10.8. Selecting a common flag and its summands. We need a single flag 
+10.9         0  128,145                        10.9. Simultaneous realizations and their limits. To construct the sec
+10.10        0                                 10.10. Restriction to one real line in each factor. We will use the pr
+10.11        0                                 10.11. Interpolation at torsion points of the auxiliary curve. By Prop
+10.12        0                                 10.12. Integrality of the reconstructed family. The family constructed
+10.13        0                                 10.13. Vanishing of the degree in transverse directions. To apply Lemm
+10.14        0                                 10.14. Arithmetic degrees and sections on the auxiliary curve. The mix
+10.15        0                                 10.15. Random conditions on values at torsion points. In defining the 
+10.16        0                                 10.16. A second variation for the section degree. To compare dx and dy
+10.17        0                                 10.17. An inequality for the two degrees together. The surface inequal
+10.18        0                                 10.18. Matching the slopes of the two filtrations. The mixed Euler for
+10.19        0                                 10.19. Approximating the section form by integral matrices. The refine
+10.20        0                                 10.20. Recovering a section from selected values. It remains to verify
+10.21        0                                 10.21. Invariant cuts and twisting. Fix a word of length m and conside
+10.22        0                                 10.22. A common maximum in two directions. The degree formula for a tw
+10.23        0                                 10.23. Simultaneous projections. To compare the invariant flats obtain
+10.24        0                                 10.24. The slope distribution from the Hermitian form. We have express
+10.25        0  124                            10.25. An upper bound for complex rank.
+10.26        0  128                            10.26. A surface comparison for the first two moments. We have bounded
+10.27        0                                 10.27. Controlling the energy of the middle term. To continue the proo
+10.28        0  174                            10.28. Passing to the limit in the moment bound. To finish the proof o
+10.29        0  175                            10.29. Compatibility of the Gram matrices under restriction. The Gram 
+10.30        0                                 10.30. Attaining the rank bound for the Gram matrix. We seek an event 
+10.31        0                                 10.31. One basis in both realizations.
+11.1         0  132,147,148                    11.1. Extension of the translation law.
+11.2         0                                 11.2. The contribution of frequency to the degree.
+11.3         0                                 11.3. An upper bound for degree from fine filtrations.
+11.4         0  147                            11.4. Restriction of sections at varying widths. Let Y be a code in a 
+11.5         0                                 11.5. The degree on a stable subobject. Let S be a sum as in (11.1) an
+11.6         0                                 11.6. Restricting sections on a quotient. To construct the new restric
+11.7         0                                 11.7. Preservation of degree in the limit. Fix a box B of mass m > 0 a
+11.8         0  148                            11.8. Recovering maps of line bundles from their graphs. We return to 
+11.9         0                                 11.9. Pairings on successive quotients. Fix a test slot S(w) of positi
+12.1         0  149                            12.1. Splitting a cocycle in a rank limit. For alignment we need every
+12.2         0  149,150                        12.2. From limiting equations to finite measurements. For an individua
+12.3         0  150                            12.3. Prescribing measurements on a graph. We want to prescribe outcom
+12.4         0                                 12.4. Comparison of measurements at two vertices. Take two copies A, B
+12.5         0                                 12.5. Commuting operators from polynomial evaluation. We shall turn th
+12.6         0  151                            12.6. Joint labels on ordered pairs. We can now construct commuting me
+12.7         0                                 12.7. An exact cocycle by spectral projection. At a fixed outer index 
+12.8         0                                 12.8. Splitting in the original limit.
+12.9         0  151                            12.9. Descent of a common step in the slope filtration. We now turn to
+12.10        0  131                            12.10. The slope distribution and the metric.
+12.11        0                                 12.11. Specialization to a fixed basis. We now specialize the random l
+12.12        0                                 12.12. Quaternionic combinations on the given elliptic curve. We have 
+12.13        0  48                             12.13. The two quaternion actions. We can now realize left multiples b
+12.14        0  152                            12.14. A common choice of coordinates for the translations.
+13.1         0  125,179,199                    13.1. The cost of simultaneous translations. Suppose ran = ords=1 L(E,
+13.2         0  153                            13.2. Pencils on the elliptic curve. Replacing a marker y by y − p int
+13.3         0  137                            13.3. Two changes of center. We can now vary the centers of the marker
+13.4         0                                 13.4. The degree for a pair of variables. We can now transport cuts be
+13.5         0                                 13.5. The mixed quadratic form. We have computed the change in degree 
+13.6         0                                 13.6. Conservation of degree under translation. At fixed marker widths
+13.7         0  140                            13.7. A common lift through powers of a pencil. We use conservation to
+13.8         0  153                            13.8. Combining the horizontal and vertical families.
+13.9         0                                 13.9. Translating the horizontal and vertical conditions. We first tra
+13.10        0                                 13.10. Comparing the costs before and after translation. It remains to
+14.1         0  106,107                        14.1. The cost of lifting a local cut.
+14.2         0  73,97                          14.2. Detecting translation by a torsion point. We seek an analogue of
+14.3         0  98,99                          14.3. Lifting local conditions to a single flag. In (14.2) we can choo
+14.4         0  97,99,100                      14.4. One comparison flag for many translations. In applying (14.15) t
+14.5         0  73,105                         14.5. Two nearly equal actions on one flag. The 2d subset sums of the 
+14.6         0  22,101,104,105                 14.6. Gaussian pair laws and the packing bound. We continue the proof 
+14.7         0  97,106                         14.7. A nonzero combination of small cost. We now apply the preceding 
+14.8         0  125,153                        14.8. Recovering a jet at the origin. The estimate for the translated 
+14.9         0  107                            14.9. Testing local inclusions with ordinary jets. We turn to the seco
+14.10        0                                 14.10. The Frobenius relation at the second prime. To relate the two l
+15.1         0  18,19,72                       15.1. A criterion for independent rational points. We work over Q with
+15.2         0  11                             15.2. Transferring jet conditions along the diagonal. We first describ
+15.3         0                                 15.3. The slope filtration at the first prime. We now fix one axis and
+15.4         0  18,72                          15.4. A uniform lower bound for the fraction of the rank. At each widt
+15.5         0  18                             15.5. A Frobenius condition in one variable. We now use the two alignm
+15.6         0  72                             15.6. An algebraic point from congruences at many primes. We use for t
+15.7         0  18                             15.7. Rationality from local degrees. Although a value of the degree-t
+15.8         0  19                             15.8. Excluding an integral relation. Carrying out this construction o
+16.1         0                                 16.1. A prime-power sum for the rank. We return to the experiments of 
+16.2         0                                 16.2. Quadratic twists and multiquadratic extensions. Let K/Q be a fin
+16.3         0  172,200                        16.3. Selmer coranks. To pass from the Mordell–Weil group to the Selme
+16.4         0                                 16.4. A finite test for congruent numbers.
+16.5         0                                 16.5. Computing the Mordell–Weil group. If we knew the rank we would k

@@ -1,0 +1,109 @@
+== [36]: 216 citations, 203 use, 13 compare
+  use  12  compare   1  Theorem 10.19(iii)
+  use  12  compare   0  Theorem 10.19(i)
+  use   8  compare   0  Corollary 10.20
+  use   7  compare   0  Theorem 5.62
+  use   6  compare   0  Section 10.1
+  use   5  compare   2  Section 10.2
+  use   5  compare   0  Lemma 3.20
+  use   5  compare   0  Section 5.1
+  use   5  compare   0  Section 5.2
+  use   5  compare   0  (10.12)
+  use   5  compare   0  Lemma 5.24
+  use   4  compare   0  Theorem 12.3
+  use   4  compare   0  Theorem 11.4
+  use   4  compare   0  Section 5.9
+  use   4  compare   0  Theorem 8.7
+  use   3  compare   1  Section 5.3
+  use   3  compare   0  Corollary 1.4
+  use   3  compare   0  Theorem 9.1
+  use   3  compare   0  (whole paper)
+  use   3  compare   0  Lemma 5.9
+  use   3  compare   0  (10.17)
+  use   3  compare   0  Theorem 10.19(ii)
+  use   2  compare   1  Section 6.1
+  use   2  compare   0  (6.3)
+  use   2  compare   0  Theorem 10.19
+  use   2  compare   0  Section 11.1
+  use   2  compare   0  Theorem 6.66
+  use   2  compare   0  Lemma 2.15
+  use   2  compare   0  Lemma 5.4
+  use   2  compare   0  Section 9.9
+  use   2  compare   0  (5.7)
+  use   1  compare   1  Theorem 3.5
+  use   1  compare   1  Proposition 9.40, Lemma 9.42 and Proposition 9.43
+  use   1  compare   1  (10.40)
+  use   1  compare   1  Section 5.5
+  use   1  compare   0  Sections 1.2 and 9
+  use   1  compare   0  Theorem 1.10
+  use   1  compare   0  Example 1.6
+  use   1  compare   0  Example 1.5
+  use   1  compare   0  Sections 6 and 9
+  use   1  compare   0  34
+  use   1  compare   0  (11.7)
+  use   1  compare   0  Lemma 11.13, (11.8)
+  use   1  compare   0  Corollary 12.5 and (12.5)
+  use   1  compare   0  (12.4)
+  use   1  compare   0  Theorem 3.24
+  use   1  compare   0  Section 3.9.2.8
+  use   1  compare   0  Lemma 7.8
+  use   1  compare   0  Theorems 9.1 and 10.19
+  use   1  compare   0  Sections 5.8–5.9
+  use   1  compare   0  Chapter 9
+  use   1  compare   0  Sections 10.1–10.2
+  use   1  compare   0  (10.15)
+  use   1  compare   0  Lemma 7.8(1)–(2)
+  use   1  compare   0  Section 5.8
+  use   1  compare   0  Sections 5.1–5.3
+  use   1  compare   0  (10.13)
+  use   1  compare   0  Section 10.10
+  use   1  compare   0  (10.40) and Theorem 10.19(i)
+  use   1  compare   0  Section 10.11
+  use   1  compare   0  (10.8)
+  use   1  compare   0  (10.21)
+  use   1  compare   0  Proposition 5.27
+  use   1  compare   0  Lemma 7.12
+  use   1  compare   0  Section 5.9 and Corollary 10.20
+  use   1  compare   0  Corollary 5.63
+  use   1  compare   0  (10.45)
+  use   1  compare   0  Section 11.2
+  use   1  compare   0  Lemma 11.11
+  use   1  compare   0  (6.2)
+  use   1  compare   0  Sections 6.1 and 9.8
+  use   1  compare   0  Lemma 9.35
+  use   1  compare   0  Theorem 10.19(i), Corollary 10.20
+  use   1  compare   0  Equation (10.12)
+  use   1  compare   0  Section 8.1
+  use   1  compare   0  Proposition 8.13
+  use   1  compare   0  Equation (9.33)
+  use   1  compare   0  Theorem 5.62 and Corollary 10.20
+  use   1  compare   0  Sections 5.5 and 5.9, Theorem 5.62
+  use   1  compare   0  Equation (6.4)
+  use   1  compare   0  Equation (9.2)
+  use   1  compare   0  proof of Lemma 6.55
+  use   1  compare   0  Lemmas 5.24 and 6.55
+  use   1  compare   0  (6.1)
+  use   1  compare   0  (5.22)
+  use   1  compare   0  (10.16)
+  use   1  compare   0  (5.3)
+  use   1  compare   0  (5.8)
+  use   1  compare   0  Section 6.5
+  use   1  compare   0  (5.5)
+  use   1  compare   0  Lemma 6.55
+  use   1  compare   0  Proposition 10.14
+  use   1  compare   0  Lemma 9.42 and Proposition 9.43
+  use   1  compare   0  Lemma 10.21
+  use   1  compare   0  Proposition 4.21
+  use   1  compare   0  Section 6.2
+  use   1  compare   0  Section 8.4, Consequence 2
+  use   1  compare   0  Theorem 8.30(2)
+  use   1  compare   0  Section 8.2
+  use   1  compare   0  Sections 6.3 and 9.1–9.3
+  use   1  compare   0  Equation (8.8)
+  use   1  compare   0  Proposition 2.18
+  use   1  compare   0  Corollary √ 5.55
+  use   1  compare   0  Proposition 5.53
+  use   0  compare   1  Proposition 9.23
+  use   0  compare   1  Section 10.4
+  use   0  compare   1  Section 9.8
+  use   0  compare   1  Lemma 7.8(2)
