@@ -1,6 +1,6 @@
-# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–153)
+# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–166)
 
-**Bottom line.** After 153 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
+**Bottom line.** After 166 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
 Andrew Sutherland (MIT) checked OpenAI's Lean exports at the commit this review reads, on standard axioms. His
 page, as I could fetch it (04:15 UTC), showed 31/40 checks passed and none failed, with Ш over Q complete (8/8);
 later write-ups report the weak BSD challenge 8/8 and the family at 38/40 or 40/40 with no failure (round 46). The
@@ -73,8 +73,13 @@ paper's non-classical step (queue item 1a) rest on prose alone.
   - Ch. 10's Lemma 10.80 (the trace spreads over 4r_an eigenvalues): every moment in its proof, and a
     proves-too-much test (Example 10.79's sign matrices violate the bound, as they must).
   - Ch. 13's cone numbers and the factor-2 claim in Thm 13.6(5) (worst case e^0.6 ≈ 1.82).
-- **BSD, the rest of Part II (Chs. 8–13), rounds 127–153.** Every section of Chs. 9, 11, 12 and 13 now has a
-  round; Ch. 8 and Prop 10.78 are covered in part.
+- **BSD, the rest of Part II (Chs. 8–13), rounds 127–159.** Every section of Chs. 8, 9, 11, 12 and 13 now has a
+  round; Prop 10.78 is covered in part.
+  - Ch. 8's lattice and limit machinery (rounds 154–159): Lemma 8.26's formula sup(d(F) − ½‖F‖²) = ½σ² by brute
+    force over all 696 chains in F₂⁴ against the exact slope law (a control with arbitrary degrees breaks it), (8.8)
+    with its √(2ε) term needed, the four-point inequality, the graph rules of Lemma 8.32, tensor boxes and (8.11),
+    the strict prefixes of a tensor product by brute force, (8.22) over all 2825 subspaces of F₂⁶, the one-cell error
+    of §8.7, the capacity rules of Prop 8.39, the two probes of §8.12 and the repeated pivot of §8.16.
   - Ch. 8's volume side (§§8.8–8.10): Lemmas 8.43, 8.45 and Prop 8.47 hold for the determinant law, and a control
     with energy |q|² in place of r|q|² fails (round 127). Prop 10.78's moment algebra (§§10.26–10.27, round 128).
   - Ch. 9 (rounds 129–130, 141–146): the critical lengths and Lemma 9.12's kernel, the covariance rule, the
@@ -128,6 +133,10 @@ paper's non-classical step (queue item 1a) rest on prose alone.
   - ATG above the plane (rounds 108–109): both places where cube exclusion in dimension k + 1 enters §§9–15
     directly, at general k, with the sharp Hilbert constants 2 − 2^{1−r} on G(m, 2m). (These partly repeat Dec 14
     HUNT rounds 26–27.)
+  - Thm 8.2's construction (rounds 164–166): the conjugation average of Prop 8.35, Prop 8.37's monotonicity and test
+    paths, Prop 8.39's lengths at positive sum ((8.26)–(8.27), with the paper's own counterexample max(A,0) + max(B,0)
+    excluded by (8.27)), and §8.8's recovery of quaternionic coordinates from loop traces alone, unique up to U(1).
+    Round 164 partly repeats round 70.
   - The "uniformly in the dimensions" of Thm 3.5(2) is the spanning-tree bound of §3.3.8; ATG's dimension-dependent
     constants never reach RH (round 71).
 - **Ш.**
@@ -154,6 +163,12 @@ paper's non-classical step (queue item 1a) rest on prose alone.
     cone, with a control; §23.1's slots and the binomial array θ^j·binom(j, i) against Thm 7.2's conventions (round 126).
   - §25.1's constants are mutually consistent (‖f_y‖² = 200Bg² = k*, round 138); §26.6's branch degree bound and
     (26.10) in exact integers (round 139).
+  - §21.1's extremal budget (Lemma 21.5) by linear programming, where strict convexity of r is what forces
+    extremality (a concave objective keeps non-extremal budgets); §21.5's mean flag in a non-flat CAT(0) cone
+    (Busemann convexity, with a sphere control); the threshold inequalities in the proof of Prop 23.4, with controls
+    for the factor L² and the dyadic mesh; §25.2's common frame (theorem of the cube for θ, the frame ratio read from
+    the PDF image, Cauchy bounds, triangular multipliers with controls). Rounds 160–163; every subsection of §21
+    now has a round.
   - Two statements are one step generous: Lemma 24.14 (and (26.10)) lose H_p rows where H_p − 1 would do. That costs
     nothing.
 - **Tate.**
@@ -164,11 +179,12 @@ paper's non-classical step (queue item 1a) rest on prose alone.
     generated fields), Kummer (round 37).
 - **Lean route (round 33).** RH for L(E,s) is proved inside the weak BSD build (statement read, faithful), by a route
   with no quaternions and heavy use of the Dec 14 SA machinery.
-- **Scripts.** 151 in `tools/` (150 Python, 1 shell), each printing PASS or FAIL, most against a control. The logs are
+- **Scripts.** 164 in `tools/` (163 Python, 1 shell), each printing PASS or FAIL, most against a control. The logs are
   in `logs/`.
-  Full rerun on 20 Dec (16:40 UTC): all 117 self-contained scripts pass; the other 6 are audits that take paper or
-  Lean paths as arguments (hlcites, imports, lean_closure_audit, rh_honest_register_audit, rh_import_use_audit,
-  xref386) and were run with those arguments in their own rounds.
+  Full rerun on 20 Dec (17:25–17:45 UTC, the 150 Python scripts as of round 153): 143 pass; 6 are audits that take
+  paper or Lean paths as arguments (hlcites, imports, lean_closure_audit, rh_honest_register_audit,
+  rh_import_use_audit, xref386) and were run with those arguments in their own rounds; 1 (rank_metric_poincare_probe)
+  is an exploratory probe that prints a ratio rather than PASS. Rounds 154–166 each ran their own script.
 
 ## The structural picture (rounds 29, 39–42, 47)
 Thm 7.2 needs a positive mixed term κ > 0, and gets it from RH's separating flags (Def 4.19 / 6.18). The paper builds
@@ -182,24 +198,23 @@ argument works for a Hilbert–Schmidt metric but not for the paper's rank metri
 question is open. If honest separating flags do exist, Part II might be simplified. Neither way is there a gap.
 ## Not checked
 - RH: the rest of §§6.4–6.20 (rounds 115–119 cover its arithmetic inputs); Thm 7.2 beyond Lemma 7.12 and the
-  probabilistic steps of Lemma 7.38; Thm 8.2 (Ch. 8 §§8.6–8.9 read only); ATG Thm 5.8 above the plane beyond its two
-  direct uses of cube exclusion (existence of the flat itself).
-- BSD: Ch. 8 §§8.2–8.7, 8.11–8.13, 8.15–8.16 (read in part), §10.28's cohomology, and throughout Part II the
-  ultralimit, diagram-category and distributional steps, which I read but cannot script; the generic-category steps
-  of Ch. 14 (read, not scripted).
-- Ш §21.1, §§21.4–21.5 beyond Lemma 21.10, §23.2 and §25.2 (read in outline only).
+  probabilistic steps of Lemma 7.38; in Thm 8.2, §§8.1–8.6 and the path limit (8.25) of §8.9 (read only); ATG Thm 5.8
+  above the plane beyond its two direct uses of cube exclusion (existence of the flat itself).
+- BSD: §10.28's cohomology, and throughout Part II the ultralimit, diagram-category and distributional steps, which I
+  read but cannot script; the generic-category steps of Ch. 14 (read, not scripted).
+- Ш: §§21.4 beyond Lemma 21.10 (read) and the ultralimit steps of §§21.1, 23 (read).
 - Tate §§8–11 (now covered by the Lean surface theorem, if one trusts the build).
 - The Lean build myself (cache blocked here; Sutherland's reported build covers it).
 
-## Odds (updated after round 153)
+## Odds (updated after round 166)
 | Claim | First pass | After r30 | Now |
 |---|---|---|---|
 | Weak BSD over Q is true (Lean, checked outside by Sutherland: BSD challenge 8/8 per write-ups) | ~85% | ~85% | ~97% |
 | RH for L(E,s), m = 1 (proved inside the same build, statement read) | ~85% | ~85% | ~97% |
 | Ш finite for abelian varieties over number fields (ShaAV challenge) | ~80% | ~80% | ~95% |
-| RH for all symmetric powers m ≥ 2 (paper only; same route as m = 1, round 38) | ~60% | ~62% (~70% local repairs) | ~69% (~76%) |
-| BSD paper's own proof as written | ~55% | ~60% (~68%) | ~73% (~79%) |
-| Sha paper as written | | ~58% | ~69% |
+| RH for all symmetric powers m ≥ 2 (paper only; same route as m = 1, round 38) | ~60% | ~62% (~70% local repairs) | ~70% (~77%) |
+| BSD paper's own proof as written | ~55% | ~60% (~68%) | ~74% (~80%) |
+| Sha paper as written | | ~58% | ~70% |
 | Tate for divisors in full generality is true (Lean surfaces + Ambrosi 2018, round 37) | ~60% | ~65% | ~92% |
 | BSD formula over function fields (FunctionFieldBSD challenge) | | | ~95% |
 
@@ -230,3 +245,8 @@ exact. What keeps the BSD row below the Lean-backed rows is that these chapters 
 ultralimit and category steps can only be read, not scripted. The Sym^m row moved because Prop 3.154, which feeds
 the separating flags, now rests only on ATG Thm B.1, a result with two readers. Rounds 138–139 rechecked §§25.1 and
 26.6 of the Sha paper.
+Rounds 154–166 raised each of the three paper rows by one point. Every section of BSD Ch. 8 and every subsection of
+Ш §21 now has a round, and Thm 8.2 of the RH paper, which builds the quaternionic tests, now has its checkable steps
+scripted (the positive-sum argument and the recovery of coordinates from traces). Two of these rounds turned out to
+repeat earlier checks in part (round 160 repeats round 126 on §23.1, round 164 repeats round 70 on (8.13)–(8.14));
+ROUNDS.md says so. The rows stay below the Lean-backed ones for the same reasons as before.
