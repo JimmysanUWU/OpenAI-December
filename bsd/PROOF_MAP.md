@@ -49,7 +49,9 @@ Thm 11.17 ── (11.12) bounded B_m ── Lemma 11.15 (A ± B ≤ C) ── Le
           ├─ continuation: modularity (BCDT), Newton–Thorne Sym^m, Harron–Lei (CM), Godement–Jacquet
           └─ Thm 9.1 Frobenius phase: Prop 9.23 (h = π/√p), Props 9.29–9.30, Lemmas 9.35–9.42, Prop 9.40 Haar law
 Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 6.50, 6.66, 7.2, 8.2, Chs. 2–8
-  ⇐ ATG (Thm 5.8, B.1), AC (App. A, B, D), ERH internals, Prices/SA (Thm 10.6, Cor 15.21, Thm 15.5), ET, HC
+  ⇐ RH Thm 3.5 (§§3.2–3.3, its own adelic comparison in EVERY dimension) ⇐ ATG Thm 5.8 for every d + Cor 5.9
+  ⇐ AC (App. B, D, A.8), ERH (Thm 1.1, §4, Lemmas 6.1, 7.6, 11.1, 16.6), ET (Lemmas 2.2, 3.2, Thm 4.1, Prop 5.2, Thm 5.3), HC
+  (SA/Prices: 20 of its 24 citations are 'compare'; none is used as a black box, round 20)
 ```
 | Node | Status | Readers | Rounds |
 |---|---|---|---|
@@ -61,6 +63,8 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Prop 9.46 area inequality (9.43) | rebuilt | C | 7 |
 | Prop 9.43 / Lemma 6.55(2) shape (Hermite interpolation) | rebuilt (toy model) | C | 9 |
 | Thm 10.19(iii) energy ≥ 0 from (10.44); reversal identity; §10.10 rectangles | read | C | 8 |
+| Thm 3.5 statement: w(S) = first intrinsic volume (segment, half perimeter, cube V₁ = 3); direct-sum rule is a spectral point | checked | C | 20 |
+| Thm 3.5 proof (§§3.2–3.3, ~60 pp: local laws, tripod rays, (3.1)) | outline | C | 20 |
 | Lemma 11.11 (11.5) | read; uniformity reduced to Thm 10.19(i) translation rule | C | 14 |
 | (11.12) bounded B_m, m = 1..4, CM and non-CM; pole rule of Thm 1.3 | rebuilt (numerics with sharp controls) | C | 14 |
 | Section 6.1 rules satisfied by E's system (Thms 5.62, 6.50, 6.66, 7.2, 8.2) | outline | C | – |
@@ -92,6 +96,7 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Node | Status | Readers | Notes |
 |---|---|---|---|
 | ATG, AC | rebuilt (Dec 12 review) | C, Astra | no gap in 165 rounds; ATG planar case narrowest |
+| ATG Thm 5.8 for k + 1 ≥ 3 (induction step above the plane) and Cor 5.9 | rebuilt by C only (Dec 12 rounds 12, 45); Astra read d = 2 only | C | newly load-bearing: RH Thm 3.5 needs flats in every dimension (round 20) |
 | ERH | rebuilt; Lean-checked by Sutherland | C, Astra | RH for ζ used in (11.8) |
-| Prices/SA core §§B–N | read only (dec14) | C | used by RH via Thm 10.6, Cor 15.21, Thm 15.5 |
+| Prices/SA core §§B–N | read only (dec14) | C | not load-bearing for RH: all citations are comparisons (round 20) |
 | ET, HC (Nov 24) | read in Dec 12 review | C | |

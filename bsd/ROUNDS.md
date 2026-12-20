@@ -304,3 +304,34 @@ Script: `tools/bsd_lemma1512_15.py`. PASS.
   translations (hypotheses 1–3). Those chapters are not rebuilt.
 Script: `tools/bsd_thm151_independence.py`. PASS. The first run failed because my own script misused PARI's
 ellmul on a symbolic point (y was not eliminated); I switched it to ellxn.
+
+**Round 20, which trunk results RH actually rests on (import audit).** `tools/rh_import_use_audit.py` classifies every
+citation of a sibling paper in RH by the words before it ("compare/see/as in/also" vs plain use) and prints the
+plain uses, which I then read by hand. Counts (compare / use): SA 20 / 4, ATG 10 / 10, ET 5 / 15, HC 5 / 2,
+AC 27 / 14, ERH 23 / 14.
+- **SA/Prices (Dec 14) is not load-bearing for RH.** The four non-"compare" mentions are the guide sentence ("the
+  simultaneous comparison we need in arbitrary dimension is known in the plane [SA, Thm 1.3]"), the same remark
+  before RH Thm 3.5 ("For the plane, Theorem 1.3 of [SA] gives… Here we need a single choice of functionals on
+  the union of apartments of arbitrarily large dimension"), a "following [ERH, Lemma 11.1] and [SA, §11.1]"
+  method remark, and the bibliography line. Thm 10.6, Cor 15.21 and Thm 15.5 appear only after "compare". Queue
+  item 7 is demoted.
+- **New load-bearing surface: dimensions above two.** RH proves its own Thm 3.5 (arithmetic tensor product formula
+  in every dimension, §§3.2–3.3, L6406–9066), an all-dimension analogue of AC Thm A.1, which is planar (AC Lemma
+  A.5 starts from ATG Thm 5.8 at d = 2). It uses ATG Thm 5.8 "in every dimension" (3 citations) and Cor 5.9
+  (Hilbert-space functionals assembled from the flats of every dimension by Nov 24's frame construction and a
+  cluster point). In the Dec 12 review only the plane was load-bearing (HUNT round 26), and Astra's T1c check
+  covered d = 2 only. So the ATG induction step k → k + 1 for k ≥ 2 now carries RH, and through RH, BSD and Ш.
+  It has one reader (C, Dec 12 rounds 12 and 45). The Tate paper stays planar (its Def 2.19 is a functional on
+  finite sets in the Euclidean plane). The BSD paper says the same about its own route (L568): "The restriction
+  families of [36, 34] use arithmetic tensor geometry [66, Theorem 5.8], [67, Theorem 1.3]… Neither proof uses
+  finiteness of the Tate–Shafarevich group." It cites the Sha paper only for its flag calculus.
+- RH Thm 3.5 statement checks: w(S) = √(2π) E max⟨G, x⟩ is the first intrinsic volume. It gives length for a segment
+  and half the hull perimeter in the plane (Monte Carlo on random sets), and V₁ = 3 for the unit cube. The
+  direct-sum rule value = w log Σ exp(h_i/w) makes F = exp(value/w) additive under ⊕ and multiplicative under ⊗,
+  with F(⟨n⟩) = n, so (2) describes a spectral point of Strassen's asymptotic spectrum, and its w → 0 limit is the
+  max. Example 3.6: w({x, y}) = |x − y|, and (3.1) on a scalar is the product formula. All checked
+  (`tools/rh_thm35_width.py`; the first run failed on my own exp overflow in the w → 0 control, fixed).
+- AC and ERH imports used plainly by RH: AC §§A1, A5 (Lemma A.8), B1, B3 (Lemmas B.5–B.6, Thm B.7), B.4, B7,
+  B.12 (and its proof's metric), B.14, D1–D3 (Lemma D.4), D6 (Thm D.9); ERH Thm 1.1 (5×), §§4.1, 4.3, Lemmas 6.1,
+  7.6, 11.1, 16.6. All of these sections have Dec 12 rounds with two readers (C plus Astra's §§B–D second read).
+- Ranking change: new queue item 0 (RH Thm 3.5 and ATG Thm 5.8 above the plane) goes above item 1.

@@ -2,6 +2,16 @@
 
 Each item: where, why it carries weight, what a second read should test. Status at the end of each line.
 
+0. **NEW, round 20: RH Thm 3.5 (arithmetic tensor product formula in every dimension, §§3.2–3.3, ~60 pp) and
+   ATG Thm 5.8 for k + 1 ≥ 3.** In the Dec 12 family only the plane was load-bearing (HUNT round 26), and Astra's
+   check of ATG §§6–15 covered d = 2 only. RH needs "a single choice of functionals on the union of apartments of
+   arbitrarily large dimension" (RH L5911), via ATG Cor 5.9 (Hilbert-space functionals from flats in every
+   dimension). So the induction step above the plane is now load-bearing for RH, BSD and Ш, with one reader (C,
+   Dec 12 rounds 12 and 45). RH Thm 3.5 is a new all-dimension analogue of AC Thm A.1 (planar), proved inside RH and
+   not read by anyone. Test: the d-dependence of every constant in ATG §§9–15 (Astra noted "h^{O(1)} load bins at
+   fixed dimension"); Cor 5.9's frame/cluster-point step needs no uniformity in d, but RH Thm 3.5(2) claims an
+   O_S(log m) bound "uniformly in the dimensions". Check where that uniformity comes from. Then (3.1) on a two-leg
+   matrix test, where H = s log rank. Status: statement checked (round 20), proof unread.
 1. **RH Chs. 5–8, existence of the restriction system for E (Thms 5.62, 6.50, 6.66, 7.2, 8.2; Section 6.1 rules 1–9).**
    Every later step is formal once a system with these rules exists: energy ≥ 0 (Thm 10.19) and the local savings
    (Prop 9.46) are derived from the rules. Test: does the system built from E really satisfy rule 4 (two-prime radix
@@ -28,7 +38,8 @@ Each item: where, why it carries weight, what a second read should test. Status 
    estimate): the BSD paper imports its whole flag calculus from here ([34, §§7.3, 7.5, 16]), so a gap there hits
    BSD and Ш at once (round 17). The CAT(0) and Reshetnyak steps are classical; the internal/legal-family and
    strictification parts are new.
-7. **Prices (Dec 14) core §§B–N, used by RH via Thm 10.6, Cor 15.21, Thm 15.5.** Read only in dec14.
+7. **(Demoted, round 20.) Prices/SA (Dec 14).** RH cites it 24 times, 20 with 'compare/see'; the other four only
+   say what SA proves in the plane. Nothing in RH rests on it. Lowest priority.
 8. **Tate Thm 3.11(iv) via §§10–12 (Lemma 12.1 interpolation, (12.2), rounding in §12.2, sampling in §12.3).**
    This is where the transition matrices on X are shown to be approximable by a short list of small templates,
    by comparing with the Hermitian end where the class is algebraic. Test: that "reduces to" (orbit closure) is
