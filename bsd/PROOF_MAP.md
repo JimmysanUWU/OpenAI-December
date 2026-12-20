@@ -64,7 +64,9 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Prop 9.43 / Lemma 6.55(2) shape (Hermite interpolation) | rebuilt (toy model) | C | 9 |
 | Thm 10.19(iii) energy ≥ 0 from (10.44); reversal identity; §10.10 rectangles | read | C | 8 |
 | Thm 3.5 statement: w(S) = first intrinsic volume (segment, half perimeter, cube V₁ = 3); direct-sum rule is a spectral point | checked | C | 20 |
-| Thm 3.5 proof (§§3.2–3.3, ~60 pp: local laws, tripod rays, (3.1)) | outline | C | 20 |
+| Thm 3.27 minimal-flat homogeneity, §3.2.2.3 lattice/Stone–Weierstrass contradiction, rounding; §3.3.8 normalisation | read (steps checked) | C | 21 |
+| Thm 3.43 on stars: consistency with Q̃(⟨2,2,2⟩) = 4, ω < 2.3714, quantum functionals | proves-too-much test passed | C | 21 |
+| §§3.2.1.3–3.2.2.2, §§3.3.2–3.3.7 (local laws, grids, cube tensor, adding a star) | outline | C | 21 |
 | Lemma 11.11 (11.5) | read; uniformity reduced to Thm 10.19(i) translation rule | C | 14 |
 | (11.12) bounded B_m, m = 1..4, CM and non-CM; pole rule of Thm 1.3 | rebuilt (numerics with sharp controls) | C | 14 |
 | Section 6.1 rules satisfied by E's system (Thms 5.62, 6.50, 6.66, 7.2, 8.2) | outline | C | – |

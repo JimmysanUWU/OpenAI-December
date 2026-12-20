@@ -335,3 +335,35 @@ AC 27 / 14, ERH 23 / 14.
   B.12 (and its proof's metric), B.14, D1–D3 (Lemma D.4), D6 (Thm D.9); ERH Thm 1.1 (5×), §§4.1, 4.3, Lemmas 6.1,
   7.6, 11.1, 16.6. All of these sections have Dec 12 rounds with two readers (C plus Astra's §§B–D second read).
 - Ranking change: new queue item 0 (RH Thm 3.5 and ATG Thm 5.8 above the plane) goes above item 1.
+
+**Round 21, RH Thm 3.5's proof: Thm 3.27 (every Euclidean dimension) and Thm 3.43 (products of stars).** These are
+queue item 0. The proof runs as follows.
+- §3.2.2 starts, for each d, from a rational modular d-flat (ATG Thm 5.8). It checks that ATG's notion of supply (an
+  entry error in 2^{cn}Z plus one of size ≤ 2^{−cn}, dyadic height O(n), 2^{εn} copies) agrees with RH §3.2.1.3; I
+  read this and agree. It then takes a minimal flat H. The modular flats over K form a nonempty compact space, and
+  chains have lower bounds by the finite intersection property. Minimality forces homogeneity, by the convexity
+  argument: f(r) = H(T; rx) is convex with f(0) = 0, so f(r)/r is monotone, the rescaled flats decrease as r ↓ 0,
+  and their limit is dominated by H, hence equal to it. Correct.
+- §3.2.2.3 is the contradiction step, modelled on AC §A5 Lemma A.8 (Dec 12 rounds: two readers). Rational
+  combinations of tensor values form a lattice dense in C(spectrum), since
+  max(P(U), P(V)) ≤ m⁻¹P(U^m ⊕ V^m) ≤ max + W/m is exactly the direct-sum rule (log₂(2^a + 2^b) ≤ max(a, b) + 1).
+  The lattice Stone–Weierstrass theorem then gives C, D, Y with D ⪯ Y but s_D(H) > s_Y(H). The grid bundle
+  (Def 3.39), the division into words of negative weight, discarded through the scalar product formula, and the
+  final dyadic rounding (error 2·2^{−(c+2)nM} + 2·2^{−(c+1)nM} < 2^{−cnM}) are read; the precision arithmetic is
+  right, including the general exponent nM + j with (c + 1)nM − c(nM + j) = nM − cj → ∞.
+- Ordinary sums: folding the blocks is integral, so an ordinary sum of m terms is at most max + w log m. For a set S
+  in no common apartment, w(S) ≤ the length of any spanning tree on S, by restricting a product of binary
+  diagonals. That is the stated uniformity in the dimension. Correct.
+- Thm 3.43 (products of countably many finite stars, points of finite support). *Proves-too-much test.* Example 3.42
+  (three points at distance one on a tripod, three binary wires, value 6) forces the width w of {a, b, c} to satisfy
+  4 = Q̃(⟨2,2,2⟩) ≤ 2^{6/w} ≤ 2^ω, i.e. w ∈ [6/ω, 3] ≈ [2.53, 3]; otherwise the functional would contradict Strassen's
+  asymptotic subrank of matrix multiplication or the bound ω < 2.3714. The paper's own bounds give w ≤ 3 (restrict
+  GHZ on {o, a, b, c} by a functional at o; tree length 3). And the quantum functional with weights
+  θ_x = r_x/Σr, θ_o = 0 reproduces every wire value of a star with one point per ray, with width Σr; for the tripod
+  that is w = 3. So the star case is consistent with known spectral points. Two points on one ray are not of this
+  form, so the general case needs the paper's own construction (§§3.3.3–3.3.7: cube tensor, adding a star by
+  permuting tensor copies on pages). The complete-graph network on k ray points gives Σd/w = k − 1 = mincut(K_k),
+  inside the [mincut, maxcut] window of Dec 12 round 49. No contradiction found.
+- Not rebuilt: §3.2.1.3–3.2.1.4 (modular spectrum over number fields, CAT(0) for placements), §3.2.2.1–3.2.2.2
+  (local maxima, translated grids), §§3.3.2–3.3.7.
+Script: `tools/rh_thm343_stars.py`. PASS.
