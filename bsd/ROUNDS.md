@@ -2440,3 +2440,42 @@ Script: `tools/bsd_78_rank_inequality.py`. PASS.
   "points ⇒ vanishing" direction. No gap.
 - *My errors:* none.
 Script: `tools/bsd_784_column_bound.py`. PASS.
+
+## Round 122 — BSD Ch. 8: the determinant side of Theorem 8.21 (§8.1 setup, §8.14, (8.6))
+
+- *Grep first:* no earlier pass on BSD Ch. 8 in ROUNDS or HUNT (earlier "Ch. 8" rounds 28, 53, 70 are RH Ch. 8).
+- *Checked* (`tools/bsd_8_determinant_law.py`, 19 checks) on F(D) = [u₁⋯uₙ] det(I + diag(u)D)^r:
+  - The germ: det_C(I + diag(u)D_C) = (Σ_S u^S Moore(D_S))², so "the fourth root of the real determinant on
+    quaternionic columns" is the multilinear sum of Moore principal minors near the identity. F computed by subset
+    convolution agrees with the sum over r-colourings Σ_c Π_blocks det D_block (complex and quaternionic).
+  - F(diag(k/r)) = Π kᵢ and, on two vertices, k₁k₂ − r|D₁₂|² = r²D₁₁D₂₂ − r|D₁₂|², matching the chapter's opening
+    example and §8.14. Scaling an index by s gives s²; F is affine in each kᵢ = rDᵢᵢ with slope F₋ᵢ, the upper end of
+    the secant range in Theorem 8.21(ii).
+  - (8.46) F(D[x, t]) = tF(D) − ∂_[x]F(D) at every probe width, with complex and quaternionic columns, r = 1, 2, 3.
+  - On the PSD cone F ≥ 0 and is Loewner-monotone, and ∂_[x]F ≥ 0 is nondecreasing in D. Reason (mine): for integer r
+    each colouring term is det(D ∘ E_c) with E_c a 0/1 block pattern, which is PSD, and mixed discriminants are
+    monotone. So the polynomial has every monotonicity that (ii) asserts for V. ∂_[x]F/F₋S is unchanged when the block
+    off S = supp x is scaled down, consistent with (8.4)'s R ≪ V₋S.
+  - (8.45) holds with equality for F, and V₋ₓ(T)/(Tk_y) ∈ [0, 1] on the PSD cone. The matrix splittings in steps 1 and
+    2 of §8.14 are exact (D − [q] isolates j with diagonal δ; [[A, c], [c*, u]] is a split matrix plus two-index
+    rank-one forms).
+  - (8.48) F_rep = r! u^r F(D − [p]/u), both elimination identities in its proof (random T, v), (r!)ⁿ det(A)^r for
+    r-fold repetition, and the augmented volume 0 at probe width b = r p*A⁻¹p.
+  - (8.6), the block limit: with lower block I/r + U(C₀ − I)U* the m → ∞ limit is det(C₀)^r F(D − BC₀⁻¹B*), complex
+    with one block (r = 1 exact at every m; r = 2, 3 by extrapolation in 1/m) and quaternionic with two blocks (r = 2,
+    extrapolated value equal to 10 digits). The compressed lower block is C₀ − (1 − 1/r)I. Control: lower diagonal 1
+    in place of 1/r makes the value explode (26770 against 0.23).
+  - Example 8.1, the Haar and circle-normalizer covariances I₄/4, the spreading profile (b + 4⟨γ, q⟩)1_I/L (nonnegative
+    for b ≥ 8|q|, mixed degree q), the projection (z − izi − jzj − (ij)z(ij))/4 = Re z, and the 8C/m arithmetic.
+- *Read:* §8.14's propagation argument. h = V − F ≥ 0 because g = −Δh ≥ 0 (induction gives slope of V ≤ F₋ₓ) and
+  h → 0 as kₓ → ∞ ((8.3) plus (8.46)). (8.47) needs h = 0 on D₋ₓ[q₋ₓ, t], which has the current size; steps 1–3 supply
+  it (index with one neighbour → split; two-index segments → the probe has one neighbour; general segment → large
+  probe width t, uniform on compact sets). The Grönwall step g′ ≤ Cg with g(0) = 0 gives g ≡ 0. In size two (8.45)
+  replaces (8.47). The logic closes. Not read: §§8.2–8.13 (the volume side: flags, graph rules, tensor limits,
+  elimination at one vertex, masks) and §§8.15–8.16 (background, uniform estimates).
+- What this shows: the determinant law, its block limit and the variation identities that §8.14 uses are mutually
+  consistent and exactly true for the polynomial, so §8.14 only has to transport equality from split matrices. It
+  does not check the volume-side inequalities (8.32), (8.45) for V, or (8.3).
+- *My errors:* a first version of the (8.4) check compared means of different random matrices across scalings
+  (noise, plus a step size too small for ε = 10⁻⁴); replaced by a fixed matrix per trial. One unused junk line removed.
+Script: `tools/bsd_8_determinant_law.py`. PASS.

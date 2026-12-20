@@ -1,0 +1,19 @@
+PASS germ: det_C(I + diag(u) D_C) = (sum_S u^S Moore(D_S))^2, so the fourth root is the multilinear minor sum
+PASS subset-convolution F = brute force over r-colourings (complex 5x5, quaternionic 4x4, r = 1, 2, 3)
+PASS F(diag(k/r)) = prod k_i; F = k1 k2 - r|D12|^2 = r^2 D11 D22 - r|D12|^2 on two vertices
+PASS row/column scaling by s gives s^2; F affine in each k_i = r D_ii with slope F_{-i}
+PASS (8.46) F(D[x, t]) = t F(D) - d_[x] F(D) at every probe width (complex and quaternionic columns, r = 1, 2, 3)
+PASS F >= 0 on the PSD cone (each colouring term is det(D o E_c) with E_c a block 0/1 PSD pattern)
+PASS F Loewner-monotone on the PSD cone; d_[x]F >= 0 and nondecreasing in D (mixed discriminants)
+PASS (8.4) d_[x]F / F_{-S} unchanged when the block off S = supp x is scaled down, so d_[x]F << F_{-S}
+PASS (8.45) equality for F; the fraction V_{-x}(T)/(T k_y) in [0, 1] on the PSD cone
+PASS Section 8.14 steps 1-2: D - [q] isolates j with diagonal delta (Schur complement at delta = 0); two-index rank-one splitting of [[A, c], [c*, u]]
+PASS (8.48) repeated pivot r! u^r F(D - [p]/u); both elimination identities; (r!)^n det(A)^r; zero at b = r p* A^{-1} p
+PASS (8.6) complex, one block: m -> infinity limit = det(C0)^r F(D - B C0^{-1} B*); compressed lower block C0 - (1 - 1/r)I; control with lower diagonal 1 diverges
+PASS (8.6) quaternionic, two blocks, r = 2: extrapolated 0.2266114311 vs Moore(C0)^r F(Schur) 0.2266114310; control 26770
+PASS Example 8.1: 4 x random axis projection has rank one and mean I
+PASS normalizer of a circle and Haar on S^3: mean 0, covariance I_4/4 (Monte Carlo 2e5)
+PASS spreading profile (b + 4<gamma, q>)1_I/L: nonnegative for b >= 8|q|, mixed degree q, scalar mass b
+PASS (z - izi - jzj - (ij)z(ij))/4 = Re z
+PASS each appended zero adds 2/16 = 1/8, so Pr{rank G_m < 4 r} <= 8C/m
+ALL PASS
