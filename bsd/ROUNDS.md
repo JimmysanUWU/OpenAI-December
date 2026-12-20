@@ -1124,3 +1124,17 @@ Script: `tools/rh_336_star_masks.py`. PASS.
 - With rounds 55–57, §§3.3.5–3.3.7 of Thm 3.5's proof are read with their computations checked; §§3.3.2–3.3.4 and
   the local laws of §3.2 remain (queue item 0).
 Script: `tools/rh_337_additive.py`. PASS.
+
+**Round 58, RH §3.3.2 (the height condition (3.13)–(3.14)): a proves-too-much test with the rank functional.**
+- *Test.* Take H = log rank on matrices. For integral T with p-adic Smith exponents e₁…e_r, a decomposition
+  T^{⊗k} = B + G with log rank B ≤ k(log r − δ) and p^{ka} | G forces B to carry every diagonal product of valuation
+  < ka, so it exists for large k iff a < mean(e). The best a_p is then (1/r)ord_p(det T)·log p, and (3.14) becomes
+  (1/r)log|det T| ≤ log‖T‖_F, true by AM–GM on singular values (|det|^{2/r} ≤ ‖T‖²_F/r).
+- *Checked* (`tools/rh_332_height_condition.py`): for e = (0, 2) the forced rank fraction decays exponentially for
+  a = 0.8 (7.7·10⁻², 4.4·10⁻³, 1.6·10⁻⁷ at k = 40, 160, 640) and tends to 1 for a = 1.2; the determinant inequality on
+  2000 random integer matrices (worst margin −0.35); the intro example diag(1, p). My first threshold (fraction
+  < 10⁻¹⁰ at k = 640) was too strict for the decay rate; the check is now exponential decay.
+- *What it says.* The classical rank functional satisfies the height condition too, so the condition is a product
+  formula that both classical and Euclidean functionals obey; it is not where non-classicality enters. Consistent with
+  the text, which derives it for the Euclidean functional by the same domination-plus-product-formula argument.
+Script: `tools/rh_332_height_condition.py`. PASS.
