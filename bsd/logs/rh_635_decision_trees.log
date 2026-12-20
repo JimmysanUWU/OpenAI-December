@@ -1,0 +1,6 @@
+PASS D1: increments independent, Var X = sum xi^2 (|B|-|A|) (Brownian model of nested indicators)
+PASS D1: Cov(X, Gf) = sum xi * dJ_f (r = 1)
+PASS D2: the tilt has mean one (bracket = half the variance of T X/s' + Y)
+PASS D3: exceptional exponent >= T^2/2 + Lambda delta - O_z(1)
+PASS D4: max(Qf, Qg) >= min(Qf, a) + (Qg - a)_+
+ALL PASS

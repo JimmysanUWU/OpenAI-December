@@ -1475,3 +1475,15 @@ Script: `tools/rh_632_rank_comparison.py`. PASS.
   the one-step inequality (6.126) (the coefficient −1 + (1/V_i)Σn_vα_v/M = o(1) cancels the intersection term), and the
   induction over joins (monotonicity, marginal laws, then pair laws from all positive combinations). No gap.
 Script: `tools/rh_633_test_laws.py`. PASS.
+
+**Round 80, RH §6.35: Lemma 6.132's set-up (decision trees on chains, success, the bound on the test score).**
+- *Checked* (`tools/rh_635_decision_trees.py`): in the Brownian model of lifted nested indicators, increments are
+  independent with variance (|B|−|A|)/r, X = Σξ·increment has variance Σξ²(|B|−|A|)/r, and Cov(X, Gf) = Σξ ΔJ_f/r;
+  the tilt exp(TX/σ′ + Y − (T²/2 + (Tm′/σ′)Q + ‖f‖²/2)) has mean one (Monte Carlo; my first run used T up to 3, where
+  the estimator's variance is e^{T²} and the sample mean was off; at T ≤ 1 it agrees); on the exceptional event the
+  exponent is ≥ T²/2 + Λδ − O_z(1); and max(Q_f, Q_g) ≥ min(Q_f, a) + (Q_g − a)₊.
+- Read: replacing small simplices by step flags on age grids of mesh ≤ e^{−T²}, J_f(B) = τ(f|_B), the path law and
+  mass, successful paths (Def 6.138: the witness's score equals X almost surely, variance zero), the bound of total
+  success mass by the rank of the join via grading and the directed-gap inequality, grouping by witness to avoid a
+  loss per path, and the sufficiency of (6.134). No gap.
+Script: `tools/rh_635_decision_trees.py`. PASS.
