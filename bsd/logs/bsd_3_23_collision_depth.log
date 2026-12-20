@@ -1,0 +1,5 @@
+PASS ultrametric delta_ik >= min(delta_ij, delta_jk) (48576 ordered triples, p = 5..13)
+PASS positive depth k: v_p(x) = -2k and v_p(z) = k with z = -x/y
+PASS no point is close to both Q and Q + T at p = 3, 7, 11 (1194 tests on y^2 = x^3 - 25x)
+PASS the test is not vacuous: some pairs do have positive depth 138 close pairs
+ALL PASS

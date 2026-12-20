@@ -3649,3 +3649,12 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** injectivity of evaluation at d slots by Riemann–Roch and the point-sum argument, the translation correction by H(r), the sections s_α and the line identification Θ′ + P′(α, u) + P′(ψp, u) = H(t) + P(p, ψ̂u), and the cardinal-section bounds.
 - **My errors:** cleaned the docstring and comments of the draft.
 - **Script:** tools/bsd_3_21_division_points.py (log in logs/). No gap.
+
+## Round 205 — BSD Lemma 3.23 (collision depth): the ultrametric inequality and torsion separation
+
+- **Grep first:** no earlier round names Lemma 3.23.
+- **Model:** at a good prime p the depth of t_j − t_i behaves like the formal-group level k of the difference (v_p(x) = −2k, v_p(z) = k for z = −x/y). Points a R₁ + b R₂ (|a|, |b| ≤ 2) on y² = x³ + 17 at p = 5, 7, 11, 13, and on y² = x³ − 25x (rank 1, torsion T = (5, 0)) at p = 3, 7, 11.
+- **Checked:** the ultrametric inequality δ_ik ≥ min(δ_ij, δ_jk) on all 48576 ordered triples (addition in the formal group, as the proof says), with v_p(x) = −2k and v_p(z) = k whenever the depth is k > 0; and torsion separation: no point is within positive depth of both Q and Q + T (1194 tests, 138 pairs with positive depth, so the test is not vacuous), because E₁(Q_p) has no torsion of order prime to p.
+- **Read:** the adelic sum (3.8) Σ n_v δ_ij,v = h(t_j − t_i) + O((1 + log L)^C), the row transport with multiplier T, and the approximation of T through translation factors at kp.
+- **My errors:** the first torsion test used y² = x³ − 4x, which has rank 0, so it tested nothing (0 tests, caught by the FAIL); switched to y² = x³ − 25x and added a non-vacuity check. Removed two dead lines.
+- **Script:** tools/bsd_3_23_collision_depth.py (log in logs/). No gap.
