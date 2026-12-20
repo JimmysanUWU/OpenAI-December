@@ -3065,3 +3065,22 @@ Script: `tools/bsd_9_second_variation.py`. PASS.
 - *My errors:* a sandwich check that only re-derived its own formula was removed, and the quantile check had an
   "or" escape for sequences that never turn nonnegative; those are now skipped and counted instead.
 Script: `tools/bsd_11_restriction_sequences.py`. PASS.
+
+## Round 148 — BSD §§11.8–11.9: recovering maps from graphs, pairings on successive quotients (end of Thm 11.16)
+
+- *Grep first:* no earlier round on §§11.8–11.9.
+- *Checked* (`tools/bsd_11_pairings.py`, 4 checks, sympy; checks 2 and 4 are bookkeeping):
+  - (11.23): 4x² + 4y² = 2(x + y)² + 2(x − y)²; the surjection in a pencil along x + y has kernel −2(x + y)²; the
+    injection in a pencil along x − y lands in 4x² + 4y²; the mixed term of −2(x + y)² is odd in y.
+  - (11.24): the change of slot degree cM(S(w)) cancels the twist term exactly because ∫R dσ = M(S(w)).
+  - The end of §11.9: with |x|² = M(S)/r, base degree r_y d(S) + r d_y, recovery on the left and (11.25) integrated
+    on the right, every term cancels except −4rr_y a ≤ −4rr_y p̄; the swapped pencils give the reverse, so a = p̄.
+    The cancellation is exact, so (11.2) for slots really is what the two kernel computations say.
+  - §11.8: the composite relation keeps degree ≥ d(A), and the choice of M gives b + w ≥ c + M − n once n ≥ t − w.
+- *Read:* recovery under direct sums, tensoring and composition, kernels and images of strict maps, the countable
+  list of intervals, the common shift via (11.20) and [36, Lemma 10.21] (rank distance ≤ (1 − |J|)|A/B|), the
+  elliptic families on slots and grades with all lines formed at width w + c, integrality via (11.22), exactness
+  of pencils, the presentation of bundles on the one-variable tower by negative lines inside two trivial lines,
+  the preimage description of U, U_z and their constant rank u, and the uniform limit (11.25). No gap.
+- With rounds 132, 147 and 148, every section of Ch. 11 (Thm 11.16) now has a round.
+Script: `tools/bsd_11_pairings.py`. PASS.

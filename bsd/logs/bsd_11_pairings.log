@@ -1,0 +1,5 @@
+PASS (11.23): 4x^2+4y^2 = 2(x+y)^2 + 2(x-y)^2, kernel class -2(x+y)^2, mixed term odd in y
+PASS (11.24): u d(S(w+c)) - u c int R dsigma = u d(S(w))
+PASS §11.9: (11.24) reduces to -4 r r_y a <= -4 r r_y pbar; swapped pencils give the reverse, so a = pbar
+PASS §11.8: composition leaves degree >= d(A); b + w - (c + M - n) = n - (t - w)
+ALL PASS
