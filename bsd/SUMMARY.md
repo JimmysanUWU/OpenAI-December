@@ -71,6 +71,9 @@ paper's non-classical step (queue item 1a) rest on prose alone.
     points, jets over F_p, congruent-point divisibility, the triangle rank (6.91) (rounds 68–69).
   - Ch. 8's bracket identities (8.3), (8.4), (8.13)–(8.14) are consistent and met by a classical Moore-determinant
     model with exactly the paper's order convention (round 70).
+  - Props 6.123 and 6.128 (the two diagrams of the restriction system, §§6.21–6.39), read through with their
+    classical and probabilistic steps checked, including on real data: Chebotarev sums to 2·10⁷ and congruence
+    depths against heights on the rank-2 curve y² = x³ + 17 (rounds 68–69, 74–82).
   - The "uniformly in the dimensions" of Thm 3.5(2) is the spanning-tree bound of §3.3.8; ATG's dimension-dependent
     constants never reach RH (round 71).
 - **Ш.**
@@ -100,7 +103,7 @@ Correction (round 47): round 29 claimed that separating flags cannot exist in ho
 argument works for a Hilbert–Schmidt metric but not for the paper's rank metric, so that claim is withdrawn and the
 question is open. If honest separating flags do exist, Part II might be simplified. Neither way is there a gap.
 ## Not checked
-- RH: §§6.4–6.20 and §§6.29–6.39 (Prop 6.128 and what precedes Prop 6.123); the proofs of Thm 7.2 (beyond
+- RH: §§6.4–6.20 (the set-up before Props 6.123 and 6.128; both of those proofs are now read, rounds 68–69, 74–82); the proofs of Thm 7.2 (beyond
   Lemma 7.12) and Thm 8.2 (Ch. 8 §§8.6–8.9 read only); Lemma 3.150 and Prop 3.154 (used as stated); ATG Thm 5.8
   above the plane (existence of the flat itself).
 - BSD Chs. 5 and 8–14 (beyond rounds 22, 32, 73; Ch. 14 had only a light pass).

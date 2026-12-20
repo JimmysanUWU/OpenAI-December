@@ -1,0 +1,8 @@
+PASS M1: (6.143) bookkeeping: bins x selection mass x candidates = e^{-z} p* ((k-1)/k)^D prod K_i
+PASS M1: ((k-1)/k)^D -> 1 as k = floor(sqrt(log log N)) grows (D=4: ['0.198', '0.656', '0.961']), slowly
+PASS M2: null duration E[t] = 172.1 <= (eps + E overshoot)/(I/r) = 168.2 (Wald)
+PASS M2: Pr_shifted(drop) = 0.722 vs E_null[1_A e^{LLR}] = 0.713 (change of measure); selection = 0.278 ~ 1 - e^{-eps} = 0.259
+PASS M3: telescoping bound sum lambda <= 1 and (1/k) sum k^{-a} = 1/(k(k-1))
+PASS M3: log(k^{k+1}/sqrt(log N)) -> -infinity (['-0.6', '-24.7', '-4534.9', '-49907887.4'])
+PASS M4: layer cake over initial segments {xi > t} (11476 admissible random instances)
+ALL PASS

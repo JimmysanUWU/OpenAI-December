@@ -1504,3 +1504,22 @@ Script: `tools/rh_635_decision_trees.py`. PASS.
   (Def 6.141), positions and the quantity I (6.137), completing the chains after a selection, choosing the bin,
   target cells (Def 6.144). No gap.
 Script: `tools/rh_637_sprt.py`. PASS.
+
+**Round 82, RH §§6.38–6.39: selection probabilities, the success mass (6.143), probe lists and the trace bound.
+With rounds 75–82, Prop 6.128 (§§6.29–6.39) has been read through with its computable steps checked.**
+- *Checked* (`tools/rh_638_selection_mass.py`): (6.143)'s bookkeeping (bins × (6.141) × candidates =
+  e^{−z}p*((k−1)/k)^D∏K_i); under the null law Wald's identity gives the expected duration (ε + E overshoot)r/I (172
+  steps simulated against 168 predicted), so the ⌊(1−ε)I/ε⌋ candidates use at most a fraction 1 − ε on average; the
+  change of measure Pr_shifted(drop) = E_null[1_A e^{LLR}] (0.722 vs 0.713), selection ≈ 1 − e^{−ε}; (6.145)'s
+  telescoping bound; (6.146)'s weights 1/(k(k−1)); (6.147)'s mean error k^{k+1}/⌊√log N⌋ → 0; and the layer-cake step
+  after (6.149) (11476 admissible random instances).
+- An observation, not a gap: everything in Prop 6.128 is asymptotic with very slow rates. ((k−1)/k)^D with
+  k = ⌊√(log log N)⌋ is 0.66 at log log N = 100 (D = 4); k^{k+1}/√(log N) only starts to vanish around
+  log log N ≈ 10; s_i = N^{o(1)} (round 75). The proof needs no rates, but no numerical instance of the
+  construction could be in its regime.
+- Read: the reduction to one probability space for prescribed choices, conditioning on a hit (the bin is correct and
+  totals are 2I + O(√I log N) except with super-polynomially small probability, using T = N^{100D}), the
+  total-variation comparison of the conditioned and shifted sequences, averaging over label permutations,
+  Def 6.145–6.146 (values of histories, costs of multisets, the supermodularity argument), and averaging the trace
+  increments from the last axis back to the root. No gap.
+Script: `tools/rh_638_selection_mass.py`. PASS.
