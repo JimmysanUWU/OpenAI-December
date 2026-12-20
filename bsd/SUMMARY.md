@@ -1,6 +1,6 @@
-# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–210)
+# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–211)
 
-**Bottom line.** After 210 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
+**Bottom line.** After 211 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
 Andrew Sutherland (MIT) checked OpenAI's Lean exports at the commit this review reads, on standard axioms. His
 page, as I could fetch it (04:15 UTC), showed 31/40 checks passed and none failed, with Ш over Q complete (8/8);
 later write-ups report the weak BSD challenge 8/8 and the family at 38/40 or 40/40 with no failure (round 46). The
@@ -221,6 +221,9 @@ paper's non-classical step (queue item 1a) rest on prose alone.
     arithmetic model of lattices in Qⁿ reduced mod p, where the rebate is the p-part of a saturation index; §15.2's
     change-of-basis bound. After these, 69 of BSD's 258 citations of this paper land in sections scripted tonight,
     and 48% in scripted sections overall (round 193).
+  - §7.3.5 (round 211): coarsening the length scale and the Serre quotient by length-zero objects, on quiver
+    representations over F₂. Closure of null objects needs a nonnegative length, and length passes to the quotient only
+    because denominators have null kernel and null cokernel; both have controls.
   - Two statements are one step generous: Lemma 24.14 (and (26.10)) lose H_p rows where H_p − 1 would do. That costs
     nothing.
 - **Tate.**
@@ -235,7 +238,7 @@ paper's non-classical step (queue item 1a) rest on prose alone.
     #Br = (a − b)², an integer square for all 717 pairs tried; with the exponent of q changed it is not.
 - **Lean route (round 33).** RH for L(E,s) is proved inside the weak BSD build (statement read, faithful), by a route
   with no quaternions and heavy use of the Dec 14 SA machinery.
-- **Scripts.** 206 in `tools/` (205 Python, 1 shell), each printing PASS or FAIL, most against a control. The logs are
+- **Scripts.** 207 in `tools/` (206 Python, 1 shell), each printing PASS or FAIL, most against a control. The logs are
   in `logs/`.
   Full rerun on 20 Dec (17:25–17:45 UTC, the 150 Python scripts as of round 153): 143 pass; 6 are audits that take
   paper or Lean paths as arguments (hlcites, imports, lean_closure_audit, rh_honest_register_audit,
@@ -243,7 +246,7 @@ paper's non-classical step (queue item 1a) rest on prose alone.
   is an exploratory probe that prints a ratio rather than PASS. Second full rerun on 20 Dec (18:30–19:04 UTC, the 193 Python scripts present when it started or was resumed, through round 196): 184 print
   PASS; 7 are audits that take paper or Lean paths (the six above and bsd_sha_import_coverage) and were run with them in
   their own rounds; rank_metric_poincare_probe prints a ratio; rh_3214_fermion_crossing hit the 400 s limit while two
-  reruns shared the machine and passes when run alone (about ten minutes). The twelve later scripts (rounds 197–210) not in
+  reruns shared the machine and passes when run alone (about ten minutes). The thirteen later scripts (rounds 197–211) not in
   that list each ran in their own round.
 
 ## The structural picture (rounds 29, 39–42, 47)
@@ -262,12 +265,12 @@ question is open. If honest separating flags do exist, Part II might be simplifi
   above the plane beyond its two direct uses of cube exclusion (existence of the flat itself).
 - BSD: §10.28's cohomology (its algebra is rebuilt, round 174), and throughout Part II the ultralimit, diagram-category and distributional steps, which I
   read but cannot script; the generic-category steps of Ch. 14 (read, not scripted).
-- Ш: §§16.1.5–16.2, 16.4, 17.3.1, 17.4, 7.3.1–7.3.3, 7.3.5, 7.3.9 (imported by BSD; read in passing), §§13–15 and 18 beyond the steps scripted in rounds 179, 188–192 and 197, §21.4 beyond
+- Ш: §§16.1.5–16.2, 16.4, 17.3.1, 17.4, 7.3.1–7.3.3, 7.3.9 (imported by BSD; read in passing; §7.3.5 now has round 211), §§13–15 and 18 beyond the steps scripted in rounds 179, 188–192 and 197, §21.4 beyond
   Lemma 21.10 (read) and the ultralimit steps of §§21.1, 23 (read).
 - Tate §§8–11 (now covered by the Lean surface theorem, if one trusts the build) and §13.3's deformation of torsors.
 - The Lean build myself (cache blocked here; Sutherland's reported build covers it).
 
-## Odds (updated after round 210)
+## Odds (updated after round 211)
 | Claim | First pass | After r30 | Now |
 |---|---|---|---|
 | Weak BSD over Q is true (Lean, checked outside by Sutherland: BSD challenge 8/8 per write-ups) | ~85% | ~85% | ~97% |
@@ -321,7 +324,7 @@ step and Thm 17.15's leakage bounds, none of which had a check before. The RH ro
 beyond Lemma 7.12 but not the non-classical step, so the Sym^m row stays. The Tate rounds (181–183) tested §13's
 leading-coefficient bookkeeping and the Artin–Tate display on real examples; they support the function-field row,
 which is already Lean-backed.
-Rounds 188–210 raised the Sha-paper row and the BSD-paper row by one point each. On the Ш side they reached the
+Rounds 188–211 raised the Sha-paper row and the BSD-paper row by one point each. On the Ш side they reached the
 most-cited read-only spots BSD imports (§§7.3.4, 7.5.5, 7.5.6) and more of §§13–18, using an honest arithmetic model
 for the reduction axioms. On the BSD side they scripted four Ch. 3 lemmas and compared BSD's restatements of Ш
 results with their sources, finding them consistent. Rounds 208–209 gave scripted steps to queue items 2 and 3 of

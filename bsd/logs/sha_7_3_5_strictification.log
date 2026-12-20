@@ -1,0 +1,7 @@
+PASS 1. null objects closed under subobjects and quotients (164 subobjects of null objects, 4 weight vectors)
+PASS 2. a denominator (null kernel and cokernel) joins objects of equal length (215 denominators)
+PASS 3. image of a subobject under a denominator is a subobject of the same length (2576 lifts)
+PASS 4. Example 7.14: G summands of 1/G give 1 while each is < g^-k
+PASS control: with a negative weight a null object has a non-null subobject
+PASS control: null kernel alone (cokernel not null) changes length
+ALL PASS
