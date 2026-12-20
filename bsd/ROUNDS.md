@@ -749,3 +749,18 @@ Script: `tools/rh_separating_flags_uniform.py`. PASS.
     C → √(e/2) ≈ 1.166, so the union over 2^{8n} pairs in a block is small once δ < 1/(256 C) ≈ 0.0033.
 - Not rebuilt: the rest of Lemma 7.12 (the sign identity of Lemma 7.10 and condition 3, L = O(√(n/R))).
 Script: `tools/rh_lemma712_checks.py`. PASS.
+
+**Round 36, a classical model for Thm 7.2's conclusion (distillation, and a sanity check on round 35's question).**
+- On E × E take L = a f₁ + b f₂ + c(Δ − f₁ − f₂), with f₁, f₂ the fibres and Δ the diagonal. Then L² = 2(ab − c²),
+  L·f₁ = b, L·f₂ = a, and (Δ − f₁ − f₂)² = −2 with the class orthogonal to both fibres. By Riemann–Roch on an abelian
+  surface, h⁰(L) = ab − c² for ample L. So Thm 7.2's target rank (ab − κ)₊ on one pair of axes (Example 7.3) is
+  exactly the section count of a line bundle twisted by the diagonal, with κ = c². Example 7.3's boundary limit
+  (1/ε)[(κ/ε + s)(ε + ε²r/κ) − κ] = s + r + εsr/κ → s + r also checks.
+- *What this says.* The conclusion of Thm 7.2 has an honest geometric model: the diagonal of E × E. The paper cannot
+  use it directly because one of its two variables is the abstract frequency-band coordinate of the restriction
+  family, not a curve; Ch. 9 then pairs that variable with an ordinary copy of E through torsion labels, "a subobject
+  analogous to a thickening of the diagonal". So the separating flags are the paper's way of manufacturing a
+  diagonal for a variable that has no points. This is the clearest one-line description of RH Part II I have found,
+  and it goes in SUMMARY's method section. It does not settle round 35's question: a classical model of the
+  conclusion is not a classical flag meeting the hypothesis.
+Script: `tools/rh_thm72_classical_model.py`. PASS.

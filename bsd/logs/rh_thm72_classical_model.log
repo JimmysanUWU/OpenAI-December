@@ -1,0 +1,5 @@
+L^2 = 2(ab - c^2), L.f1 = b, L.f2 = a, (Delta - f1 - f2)^2 = -2 and orthogonal to fibres: checked
+s=0.3, r=0.4: (ab - k)/eps -> 0.700000 (s + r = 0.7)
+s=-0.5, r=0.2: (ab - k)/eps -> -0.300000 (s + r = -0.3)
+s=1.0, r=-1.5: (ab - k)/eps -> -0.500001 (s + r = -0.5)
+PASS
