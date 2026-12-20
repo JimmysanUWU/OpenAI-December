@@ -2,6 +2,31 @@
 
 Each item: where, why it carries weight, what a second read should test. Status at the end of each line.
 
+## Start here: the ranking after round 215's dependency audit
+
+Round 215 (`DEPENDENCIES.md`) found that about half the pages of each long paper had no round, and that the most
+cited of those parts had none at all. This is the order I suggest for a second reader's first hours. Numbered items
+further down keep their old numbers.
+
+1. **NEW: RH Thm 3.24 (localized packet estimate) and its proof, RH §§3.4–3.9 (about 150 pp).** The Ш paper cites
+   §3.4 151 times (mostly from its Chs. 8–9), and RH's own route uses Thm 3.24 for the arithmetic input. Only the
+   leading term is checked (round 216: the explicit formula on 1500 zeros of ζ, with the band cap below log 2 keeping
+   prime powers out). Test: the flow theorem's rules (§3.4.34, Defs 3.104–3.105: Q ≥ 0, convex in starts and depths,
+   Q_v ≤ Q and Σ n_v(Q − Q_v) ≤ Σ h(X_i)) against a Shannon-entropy model; the sharp half-space excess estimate of
+   §3.6; the sector partition and Hall injections of §3.9.2. Status: leading term checked, proof unexamined.
+2. **Item 1a below: RH Thm 4.41 / Prop 4.130 / §6.40**, the paper's non-classical step. Status unchanged.
+3. **NEW: RH Ch. 5 (Thms 5.29, 5.39, 5.62, Lemma 5.24) and RH Thm 10.19 / Cor 10.20.** BSD's two heaviest RH imports
+   (about 40 and 35 citations). Lemma 5.24 (loss of degree on reduction, (5.7)–(5.8)) is the RH form of Ш §7.5.5's
+   separation with rebate, which round 195 checked in a lattice model; Thm 10.19 was read in rounds 8, 9, 14 only.
+   Test: (5.8) in the mod-p lattice model of round 195; Thm 10.19(iii)'s reversal identity on a toy system.
+   Status: unexamined / read.
+4. **NEW: Ш Chs. 8–9 (Thms 8.19, 8.40, 8.45, 8.64, 9.6, 9.9, 9.27).** The consumers of RH §3.4 and part of the
+   existence theorem for the arithmetic square; BSD uses Thms 8.19 and 9.27. Status: unexamined.
+5. **Item 0 below: ATG Thm 5.8 above the plane** (one reader). Status unchanged.
+6. **NEW: BSD Chs. 4 and 6 (Thms 4.16, 4.45, 4.74, 4.121, 6.8).** The comparison of translated flags in the
+   r_alg ≤ r_an direction, about 245 pages mostly in outline. Status: outline.
+7. Then items 2, 4, 1, 9 below, and Ш Chs. 2, 5, 10–12, 19–20 (the rest of the existence theorem).
+
 **Round 33 note.** The theorems (weak BSD, RH for m = 1, Ш finite, function-field BSD, Tate in dim ≤ 2) are now
 reported kernel-checked by an outside build (Sutherland: no failures; weak BSD 8/8 per write-ups, round 46). The Lean proves RH m = 1 by its own route, so every item below
 is now about the papers' routes, and items 0, 1a, 1, 2 matter most for symmetric powers m ≥ 2, which have no Lean.

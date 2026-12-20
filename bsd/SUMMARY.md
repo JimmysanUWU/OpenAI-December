@@ -1,6 +1,6 @@
-# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–215)
+# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–217)
 
-**Bottom line.** After 215 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
+**Bottom line.** After 217 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
 Andrew Sutherland (MIT) checked OpenAI's Lean exports at the commit this review reads, on standard axioms. His
 page, as I could fetch it (04:15 UTC), showed 31/40 checks passed and none failed, with Ш over Q complete (8/8);
 later write-ups report the weak BSD challenge 8/8 and the family at 38/40 or 40/40 with no failure (round 46). The
@@ -9,6 +9,8 @@ Tate in dimension ≤ 2. The weak BSD proof also contains a full Lean proof of R
 whose statement I read and judge faithful. What stays open is the papers' own routes. The Lean's RH route is not the
 paper's (it barely touches quaternions and leans on the Dec 14 SA machinery), so symmetric powers m ≥ 2 and the
 paper's non-classical step (queue item 1a) rest on prose alone.
+
+**New to the release?** Start with `guides/README.md` (reading path, glossary, key results).
 
 **Coverage (round 215, `DEPENDENCIES.md`).** A dependency audit on 20 Dec found that about half of the pages of each
 long paper have no round: in RH, Ch. 2, Thm 3.24's proof (§§3.4–3.9), most of Chs. 4–5 and the end of Ch. 10; in Ш,
@@ -247,7 +249,7 @@ written are lowered by about four points each to reflect this.
     #Br = (a − b)², an integer square for all 717 pairs tried; with the exponent of q changed it is not.
 - **Lean route (round 33).** RH for L(E,s) is proved inside the weak BSD build (statement read, faithful), by a route
   with no quaternions and heavy use of the Dec 14 SA machinery.
-- **Scripts.** 211 in `tools/` (210 Python, 1 shell), each printing PASS or FAIL, most against a control. The logs are
+- **Scripts.** 214 in `tools/` (213 Python, 1 shell), each printing PASS or FAIL, most against a control. The logs are
   in `logs/`.
   Full rerun on 20 Dec (17:25–17:45 UTC, the 150 Python scripts as of round 153): 143 pass; 6 are audits that take
   paper or Lean paths as arguments (hlcites, imports, lean_closure_audit, rh_honest_register_audit,
