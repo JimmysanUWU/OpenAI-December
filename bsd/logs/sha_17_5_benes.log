@@ -1,0 +1,6 @@
+PASS random permutations, k = 4..7: Benes layers reproduce them
+PASS exactly 2k-1 layers, each a set of swaps along one bit
+PASS exhaustive k = 1, 2, 3 (2, 24, 40320 permutations)
+PASS splitting order does not change the packed root; one-bit swaps preserve it
+PASS control: 2k-2 layers miss permutations (k = 2: 2 layers, k = 3: 4 layers) 20/24, 38016/40320
+ALL PASS

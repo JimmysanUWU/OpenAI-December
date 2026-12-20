@@ -3497,3 +3497,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the binary-splitting construction, independence of the bit order by adjacent exchanges, equivariance by the Beneš decomposition into O(k) swap layers, padding to dyadic sizes, exactness on PP operations (Def 17.7, Example 17.8), and §17.1.7's change of scale.
 - **My errors:** removed two dead lines from the random-flag generator.
 - **Script:** tools/sha_17_1_grading.py (log in logs/). No gap.
+
+## Round 186 — Ш Thm 17.5 (existence): equivariance by the Beneš decomposition, and bit-order independence
+
+- **Grep first:** no earlier script on §17.1.4.
+- **Checked:** the proof's construction implemented as written (pair inputs and outputs along one bit, colour the edges of the degree-two bipartite multigraph alternately around each cycle, one swap layer on each side, recurse on k − 1 bits) reproduces every permutation of 2^k lanes: exhaustively for k = 1, 2, 3 (40320 permutations at k = 3) and 200 random ones each for k = 4–7, always with exactly 2k − 1 layers, each a set of swaps along a single bit, so O(k) as stated. Packing by binary splitting along the bits in any order gives the same root (the length formula's lane-weighted mean), and a one-bit swap layer preserves it. Control by breadth-first search: 2k − 2 layers reach only 20 of 24 permutations at k = 2 and 38016 of 40320 at k = 3, so the layer count is not slack.
+- **Read:** the adjacent-exchange argument for bit order (at most k² exchanges, a moderate number), the distance telescoping that turns each step into equality of root cuts, padding by zeros to a dyadic size and projecting back.
+- **My errors:** the first control (counting one-layer permutations) was only arithmetic; replaced by the breadth-first search.
+- **Script:** tools/sha_17_5_benes.py (log in logs/). No gap.
