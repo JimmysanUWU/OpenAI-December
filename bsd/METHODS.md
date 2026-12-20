@@ -54,6 +54,29 @@ costs exactly C₁·C₂ conditions).
   count rejects. So one rational point per axis (round 32). Thm 15.1 then extracts the point: rationality from the
   Galois cocycle σ⁻¹y − y ∈ E[M] and ≥ 0.98 of places being degree one, independence with a margin of 2·10⁴¹.
 
+## How Part II counts r_an directions (BSD Chs. 8–12, rounds 122–132)
+
+- **Volumes are determinants.** The normalized rank of a section cut out by conditions between n restriction
+  families is the polynomial V(D) = [u₁⋯uₙ] det(I + diag(u)D)^{r_an} in a Hermitian matrix D: widths divided by r_an
+  on the diagonal, mixed degrees of the coupling waves off it (Thm 8.21). For integer r_an it is a sum over
+  r_an-colourings of products of principal minors, which is why it is nonnegative and monotone. r_an enters only as
+  the exponent, and it got there through the RH paper's degree estimate (energy of a wave = r_an|q|²).
+- **Spreading.** Replacing an index by many copies with block I/r_an + (c − 1)[u] makes the copies neutral and turns
+  the index into a factor c^{r_an}; a Schur complement then passes to the rest (8.6). The critical exit lengths
+  (9.8) are first-order approximations to (p_{s+1/n}/p_s)^{r_an}, chosen so that the pivot vanishes exactly.
+- **One pair of positions.** With S = 3I + diag(θ) + Z and A = [[1, ½], [½, 1]] the rank of the pair interval is
+  ∝ det(S + A⁻¹)^{r_an}, so its slope law concentrates at r_an x*(3I + A⁻¹)⁻¹x and q → r_anΠ, Π = (1/55)[[13, 2],
+  [2, 13]]; the second variation is C(q)(x, y) = q(x)q(y) − r_an⁻¹|x*Qy|², the two-vertex volume again (§§9.16–9.18).
+- **Counting directions.** A random real Gram matrix built from these degrees has rank ≤ 4r_an, and a second-moment
+  bound forces its trace to spread evenly over 4r_an eigenvalues (Lemma 10.80); random sign matrices, whose trace sits
+  on one eigenvalue, are exactly what that bound rules out. So rank 4r_an occurs with positive probability, a fixed
+  choice of rows gives a basis, and two commuting quaternion actions cut the space into four isometric pieces, one of
+  which carries the r_an real directions (round 48).
+- **Where the non-classical input enters (RH §3.11).** The two-wire switch has volume E(w√(log d)G − s)₊ + O(w):
+  a logistic law conditioned on a rare event, written as a normal scale mixture, turns the exterior-power count into
+  a Gaussian of variance log d (Prop 3.154). This √(log d) growth is the source of the √m gain in Prop 4.130 that no
+  rank functional can give.
+
 ## Ш finite (606 pages) and Tate (79 pages)
 
 - **Ш:** a sharp packing theorem for flags (Thm 4.4, shared with BSD), Harder–Narasimhan pieces, an existence theorem
