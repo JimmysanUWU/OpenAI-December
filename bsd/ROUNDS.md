@@ -2589,3 +2589,26 @@ Script: `tools/sha_21_23_orthogonality.py`. PASS.
 are audits that take paper or Lean paths as arguments (hlcites, imports, lean_closure_audit, rh_honest_register_audit,
 rh_import_use_audit, xref386); each was run with its arguments in its own round. The 7 scripts the rerun did not
 include (rounds 120–126) pass separately. So 117 of 117 self-contained scripts pass.
+
+## Round 127 — BSD Ch. 8 volume side (§§8.8–8.10): Lemma 8.43, Lemma 8.45, Prop 8.47 against the determinant law
+
+- *Idea:* in the wave limit the energy of a profile is r|q|² ((8.2) with δ → 0) and the volume on the PSD cone is the
+  polynomial F of (8.5). So every inequality of §§8.8–8.10 must hold for F there; a failure would make Thm 8.21
+  inconsistent. This tests the volume side without modelling the arithmetic category.
+- *Checked* (`tools/bsd_8_volume_side.py`, 4 checks):
+  - (8.25): for one edge, ut − V_P(u, t) = r|q|² for every u, so the energy is r|q|², the leading term of (8.2).
+  - (8.26) (Lemma 8.43) holds for F on random 2–4 vertex positive definite systems, r = 1, 2, 3, whenever both
+    matrices involved are positive semidefinite; (8.27) is then Cauchy–Schwarz. Control: with the energy taken as
+    |q|² instead of r|q|², (8.26) fails (27 and 42 violations in 300 at r = 2, 3). So the factor r_an in the energy is
+    exactly what the comparison of widths needs.
+  - (8.32) (Lemma 8.45) holds with equality for F, since both sides are affine in the widths.
+  - Prop 8.47 and (8.37): R(D, x) = ∂_[x]F is a nonnegative Hermitian form on the PSD cone, √R is a seminorm,
+    Lipschitz in xᵢ with constant √(rF₋ᵢ) (the paper's constant, with p² = r|q|²), and R is nondecreasing in the
+    diagonal entries; (8.37) holds for λ = 0.1, 1, 5.
+- *Read:* Lemma 8.42's projection bound (8.24) and its proof via (8.17)–(8.19), the derivation of (8.25) from
+  [36, (10.45)], and the proof of Prop 8.47 from (8.26) and Lemma 8.45. No gap. Not modelled: (8.24) and (8.33),
+  which involve the arithmetic category's slope measures directly.
+- *My errors:* the first run tested (8.26) also outside the PSD cone, where Thm 8.21 does not say V = F, and reported
+  FAIL there. Restricting to the cone, where (8.5) applies, all cases pass. (Outside the cone V and F may differ; the
+  paper's §8.16 handles that region with V's own variation laws.)
+Script: `tools/bsd_8_volume_side.py`. PASS.

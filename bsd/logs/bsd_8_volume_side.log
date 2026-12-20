@@ -1,0 +1,5 @@
+PASS (8.25): u t - V_P(u, t) = r|q|^2 for every u, so the one-edge energy is r|q|^2 (the leading term of (8.2))
+PASS (8.26) holds for F on random 2-4 vertex systems (r = 1, 2, 3), (8.27) is Cauchy-Schwarz; control with energy |q|^2: 27 and 42 violations of 300 at r = 2, 3
+PASS (8.32) Lemma 8.45 holds with equality for F
+PASS Prop 8.47 and (8.37) for F: R(D, x) is a nonnegative Hermitian form, sqrt R is a seminorm, Lipschitz in x_i with constant sqrt(r F_{-i}); R nondecreasing in diagonal entries
+ALL PASS
