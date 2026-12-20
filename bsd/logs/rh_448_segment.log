@@ -1,0 +1,6 @@
+4 int C(a,s) ds = a^2 for a = 0.3, 1, 2
+gate: a = 2h sqrt(log k) gives squared displacement 4 log k / R = (2 sqrt(log k / log D))^2
+(4.190) loss = 1.726e-05 < 0.002
+C(2, 2z) <= e^{-z^2/2} on z in {0, .5, 1, 2, 4}
+0.46^2 - 0.002 = 0.2096, distance >= 0.4578 >= 0.45; r >= 0.225, r/2 = 0.1125 > 0.10
+PASS

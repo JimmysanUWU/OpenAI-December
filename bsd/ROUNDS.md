@@ -866,3 +866,18 @@ Script: `tools/rh_447_transposition.py`. PASS.
     rows at cost ≤ δM², giving (4.188) d(G, τG) ≥ 0.46 − o(1).
 - With rounds 39–40 this closes §4.47 except Lemma 3.150's scored sector formula (used, not rebuilt). No gap.
 Script: `tools/rh_447_mesh.py`. PASS.
+
+**Round 42, RH §4.48 (the separating segment): from d(G, τG) ≥ 0.46 to the 0.10 of (4.16).**
+- *Checked:*
+  - 4∫₀^∞ C(a, s) ds = 2E(aZ)₊² = a², C(a, s) = E(aZ − s)₊;
+  - the gate bound: with a = 2h√(log k) and h = R^{−1/2}, the squared displacement is 4 log k/R, i.e. distance
+    2√(log k/log D), exactly the slack allowed in (4.16);
+  - (4.190): 4(40C(2, 10) + ∫₁₀^∞ C(2, s) ds) = 1.7·10⁻⁵ < 0.002, and C(2, 2z) ≤ e^{−z²/2};
+  - "2∫₀^H L_s(Z₁) ds ≥ 0.462" is 0.46², not 0.462: the PDF bounding boxes show a raised small "2" (page 465,
+    height 7 pt against 14 pt, baseline 6 pt higher). With 0.46² the chain closes: 0.46² − 0.002 = 0.2096, so the
+    clipped swap distance is ≥ 0.4578 ≥ 0.45; then 2r ≥ 0.45, and (4.191) gives t⁻¹d ≥ r/2 ≥ 0.1125 > 0.10;
+  - the barycenter step: X₀ minimizes the mean squared distance to the signed-permutation orbit (CAT(0)), every orbit
+    point is at distance r from X₀, so some πX is at distance ≥ r from X_t, and the triangle inequality gives
+    d(X_t, πX_t) ≥ tr; realizing π on the active index as τUτ with UY_t = Y_t gives tr ≤ 2d(Y_t, τY_t).
+- Only §4.49 (finite joins of literal rays) remains of Prop 4.130's proof. No gap.
+Script: `tools/rh_448_segment.py`. PASS.
