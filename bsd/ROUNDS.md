@@ -802,7 +802,7 @@ Script: `tools/rh_thm72_classical_model.py`. PASS.
   for Pin(2), 1 iff 4 | m); j acts on the middle monomial by (−1)^{m/2}; the pointwise identity
   Σ_u u(γ)u(γα) = Re tr U(α) on the complement; Re tr Sym^m(h^j) = b_m(p^j), m ≤ 6, j ≤ 3.
 - *Two consequences.*
-  1. By Peter–Weyl, Lemma 11.15 for all mean-zero polynomials of degree ≤ n is equivalent to (11.12) for m ≤ n,
+  1. [Corrected in round 51: "equivalent" should read "implies".] By Peter–Weyl, Lemma 11.15 for all mean-zero polynomials of degree ≤ n is equivalent to (11.12) for m ≤ n,
      hence to RH for Sym¹, …, Sym^n. So the paper's m ≥ 2 stands or falls with its route for m = 1. Since the Lean
      certifies m = 1 by a different route, the odds for m ≥ 2 are the odds of the paper's Part II route as such.
   2. For a CM curve and m ≡ 2 (mod 4) the middle line is the quadratic character ε_K, so Thm 11.17 includes GRH for
@@ -1021,3 +1021,15 @@ Script: `tools/sha_24_taylor_packets.py`. PASS.
   (associativity, distributivity, local lattice operations on the fixed-point spaces) without finding a problem.
 - Remaining unread in Thm 4.41's proof: §4.51 (Busemann limits), §4.53 (comparing all products), §§4.55–4.56.
 Script: `tools/rh_452_enlarged.py`. PASS.
+
+**Round 51, CORRECTION to round 38's consequence 1 (found on re-reading my own claims after round 47).**
+- Round 38 said that, by Peter–Weyl, Lemma 11.15 in degree ≤ n is *equivalent* to (11.12) for m ≤ n. Only one
+  direction holds. Summing u = v over an orthonormal basis of matrix entries turns (11.11) into the trace sums (11.12),
+  so Lemma 11.15 implies RH for Sym¹, …, Sym^n. The converse fails in general: for fixed u, v the integral
+  ∫u(γ)v(γα)dγ is a matrix coefficient of α = h_p^j in the regular representation, not a class function, so bounds on
+  traces do not control it. Lemma 11.15 is therefore at least as strong as RH for those symmetric powers, not
+  equivalent to it.
+- What stands: the proof of Lemma 11.15 is uniform in the degree, and the only m-dependent input is (11.5) in degree
+  2m, so the paper's m ≥ 2 rests on the same machinery as m = 1. What is withdrawn: the phrase "stands or falls
+  together" in the strict sense; in principle the lemma could hold in degree 1 and fail in degree 2, though nothing in
+  the proof distinguishes them. Odds unchanged. METHODS.md corrected.

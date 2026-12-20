@@ -36,10 +36,11 @@ costs exactly C₁·C₂ conditions).
    ("a thickening of the diagonal") and reads off a phase γ ↦ γh_p^j that rotates by the normalized Frobenius
    trace at each prime, with Haar law SU(2) (non-CM) or Pin(2) (CM).
 4. **Part III is a classical-looking endgame.** Local savings (Prop 9.46) plus a global degree bound (Thm 10.19) give
-   a two-short-interval bound (Lemma 11.15) for any mean-zero bounded polynomial test function on G. By Peter–Weyl
-   that is equivalent to bounded triangle-weighted prime sums (11.12) for Sym¹ … Sym^n, and a Laplace transform turns
-   boundedness into "no zeros right of the line". So all m come from the same machinery; m only sets the polynomial
-   degree in (11.5) (round 38).
+   a two-short-interval bound (Lemma 11.15) for any mean-zero bounded polynomial test function on G. Summing over an
+   orthonormal basis of matrix entries of Sym^m (Peter–Weyl) turns it into bounded triangle-weighted prime sums
+   (11.12), and a Laplace transform turns boundedness into "no zeros right of the line". The lemma is stronger than
+   these trace bounds, not equivalent to them (round 51). All m come from the same machinery; m only sets the
+   polynomial degree in (11.5) (round 38).
 
 ## BSD rank over Q (the 896-page paper)
 
