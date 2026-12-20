@@ -3681,3 +3681,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** nonnegativity of A from ξ(P) ≥ −µ(P)ν(P) and Cauchy–Schwarz on a band of length < ℓ, the averaging operator T preserving restricted polynomials of degree ≤ n, the integral representation of R⁻¹H by translates of U, and (11.6).
 - **My errors:** my first control (a sum of squares) is modular, not supermodular, so it could not fail; replaced by (ΣU)². Removed a dead expression.
 - **Script:** tools/rh_11_11_short_intervals.py (log in logs/). No gap.
+
+## Round 209 — RH Lemma 9.39 (invariant part of the phase; the remainder of ASTRA_QUEUE item 2): the frame-independence step
+
+- **Grep first:** rounds 24 and 54 covered Props 9.29–9.30, 9.40 and Lemma 9.37; Lemma 9.39 had no check.
+- **Checked:** the lattice step that makes the projections independent of the frame. If X₁ + X₁′ = T and (X₁ + X₂) ∩ X₁′ = 0, then by the modular law X₁ + X₂ = X₁ + ((X₁ + X₂) ∩ X₁′) = X₁, so X₂ ⊆ X₁: exhaustive over all subspaces of F₂⁴ (5028 triples meeting the hypotheses), with the modular law itself on 10260 triples. In the pentagon N₅, a non-modular lattice, the hypotheses hold with X₂ not below X₁ (control), so the proof relies on modularity, which subobject lattices of an abelian category have. The band count N = ⌈w/(lh)⌉ gives total mass Nlh ≥ w.
+- **Read:** the approximation of the three profiles by continuous ones on a compact cover F, F′, the prime number theorem limit D_P(Y, g) → ∫P(t, g)dt uniformly in g, vanishing on distant bands by Lemma 9.37, the rank-loss bound N·o(h) + O(Σe^{−Y_k}), and integrality via the separating profiles of Lemma 9.35 and (9.33)–(9.34).
+- **My errors:** none.
+- **Script:** tools/rh_9_39_modular_step.py (log in logs/). No gap.

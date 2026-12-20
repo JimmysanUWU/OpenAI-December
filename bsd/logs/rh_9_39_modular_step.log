@@ -1,0 +1,5 @@
+PASS X1 + X1' = T and (X1 + X2) cap X1' = 0 imply X2 <= X1 (5028 triples)
+PASS modular law on subspaces (10260 triples)
+PASS control: in N5 the hypotheses hold but X2 is not below X1
+PASS N = ceil(w/(l h)) bands carry mass >= w
+ALL PASS
