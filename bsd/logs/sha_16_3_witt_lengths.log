@@ -1,0 +1,7 @@
+PASS A/(x, T^H) has length H; A/(p^i, T^H) has length iH
+PASS node lengths A/(x^i, x'^k) = i k min(g, g') and A/(p^i, x^k) = i k g (25 cases, e.g. [(3, 1, 2, 2, 4), (1, 2, 1, 1, 1), (2, 3, 3, 3, 18)])
+PASS control: equal shifts give a length that grows with the truncation ([20, 32])
+PASS digit bound d >= nt + nh rho/g kills the station quotient (least d below the bound by >= 0.25)
+INFO least d equals a - 1 + ceil(c/g) in 31 of 40 cases (the naive binomial count; it is sometimes smaller)
+PASS (Theta_m) lies in (x, x') and A/(x, x') has the length m of A/(p, T^m)
+ALL PASS

@@ -3383,3 +3383,12 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the proof of Lemma 7.18 by successive decompositions z = a_i + b_i, and the passage to the completion as a CAT(0) space.
 - **My errors:** removed three junk expressions (an unused h, a "+ 0·dim" term, a zero-variance noise term) and made the isotone score functions non-additive.
 - **Script:** tools/sha_7_3_6_apartments.py (log in logs/). No gap.
+
+## Round 172 — Ш §16.3 (imported by BSD as [34, §16.3], 5 times): valuation lengths in the Witt ring
+
+- **Grep first:** no earlier script on §16.
+- **Model and its limits:** A_inf = W(O_{C_p♭}) cannot be computed with directly, so I used the discrete analogue A = Z_p[[T]] with Θ_u = T^u for integer u, a station factor x = p − T^g and the digit factor p. Here A/(p, T^u) has length u, so Def 16.14's valuation length is log_p of the order, which I computed exactly as a lattice index (Hermite normal form) after truncating by (p^d, T^H) far enough not to matter. The perfectoid features (non-discrete value group, Frobenius twists φ^j) are not modelled.
+- **Checked:** A/(x, Θ_H) has length H and A/(p^i, Θ_H) length iH. Node lengths: A/(x^i, x′^k) has length ik·min(g, g′) for two stations and A/(p^i, x^k) has length ikg (25 cases); for equal shifts the length grows with the truncation (control), which is why the paper needs distinct tags. (Θ_m) ⊆ (x, x′) and A/(x, x′) has the length m of A/(p, Θ_m). The digit bound: the station quotient A/(x^a, Θ_c) is killed by p^d once d ≥ a + c/g, as the paper says; the least such d is at least 0.25 below the bound in all 40 cases.
+- **Read:** coherence of the rectangle rings B_{d,H} by pivoting on minimal valuations, well-definedness of the length by Schreier refinement, the fiber-product description of the truncated product bar and the two factorizations by depth, and §16.3.3's branch generators β = π − [π_σ].
+- **My errors:** a guessed exact formula for the least d (a − 1 + ⌈c/g⌉) held in only 31 of 40 cases; I replaced it by the paper's sufficiency claim, which is all the proof uses, and report the guess as information.
+- **Script:** tools/sha_16_3_witt_lengths.py (log in logs/). No gap.
