@@ -3457,3 +3457,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the refinement by slope windows that makes V(q) small, the timelike-charge step (superadditivity on the common grid and the ½t²‖F′‖² term), the limit to null charges, the optimizer degree bound as t ↓ 0, and Def 7.36's three hypotheses with Theorem 7.37's statement. The rest of Thm 7.37's proof (the coupling of samples with independent and equal coefficients) is read only.
 - **My errors:** none.
 - **Script:** tools/rh_7_37_lorentz.py (log in logs/). No gap.
+
+## Round 181 — Tate paper §13.2 (Lemmas 13.7 and 13.12, identity (13.1)): the leading-coefficient bookkeeping
+
+- **Grep first:** PROOF_MAP listed Tate §13 as untouched; no earlier script.
+- **Checked:** the three degrees of Lemma 13.7's Euler characteristic on integer models. Degree 0: for finite-order γ on Z^n (cyclotomic blocks conjugated by random unimodular matrices, 30 cases), M^γ ∩ (1 − γ)M = 0 and [M : M^γ + (1 − γ)M] = |det′(1 − γ)| = |det′(1 − γ⁻¹)| > 0, so R is the index and is unchanged on replacing Φ by γ; the full det(1 − γ) vanishes (control). Finite groups: invariants and coinvariants of an automorphism of (Z/m)² have equal order (36 cases). Divisible part: the kernel of 1 − γ on (Z/l^k)² stabilizes at l^{v_l det(1−γ)} (34 cases). Degree 2: #E(F_p) = det(1 − F). Lemma 13.12 and (13.1) on a constant curve E₀ × F_p(t) for p = 5, 7, 11: the Euler product over the places of P¹ equals 1/(P₀(t)P₀(pt)) exactly to degree 8, so M = 0, N = 1, h = 0 and d = b − χ − h = 0, and L(A, 1) = q/#E₀(F_q)², which is q^{χ+d}R#D^γ/#T(k₀)².
+- **Read:** Prop 13.2 (closed immersion into a Jacobian via Koszul vanishing; Ш(J/K) ≃ Br(Y) by Artin–Grothendieck), the duality over the good-reduction locus, the Weil-étale integral duality, §13.3 deformations of torsors and §13.4's correspondence on the surface. The identity d = b − χ − h is the paper's own derivation from (13.4); the published route (Lai–Longhi–Suzuki–Tan–Trihan, assuming finiteness, now supplied by Prop 13.2) gives the same identity.
+- **My errors:** the first draft multiplied the Euler factors one place at a time (millions of places at degree 8) and never finished; replaced by binary powering. Removed junk lines from that draft and made the divisible-group test check the exact order.
+- **Script:** tools/tate_13_leading_coefficient.py (log in logs/). No gap.

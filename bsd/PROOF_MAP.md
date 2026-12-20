@@ -134,7 +134,7 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Thm 5.1, §6 Frobenius graphs (rest), §7 | outline | C | 13 |
 | Thm 3.11(iv) §12: Lemma 12.1, scales (12.1), rounding, sampling, list size, direction of reduction; §12.4 | rebuilt | C | 26 |
 | Thm 3.11 §§8–11 (tower, Hermitian end, Prop 10.7–10.8, Lemma 11.6) | outline | C | 13 |
-| §13 BSD formula from Tate; §14 main theorem | untouched | – | – |
+| §13 BSD formula from Tate (Lemma 13.7 degrees 0–2, Lemma 13.12 on a constant curve); §14 main theorem | §13.2 bookkeeping scripted; rest read | C | 181 |
 
 ## Level 5. Trunk (reviewed in `../` rounds 1–165 and `../dec14/`)
 | Node | Status | Readers | Notes |

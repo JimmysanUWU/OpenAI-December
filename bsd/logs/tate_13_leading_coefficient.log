@@ -1,0 +1,7 @@
+PASS Lemma 13.7 degree 0: [M : M^g + (1-g)M] = |det'(1-g)| = |det'(1-g^-1)| > 0 (30 cases)
+PASS control: the full det(1-g) vanishes, so the fixed part must be removed
+PASS finite group: #invariants = #coinvariants (36 automorphisms)
+PASS divisible: ker(1-g) on (Z/l^k)^2 stabilizes at l^v_l(det(1-g)) (34 cases)
+PASS #E(F_p) = det(1-F), Hasse bound
+PASS constant curve: Euler product = 1/(P0(t)P0(pt)) to degree 8; L(A,1) = q/#E0^2 (d = 0)
+ALL PASS
