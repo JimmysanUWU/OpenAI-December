@@ -1,0 +1,15 @@
+PASS Lemma 14.29 projectors on b'^2 = a'^3 + 2a' + 3 over F_10007 modulo prod (a' - a'([k]y))^m: orthogonal idempotents, one for each of the 2 l0 points, summing to 1 ((l0, m) = (2,3), (3,2), (3,4))
+PASS control: for multiplicity m = 3 the bare Lagrange element is not idempotent, so the binomial substitution is needed
+PASS sum_{i=m}^{2m} C(2m,i) x^i (1-x)^{2m-i}: order >= m at 0, = 1 mod (1-x)^m, complementary sum divisible by (1-x)^{m+1} (m = 1..8, exact)
+PASS a pole, a zero ordinate or an abscissa collision among [k]y (1 <= k <= l0) forces y in E[(2 l0)!] (36 bad points over three curves, l0 = 2, 3)
+PASS control: m0 = l0! would not suffice (some bad point has l0! y != O)
+PASS with l0 = ceil(f0/h0): total jet length 2 l0 K h0 > K f0 and the basis abscissa degrees (2i + 3j <= K f0) are below l0 K h0
+PASS greedy list: at most 32 l0^2 m0^2 w/(eta h0) points; adjoining -t raises the intersection by at most 2 l0 x eta h0 |B|/(16 l0) = eta h0 |B|/8; eta h0/4 - eta h0/8 = eta h0/8
+PASS fractions: theta + eta - (theta + eta/2) = eta/2 survives, shared by two images of equal rank, eta/4 each
+PASS dim(cap B_k) - dim(cap A_k) <= sum_k (dim B_k - dim A_k) for A_k <= B_k (300 random triples of subspaces of F_2^5)
+PASS (m + I)^{2n} = 0 in a ring where m^n = I^n = 0 (already (m + I)^{2n-1}), while (x + y)^{2n-2} != 0 in F[x, y]/(x^n, y^n) (n = 2..6)
+PASS marker comparison: Q0 - Q2 >= (w/4)(z^2 + E*^2) + (A/2 - 3w m0^2 d/4) I, by (a+b+c)^2 <= 3(a^2+b^2+c^2) and Cauchy-Schwarz with sum e_j^2 <= d (2000 random points)
+PASS control: with A/d not large the form comparison fails
+PASS b' = m0 P m sum_j e_j 2^j != 0 for every nonzero e in {-1,0,1}^d (d <= 12, exhaustive)
+PASS min c_i^2/R >= P^2 W/P^{3/10} = W P^{17/10} with R = P^{3/10}/W and |c_i| >= P
+ALL PASS

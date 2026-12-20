@@ -2040,3 +2040,32 @@ round does §14.6 and the end of Lemma 14.24's proof, and repeats the §14.5 ine
   first interchange test conjugated by s instead of s⁻¹ (fixed); the Gaussian-model message first said ≤ log K for a
   Monte Carlo value 0.03 above it (reworded: the exact bound is the union bound).
 Script: `tools/bsd_1424_collision.py`. PASS.
+
+## Round 106 — BSD §§14.7–14.8: Prop 14.27 (low-cost translates) and Lemma 14.29 (detection by interpolation), with the marker comparison
+
+- *Checked* (`tools/bsd_1429_detection.py`, 14 checks):
+  - The Chinese remainder projectors of Lemma 14.29, built as the paper builds them: Lagrange interpolation in a′,
+    the factor (1 + b′/b′([k]y))/2, then substitution into Σ_{i=m}^{2m} C(2m, i)xⁱ(1 − x)^{2m−i}. I computed them on
+    b′² = a′³ + 2a′ + 3 over F₁₀₀₀₇ in the coordinate ring modulo Π_k(a′ − a′([k]y))^m. They are orthogonal
+    idempotents, one per point ±[k]y, and they sum to 1, for (l₀, m) = (2, 3), (3, 2), (3, 4). Control: for m = 3 the
+    bare Lagrange element is not idempotent, so the binomial substitution is doing real work.
+  - The binomial polynomial (exact integer arithmetic, m ≤ 8): order ≥ m at 0, ≡ 1 mod (1 − x)^m, and the
+    complementary sum is divisible by (1 − x)^{m+1}.
+  - "A pole, a zero ordinate or a collision of abscissas forces y ∈ E[m₀], m₀ = (2l₀)!": every point of three
+    curves over F₁₉₉, F₂₁₁ and F₂₂₇ (36 bad points for l₀ = 2, 3). Control: m₀ = l₀! would not suffice.
+  - Degrees: with l₀ = ⌈f₀/h₀⌉ the jets have total length 2l₀Kh₀ > Kf₀, and the basis monomials have abscissa
+    degree below l₀Kh₀, so the monic division gives a left inverse.
+  - Rank bookkeeping: at most 32l₀²m₀²w/(ηh₀) points; adjoining −t raises the intersection by at most ηh₀|B|/8;
+    the dimension inequality dim(∩B_k) − dim(∩A_k) ≤ Σ(dim B_k − dim A_k) behind it (300 random triples over F₂);
+    ηh₀/4 − ηh₀/8 = ηh₀/8 gives (14.30).
+  - The point ideal: (m + I)^{2n} = 0 when mⁿ = Iⁿ = 0 (already the (2n − 1)-th power); the (2n − 2)-th power is not
+    zero.
+  - The marker comparison at the end of §14.8: Q₀ − Q₂ ⪰ (w/4)(z² + E*²) + (A/2 − 3wm₀²d/4)I on 2000 random points.
+    Control: with A/d not large the comparison fails.
+  - b′ = m₀Pm Σe_j2^j ≠ 0 for every nonzero e ∈ {−1, 0, 1}^d (exhaustive, d ≤ 12), and min c_i²/R = WP^{17/10}.
+- Read: Prop 14.27's proof (sector classes via v · r with at most D² ≤ e^{P/2} classes, the comparison for every
+  array, eliminating auxiliary words with the wraparound bound, removing x · σ by Prop 14.12(1)); the support claim
+  of Lemma 14.29 (clearing poles by θ_O([m₀]y)^{Kr₀}, P′_k annihilates the kernel of jet evaluation); lifting the jet
+  condition with S(bkτ); the slope bound −s ≤ o(T)/(ηh₀/(8w) − o(1)). No gap.
+- *My errors:* none found in this round's script; the fraction check is plain arithmetic and says no more than that.
+Script: `tools/bsd_1429_detection.py`. PASS.
