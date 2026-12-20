@@ -1,0 +1,7 @@
+PASS W1: int (1 - sum t)_+^2 over [0,1]^{D-1} = 2/(D+1)! (D = 2..6)
+PASS W2: S - I/r is the log-likelihood-ratio increment (v = 2I/r)
+PASS W3: true candidate selected with prob -> (e^eps - 1)/(e^eps - e^{-eps^-2}) = 0.398 ~ eps as the steps shrink (discrete overshoot vanishes; v = 2I/r <= 2/T^4 in the paper): [(0.04, 0.468, 0.0), (0.01, 0.442, 0.0), (0.0025, 0.415, 0.0)]
+PASS W3: wrong candidate selected with prob 0.0053 <= e^{-eps^-2} = 1.8e-02
+PASS W4: probes exist (eps^2 v_0 >> N^-6) and lists have length <= N^6
+PASS W4: candidates per block = (1 + O(eps)) K_i/(k eps)
+ALL PASS

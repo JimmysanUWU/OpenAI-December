@@ -1487,3 +1487,20 @@ Script: `tools/rh_633_test_laws.py`. PASS.
   success mass by the rank of the join via grading and the directed-gap inequality, grouping by witness to avoid a
   loss per path, and the sufficiency of (6.134). No gap.
 Script: `tools/rh_635_decision_trees.py`. PASS.
+
+**Round 81, RH §§6.36–6.37: chains of tests for different labels, and selecting labels by truncated Wald tests.**
+- *Checked* (`tools/rh_637_sprt.py`): the Dirichlet integral ∫_{[0,1]^{D−1}}(1 − Σt_j)₊² dt = 2/(D+1)! behind (6.138);
+  S − I/r is the log-likelihood-ratio increment for mean 0 versus 2I/r; the truncated SPRT (select at +ε⁻², drop at −ε,
+  allowance rε⁻⁴/I factors) selects a true candidate with probability (e^ε − 1)/(e^ε − e^{−ε⁻²}) ~ ε, which is the
+  factor ε per axis in (6.141), and a wrong one with probability ≤ e^{−ε⁻²}; the allowance never bound in the
+  simulations. Discrete steps overshoot the lower boundary (0.468, 0.442, 0.415 against 0.398 at ε = ½ as the step
+  variance falls from 0.04 to 0.0025); in the paper the step variance is 2I/r ≤ 2/T⁴ with T = N^{100D}, so the
+  Brownian limit applies. My first run used ε = 0.2 with a coarse step and read the overshoot as a mismatch.
+  Probe and candidate bookkeeping (probes exist since ε²v₀ ≫ N⁻⁶; candidates per block (1 + O(ε))K_i/(kε)).
+- T = N^{100D} (6.96) makes every "negligible" claim in §§6.30–6.37 comfortable: e.g. two retained centers in distinct
+  bins hit together with probability ~ q·exp(−cε¹³T²), and ε = 1/⌈log N⌉.
+- Read: prefixes for different labels in one chain and their independence (total relative mass ≤ 1), completing a
+  chain with reserved non-torsion points in lexicographic order of decreasing ages, bins and (6.135), probes
+  (Def 6.141), positions and the quantity I (6.137), completing the chains after a selection, choosing the bin,
+  target cells (Def 6.144). No gap.
+Script: `tools/rh_637_sprt.py`. PASS.
