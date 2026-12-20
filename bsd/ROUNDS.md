@@ -3676,7 +3676,7 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 
 ## Round 208 — RH Lemma 11.11 (short intervals; ASTRA_QUEUE item 3): subadditivity from submodularity, and positivity for (11.5)
 
-- **Grep first:** round 14 checked Lemma 11.11's uniformity numerically (symmetric powers, CM), not the steps of its proof.
+- **Grep first:** round 14 settled Lemma 11.11's position uniformity (the translation rule) and checked the rest of the proof by hand; this round scripts the sorting and positivity steps, so it is partly a second pass.
 - **Checked:** sorting the 2N values u/j, v/j decreasingly, the k-th value satisfies (u + v)/(k + 1) ≤ W_k ≤ (u + v)/k for k ≤ N and the count of entries ≥ x is min(N, ⌊u/x⌋) + min(N, ⌊v/x⌋) (5000 cases), exactly as the proof states. Sorting by pointwise max/min never increases the total cost for submodular functionals (max, and Σ√(KU) with K ≥ 0), which is the step that turns submodularity into subadditivity through the harmonic-sum limit; the supermodular (ΣU)² is increased every time (control, 300 of 300). For (11.5): if c ≤ H ≤ C and ‖T⁻¹ − 1‖ < c/(2C) in sup norm then T⁻¹H ≥ c/2, so f = M⁻¹T⁻¹H is positive and bounded, as used.
 - **Read:** nonnegativity of A from ξ(P) ≥ −µ(P)ν(P) and Cauchy–Schwarz on a band of length < ℓ, the averaging operator T preserving restricted polynomials of degree ≤ n, the integral representation of R⁻¹H by translates of U, and (11.6).
 - **My errors:** my first control (a sum of squares) is modular, not supermodular, so it could not fail; replaced by (ΣU)². Removed a dead expression.
