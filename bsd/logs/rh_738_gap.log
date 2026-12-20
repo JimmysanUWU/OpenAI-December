@@ -1,0 +1,5 @@
+PASS Example 7.3: the limiting rank depends only on s + r; h(t) = (1 - kappa/t)_+ has D* = kappa
+PASS E||c(x, y)||^2 = 1 for Gaussian inputs; E||c(x, v)||^2 = P(bit = 1) for bit vectors
+PASS binary expansion reconstructs c(x, y) exactly; sum_h 2^h sqrt(P_h) = 1.649 (finite)
+PASS the average of n independent charges has mean squared norm 1/n
+ALL PASS

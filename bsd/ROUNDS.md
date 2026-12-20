@@ -2785,3 +2785,23 @@ Script: `tools/rh_3154_transverse.py`. PASS.
 - *Note after round 135:* [AR] in the RH paper is ATG (Arithmetic tensor geometry, Dec 11). Its Thm B.1, the scored
   exterior-power formula that Prop 3.154 takes as given, is node T1d of the Dec 12 review and has two readers there
   (C and Astra, `nodes/T3B.md`, checked:2). So Prop 3.154 now rests only on checked material.
+
+## Round 136 — RH Example 7.3 and the probabilistic steps of Lemma 7.38 (from a permutation to a gap)
+
+- *Grep first:* round 35 did Lemma 7.12 and Thm 7.2's actual hypothesis; Lemma 7.38 had no round.
+- *Checked* (`tools/rh_738_gap.py`, 4 checks):
+  - Example 7.3: (1/ε)[(κ/ε + s)(ε + ε²r/κ) − κ]₊ = (s + r + εsr/κ)₊ → (s + r)₊, so on the boundary ab = κ the
+    limiting rank depends only on s + r. In the model where the one-pair relative volume is (1 − κ/t)₊ (Example 7.3's
+    proposed rank; my choice of model), the deficit t(1 − h(t)) is nondecreasing with supremum D* = κ, as Def 7.80
+    says it must be.
+  - For c(x, y) = R₀^{−1/2}Σεᵢxᵢy_{π(i)}: E‖c‖² = 1 for Gaussian inputs, and E‖c(x, v)‖² is the fraction of ones for
+    a bit vector v (independence of the xᵢ), which is the fact the proof uses at each binary digit.
+  - The binary expansion of the positive and negative parts of y reconstructs c(x, y) exactly, and
+    Σ_h 2^h √P(bit h of |G| is one) = 1.65 is finite (geometric below, Gaussian tail above), giving EW(F, c_z) = O(b₀).
+  - The average of n independent charges has mean squared norm 1/n, the source of the 2/√n Lipschitz constant.
+- *Read:* the grading argument (Lemma 7.8: width can only decrease; the graded flag stays admissible and split by the
+  signs), the 4b₀ bound for the row sign of a parity via the commutator of translation and a character, Lemma 7.10's
+  step to a split flag within 4b₀, the measurable choice of grading lists, and Jensen's inequality for the fixed flag.
+  No gap.
+- *My errors:* none.
+Script: `tools/rh_738_gap.py`. PASS.
