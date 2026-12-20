@@ -135,3 +135,31 @@ each axiom list pins its object up to unique isomorphism, so the existentials ca
   axiom/unsafe/native_decide; 4 harmless `opaque` definitions (logs/lean_closure_audit_ffbsd.log).
 Consequence for odds: the Tate paper's main surface case and function-field BSD for all abelian varieties have a
 Lean twin with a faithful statement. Like the Q side, it is unbuilt.
+
+**Round 13, Tate paper: architecture, the proves-too-much test, Part I.** The paper (79 pp) proves Tate for
+surfaces over finite fields by contradiction: a Frobenius-fixed non-algebraic class γ ∈ H²(X₀, Z_ℓ(1)) gives Brauer
+classes β_t of order ≥ cℓ^t (Lemma 3.1, classical: Hodge index, numerical = algebraic up to torsion, ℓ-independence
+by Deligne); a nonzero twist forbids sections of opposite charge on a thickened cross (Lemma 5.5), giving a rank
+gap between "label = guess" and "label ≠ guess" (Thm 5.1); tensor powers amplify it (Section 2.3, using
+Fazeli–Vardy–Yaakobi line codes on F_s²); and the result would let a bounded product of block operators exchange two
+registers, which Lemma 2.12 forbids.
+- *Proves-too-much test.* Many surfaces over F̄_p where Tate is known (e.g. E × E′ with E, E′ ordinary and not
+  isogenous: b₂ = 6, ρ = 2) have T_ℓ Br(X_F̄p) ≅ Z_ℓ⁴ ≠ 0, so Brauer classes of unbounded order exist there. An
+  argument that used only unbounded orders would refute Tate's theorem for them. The paper uses Frobenius
+  invariance where it must: Thm 3.11 fixes a finite field F_q before t → ∞, takes α ∈ H²(X,H;Z_ℓ(1))^{Gal(k/F_q)},
+  uses F_q* = qΦ on the pointed class (§3.5.1) and Frobenius pushforwards U_a = F_{P,*}T_a with P a power of the
+  FIXED q, P ≍ t¹²d³. For a non-invariant class, γ mod ℓ^t is defined only over F_{q^{m_t}} with m_t growing
+  like ℓ^{ct}, and no power of q^{m_t} is polynomial in t. Test passed.
+- *Lemma 2.12 (exchange has no block approximation).* Rebuilt: Δ_v(h) = 4/m exactly for ε² = 4/m + 4/m², so
+  H(exchange) = C₀ + 4; each block interval costs (u/2)Δ_v(2h/u) log w = o(1); the rank-error network costs
+  C₀ + 12K − (1/3)log(ab/R) with log a ≤ Km, below C₀ once R/(ab) < 2^{−36K−1}; Lemma 2.21's tree has length 2 + ε,
+  so C₀ + 4 ≤ C₀ + 2 + ε + o(1) is a contradiction (tools/tate_lemma212_geometry.py; first two runs failed on my
+  own thresholds, fixed). It rests on Thm 2.20 = ET (Nov 24) Thm 1.2, spectral flats over every field including
+  F_p, which was reviewed in the Dec 12 rounds.
+- *Thm 2.7 sanity.* The natural attempts to satisfy both hypotheses fail for the right reason: scalar characters
+  χ(a) need n = ℓ^t templates (not exp(o(t))), and a projector test needs D = n letters (not polynomial in t).
+- Hermitian surfaces Σu_i^{a+1} = 0 have Br[ℓ^∞] = 0 (purely inseparable parametrisation by the plane, Shioda):
+  classical, as used in §8.1.
+- Not rebuilt (now queue item 8): Thm 3.11(iv) via §§10–12 (the interpolation of Lemma 12.1 between the X end and
+  the Hermitian end, with the "reduces to" direction handled in (12.2); rounding of divisor coefficients; sampling
+  of degree-zero lines), Lemma 5.5, and §6 (restriction to Frobenius graphs).

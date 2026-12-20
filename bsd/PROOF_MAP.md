@@ -70,7 +70,13 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 ## Level 4. Tate for divisors (Tate paper, 79 pp)
 | Node | Status | Readers | Rounds |
 |---|---|---|---|
-| whole paper | untouched | – | – |
+| Lemma 3.1 (Frobenius-fixed class outside divisors ⇒ Brauer classes of growing order) | read, classical | C | 13 |
+| Frobenius invariance used (proves-too-much test vs. E × E′) | rebuilt | C | 13 |
+| Part I: Thm 2.7, Lemma 2.12, Lemma 2.21, Cor 2.14 | rebuilt (Lemma 2.12 geometry scripted) | C | 13 |
+| Thm 2.20 (spectral functional on planar point sets over F_p) | = ET Thm 1.2, trunk | C, Astra (Dec 12) | – |
+| Lemma 5.5, Thm 5.1, §6 Frobenius graphs, §7 | outline | C | 13 |
+| Thm 3.11(iv) via §§8–12 (Hermitian comparison, interpolation, rounding, sampling) | outline | C | 13 |
+| §13 BSD formula from Tate; §14 main theorem | untouched | – | – |
 
 ## Level 5. Trunk (reviewed in `../` rounds 1–165 and `../dec14/`)
 | Node | Status | Readers | Notes |

@@ -23,4 +23,10 @@ Each item: where, why it carries weight, what a second read should test. Status 
    (Lemma 15.15) and independence from the Gram condition (15.1). Status: point packets checked; rest outline.
 6. **Sha paper, Thm 1.1 via §§22–30 (packing of multiples of one class).** No reader. Lean Comparator exists.
 7. **Prices (Dec 14) core §§B–N, used by RH via Thm 10.6, Cor 15.21, Thm 15.5.** Read only in dec14.
-8. **Tate paper (79 pp).** See ROUNDS for the round on it.
+8. **Tate Thm 3.11(iv) via §§10–12 (Lemma 12.1 interpolation, (12.2), rounding in §12.2, sampling in §12.3).**
+   This is where the transition matrices on X are shown to be approximable by a short list of small templates,
+   by comparing with the Hermitian end where the class is algebraic. Test: that "reduces to" (orbit closure) is
+   used in the right direction at every step, and that the template list really stays polynomial in t (it uses
+   (m+1)^{r₀} rounded divisors with m ≍ Q ≍ (Pd)², and L = Q² samples per coordinate). Also Lemma 5.5 (the product
+   of opposite-charge sections extends to a map L₋^∨ → L₊ of generic rank one). Status: Part I rebuilt (round 13),
+   Part II read in outline.
