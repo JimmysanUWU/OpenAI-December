@@ -3327,3 +3327,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the limit functor of §8.7 (trimmed ultrapower then Theorem 8.21's map back; λ^ℵ₀ = λ by cofinality; k-linearity since End(unit) is commutative), the frame construction by symmetrizing over n! permutations and rescaling by 1/n!, and the joint-law part of Prop 8.37's proof.
 - **My errors:** the first run of (8.14) failed because my sympy symbols were not declared real, so conj(s) stayed symbolic; with real symbols the identity holds. A junk line was removed.
 - **Script:** tools/rh_8_euler_averages.py (log in logs/). No gap.
+
+## Round 165 — RH Prop 8.39: lengths on diagonal widths of positive sum ((8.26), (8.27))
+
+- **Grep first:** no earlier script on Prop 8.39.
+- **Checked:** (8.26), J = det(X+Y) on two symmetric 2×2 blocks, has exactly the properties the proof uses to pin it down: rank-one affine in each block, degree 2 when the marks of one copy are scaled, coefficients −1, −1, −2 on X₁₂², Y₁₂², X₁₂Y₁₂, and it splits as (A₁+B₁)(A₂+B₂) on diagonal widths. The arithmetic of (8.27): det(X₀ + tI + Nvv^T) = t² − r² + 2Nt for v = (1,1) and (1,−1), positive trace, lim det(2tI + 2Nvv^T)/N = 8t, and four steps of size t/2 give 16t². With the conclusion L = A + B the split product increases by 4t² = det(X₀ + Y₀ + 2tI), inside (8.27). The paper's remark that convexity and monotonicity alone allow max(A,0) + max(B,0): that function's product increase is 2rt + t² > 16t² for t < 2r/15, so (8.27) excludes it. For 3000 random convex nondecreasing extensions equal to A+B on the positive quadrant, the factor bounds hold (increase ≥ tL(r,−r)/r if L(r,−r) > 0, else ≥ 2t), and the 679 with L(r,−r) > 0 give product increases at least linear in t (664 already violate (8.27) at t = 10⁻³).
+- **Read:** the path construction (8.25) with the multiaffine limit after rescaling by n^{1−ℓ}, and the computation that both diagonal coefficients of the limit are one. I tried a toy model with products of edge polynomials and dropped it: products over separate copies are not affine along the coupling squares, so the toy does not model the frame polynomial.
+- **My errors:** the dropped toy model above (not committed).
+- **Script:** tools/rh_8_positive_sum.py (log in logs/). No gap.

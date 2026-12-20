@@ -1,0 +1,6 @@
+PASS (8.26): det(X+Y) is rank-one affine, degree 2 per copy, coefficients -1, -1, -2, splits on diagonal widths
+PASS (8.27) arithmetic: det = t^2 - r^2 + 2Nt for both v, limit slope 8t, total 16 t^2
+PASS L = A + B: split product increase 4t^2 = det(X0 + Y0 + 2tI), within (8.27)
+PASS control: max(A,0) + max(B,0) is excluded by (8.27): increase 2rt + t^2 > 16 t^2 for t < 2r/15
+PASS factor lower bounds for random convex nondecreasing extensions (679 with L(r,-r) > 0; 664 violate (8.27) at t = 1e-3)
+ALL PASS
