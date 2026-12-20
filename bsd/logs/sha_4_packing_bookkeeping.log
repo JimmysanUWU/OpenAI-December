@@ -1,0 +1,24 @@
+PASS mean squared clipping error = 6 P^2 e^{-P/2} (numerical integral at P = 30)
+PASS the L2 error sqrt(6P^2 e^(-P/2)) is below P^-20000 from P ~ 1.12e+06 on (at P = 2e+06: log -499985 < -290173); part of 'P sufficiently large'
+PASS P = 10000: theta > 1 - 1/P makes (2 + 10/P) H/log N > 2(1 + P^-10000), so the triangle inequality through the root suffices
+PASS theta >= H/log N >= P^-1/P^105 = P^-106
+PASS P = 1e+06: theta > 1 - 1/P makes (2 + 10/P) H/log N > 2(1 + P^-10000), so the triangle inequality through the root suffices
+PASS theta >= H/log N >= P^-1/P^105 = P^-106
+PASS log P = 10.0: (4.4) lower-bound error 2.12e-18 <= P^-3
+PASS log P = 20.0: (4.4) lower-bound error 9.02e-36 <= P^-3
+PASS log P = 10.0: B/(1-eps)^2 - B = 0.00e+00 <= 1 (so (iii) applies within B_max) and the shift of B/2 is O(P^-2000)
+PASS log P = 20.0: B/(1-eps)^2 - B = 0.00e+00 <= 1 (so (iii) applies within B_max) and the shift of B/2 is O(P^-2000)
+PASS a secant from theta/P to theta bounds -m'(theta) from above for convex m (500 random convex m)
+PASS B <= (2P + t^4) P^2000 is well below P^3000/2
+PASS P = 1000, H = 1.00e-03: Lambda/log N = 1 - 1.9910/P, so the mean entropy is >= P^-1 log N
+PASS P = 1000, H = 1.00e+00: Lambda/log N = 1 - 1.9930/P, so the mean entropy is >= P^-1 log N
+PASS P = 1000, H = 1.00e+03: Lambda/log N = 1 - 1.9930/P, so the mean entropy is >= P^-1 log N
+PASS P = 100000, H = 1.00e-05: Lambda/log N = 1 - 1.9999/P, so the mean entropy is >= P^-1 log N
+PASS P = 100000, H = 1.00e+00: Lambda/log N = 1 - 1.9999/P, so the mean entropy is >= P^-1 log N
+PASS P = 100000, H = 1.00e+05: Lambda/log N = 1 - 1.9999/P, so the mean entropy is >= P^-1 log N
+PASS entropy step: H(b) <= h2(a) + a log N with a the disagreement probability of two independent draws (3000 random laws)
+PASS P = 1000, N = 2: a <= P^-2 would give entropy <= 1.55e-05 < P^-1 log N = 6.93e-04, so (4.9) holds
+PASS P = 1000, N = 1000000: a <= P^-2 would give entropy <= 2.86e-05 < P^-1 log N = 1.38e-02, so (4.9) holds
+PASS P = 1e+06, N = 2: a <= P^-2 would give entropy <= 2.93e-11 < P^-1 log N = 6.93e-07, so (4.9) holds
+PASS P = 1e+06, N = 1000000: a <= P^-2 would give entropy <= 4.24e-11 < P^-1 log N = 1.38e-05, so (4.9) holds
+ALL PASS

@@ -1935,3 +1935,25 @@ Sha and BSD papers, so it is worth the remaining night.
   grading do not increase the action), Def 4.10 (exponential mass: Lipschitz, µ/a supermodular), Lemma 4.13's
   construction of the largest minimizing cuts. No gap.
 Script: `tools/sha_4_packing_center.py`. PASS.
+
+**Round 102, packing theorem §§4.2–4.4: discretization, (4.4)–(4.5), the secant bound Λ, grading at the center,
+charges and limiting valuations (Defs 4.14–4.18), Lemma 4.21 and (4.9).**
+- *Checked* (`tools/sha_4_packing_bookkeeping.py`, 24 checks):
+  - Discretization: with P(|X| > x) ≤ 3e^{−x/P}, the mean squared clipping error beyond M/2 = P²/2 is exactly
+    6P²e^{−P/2} (numerical integral), and the L2 error is below P^{−20000} from P ≈ 1.1·10⁶ on (part of "P
+    sufficiently large", which the theorem states with an absolute threshold).
+  - The reduction to P^{−106} ≤ θ ≤ 1 − P⁻¹: for larger θ the bound already exceeds 2(1 + P^{−10000}).
+  - (4.4)'s lower bound: Taylor and variance errors summed with B ≤ P³⁰⁰⁰/2 stay below P⁻³; the upper bound applies
+    (iii) to w/(1 − ε) with B changing by ≈ 2εB = P^{−2000}, inside B_max.
+  - The secant bound for convex m and the resulting Λ = (H + 2P⁻³)/(θ(1 − P⁻¹)); the B bound from the second
+    variation, B ≤ (2P + t⁴)P²⁰⁰⁰ ≪ P³⁰⁰⁰/2.
+  - (4.9): Λ/log N = 1 − 2/P + O(P⁻²) uniformly for H ≥ P⁻¹ (checked at P = 10³, 10⁵), the entropy step
+    H(b) ≤ h₂(a) + a log N for two independent draws (3000 random laws), and a ≤ P⁻² would force the mean entropy below
+    P⁻¹ log N (N = 2 and 10⁶).
+- Read: Lemma 4.13's monotonicity, convexity of m by the translate-and-interpolate argument and differentiability
+  via a smooth upper support; the second variation (4.5); grading at the center with mesh t⁵ (g(U) ≥ 0 from the
+  levelwise minimality), the ultrafilter limits, h = lim g/t submodular, the ν_l valuations on L ((4.8)), the probe
+  lattices inside L, Lemma 4.21 (Jensen per interval, the mixed-term claim via sublevel cuts of the root). No gap.
+- *My errors:* float overflow evaluating P-powers directly (redone in logs), and a first test of the clipping
+  bound at P = 10⁶, just below its threshold.
+Script: `tools/sha_4_packing_bookkeeping.py`. PASS.
