@@ -3577,3 +3577,12 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** Def 7.52's weighted tests and shift action, the tower axioms on bars, Def 7.53's mixture of local categories, and the specialization of integral maps through the graph's source projection.
 - **My errors:** my first version asserted that the gap equals log I exactly; that holds only when the kernel and the projection are orthogonal, which the coordinate projection is not on X. The correct statement, gap ≥ log I ≥ rebate, is what the axiom needs and what now passes. Removed two dead lines.
 - **Script:** tools/sha_7_5_5_rebate.py (log in logs/). No gap.
+
+## Round 196 — Ш §7.5.6 (degree change under simultaneous lattice modifications; cited by BSD 5 times)
+
+- **Grep first:** no earlier script on §7.5.6.
+- **Model:** as in round 195 (X ⊂ Qⁿ = A ⊕ B, degree −log covol), with the old lattice Zⁿ replaced by M·Zⁿ for M block diagonal in GL(Z[1/p]), a modification at one place that respects the direct sum as Def 7.55 requires. The index of a subobject Y is i_Y = v_p(covol(Y ∩ Zⁿ)/covol(Y ∩ MZⁿ)), so d_new(Y) = d(Y) + i_Y log p; K = X ∩ A, Q = pr_B X, and the projection defect is the index I of f(X ∩ L) in Q ∩ L_B.
+- **Checked (exact rationals, 44 modifications with nonzero indices, p = 2, 3):** v_p(I_new) + i_X − i_K − i_Q = v_p(I_old), and the prime-to-p parts of I_new and I_old agree. This is the paper's δ_new + i_X − i_K − i_Q ≤ δ_old, with equality when both defects are measured on the full p-adic bar (there k = δ_old in the proof's rank–nullity count). Separation with rebate therefore survives the modification. Flipping the sign of i_X breaks the identity in 38 of 44 (control). A suffix shift by t changes the index by −t·dim, as the text's "−tℓ(X)" says.
+- **Read:** Def 7.54's windows and modified towers, commutation of modification with intervals, successive modifications telescoping, poles of the identity as the integral of the source lattice modulo the intersection, and modification in the mixture of Def 7.53.
+- **My errors:** the draft crashed on one-dimensional blocks (no unimodular shears exist there); fixed, and raised the sample count so that 44 cases survive the filter on degenerate X.
+- **Script:** tools/sha_7_5_6_modification.py (log in logs/). No gap.

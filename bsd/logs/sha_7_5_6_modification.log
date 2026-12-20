@@ -1,0 +1,5 @@
+PASS v_p(I_new) + i_X - i_K - i_Q = v_p(I_old), prime-to-p parts equal (44 modifications, 44 with nonzero indices)
+PASS separation with rebate holds for the modified lattices
+PASS control: the wrong sign of i_X breaks the identity 38/44
+PASS a shift by t changes the index by -t*dim (degree by -t*length*log p)
+ALL PASS
