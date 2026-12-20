@@ -2511,3 +2511,29 @@ Script: `tools/bsd_8_determinant_law.py`. PASS.
   the determinant law of Ch. 8, and the limit q → rΠ and the second variation C(q) follow from it as written.
 - *My errors:* two leftover lines (a no-op "or True" condition and an unused permutation) removed before commit.
 Script: `tools/bsd_9_pair_interval.py`. PASS.
+
+## Round 124 — BSD Ch. 10: the rank bound r ≤ 2r_an (end of §10.25) and Lemma 10.80, spectral concentration (§10.30)
+
+- *Grep first:* no earlier pass on BSD Ch. 10 in ROUNDS or HUNT.
+- *Checked* (`tools/bsd_10_spectral.py`, 7 checks):
+  - E_ε[(εᵀGε)²] = (tr G)² + 2‖G‖²_F − 2ΣG²ᵢᵢ by exact enumeration of signs. The −2ΣG²ᵢᵢ/m² term moves to the right
+    as O(1/m) using the uniform diagonal second-moment bound, which is the direction the proof needs.
+  - With cross moments diag(r, r, r/2) in the order 11, 22, 12 and β = 1/r: EX = 2r + 1; with E det Tᵢ = 0,
+    E[det(T)B(g)]/m² = r² + r/2. I built a Gaussian label model with exactly these moments and evaluated by Isserlis
+    (exact), and a non-Gaussian model by simulation (4.87, 5.06, 5.01 → 5 at r = 2; E[τX] = 10.22, 10.08, 10.00 → 10).
+  - r(2r + 1) − (r² + r/2) = r² + 2r²/d with d = 4r, and the pointwise identity that turns E[τ² + 2‖G/m‖²_F] ≤
+    r² + 2r²/d + O(1/m) into the lemma, given Eτ = r. A missing eigenvalue costs 2(r/d)² = 1/8, so P(rank < d) ≤ 8C/m.
+  - Proves-too-much test: Example 10.79's sign matrices give E[τ² + 2‖G/m‖²] = 3r², above the bound r² + r/2, so
+    (10.81) must fail for them (it does: the lemma's quantity stays 1.5 at r = 1 for every m). An isotropic model with
+    rows in R^d and E yyᵀ = (r/d)I has the quantity of order 1/m (m × E ≈ 3 at m = 8, 32, 128).
+  - §10.25's end: Σ|G(uⱼ, u_k)|² = r on a G-orthonormal list, and 2r ≥ βr² iff r ≤ 2r_an.
+  - The exponential bound (1 − p)^⌊m/d⌋ from independent disjoint groups, and A_l ⪰ 0 with E tr(PA_l) = 0 forcing
+    A_l P = 0 (kernel can only grow on passing to the active restriction).
+- *Read:* the conditional-mean claim E(hᵢ | L₁…Lₙ) = E(hᵢ | Lᵢ) by k disjoint embeddings agreeing on row i
+  (average of the Vⱼ is EV + O(k^{−1/2}) in L²), the term count in E[τX] (j = k ≠ i gives r(2r + 1), the rest
+  O(1/m)), the passage to Gₘ by lower semicontinuity, and the construction of bases (for q ≥ 2 all groups span the same
+  d-space by the rank bound; a right multiple of a coordinate vector still uses one real direction per row, so the span
+  is D-stable; q = 1 by adjoining an independent second group). Not read: Prop 10.78's proof (§§10.26–10.28, middle
+  cohomology of a line bundle on a surface), which is the input (10.81).
+- *My errors:* none.
+Script: `tools/bsd_10_spectral.py`. PASS.
