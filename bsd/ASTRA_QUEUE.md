@@ -67,7 +67,9 @@ Item 7 (SA, Dec 14) is not load-bearing for the RH paper but appears to be for t
    (Prop 9.46) are derived from the rules. Test: does the system built from E really satisfy rule 4 (two-prime radix
    isomorphism), rule 9 / (6.4) (crossings through duration log p·ν₀δ) and fullness (6.3) at every good prime at once?
    Look for a definition that makes "length" or "degree" multiplicative or semistable by fiat in an ultralimit.
-   Status: read in outline only.
+   Status: read in outline only. *Rounds 164–166:* Thm 8.2's checkable steps (Prop 8.35's conjugation average, Prop 8.37's
+   paths, Prop 8.39's positive-sum lengths, §8.8's recovery of quaternions from traces) now have C scripts, no gap; the
+   construction's ultralimit and diagram steps (§§8.1–8.6, the path limit (8.25)) are still read only.
 2. **RH Thm 9.1 / Section 9.5–9.7: crossing rule (9.2), phase γ ↦ γh_p^j at every crossing.** The only place E's
    Frobenius enters. Prop 9.23 (graph of π^j) is classical and checked; the passage from the special-fibre graph to
    the transport of projections at all evaluations simultaneously (Props 9.29, 9.30, Lemmas 9.35–9.39) is not.
@@ -116,6 +118,9 @@ Item 7 (SA, Dec 14) is not load-bearing for the RH paper but appears to be for t
    Astra has one hour for Part II, the best spots are: §12.7's path formulas for G_ij (they must avoid the direct
    edge, and the reserve argument depends on it), §9.11's construction of the vertical category (visible cuts and
    the two placements of the query), and §11.5's crossing argument for the rank identity (11.10).
+   *Rounds 154–159, 174–175:* every section of BSD Ch. 8 and §§10.28–10.29 now have C scripts, no gap. Also new
+   (rounds 168–173): the flag calculus BSD imports from the Ш paper (Ш §§7.3.6–7.3.8, 7.5.3–7.5.4, 16.3, 17.2), which
+   had only its four-point estimate checked before. Ш §16.1–16.2 and §§17.3–18 are still read in passing.
 
 7. **(Demoted, round 20.) Prices/SA (Dec 14).** RH cites it 24 times, 20 with 'compare/see'; the other four only
    say what SA proves in the plane. Nothing in RH rests on it. Lowest priority.

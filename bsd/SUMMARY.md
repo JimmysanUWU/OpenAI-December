@@ -1,6 +1,6 @@
-# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–171)
+# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–175)
 
-**Bottom line.** After 171 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
+**Bottom line.** After 175 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
 Andrew Sutherland (MIT) checked OpenAI's Lean exports at the commit this review reads, on standard axioms. His
 page, as I could fetch it (04:15 UTC), showed 31/40 checks passed and none failed, with Ш over Q complete (8/8);
 later write-ups report the weak BSD challenge 8/8 and the family at 38/40 or 40/40 with no failure (round 46). The
@@ -70,6 +70,10 @@ paper's non-classical step (queue item 1a) rest on prose alone.
     with quaternions, with a control that diverges.
   - Ch. 9's pair construction: every constant (10I, 2I, 1/2, 4I − A, 3I) is consistent with Ch. 8, the slope law
     concentrates at r x*(S + A⁻¹)⁻¹x, and q → rΠ = (r/55)[[13, 2], [2, 13]] with second variation C(q).
+  - Prop 10.78's last step (round 174): R·B(s) = R·B(g) + v⟨g,B⟩_β − v² + (1 − β)v²B₁₂²/R, and averaging over the
+    two signs of D_N cancels every term linear in N, leaving exactly (10.81); one sign alone does not (control).
+    §10.29's checkable steps (round 175): the real-rank bound 4r_an is attained generically, and the conditional-mean
+    identity behind (10.91).
   - Ch. 10's Lemma 10.80 (the trace spreads over 4r_an eigenvalues): every moment in its proof, and a
     proves-too-much test (Example 10.79's sign matrices violate the bound, as they must).
   - Ch. 13's cone numbers and the factor-2 claim in Thm 13.6(5) (worst case e^0.6 ≈ 1.82).
@@ -172,7 +176,8 @@ paper's non-classical step (queue item 1a) rest on prose alone.
     bound is attained, grading, truncated distance, clipping), §7.3.8 (hinges and Lemma 7.35's quantiles along a
     chain, using pairwise laws only, with an ascending-quantile control) and §§7.5.3–7.5.4 (poles, Harder–Narasimhan
     cuts, the flag-pairing bound, clipping of degrees), all on subspace lattices over F₂, which are modular but not
-    distributive. §16, which BSD also imports, is still read only.
+    distributive. Also §16.3's valuation lengths in a discrete model of the Witt ring (node lengths ikm, the digit
+    bound) and §17.2's Lemma 17.11 (node interpolation, the wire-width step with a degree control), rounds 172–173.
   - §21.1's extremal budget (Lemma 21.5) by linear programming, where strict convexity of r is what forces
     extremality (a concave objective keeps non-extremal budgets); §21.5's mean flag in a non-flat CAT(0) cone
     (Busemann convexity, with a sphere control); the threshold inequalities in the proof of Prop 23.4, with controls
@@ -189,12 +194,12 @@ paper's non-classical step (queue item 1a) rest on prose alone.
     generated fields), Kummer (round 37).
 - **Lean route (round 33).** RH for L(E,s) is proved inside the weak BSD build (statement read, faithful), by a route
   with no quaternions and heavy use of the Dec 14 SA machinery.
-- **Scripts.** 169 in `tools/` (168 Python, 1 shell), each printing PASS or FAIL, most against a control. The logs are
+- **Scripts.** 175 in `tools/` (174 Python, 1 shell), each printing PASS or FAIL, most against a control. The logs are
   in `logs/`.
   Full rerun on 20 Dec (17:25–17:45 UTC, the 150 Python scripts as of round 153): 143 pass; 6 are audits that take
   paper or Lean paths as arguments (hlcites, imports, lean_closure_audit, rh_honest_register_audit,
   rh_import_use_audit, xref386) and were run with those arguments in their own rounds; 1 (rank_metric_poincare_probe)
-  is an exploratory probe that prints a ratio rather than PASS. Rounds 154–171 each ran their own script.
+  is an exploratory probe that prints a ratio rather than PASS. Rounds 154–175 each ran their own script.
 
 ## The structural picture (rounds 29, 39–42, 47)
 Thm 7.2 needs a positive mixed term κ > 0, and gets it from RH's separating flags (Def 4.19 / 6.18). The paper builds
@@ -210,14 +215,14 @@ question is open. If honest separating flags do exist, Part II might be simplifi
 - RH: the rest of §§6.4–6.20 (rounds 115–119 cover its arithmetic inputs); Thm 7.2 beyond Lemma 7.12 and the
   probabilistic steps of Lemma 7.38; in Thm 8.2, §§8.1–8.6 and the path limit (8.25) of §8.9 (read only); ATG Thm 5.8
   above the plane beyond its two direct uses of cube exclusion (existence of the flat itself).
-- BSD: §10.28's cohomology, and throughout Part II the ultralimit, diagram-category and distributional steps, which I
+- BSD: §10.28's cohomology (its algebra is rebuilt, round 174), and throughout Part II the ultralimit, diagram-category and distributional steps, which I
   read but cannot script; the generic-category steps of Ch. 14 (read, not scripted).
-- Ш: §16 and §§7.3.1–7.3.5, 7.3.9, 7.5.5–7.5.6 (imported by BSD; read in passing), §§13–15, 17–18, §21.4 beyond
+- Ш: §§16.1–16.2, 16.4, 17.1, 17.3–17.4, 7.3.1–7.3.5, 7.3.9, 7.5.5–7.5.6 (imported by BSD; read in passing), §§13–15, 18, §21.4 beyond
   Lemma 21.10 (read) and the ultralimit steps of §§21.1, 23 (read).
 - Tate §§8–11 (now covered by the Lean surface theorem, if one trusts the build).
 - The Lean build myself (cache blocked here; Sutherland's reported build covers it).
 
-## Odds (updated after round 171)
+## Odds (updated after round 175)
 | Claim | First pass | After r30 | Now |
 |---|---|---|---|
 | Weak BSD over Q is true (Lean, checked outside by Sutherland: BSD challenge 8/8 per write-ups) | ~85% | ~85% | ~97% |
@@ -264,3 +269,4 @@ ROUNDS.md says so. The rows stay below the Lean-backed ones for the same reasons
 Rounds 167–171 raised the BSD-paper and Sha-paper rows by one more point each. Until round 168 the flag calculus that
 BSD imports from the Sha paper (§§7.3 and 7.5, about 75 citations) had only its four-point estimate checked; its
 apartment, degree, leakage, hinge and clipping statements now hold exactly on non-distributive subspace lattices.
+Rounds 172–175 (Ш §§16.3, 17.2; BSD §§10.28–10.29) moved no row: they confirm already-read steps.
