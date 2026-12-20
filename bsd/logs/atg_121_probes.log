@@ -1,0 +1,11 @@
+PASS ||M alpha + u|| - M = <u, alpha> + O(1/M), with error at most |u|^2/(2M) (2000 cases, dims 1-6)
+PASS squared length = sum of squared positive components on the 2k signed axes; length <= |v| + sqrt(2k) eta
+PASS Cauchy-Schwarz: mean data distance <= eta + N(T0 + sqrt(2k) eta) when sum v_i^2 < nN T0^2 (300 random arrays); the PDF has N, not sqrt(N)
+PASS with N = 18(1/t - 1) + 1, T0 = t^2, eta = T0/(100k): eta + N(T0 + sqrt(2k) eta) ~ 18t < 1 (W = 20, 40, 80; k up to 50)
+PASS excess cases: for s < t^8, W^-4(1 + 2k/T0^2) < W^-2 t^-8; for s >= t^8, s f <= 2W^-4 < W^-2 = s j(s)
+PASS at least T0^2 nN/(4k) tiles marked; a chain of H0 = ceil(32k/T0) marked tiles with no component halved projects >= H0(T0/(4 sqrt k) - eta) > 1 + eta
+PASS Bregman divergence of u -> (u - M)_+^2 is at least the squared change in (u - M)_+ (5000 pairs)
+PASS per chain the forced decrease W^-4/(32 k n N) exceeds twice the probe's padding t^p0/n, and the core padding (1 + 2k) N t^p0 <= 1, for all W beyond a threshold (W* = 6042 at k=1, p0=1.01, 205 at k=1, p0=1.2, 6217 at k=3, p0=1.01, 214 at k=3, p0=1.2, 6408 at k=10, p0=1.01, 224 at k=10, p0=1.2): this is the paper's 'W sufficiently large'
+PASS control: p0 = 1 would make the padding win, so p0 > 1 is needed
+PASS contribution of one halved coordinate: (s/2) W^-4 (v/2)^2/(nN T0^2) = s W^-4 v^2/(8nN T0^2) >= W^-4/(32 k nN)
+ALL PASS

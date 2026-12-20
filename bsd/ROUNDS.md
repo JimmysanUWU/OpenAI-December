@@ -2130,3 +2130,33 @@ at d = 2. This round checks the Grassmannian step at every m it is used with.
 - *My errors:* none; the tree test's worst ratio is 1.000, so random tree maps are a weak test of the upper bound
   (the ℓ¹ control and the sharp Hilbert constants are the informative checks).
 Script: `tools/atg_port_grassmann.py`. PASS.
+
+## Round 109 — Queue item 0, continued: ATG Thm 12.1 (distance changes forced by probes) at general k
+
+The second place where the missing (k + 1)-flat enters the induction is Thm 12.1: its proof takes common
+coordinates z_b ∈ R^k on paths and chains from Nov24 Lemma 9.5, which needs extension to complete geodesic CAT(0)
+spaces and exclusion of a unit (k + 1)-cube even in a pointed limit (both from Prop 5.7, since rescaling preserves
+modularity). The rest of the proof is a counting argument, checked here at general k.
+- *Checked* (`tools/atg_121_probes.py`, 10 checks):
+  - ‖Mα + u‖ − M = ⟨u, α⟩ + O(1/M), with error at most |u|²/(2M).
+  - The squared length of a displacement is the sum of its squared positive components on the 2k signed axes, so
+    its length is at most |v| + √(2k)η.
+  - The mean data distance is at most η + N(T₀ + √(2k)η) when Σv_i² < nNT₀² (Cauchy–Schwarz, 300 random arrays),
+    and with N = 18(1/t − 1) + 1, T₀ = t², η = T₀/(100k) this is about 18t < 1 for every k. The extracted text of this
+    line read "η + N(T₀ + 2kη)" with a stray √ that looked like it belonged to N; I read printed page 56 from the
+    PDF image, and it is N(T₀ + √(2k)η), as Cauchy–Schwarz gives.
+  - The two small-s cases of the excess (s < t⁸ and s ≥ t⁸).
+  - At least T₀²nN/(4k) tiles are marked; a chain of H₀ = ⌈32k/T₀⌉ marked tiles with no component halved would
+    project at least H₀(T₀/(4√k) − η) > 1 + η.
+  - The Bregman divergence of u ↦ (u − M)₊² dominates the squared change of (u − M)₊; one halved coordinate gives
+    (s/2)D_f ≥ W^{−4}/(32knN).
+  - That decrease beats twice the probe's padding t^{p₀}/n, and the core padding (1 + 2k)Nt^{p₀} ≤ 1, for all W
+    beyond a threshold: W* ≈ 6000 for p₀ = 1.01 and W* ≈ 210 for p₀ = 1.2, growing slowly with k. That is the paper's
+    "W sufficiently large". Control: p₀ = 1 would let the padding win.
+- Read: the selection of probes by the sampler property (at most 4kH₀δC_W nN + o(n) unused marks, chosen below
+  T₀²nN/(8k)); the requirement that all but o(n) chains admit the coordinate description (distinct starting
+  centers). No gap. With round 108 this covers both places where cube exclusion enters §§9–15 directly; the other
+  uses of k are Θ_k constants fixed before h → ∞.
+- *My errors:* the first threshold test used W ≤ 100, far below the true threshold for p₀ = 1.01 (≈ 6000), and
+  failed; replaced by computing the threshold and checking beyond it.
+Script: `tools/atg_121_probes.py`. PASS.
