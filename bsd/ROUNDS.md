@@ -1624,3 +1624,22 @@ exponent chain of Thm 25.5.**
 - *My error:* the first run overflowed computing m = e^{h/2g} for large L; I worked with log m.
 - No gap.
 Script: `tools/sha_25_bins.py`. PASS.
+
+**Round 87, Sha §26.5: the degree loss at ramified primes (Lemma 26.9).**
+- *Checked* (`tools/sha_265_pascal_blocks.py`, exact rationals):
+  - (26.8): with the probe's Pascal array (h^j C(j, i)), blocks G₀, …, G_{n_K} and a polynomial of degree < k·n_K in
+    W = h(1 + X), G·B·G⁻¹ = Σ_r D_r G_r G⁻¹ holds exactly (12 random cases), where row j of D_r carries the coefficient
+    of degree m in column j + m − rk. The D_r have the polynomial's (integral) coefficients as entries, and G⁻¹ is
+    integral up to powers of h. Control: one more degree would need a block G_{n_K+1} that the probe does not have,
+    which is why Lemma 24.13's degree bound k|C| ≤ k·n_K matters.
+  - Last step: with r₀ = 64C₀ the first 1/64 of the columns have −C₀ ≤ R ≤ 0, and I′ − R contains I = [−2C₀, 2C₀]
+    for I′ = [−3C₀, 2C₀], so the integral is at least 1/64 of the one for J on I, as stated.
+  - Exponents: the coarse term sL⁵(P^{.6−.3/g} + L) is O(sP^{.6−.18/g}) for every g, with room P^{.12/g} for the
+    L-powers; the ordinary terms sP^{A*+C}(P^{−B/2} + L/D²) are negligible when B ≥ 10C.
+  - Assumption 26.1: D = r^{100Bg} with r = 2^{⌊h/log 2⌋}, h = .01L/g gives log D/(B log P) → 1 and G_y/h → k* =
+    200Bg² (0.9995 at L = 10⁵).
+- Read: the lower bound D(GΩ) ≥ −O(sL⁴) from Lemma 26.6 and superadditivity, the gain comparison g_L(M_out) −
+  g_{L′}(M_in) per ramified place (2R_q µ at exceptional places with Σ R_q ≤ L²; constant paths on components where
+  the centers agree; Thm 24.12 paths elsewhere, with the surjection from the input image mod L′ onto the comparison
+  image mod L), the P^{−2A*} distance via Lemma 26.8, and the removal of G and the offset by grading. No gap.
+Script: `tools/sha_265_pascal_blocks.py`. PASS.

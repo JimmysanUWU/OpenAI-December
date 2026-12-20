@@ -1,0 +1,12 @@
+PASS (26.8): G B(gamma) G^-1 = sum_{r=0}^{nK} D_r G_r G^-1 exactly, for a polynomial of degree < k nK in W = h(1+X) (12 random cases, k <= 5, nK <= 3)
+PASS the D_r have the polynomial's coefficients as entries, hence integral (preserve L)
+PASS G^-1 is integral up to powers of h (binomial inversion; h is a unit at the place)
+PASS control: degree k nK + 1 would need block nK + 1, beyond the 1 + nK blocks of the probe, which is why Lemma 24.13's degree bound k|C| <= k nK matters
+PASS last step of Lemma 26.9: with r0 = 64 C0 the first 1/64 of the columns have -C0 <= R <= 0 and I' - R contains I = [-2C0, 2C0], so the integral is at least 1/64 of that for J on I
+PASS coarse term s L^5 (P^{.6-.3/g} + L) = O(s P^{.6-.18/g}) for every g (room P^{.12/g} for the L powers)
+PASS ordinary terms s P^{A*+C}(P^{-B/2} + L/D^2) are far below the coarse term when B >= 10C
+PASS Assumption 26.1 g=1 L=1000: Gy/h = 0.97041 k*, log D/(B log P) = 0.97041
+PASS Assumption 26.1 g=1 L=100000: Gy/h = 0.99952 k*, log D/(B log P) = 0.99952
+PASS Assumption 26.1 g=2 L=1000: Gy/h = 0.97041 k*, log D/(B log P) = 0.97041
+PASS Assumption 26.1 g=2 L=100000: Gy/h = 0.99952 k*, log D/(B log P) = 0.99952
+ALL PASS
