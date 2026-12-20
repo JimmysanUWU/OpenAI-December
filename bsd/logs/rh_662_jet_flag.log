@@ -1,0 +1,4 @@
+PASS nR = O: the jet orders of L(n[O]) at R are 0, ..., n - 2, n (order 1 alone if n = 1) (46 cases over F_1009, five curves)
+PASS control nR != O: the orders are exactly 0, ..., n - 1 (400 cases)
+PASS Riemann-Roch: dim L(n[O] - j[R]) = n - j for j < n (degree >= 1); at j = n the degree is 0 and the space is nonzero iff n[O] - n[R] is principal, i.e. nR = O
+ALL PASS

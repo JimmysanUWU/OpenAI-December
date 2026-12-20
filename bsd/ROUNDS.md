@@ -2315,3 +2315,19 @@ contact bookkeeping of the interpolation at one prime.
 - *My errors:* the first height test used a 10^{−6} tolerance, below the accuracy of Tate's limit at depth 7
   (about 4·10^{−4}); the tolerance now matches the method.
 Script: `tools/rh_611_point_sequences.py`. PASS.
+
+## Round 116 — RH Def 6.61 / Lemma 6.62: the jet flag and its one gap
+
+- *Checked* (`tools/rh_662_jet_flag.py`, 3 checks): over F₁₀₀₉ on five curves, I Taylor-expanded the basis xⁱ, xⁱy of
+  L(n[O]) at R in the local parameter x − x(R) (Hensel-lifting y) and read off the realized vanishing orders by row
+  reduction. When nR = O they are 0, …, n − 2, n (46 cases: points of order ≤ 15, n = order and twice the order);
+  otherwise exactly 0, …, n − 1 (400 cases). This is Def 6.61's convention (the steps at n − 1 and n coincide, so the
+  order-n coefficient replaces the order-(n − 1) one), and it matches Riemann–Roch: dim L(n[O] − j[R]) = n − j for
+  j < n, and at j = n the space is nonzero exactly when nR = O.
+- Read: Zhang's metric on Θ (doubling contracts log ratios by 1/4, so the iteration converges and the metric is
+  Galois invariant); the regular representation of the Heisenberg-type lift and the character spaces used for bases
+  at exceptional places; (6.18)'s shape nĥ(R) + C j log(en/j). The archimedean row bound itself was not modelled.
+  No gap.
+- *My errors:* the first run sampled points at random and found only 4 with nR = O, below the threshold I had set,
+  so it reported FAIL with every case correct; replaced by all points of small order on five curves.
+Script: `tools/rh_662_jet_flag.py`. PASS.
