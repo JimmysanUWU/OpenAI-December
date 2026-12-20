@@ -3335,3 +3335,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the path construction (8.25) with the multiaffine limit after rescaling by n^{1−ℓ}, and the computation that both diagonal coefficients of the limit are one. I tried a toy model with products of edge polynomials and dropped it: products over separate copies are not affine along the coupling squares, so the toy does not model the frame polynomial.
 - **My errors:** the dropped toy model above (not committed).
 - **Script:** tools/rh_8_positive_sum.py (log in logs/). No gap.
+
+## Round 166 — RH §8.8, traces of loops and recovery of quaternionic coordinates (Def 8.38, (8.22)–(8.24))
+
+- **Grep first:** no earlier script on §8.8.
+- **Checked (unit-quaternion model, t = 2 Re of the ordered product):** (8.22) t(U)t(V) = t(UV) + t(UV^{−1}), |t| ≤ 2, backtracks have trace 2 and cancel (2000 random words). (8.23): t(B^{−1}IBI^{−1}) < 2 exactly when B ∉ C, with 1 − 2⟨h,h⟩ = ⟨IBI^{−1}, B⟩ = ½t(B^{−1}IBI^{−1}). The recovery, using traces only: with ⟨x,y⟩ = t(xy*)/2, i = I and j = h/√⟨h,h⟩, every color gets coordinates ⟨w,1⟩, ⟨w,i⟩, ⟨w,j⟩, ⟨w,ij⟩; for 60 random tuples of four colors the recovered quaternions are units, B lands in C + R_{>0} j, the traces of 300 random words are reproduced, and the true colors are the conjugate of the recovered ones by a complex unit (uniqueness up to the U(1) factor of G at M). Control: B ∈ C gives ⟨h,h⟩ = 0 and no second direction, which is why the proof conditions on (8.23).
+- **Read:** the derivation of |t| ≤ 2 from nonnegativity on the ray Σ(y_ν ± x_{ν+1})², the radical argument that the quotient algebra is H (anticommuting with i and j forces commuting with ij), the Borel normalization, the cocycle g_ij = s_i s_j^{−1} from Theorem 8.30 and the shrinking-rectangle limit that makes X = 1 and B = β deterministic.
+- **My errors:** removed a junk conditional from the first draft.
+- **Script:** tools/rh_8_quaternion_traces.py (log in logs/). No gap.

@@ -1,0 +1,6 @@
+PASS (8.22) trace identity, |t| <= 2, backtracks have trace 2 and cancel
+PASS (8.23): t(B^-1 I B I^-1) < 2 iff B not in C, and 1 - 2<h,h> = t/2
+PASS recovery from traces: I = i, B in C + R>0 j, unit colors, traces of 300 random words reproduced (60 tuples)
+PASS uniqueness: true colors = c (recovered) c^-1 for a complex unit c
+PASS control: B in C gives <h,h> = 0, no second quaternionic direction
+ALL PASS
