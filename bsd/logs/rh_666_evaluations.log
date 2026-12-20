@@ -1,0 +1,6 @@
+PASS (6.25) four-lattice inequality D(A1,A3) + D(A2,A4) <= sum D(Ai,Ai+1) with D = sum of squared signed elementary divisors (3000 random quadruples, p = 2, 3, n = 2..4; min slack 0)
+PASS control: with the l1-type D = (sum |e_i|)^2 the inequality fails for some quadruple (so the second moment is the right functional)
+PASS flag identity: sum D(Fi, Fi+1) - D(F1,F3) - D(F2,F4) = |U|^2 + |V|^2 - 2 sum <Fi, Fi+1> = D(U, V) >= 0 for exact pairings (U = F1 + F3, V = F2 + F4)
+PASS at one place (an evaluation) h_XY = h_X h_Y and the displacement law of a tensor product is the convolution
+PASS control: ordinary length over a split prime (average of two places) breaks both h_XY = h_X h_Y and the convolution rule, so Thm 6.66's passage to evaluations that select one sector is needed
+ALL PASS

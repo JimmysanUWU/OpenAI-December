@@ -2349,3 +2349,24 @@ Script: `tools/rh_662_jet_flag.py`. PASS.
 - *My errors:* my first Smith normal form scaled rows by the pivot, which changes the elementary divisors, and every
   lattice check failed; replaced by a unimodular SNF. A vacuous check(True) line was removed.
 Script: `tools/rh_658_sharp_isogenies.py`. PASS.
+
+## Round 118 — RH Thm 6.66 (local evaluations): the four-lattice inequality and why one sector is needed
+
+Rounds 7 and 23 had checked the DVR case of Thm 6.66 (tail counts, the initial derivative (6.23)). This round takes
+the two parts they did not: the second-moment inequality (6.25) that forces equality in (6.24), and the reason the
+theorem passes from ordinary length to evaluations.
+- *Checked* (`tools/rh_666_evaluations.py`, 5 checks):
+  - (6.25) D(A₁, A₃) + D(A₂, A₄) ≤ Σ D(A_i, A_{i+1}) for Z_p-lattices, with D the sum of squared signed p-adic
+    elementary divisors of the relative position (the squared distance in an apartment of the Bruhat–Tits building),
+    3000 random quadruples (p = 2, 3; ranks 2–4), never violated. Control: the ℓ¹-type (Σ|e_i|)² violates it, so the
+    second moment is the functional for which the short-diagonal inequality holds.
+  - The flag identity in its proof: Σ D(F_i, F_{i+1}) − D(F₁, F₃) − D(F₂, F₄) = |U|² + |V|² − 2Σ⟨F_i, F_{i+1}⟩ =
+    D(U, V) ≥ 0 for U = F₁ + F₃, V = F₂ + F₄.
+  - At one place (an evaluation) h_{XY} = h_X h_Y and the displacement law of a tensor product is the convolution of
+    the factors' laws. Control: ordinary length over a split prime, the average of two places, breaks both. That is
+    exactly why Thm 6.66 builds a space of evaluations (extreme states) whose barycentre is ordinary length, and why
+    each evaluation selects a single sector.
+- Read: the sorting-network proof of superadditivity of the flag pairing; the passage from lattices to flags on the
+  mesh 1/n with calls converging to (6.22); extremality forcing Δ = L′_Y − h_Y(0)L = 0. No gap.
+- *My errors:* none.
+Script: `tools/rh_666_evaluations.py`. PASS.
