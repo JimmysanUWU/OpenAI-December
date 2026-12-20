@@ -1315,7 +1315,7 @@ Script: `tools/rh_624_sections.py`. PASS.
   - case 2's divisibility: for P₁ ≡ P₂ mod p^k, a section vanishing to order j at P₂ has l-th Taylor coefficient at
     P₁ divisible by p^{k(j−l)} (the entries of J₁J₂⁻¹ above the diagonal); control: at a point not congruent mod p the
     low coefficients are not divisible;
-  - (6.79): k d′ − δ ≥ kB(s−t) from δ ≤ h(d′/B − (s−t)), d′ > B(s−t), h ≤ B ≤ … (k ≥ 1 ≥ h/B);
+  - (6.79): k d′ − δ ≥ kB(s−t) from δ ≤ h(d′/B − (s−t)), d′ > B(s−t) and h ≤ B (so k ≥ 1 ≥ h/B);
   - the Riemann–Roch input "simultaneous jets of total length < N at points with distinct reductions have full rank"
     on actual reduced curves (y² = x³ + 1, x³ − 2, x³ + 2x + 3 over F₁₁ … F₁₉, up to three points, N ≤ 8): always full
     rank; at total length N the rank can drop (a torsion relation), exactly the boundary the lemma excludes;
@@ -1326,3 +1326,19 @@ Script: `tools/rh_624_sections.py`. PASS.
   (Fatou plus a common relative sampling position), (6.82) from the radix kernel length, and the monotone bounded
   difference D_w (0 ≤ D_w(B′) ≤ D_w(full box) = O(1)). No gap.
 Script: `tools/rh_621_frobenius_jets.py`. PASS.
+
+**Round 70, RH Ch. 8 brackets and quaternionic test identities (Def 8.9, (8.3), (8.4), Prop 8.35's (8.13)–(8.14)).**
+- *Checked in a classical model* (`tools/rh_ch8_brackets.py`), with lengths = determinants of width matrices:
+  - for P = det W (affine along rank-one directions), u(x)²P = 0 and the polarized identity (8.3) hold exactly;
+  - Prop 8.35's computation: at A + B = I the mixed real derivative of det(A+B) is −2 ((8.13)); for det(A+B) alone the
+    mixed derivative in the imaginary direction is also −2, so (8.14) fails (control), and averaging with the
+    realization whose second block is conjugated, as the proof does, makes it 0 while keeping (8.13) at −2;
+  - (8.4) for cycles of length 1, 2, 3: in the model "test i = vector with 1 at a_i and q_i at b_i, joint polynomial =
+    Moore determinant of the Gram matrix", Π e(b_i, a_{i+1}) P(0) = −2Re(q_m ⋯ q_1) for 150 random rational
+    quaternion labels each, with exactly the paper's order (last label leftmost); Re(q₁q₂q₃) ≠ Re(q₃q₂q₁) for some
+    labels (control), so the convention is not cosmetic; reading a test backwards with its label conjugated leaves
+    (8.4) unchanged.
+- What this shows: the identities Ch. 8 demands of a quaternionic test family are mutually consistent and are met
+  by a classical model with the stated conventions. It does not check that the paper's construction (§§8.6–8.9, via
+  Thm 7.2 and Thm 8.21) produces them; those sections remain read-only.
+Script: `tools/rh_ch8_brackets.py`. PASS.

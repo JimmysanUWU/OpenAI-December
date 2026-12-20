@@ -1,0 +1,10 @@
+PASS B1: u(x)^2 det = 0 (det affine along rank-one directions)
+PASS B1: (8.3) e(x,y)e(z,t) + e(x,z)e(y,t) + e(x,t)e(y,z) = 0 on det (exact, 60 cases)
+PASS B2 control: det(A+B) alone gives real -2 but imaginary -2 != 0, so the averaging is needed
+PASS B2: averaged realizations: (8.13) real mixed derivative = -2, (8.14) imaginary = 0
+PASS B3: (8.4) for cycles of length 1: prod e(b_i,a_{i+1}) P(0) = -2 Re(q_m...q_1) (150 random rational labels)
+PASS B3: (8.4) for cycles of length 2: prod e(b_i,a_{i+1}) P(0) = -2 Re(q_m...q_1) (150 random rational labels)
+PASS B3: (8.4) for cycles of length 3: prod e(b_i,a_{i+1}) P(0) = -2 Re(q_m...q_1) (150 random rational labels)
+PASS B3 control: Re(q1 q2 q3) != Re(q3 q2 q1) for some labels, so the paper's order convention is forced
+PASS B3: reading a test backwards (marks swapped, unit label conjugated) leaves (8.4) unchanged
+ALL PASS
