@@ -1,0 +1,17 @@
+PASS call: C_{s+t}(U, W) <= C_s(U, V) + C_t(V, W) (500 random triples)
+PASS call: C_s(join U_i, join V_i) <= sum_i C_s(U_i, V_i) (500 random families)
+PASS the call of a centered Gaussian increases with its variance (convexity)
+PASS near additivity: <K_b, X> >= |X|^2 gives d(K_b, X)^2 <= |K_b|^2 - |X|^2 <= (S* - (S* - delta_n^2))|b|^2
+PASS int e^s (u - a s - b)_+ ds = a e^{(u-b)/a} (20 random cases); with a = 1, b = 0 this is E e^X = int e^s E(X - s)_+ ds
+PASS the shift g log N in s2 cancels the factor N, and the two terms integrate to (1-g)exp(g logN/(1-g) + (1+eps)^2 L0/(2(1-g)^2)) and g exp(eps^2 L0/(2g^2)) (numerical integration in s, Gauss-Hermite in Z)
+PASS exponents: first exceeds P/2 + L0/2 by O(P^-3000), second is O(P^-9000) (gamma = P^-6000, eps = P^-12000, L0 <= P^3000, log N = P^100 log 2); the e^{P/2} classes leave a margin e^{P/2}
+PASS E e^{|U|/P} <= 2 E e^{U/P} = 2e^{sigma^2/(2P^2)} <= 2e^{(sqrt P + 1)/(2P^2)} < 3 (variance of the basic array entries <= sqrt P + 1)
+PASS control: the misreading (sqrt P + 1)^2/(2P) of the extracted text would give > 3 (resolved from the PDF)
+PASS conclusion: (2 + 10/P) P/log N < P^-6/2 with log N = P^100 log 2
+PASS midpoint walk: each step lowers the maximum over subsets by at least d(V, h_j V)^2/4, so sum d_j^2 <= 4 x initial max (<= 36 D0^2 when the initial max is <= 9D0^2) (300 runs in R^6)
+PASS sum_j d_j^2 <= 36 P^-12 sum_j c_j^2 forces d_j <= 6 P^-6 c_j for some j, and 6P^-6 <= P^-4
+PASS interchange: an isometry s within 2r of the identity on X changes the displacement of g by at most 4r (conjugation, 300 random isometries)
+PASS initial max <= (D0/2 + 2D0 + D0/2)^2 = 9 D0^2
+PASS Gaussian model: K = 8 classes give sup_w [log E e^(w max) - w^2/2] = 2.014 (Monte Carlo), within 0.05 of log K = 2.079 (the union bound gives <= log K exactly); endpoints within eps add O(eps), so H ~ log K suffices and two endpoints share a class once N > K
+PASS control: 64 independent endpoints need H about log N (sup excess 4.09 vs log 64 = 4.16), so H = P << log N is not available to independent endpoints (no proves-too-much)
+ALL PASS

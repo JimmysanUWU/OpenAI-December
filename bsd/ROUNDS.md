@@ -2007,3 +2007,36 @@ Script: `tools/sha_4_packing_end.py`. PASS.
   function from the loop (replaced by c(5 − c)); a "first scale" check that compared 3·10^{−2000} in floats (redone in
   logs).
 Script: `tools/sha_4_packing_lemma419.py`. PASS.
+
+## Round 105 — BSD Lemma 14.24 (collision of two actions): §14.6, the cost of the join and "returning to one word"
+
+Round 73 read §14.5 and checked the call inequalities and near additivity lightly; it left §14.6 at "read". This
+round does §14.6 and the end of Lemma 14.24's proof, and repeats the §14.5 inequalities only as controls.
+- *Checked* (`tools/bsd_1424_collision.py`, 16 checks):
+  - Second pass: the two call inequalities and the near-additivity polarization step; the Gaussian call increases
+    with the variance.
+  - The cost of the join: ∫e^s(u − as − b)₊ds = ae^{(u−b)/a}; with s₁ = (1 − γ)s − γ log N and s₂ = γs + γ log N the
+    two Gaussian calls integrate to (1 − γ)exp(γ log N/(1 − γ) + (1 + ε)²L₀/(2(1 − γ)²)) and γ exp(ε²L₀/(2γ²)), and the
+    shift γ log N in s₂ cancels the factor N (numerical integration in s, Gauss–Hermite in Z). With γ = P^{−6000},
+    ε = P^{−12000}, L₀ ≤ P³⁰⁰⁰ and log N = P¹⁰⁰ log 2 the first exponent exceeds P/2 + L₀/2 by O(P^{−3000}) and the
+    second is O(P^{−9000}). The e^{P/2} classes leave a factor e^{P/2} to spare against the hypothesis L₀/2 + P.
+  - The moment bound for the scores. The extracted text was ambiguous, so I read printed page 857 from the PDF image:
+    it is Ee^{|U|/P} ≤ 2e^{(√P+1)/(2P²)} < 3, as the variance bound √P + 1 gives. Control: the other reading
+    (√P + 1)²/(2P) would give more than 3.
+  - The conclusion (2 + 10/P)P/log N < P^{−6}/2.
+  - Returning to one word, in R⁶ with commuting coordinate translations: each midpoint step lowers the maximum over
+    subsets by at least d(V, h_jV)²/4, so Σd_j² ≤ 4 × (initial maximum) ≤ 36D₀²; the initial maximum is at most
+    (D₀/2 + 2D₀ + D₀/2)² = 9D₀²; Σd_j² ≤ 36P^{−12}Σc_j² forces d_j ≤ 6P^{−6}c_j ≤ P^{−4}c_j for some j; the interchange
+    bound d(s⁻¹gsX, X) ≤ 2d(sX, X) + d(gX, X) for isometries.
+  - A proves-too-much check of how Thm 14.26 is used: in a Gaussian model with K classes at distance one from the
+    root, sup_w[log Ee^{w max} − w²/2] ≈ log K (union bound), so H = P matches e^{P/2} classes; independent endpoints
+    need H ≈ log N (control: 64 independent endpoints give 4.05 against log 64 = 4.16). So the theorem's bound
+    P/log N is reachable only through the class structure, as the lemma intends.
+- Read: passage to Gaussian pair laws by repetition and the common rank lattice built from countably many lattice
+  expressions (ranks converge along a subsequence, quotient by rank distance zero, completion stays normalized,
+  modular and strictly valued); the clip-and-quantize approximation of calls; the sector comparison through
+  representatives. No gap.
+- *My errors:* a Monte Carlo version of the integrated bound was too noisy at small γ (replaced by quadrature); the
+  first interchange test conjugated by s instead of s⁻¹ (fixed); the Gaussian-model message first said ≤ log K for a
+  Monte Carlo value 0.03 above it (reworded: the exact bound is the union bound).
+Script: `tools/bsd_1424_collision.py`. PASS.
