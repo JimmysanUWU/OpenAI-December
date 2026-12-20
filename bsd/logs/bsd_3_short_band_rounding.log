@@ -1,0 +1,9 @@
+PASS derivative formula
+PASS derivative -> 0 as x -> 0
+PASS derivative bounded on (0, sqrt(.58)] max |F'| = 1.144
+PASS nu = t(1 - e^-lambda)/a
+PASS sqrt(lambda + delta) - sqrt(lambda) <= sqrt(delta)
+PASS control: the bound 'delta' instead of 'sqrt(delta)' fails often 2033/5000
+PASS twist by 2^h is within log 2/(2n) of z
+PASS g(lambda) moves by O(sqrt(delta)) for short bands
+ALL PASS

@@ -3609,3 +3609,12 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Checked (BSD p. 87 read from the page image, since the extracted text again drops the root):** BSD Def 3.63 puts f = Q(4) and c = √(log 2), the same constant as Ш Def 13.3 and Def 3.20; Def 4.41 states the Gaussian test with standard deviation √(log 2)‖v‖₂. The other parameters agree: working packets of ⌈Q(1.17)⌉ blocks of ⌈Q(1.16)⌉ bits, Ω of lists of ⌈d^{.000003}⌉ = ⌈d^{3α}⌉ packets with α = .000001 and one inert bit each, the mesh 2^{−⌈20 log₂ f⌉} on [−f, f] and [−f², f²], the tolerance f⁻⁸, the permutation test on bit positions, and the description-length bound f with complementary bits for negative indicators. Ш certifies the tests through e₅ (Thm 18.5(2)); BSD reads them "through Deep", with Deep = e₂, and BSD p. 89 notes that errors negligible at e₅ are negligible at Deep, which is the right direction (e₅ ≫ e₂). Its side claims also check: b = ⌈n/log 2⌉ exceeds every Deep-moderate number since log n ≥ (log d)^{99} ≫ (log d)², and a radix digit has width b log 2/n ∈ [1, 1 + log 2/n].
 - **My errors:** none.
 - **Script:** none (a reading round). No gap, no mismatch.
+
+## Round 200 — BSD's restatement of the Ш slot bounds (Def 3.30, (3.12)) and its short-band rounding step (p. 106)
+
+- **Grep first:** round 184 checked Ш's own slot formulas; BSD's restatement and its rounding argument had no check.
+- **Restatement:** BSD Def 3.30 and (3.12) match Ш Def 16.3 and Thm 18.10(1): cap in [.54, .58] (0.54 in Thm 3.80(1), so wrappers stay below .56), µ = tλ, ν = t∫_I s⁻¹ d log s = t(1/a − 1/b), deg S[w] = wν + Δ with −µν ≤ Δ ≤ Ctν log(2/λ), and the mixed-radix prefix identity.
+- **Page image:** the extracted text of p. 106 says the rounding changes x = √λ "by at most δ"; the page says √δ, which is the correct bound (with "δ" it would be false for small δ, control: 2033 of 5000 random cases).
+- **Checked:** the derivative of (1 − e^{−x²})log(2/x²) is 2xe^{−x²}log(2/x²) − 2(1 − e^{−x²})/x (symbolic), tends to 0 at 0 and is at most 1.15 in absolute value on (0, √.58], so the upper bound is uniformly continuous in √λ; ν = t(1 − e^{−λ})/a; √(λ + δ) − √λ ≤ √δ; the twist by 2^h with h nearest nz/log 2 is within log 2/(2n) of z; and the bound function moves by O(√δ) even for very short bands.
+- **My errors:** none.
+- **Script:** tools/bsd_3_short_band_rounding.py (log in logs/). No gap.
