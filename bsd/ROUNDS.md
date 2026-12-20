@@ -1109,3 +1109,18 @@ Script: `tools/rh_335_cube_tensor.py`. PASS.
 - Not rebuilt: Example 3.49 onward, the type-restriction bound H_n(V*) ≥ J(r − 1)H_n(V) − o(JN log d) via at most
   (1 + J)^{|A|} types (the ordinary sum bound).
 Script: `tools/rh_336_star_masks.py`. PASS.
+
+**Round 57, RH §3.3.7 (from the subadditive bound t to an additive functional, and the product metric).**
+- *What it does.* Replaces t one tensor at a time by b_Y(X) = lim(b(Y^m X) − m b(Y)), which is monotone, subadditive,
+  homogeneous on powers and additive on Y; along an enumeration this decreases to an additive p; putting F first
+  forces the distance 2 between radius-one points on distinct pages, hence lines, hence the product metric; then
+  H(T) = lim p(T_α)/α gives homogeneity; finally (3.23) for one common auxiliary tensor A.
+- *Checked* (`tools/rh_337_additive.py`, a toy on the monoid N² with a non-Euclidean norm as the bound): the bracket
+  decreases in m and stays below b; b_Y(Y + X) = b(Y) + b_Y(X); b_Y is still subadditive; the resulting p is additive
+  and keeps the first element's value. Also the two metric facts used: projection onto a line is nonexpanding (the
+  CAT(0) argument via d(a, b′)² ≥ d(a, a′)² + d(a′, b′)²), and a convex function bounded above on R is constant.
+- Read: the passage of (3.22) through each successive bound and the log(number of summands) excess bound from binary
+  splitting; (3.23)'s monotonicity in q via p′((X_i)₀) = 0 and convexity. No gap.
+- With rounds 55–57, §§3.3.5–3.3.7 of Thm 3.5's proof are read with their computations checked; §§3.3.2–3.3.4 and
+  the local laws of §3.2 remain (queue item 0).
+Script: `tools/rh_337_additive.py`. PASS.

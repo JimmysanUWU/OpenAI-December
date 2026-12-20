@@ -1,0 +1,4 @@
+toy Fekete construction: decreasing, below b, additive on the first element, subadditive; p additive, p(Y1) = b(Y1)
+a convex function with a nonzero affine minorant slope is unbounded on R (so bounded convex => constant)
+projection onto a line is nonexpanding
+PASS
