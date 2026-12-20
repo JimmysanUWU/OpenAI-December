@@ -1,0 +1,5 @@
+PASS 1. two chains generate a distributive sublattice (P itself is not distributive)
+PASS 2. g(F + G) <= g(F) + g(G) for three submodular g (3000 pairs each)
+PASS 3. sanity: g(F + F) = 2 g(F) (the sum flag of F with itself is F at half the threshold)
+PASS control: supermodular dim(X ^ A) violates it (1328 of 3000 pairs)
+ALL PASS
