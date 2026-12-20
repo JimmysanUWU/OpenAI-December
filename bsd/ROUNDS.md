@@ -670,8 +670,8 @@ check that only holds asymptotically; both were fixed (logs; the monotone test a
   sums, Lemma 14.29), and Chs. 10–12 beyond the rank bound.
 Script: `tools/bsd_ch13_14_checks.py`. PASS.
 
-**Round 33, the Lean route and the outside build (13:00–13:40Z).**
-- *Outside build.* Two press write-ups (i10x.ai, superpowerdaily.com, read 13:30Z; secondary sources, not Sutherland's own page)
+**Round 33, the Lean route and the outside build (~13:05Z).**
+- *Outside build.* Two press write-ups (i10x.ai, superpowerdaily.com, read ~13:05Z; secondary sources, not Sutherland's own page)
   report that Andrew Sutherland (MIT) checked commit 25d68c071b48, the same commit this review reads, on 20 Dec at 05:24 CET:
   40 of 40 checks passed across the five comparator challenges (BSD, ShaFiniteness, ShaAV, FunctionFieldBSD,
   TateDivisorsSurface), each built from source with no cache, four kernels plus Comparator, axioms only propext,
