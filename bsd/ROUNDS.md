@@ -1288,3 +1288,24 @@ Script: `tools/rh_451_grades.py`. PASS. (Round 63's full log `logs/rh_3214_fermi
   asymptotic in the starting scale, and measured that way the excess falls to 1e−8 by i = 10.
 - §4.50 is set-up and bookkeeping; no gap. With this round every section of Thm 4.41's proof (§§4.45–4.56) has a round.
 Script: `tools/rh_450_transfer.py`. PASS.
+
+**Round 68, RH §§6.24–6.26 inside Prop 6.123 (first diagram): wall sections, tests at a grid, the triangle rank (6.53).**
+- These sections are classical algebraic geometry on E^g, so they can be checked concretely
+  (`tools/rh_624_sections.py`):
+  - (6.86): for A > 0 and primitive A⁻¹-orthogonal v_i, A = Σ a_i[v_i] and b∏a_i = det A, exactly, 200 cases;
+    the isogeny y ↦ (v_iᵗy) has degree det(V)² (kernel counted on E[N]^g); the multiplier b∏(na_i − m₀)/n^g → det A
+    (my first tolerance ignored that a_i can be ~10⁻⁹ for long primitive vectors; with the correct error bound
+    2m₀Σ1/(na_i) it passes);
+  - the Riemann–Roch claim behind Def 6.126 ("leading orders agree with the indices except for a possible difference
+    of one at the last index") on actual curves: on y² = x³ − 2 at P = (3, 5) (infinite order) the orders of sections
+    of O(N·O) are 0, …, N−1; on y² = x³ + 1 at P = (0, 1) (order 3) the last order jumps to N exactly when 3 | N
+    (N = 2 … 8, exact power series);
+  - Lemma 6.125's grid count (more than 2gc/ε points, jets of length ⌊εn/g⌋) beats the degree nc while using only
+    Taylor orders < εn; weighted order is additive on products;
+  - (6.91): det(A − s[v] − t[v′]) is affine in each variable with mixed coefficient k₀ = det A · Gram_{A⁻¹}(v, v′), so
+    the rank of U(s) ∩ V(t) is exactly wk₀st; (6.93)'s monomial divisibility; both area estimates → T²/2; and the
+    simultaneous-splitting count (excluded coordinates = k′ × area of the union of rectangles, Monte Carlo 0.279 vs 0.280).
+- Read: wall divisors (6.87) as disjoint unions of L² fibres, the norm bound (6.88) and the countable diagonal choice
+  of k(L), the sum wall containing the intersection by the group law, H¹ vanishing for the kernel line bundle.
+  No gap.
+Script: `tools/rh_624_sections.py`. PASS.

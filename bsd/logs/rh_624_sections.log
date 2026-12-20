@@ -1,0 +1,13 @@
+PASS S1: A = sum a_i [v_i] and b prod a_i = det A for primitive A^{-1}-orthogonal frames (200 cases, exact)
+PASS S3: b prod (n a_i - m0)/n^g -> det A, relative error <= 2 m0 sum 1/(n a_i)
+PASS S2: degree of y -> My on E^g is det(M)^2 (kernel counted on E[N]^g)
+PASS S4: orders at a non-torsion point are 0..N-1 (N = 2..8)
+PASS S4: at a point of order 3 the last order jumps to N exactly when 3 | N (N = 2..8)
+PASS S5: > 2gc/eps grid points with jets of length floor(eps n/g) exceed degree nc, orders < eps n
+PASS S6: weighted order additive on products (2000 random polynomials, real weights)
+PASS S7: det(A - s[v] - t[v']) affine in each variable; mixed term = det A * Gram det * s t (exact)
+PASS S7: v' = +-v is excluded when v, v', v+v' are all primitive
+PASS S8: every f1^alpha f2^beta with alpha+beta >= N T' (a+b <= T') is divisible by f1^{Na} or f2^{Nb}
+PASS S9: strip upper sums and staircase unions both -> T^2/2 (0.50050, 0.49950)
+PASS S10: excluded coordinates = k' * area of the union of rectangles (MC 0.2789 vs 0.2800; triangle 0.32)
+ALL PASS

@@ -16,7 +16,9 @@ Item 7 (SA, Dec 14) is not load-bearing for the RH paper but appears to be for t
    not read by anyone. Test: the d-dependence of every constant in ATG §§9–15 (Astra noted "h^{O(1)} load bins at
    fixed dimension"); Cor 5.9's frame/cluster-point step needs no uniformity in d, but RH Thm 3.5(2) claims an
    O_S(log m) bound "uniformly in the dimensions". Check where that uniformity comes from. Then (3.1) on a two-leg
-   matrix test, where H = s log rank. Status: statement checked (round 20), proof unread.
+   matrix test, where H = s log rank. Status: statement checked (round 20); RH §§3.2–3.3 read by C with scripted
+   steps (rounds 55–65, no gap; Thm 3.27 is over Q̄). Still one reader, ATG above the plane still only C's Dec 12
+   rounds, and the uniformity in d of Thm 3.5(2) has not been traced.
 1a. **NEW, round 29: RH Thm 4.41, Prop 4.130 (§§4.45–4.46) and §6.40, where the system becomes non-classical.**
    **Round 47 correction:** the impossibility argument below is valid for a Hilbert–Schmidt metric only; for the
    paper's rank metric it is open whether honest separating flags exist (a Poincaré-inequality question for the
@@ -41,6 +43,9 @@ Item 7 (SA, Dec 14) is not load-bearing for the RH paper but appears to be for t
    *Round 39 pointer (most specific):* RH §4.47 (L24126–24296), where (4.178) is supplied. For every rank-type
    volume the bracket in (4.178) is ≤ log 2, so the bound is vacuous classically; the paper needs a gain growing like √m
    on concatenated tensor powers. Check that the functional of Prop 4.115 really has it.
+
+   *Rounds 66–67:* every section of Thm 4.41's proof (§§4.45–4.56) now has a C round (39–44, 50, 66, 67), no gap.
+   Still one reader. What is left in this item is Prop 6.123 / §6.40's agreement check.
 
 1. **RH Chs. 5–8, existence of the restriction system for E (Thms 5.62, 6.50, 6.66, 7.2, 8.2; Section 6.1 rules 1–9).**
    Every later step is formal once a system with these rules exists: energy ≥ 0 (Thm 10.19) and the local savings
