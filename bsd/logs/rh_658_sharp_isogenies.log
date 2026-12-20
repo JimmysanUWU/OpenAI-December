@@ -1,0 +1,6 @@
+PASS sharpness: p^beta V <= U iff beta >= max e_i, U <= p^alpha V iff alpha <= min e_i, and the cokernel of U + p^beta V has the full loss sum e_i iff p^beta V <= U (400 random Z_p-lattices)
+PASS tensor product: elementary divisors of U (x) U' are e_i + e'_j, so the depth intervals add
+PASS composition: the elementary divisors of the composite lie between the sums of the depth bounds, and the losses add
+PASS |ker(gf)| <= |ker f| + |ker g| on every interval (reduction mod p^D), so equality with the total loss forces each factor to its own loss
+PASS (6.15)'s slope transform: max over subspaces Y of d(Y) + w dim Y = sum_i (s_i + w)_+ for a filtered space with weights s_i (all subspaces of F_2^4 and F_2^5)
+ALL PASS

@@ -2331,3 +2331,21 @@ Script: `tools/rh_611_point_sequences.py`. PASS.
 - *My errors:* the first run sampled points at random and found only 4 with nR = O, below the threshold I had set,
   so it reported FAIL with every case correct; replaced by all points of small order on five curves.
 Script: `tools/rh_662_jet_flag.py`. PASS.
+
+## Round 117 — RH §§6.4–6.5: the sharpness calculus (Lemma 6.55, Thm 6.58) and the slope transform in (6.15)
+
+- *Checked* (`tools/rh_658_sharp_isogenies.py`, 5 checks), with Z_p-lattices (integer Smith normal form) and filtered
+  vector spaces over F₂:
+  - An inclusion U ⊆ V is sharp with depths [α, β] iff p^βV ⊆ U ⊆ p^αV, iff the elementary divisors lie in [α, β];
+    the cokernel of U + p^βV has the full loss Σe_i exactly when p^βV ⊆ U (400 random lattices, p = 2, 3, 5).
+  - Depths add under tensor product (elementary divisors e_i + e′_j) and the depth bounds add under composition, with
+    losses adding; |ker(gf)| ≤ |ker f| + |ker g| on every interval, so equality with the total loss forces each factor
+    to be sharp, as the proof of Lemma 6.55 says.
+  - (6.15)'s slope transform: max over subspaces Y of d(Y) + w dim Y equals Σ(s_i + w)₊ for a filtered space with
+    weights s_i (all subspaces of F₂⁴ and F₂⁵).
+- Read: the affine dependence of the degree on the width (loss additive and nonnegative, hence linear; the pole affine
+  and nonnegative on the line, hence constant); the two-prime integrality test; Thm 6.56's limits with uniformly
+  integrable slopes; the lower bound (6.13) and (6.16) for the degree of the saturated kernel. No gap.
+- *My errors:* my first Smith normal form scaled rows by the pivot, which changes the elementary divisors, and every
+  lattice check failed; replaced by a unimodular SNF. A vacuous check(True) line was removed.
+Script: `tools/rh_658_sharp_isogenies.py`. PASS.
