@@ -3465,3 +3465,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** Prop 13.2 (closed immersion into a Jacobian via Koszul vanishing; Ш(J/K) ≃ Br(Y) by Artin–Grothendieck), the duality over the good-reduction locus, the Weil-étale integral duality, §13.3 deformations of torsors and §13.4's correspondence on the surface. The identity d = b − χ − h is the paper's own derivation from (13.4); the published route (Lai–Longhi–Suzuki–Tan–Trihan, assuming finiteness, now supplied by Prop 13.2) gives the same identity.
 - **My errors:** the first draft multiplied the Euler factors one place at a time (millions of places at degree 8) and never finished; replaced by binary powering. Removed junk lines from that draft and made the divisible-group test check the exact order.
 - **Script:** tools/tate_13_leading_coefficient.py (log in logs/). No gap.
+
+## Round 182 — Tate Lemma 13.12 and (13.1) on a nonconstant curve: the Legendre curve over F_p(t)
+
+- **Grep first:** round 181 tested only a constant curve, where most terms vanish for trivial reasons.
+- **Checked:** for y² = x(x − 1)(x − t) over F_p(t), p = 3, 5, 7, the Euler product over every place of P¹ (good places by point counts in F_{p^n}, implemented from scratch; split or nonsplit multiplicative factors at t = 0, 1 read from the node; factor 1 at the additive place ∞) equals 1 exactly to degree 4 (p = 3, 5) and 3 (p = 7). So L = 1 and Lemma 13.12 holds with M = 0, T = 0, N = 1, h = 0. The wrong sign at t = 0 breaks this (control). The discriminant valuations are 2, 2, 8 (the model at ∞, Y² = X(X − s)(X − s²), is minimal since 8 < 12), so deg ω = 1, χ(B, Lie A) = 0, and (13.1) and d = b − χ − h give d = 0 and #D^γ = 1, consistent with L(A, 1) = 1.
+- **Read:** nothing new beyond round 181.
+- **My errors:** removed two junk expressions from the first draft.
+- **Script:** tools/tate_13_legendre.py (log in logs/). No gap.

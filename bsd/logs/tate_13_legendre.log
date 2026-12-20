@@ -1,0 +1,9 @@
+PASS p = 3: Euler product of the Legendre curve is 1 to degree 4
+PASS p = 3: control, wrong sign at t = 0 gives a nonzero term
+PASS p = 5: Euler product of the Legendre curve is 1 to degree 4
+PASS p = 5: control, wrong sign at t = 0 gives a nonzero term
+PASS p = 7: Euler product of the Legendre curve is 1 to degree 3
+PASS p = 7: control, wrong sign at t = 0 gives a nonzero term
+PASS v(Delta) at 0, 1, infinity = 2, 2, 8 (model at infinity minimal: 8 < 12) (2, 2, 8)
+PASS deg omega = 1, chi = 1 - deg omega = 0, d = b - chi - h = 0
+ALL PASS
