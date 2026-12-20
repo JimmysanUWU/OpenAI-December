@@ -1,0 +1,4 @@
+PASS f(Y) = y1 Y + ((y2 - y1)Y - s)_+
+PASS conditioning: Pr(X < -a) x 4d, E_a(U - a)^2/a, E_a|sqrt U - sqrt a| = d=10: 0.999, 3.25, 0.530; d=1000: 0.999, 1.97, 0.468; d=1000000: 1.004, 1.57, 0.439
+PASS |E_a(wY - s)_+ - E(w sqrt(log d) G - s)_+|/w <= 0.326 over d = 10..1e6, w, s; control without conditioning: error 0.088 -> 0.789
+ALL PASS

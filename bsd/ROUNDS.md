@@ -2765,3 +2765,20 @@ Script: `tools/rh_310_sector_volume.py`. PASS.
   comparison of E_a f(Y) (the step that produces E(w√(log d)G − s)₊).
 - *My errors:* none (one unused variable removed).
 Script: `tools/rh_3154_two_wire.py`. PASS.
+
+## Round 135 — RH Prop 3.154, the transverse-coordinate step: E_a f(Y) = E(w√(log d)G − s)₊ + O(w)
+
+- *Checked* (`tools/rh_3154_transverse.py`, 3 checks), with (X, Y) = √U(G₁, G₂), U = 2ΣE_j/j², a = log(4d − 1), and the
+  conditioning on X < −a done exactly by weighting each sample of U by Φ(−a/√U) (3·10⁶ samples):
+  - f(Y) = y₁Y + ((y₂ − y₁)Y − s)₊, and E_a Y = 0.
+  - Pr(X < −a)·4d = 1.00 at d = 10, 10³, 10⁶; under the conditioning E_a(U − a)²/a = 3.25, 1.97, 1.57 and
+    E_a|√U − √a| = 0.53, 0.47, 0.44, i.e. O(a) and O(1) as the proof says.
+  - The final comparison: |E_a(wY − s)₊ − E(w√(log d)G − s)₊|/w ≤ 0.33 over d = 10 … 10⁶, w ∈ {0.1, 1, 5},
+    s ∈ {−2, 0, 2}. So the error is O(w) with a constant that does not grow with d or s, which is what Prop 3.154
+    claims and what rounds 39–43 used. Control: without the conditioning the error grows from 0.09 to 0.79 as d goes
+    from 10 to 10⁶ (like √(log d)).
+- *Read:* the density bound C min(1, √u/a) exp(−(u − a)²/(2u)) and its split at a/2 ≤ u ≤ 2a, and the symmetry of G₂
+  at the end. No gap. With rounds 133–134 every step of Prop 3.154's proof except the scored exterior-power formula
+  [AR, Thm B.1] and the block comparison's appeal to it has now been checked numerically.
+- *My errors:* none.
+Script: `tools/rh_3154_transverse.py`. PASS.
