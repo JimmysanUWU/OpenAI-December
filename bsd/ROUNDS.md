@@ -1433,3 +1433,19 @@ Script: `tools/rh_6128_gaussian_levels.py`. PASS.
   averaged-score tail), the list sizes over K_i being N^{o(1)} and ≫ 1/ε, the height of P₀(0) made small by moving the
   groups left, and Lemma 6.132's statement. No gap.
 Script: `tools/rh_631_group_tilt.py`. PASS.
+
+**Round 77, RH §6.31 (moving the comparison levels one coordinate at a time), checked on real arithmetic data.**
+- *Checked* (`tools/rh_631_chebotarev_heights.py`):
+  - (6.113) by Chebotarev in prime-counting form: for a prescribed Frobenius in Q(ζ_m) (p ≡ a mod m, m = 4, 5, 7, 12),
+    Σ e^{a₀} log p over primes with a₀ + log p ∈ x + I₀ matches (1/φ(m))∫_{x+I₀} e^u du to within 0.8% (primes to 2·10⁷);
+  - (6.114)'s endpoint interval gives 1 − e^{−ℓ} up to O(ℓ*), and (N−1)(1 − e^{−1/N}) = 1 + O(1/N) for the ramp;
+  - moving a point, on y² = x³ + 17 (rank 2, Q₁ = (−2, 3), Q₂ = (−1, 4)), with P′ = nQ₁ and P = Q₂, exact rational
+    arithmetic to n = 18: the summed congruence depths Σ_p j_p log p (= ½ log of the denominator of x(P′ − P) at good
+    primes) over ĥ(P′) is 1.48, 1.20, 1.14 at n = 6, 12, 18, i.e. 1 + O(1/n) as the height pairing predicts, and they
+    differ from ½h(x(P′ − P)) by at most 2.84 (bad primes plus the archimedean part), bounded as the step needs.
+    My first test asked for 2% agreement at n = 18, which ignores the O(1/n) cross term ⟨Q₁, Q₂⟩; the paper's limit
+    ĥ(P′ − P_i)/ĥ(P′) → 1 is exactly this slow.
+- Read: the comparison lists (6.112), retaining simplex tests below each comparison, the auxiliary ramp whose predicted
+  score goes from 0 to 1 + O(N^{−c}), the choice of P′ avoiding the comparison points in the omitted local groups, and
+  the height bounds (6.116). No gap.
+Script: `tools/rh_631_chebotarev_heights.py`. PASS.

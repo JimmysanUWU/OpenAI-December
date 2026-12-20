@@ -1,0 +1,6 @@
+PASS K1: (6.113) Chebotarev weighting, ratio to (1/d) int e^u du: [1.0003, 1.0003, 1.0011, 1.0007, 0.997, 0.999, 0.9923, 1.0008]
+PASS K2: (6.114) endpoint interval gives 1 - e^{-l} up to O(l*)
+PASS K2: (N-1)(1 - e^{-1/N}) = 1 + O(1/N)
+PASS K3: sum_p j_p log p / h(P') -> 1 at rate O(1/n): n*|ratio-1| < 4 for n = 6..18 (n=6: 1.482, n=12: 1.202, n=18: 1.137)
+PASS K3: (1/2) h(x(P'-P)) minus the summed depths stays bounded (max 2.84 over n <= 18, bad primes and |x| included)
+ALL PASS
