@@ -928,3 +928,17 @@ Script: `tools/rh_454_rescaling.py`. PASS.
   rule out an implicit use, so queue 1a keeps it, worded as "read the realization functors of Ch. 6 for an implicit
   honest model".
 Script: `tools/rh_honest_register_audit.py`. (Lists and counts; the reading of the 24 is by hand.)
+
+**Round 46, correction to round 33: what the outside build page itself shows (~13:25Z).**
+- Sutherland's own page (math.mit.edu/~drew/openai-bsd/, the copy my fetch tool returned was stamped 04:15 UTC, page
+  updated 04:03 UTC) shows commit 25d68c071b48, Lean v4.34.1, axioms propext/Classical.choice/Quot.sound, and "31 of 40
+  checks passed so far", none failed: ShaFiniteness 8/8; BSD 5/8; ShaAV, FunctionFieldBSD, TateDivisorsSurface 6/8 each,
+  with Comparator and Lean paranoid still running. A dev.to write-up (updated 13:12 UTC) says BSD reached 8/8 by 04:28
+  UTC and the family stood at 38/40 with zero failures; the i10x/superpowerdaily pieces say 40/40. I could not see the
+  final state on the primary page. So round 33's "40 of 40" is the press figure, not something I read at the source.
+  What I can say is: weak BSD 8/8 (secondary, consistent with the primary page's partial state), Ш over Q 8/8 (primary),
+  the other three at least 6/8 with no failure (primary). The same write-up mentions a separate compile of BSD.lean by
+  a third person (24 minutes); not checked.
+- Odds: unchanged for weak BSD and RH m = 1 (~97%; the BSD challenge, which contains EllipticRH, is the one reported
+  8/8). ShaAV, function-field BSD and Tate surfaces stay at ~95% but rest partly on the secondary reports.
+- SUMMARY and METHODS wording corrected accordingly.

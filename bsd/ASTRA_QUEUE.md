@@ -3,7 +3,7 @@
 Each item: where, why it carries weight, what a second read should test. Status at the end of each line.
 
 **Round 33 note.** The theorems (weak BSD, RH for m = 1, Ш finite, function-field BSD, Tate in dim ≤ 2) are now
-reported kernel-checked by an outside build, 40/40. The Lean proves RH m = 1 by its own route, so every item below
+reported kernel-checked by an outside build (Sutherland: no failures; weak BSD 8/8 per write-ups, round 46). The Lean proves RH m = 1 by its own route, so every item below
 is now about the papers' routes, and items 0, 1a, 1, 2 matter most for symmetric powers m ≥ 2, which have no Lean.
 Item 7 (SA, Dec 14) is not load-bearing for the RH paper but appears to be for the Lean route.
 

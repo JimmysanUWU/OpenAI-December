@@ -1,9 +1,11 @@
 # Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–43)
 
 **Bottom line.** After 43 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
-press reports say Andrew Sutherland (MIT) built OpenAI's Lean from source at the commit this review reads and all
-40 checks passed on standard axioms, covering weak BSD over Q, finite Ш for abelian varieties, full BSD over
-function fields and Tate in dimension ≤ 2. The weak BSD proof also contains a full Lean proof of RH for L(E,s),
+Andrew Sutherland (MIT) checked OpenAI's Lean exports at the commit this review reads, on standard axioms. His
+page, as I could fetch it (04:15 UTC), showed 31/40 checks passed and none failed, with Ш over Q complete (8/8);
+later write-ups report the weak BSD challenge 8/8 and the family at 38/40 or 40/40 with no failure (round 46). The
+five challenges are weak BSD over Q, finite Ш (over Q and for abelian varieties), full BSD over function fields and
+Tate in dimension ≤ 2. The weak BSD proof also contains a full Lean proof of RH for L(E,s),
 whose statement I read and judge faithful. What stays open is the papers' own routes. The Lean's RH route is not the
 paper's (it barely touches quaternions and leans on the Dec 14 SA machinery), so symmetric powers m ≥ 2 and the
 paper's non-classical step (round 29, queue item 1a) rest on prose alone.
@@ -96,7 +98,7 @@ treats the band variable as honest (a basis, inner product or trace on it), and 
 ## Odds (updated after round 43)
 | Claim | First pass | After r30 | Now |
 |---|---|---|---|
-| Weak BSD over Q is true (Lean, checked outside: 40/40, Sutherland) | ~85% | ~85% | ~97% |
+| Weak BSD over Q is true (Lean, checked outside by Sutherland: BSD challenge 8/8 per write-ups) | ~85% | ~85% | ~97% |
 | RH for L(E,s), m = 1 (proved inside the same build, statement read) | ~85% | ~85% | ~97% |
 | Ш finite for abelian varieties over number fields (ShaAV challenge) | ~80% | ~80% | ~95% |
 | RH for all symmetric powers m ≥ 2 (paper only; same route as m = 1, round 38) | ~60% | ~62% (~70% local repairs) | ~66% (~74%) |
