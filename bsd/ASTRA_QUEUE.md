@@ -81,8 +81,14 @@ Item 7 (SA, Dec 14) is not load-bearing for the RH paper but appears to be for t
    Round 24: Props 9.29, 9.30 and the Sato–Tate part of 9.40 rebuilt (identity for g′ = gh^j, fourth-moment check of
    SU(2) vs Pin(2) on real curves). What remains for a second reader: Lemma 9.21's residue category and Lemmas
    9.35–9.37.
+   Round 209: Lemma 9.39's frame-independence step is exactly the modular law (exhaustive over F₂⁴; fails in the
+   pentagon lattice, as a control). Round 54 had covered Lemma 9.37. Still for a second reader: Lemma 9.21's residue
+   category, Lemmas 9.35–9.36, and the proves-too-much test above (another curve's Frobenius in place of h_p).
 3. **RH Lemma 11.11 (11.5): position-uniform bound for short-band costs A(1_J R⁻¹ H).** Lemma 11.15 needs it uniform
    in the interval's position; a hidden dependence on log frequency would break RH. Status: statement read.
+   Round 14 reduced the uniformity to Thm 10.19(i)'s translation rule; round 208 scripted the sorting bounds, the step
+   from submodularity to subadditivity (a supermodular control fails every time) and the positivity of f. Still for a
+   second reader: the integral representation of R⁻¹H by translates of U and (11.6).
 4. **BSD row and column estimates: Thms 3.85, 4.16, 6.8, Lemma 7.13, Prop 7.51–7.52 (proof of Prop 3.1, §7.8).**
    The whole "points ⇒ vanishing" direction. Test: where exactly r_alg enters (translation by points, height
    pairing) and that the 2r from the auxiliary register is not double counted with the column's r term.

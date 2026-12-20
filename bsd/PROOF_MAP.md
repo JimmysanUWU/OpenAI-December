@@ -27,7 +27,7 @@ Thm 1.1 ── Thm 1.2 ── Ch.2 mean of score → r_an ───────�
 |---|---|---|---|
 | Ch. 2 (Lemmas 2.10, 2.13, Prop 2.16, (2.9), proof of Thm 1.2 from Thm 2.8) | rebuilt | C | 5 |
 | Prop 3.1 ⇒ Thm 2.8 deduction, §3.1.1 weights (3.4), Example 3.2 | rebuilt | C | 10 |
-| Ch. 3: Lemma 3.19 (addition formula, divisors), Lemma 3.21 (division points, m/2-odd control), Lemma 3.23 (collision depth on real curves), Lemma 3.24 (shift choice by CRT), Lemma 3.27 (cost comparisons, Brouwer fixed point); restatements of Ш Def 13.3, Def 16.3/Thm 18.10, Thms 17.5, 17.15 (pp. 87, 106 from page images) | rebuilt / compared | C | 199–205, 207 |
+| Ch. 3: Lemma 3.19 (addition formula, divisors), Lemma 3.21 (division points, m/2-odd control), Lemma 3.23 (collision depth on real curves), Lemma 3.24 (shift choice by CRT), Lemma 3.27 (cost comparisons, Brouwer fixed point), Thm 3.26's parameters inside Lemma 3.27; restatements of Ш Def 13.3, Def 16.3/Thm 18.10, Thms 17.5, 17.15 (pp. 87, 106 from page images) | rebuilt / compared | C | 199–205, 207, 210 |
 | Where rationality of the points enters (Def 4.2, §3.4.2, §6.3: Galois cocycle σ⁻¹y_i − y_i ∈ E[M]) | proves-too-much test passed | C | 16 |
 | Def 3.35–3.36, Thm 3.38 probe estimates (Newton matrix unit-triangular over Z_p) | algebra checked | C | 16 |
 | Thm 4.16(3)–(4) form metric, Example 4.17, coefficient 1/(6τ) in (4.4) | algebra checked | C | 17 |
@@ -87,14 +87,14 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Thm 3.43 on stars: consistency with Q̃(⟨2,2,2⟩) = 4, ω < 2.3714, quantum functionals | proves-too-much test passed | C | 21 |
 | §§3.2.1.3–3.2.2.3 (modular spectrum, two-cut wire decomposition, CAT(0), local maxima, grids, extraction) and §§3.3.2–3.3.7 | read, steps scripted (fermionic vertex-operator identity checked on an explicit Fock space) | C | 55–64 |
 | §§3.2.1.1–3.2.1.2 (tensor functionals, transport, Gauss valuation, joint convexity); Thm 3.27 is over Q̄ (PDF image) | read, steps scripted | C | 65 |
-| Lemma 11.11 (11.5) | read; uniformity reduced to Thm 10.19(i) translation rule | C | 14 |
+| Lemma 11.11 (11.5) | uniformity reduced to Thm 10.19(i) translation rule (round 14); sorting bounds, submodular-to-subadditive step and positivity of f scripted with a supermodular control (round 208) | C | 14, 208 |
 | (11.12) bounded B_m, m = 1..4, CM and non-CM; pole rule of Thm 1.3 | rebuilt (numerics with sharp controls) | C | 14 |
 | Section 6.1 rules: mutual consistency (degree/length windows), Example 6.23, Lemma 6.52, Thm 6.66 start, Example 7.3 | checked | C | 23 |
 | Thm 7.2: Example 7.3 and the probabilistic steps of Lemma 7.38 (from a permutation to a gap); §7.11 volume determinant (7.87) and the functional equation (7.89) forcing p = (t − κ)₊, with two-shape controls; Lemma 7.71 algebra and interpolation; Lemma 7.32 identities (midpoint identity in the apartment, with a third-flag control); Def 7.34 Lorentz form and the direction independence of B(p) (signature control), Thm 7.37 L^j bound | rebuilt (simulation and exact checks with controls); rest of Thm 7.2 read | C | 136, 176–178, 180 |
 | Separating flags (4.16): HS-version impossible classically; rank-metric version open (round 47 correction) | proves-too-much test: no gap either way | C | 29, 47 |
 | Prop 4.130 entropy step and (4.180); Prop 9.14 bridge (honest counts × ρ₀, concavity, Schur complement) | rebuilt | C | 31 |
 | Section 6.1 rules satisfied by E's system (Thms 5.62, 6.50, 6.66, 7.2, 8.2) | outline | C | – |
-| Props 9.29–9.30, Lemmas 9.35–9.42, Prop 9.40 (phase in G, Haar law) | outline | C | – |
+| Props 9.29–9.30, Lemmas 9.35–9.42, Prop 9.40 (phase in G, Haar law) | Props 9.29–9.30 and the Sato–Tate part of 9.40 rebuilt (round 24); Lemma 9.37 (round 54); Lemma 9.39's frame-independence step is the modular law, checked over F₂⁴ with a pentagon control (round 209); the rest read in outline | C | 24, 54, 209 |
 | Chs. 2–4 (filtrations, AC divisibility, simultaneous approximation) | untouched | – | – |
 | Ch. 12 (Thm 12.3 Gaussian clipping: tail formula, quaternion projections, clip bounds; Cor 12.4 prime facts and second primitive; Cor 12.5; Example 12.6), with a control on the growth of the prime weights | rebuilt; §12.1's proof of Thm 11.4 read | C | 167 |
 
