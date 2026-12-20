@@ -2934,7 +2934,7 @@ Script: `tools/bsd_9_restrictions.py`. PASS.
     truncated segment, and the segment has length δ(1 − 1/M₀) + O(δ²), as (9.38) uses.
   - Restoring the stage: [[G, GR₀*],[R₀G, H]] − D₁D₁* with D₁ = √z*·[B; R₀B] factors exactly as the paper says, so
     the margin survives because G − z*BB* is the margin at zero. Control: other lower rows break positivity in
-    276/300 cases, so the choice R₀√z*B matters.
+    269/300 cases, so the choice R₀√z*B matters.
   - (9.40): Xq = Bx gives X′q = B′x and M′_q − M_q = b_x.
   - (9.42): with |U| = |C| − |K| the possibly unbounded I_q terms cancel exactly (tested with |I_q| up to 10⁶),
     leaving only the slack of (I.5.3).
