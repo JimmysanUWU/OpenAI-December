@@ -1,0 +1,5 @@
+PASS #Br(E1 x E2) = q prod(1 - a_i b_j/q) = (a-b)^2, a perfect square (717 pairs, p <= 23)
+PASS control: exponent 0 gives a non-integer unless p | a-b 717/717
+PASS control: exponent 2 gives a non-square 717/717
+PASS self-product E x E with End = Z[pi]: #Br = 1
+ALL PASS

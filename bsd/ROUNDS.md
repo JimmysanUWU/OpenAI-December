@@ -3473,3 +3473,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** nothing new beyond round 181.
 - **My errors:** removed two junk expressions from the first draft.
 - **Script:** tools/tate_13_legendre.py (log in logs/). No gap.
+
+## Round 183 — Tate Cor 14.1: the Artin–Tate formula as printed at the end of §14, on products of elliptic curves
+
+- **Grep first:** round 37 read Cor 14.1's reductions (Morrow, Ambrosi, Kummer); the printed Artin–Tate display had no test.
+- **Checked:** for Y = E₁ × E₂ over F_p (p ≤ 23, all 717 pairs of distinct Frobenius traces a ≠ b, from point counts): ρ = 2 with fiber intersection matrix [[0, 1], [1, 0]] of determinant −1 = (−1)^{ρ−1}, as the proof's index-theorem sign says; χ(O_Y) = 0, dim Pic⁰ = 2, so the display gives #Br(Y) = q·∏(1 − αᵢβⱼ/q), which equals (a − b)² exactly, an integer square every time. Controls: with exponent 0 in place of χ − 1 + dim Pic⁰ the value is not an integer unless p | a − b; with exponent 2 it is never a square. For E × E, assuming End = Z[π] (rank ρ = 4, |det| = |disc Z[π]| = 4q − a²), the formula gives #Br = 1.
+- **Read:** Morrow's reduction to surfaces (Lefschetz pencil choice, Katz–Messing multiplicities, the lifting criterion), the descent over finitely generated fields, the one-cycle case by hard Lefschetz, semisimplicity at roots of unity, and the appeal to Milne's Theorem 6.1 (with Illusie for characteristic 2).
+- **My errors:** the first exponent-0 control counted the 12 pairs with p | a − b as failures; those give integers, so the control now says so.
+- **Script:** tools/tate_14_artin_tate.py (log in logs/). No gap.
