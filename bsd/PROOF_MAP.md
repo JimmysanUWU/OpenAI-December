@@ -99,7 +99,8 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Lemma 1.3 reduction; proves-too-much test vs. Ш^S (needs solubility at every good place) | rebuilt | C | 15 |
 | Thm 22.2 collision, Thm 29.1 constant c_{X,F} independent of M, K, P; §30 contradiction, Cors 30.1–30.2 | checked | C | 27 |
 | §21.6 Lemma 21.12 (two bits, table packing exact) and the balanced refinement for (21.4) | rebuilt | C | 92 |
-| §§21.1–21.5 (tensorisation, extremal degree bounds, orthogonality), §23 (common model), Prop 2.4 | outline | C | 15 |
+| §§21.2–21.3 (equality of squared norms, orthogonality on disjoint blocks, Lemma 21.9 on a non-flat CAT(0) cone with control), §23.1 (slots vs Thm 7.2's conventions, the binomial array G) | rebuilt (identities, model, exact arithmetic); Lemma 21.10 read | C | 126 |
+| §21.1 (extremal degree bounds), §21.5 (mean flag), §23.2 (common model), Prop 2.4 | outline | C | 15 |
 | §24 Taylor packets: Lemma 24.3 surjectivity (curve over F₁₀₁, margin control), Lemmas 24.5, 24.7, 24.8–24.11, Thm 24.12 (ramified 7-adic example), Lemmas 24.13–24.14 | rebuilt | C | 49, 84, 85 |
 | §25.5–25.7 bins, third reading (25.13), descent Lemma 25.13, Thm 25.5 exponent chain; §25.3 theta localization (actual theta sections), §25.4 colors (Lemma 25.9, (25.9)–(25.10)); §§25.1–25.2 | rebuilt; §§25.1–25.2 outline | C | 86, 93, 94 |
 | §26.5 Lemma 26.9 (Pascal blocks (26.8) exact), §§26.7–26.8 (two centers, charged reading, end of Prop 26.3); §§26.1–26.2 switches and degree integral (Prop 24.9 pole bound read from the PDF), §§26.3–26.4 one flag (Lemma 26.6); §26.6 | rebuilt; §26.6 outline | C | 87, 88, 95, 96 |
