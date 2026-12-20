@@ -3560,3 +3560,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** nothing new.
 - **My errors:** the first version did not undo line-break hyphenation ("Sec- tion") and missed nested locations; fixed by normalizing the text and matching section-number prefixes.
 - **Script:** tools/bsd_sha_import_coverage.py (takes the BSD text path; log in logs/). An audit, not a gap test.
+
+## Round 194 — Ш §7.3.4 (linear systems on direct sums; BSD cites it 5 times, the most-cited read-only spot of round 193)
+
+- **Grep first:** round 168 noted §7.3 was untouched apart from Lemma 3.12 before rounds 168–171, which covered §§7.3.6–7.3.8; §7.3.4 had no script.
+- **Checked:** the triangular rank bounds rank T_{≤i} − rank T_{≤i−1} ≥ rank Tᵢᵢ and rank T ≥ Σ rank Tᵢᵢ for block lower-triangular matrices over F₇ with rank-deficient diagonal blocks (300 cases); an upper-triangular matrix with zero diagonal blocks has positive rank in 295 of 300, so the bound only speaks about the diagonal (control). The partial-product system p₀ = id, pᵢ − fᵢpᵢ₋₁ = 0 has identity diagonal, is invertible, and its unique solution is the list of products, with split lists agreeing. The Horner action of integers and the carry argument for additivity: Eᵢ = Wᵢ − Uᵢ − Vᵢ − cᵢ·id has E₀ = 0 and Eᵢ = 2Eᵢ₋₁ with carries in {0, 1}, so all Eᵢ vanish (300 integer pairs acting on random integer matrices). Directed loss and discrepancy: ρ(A, B) = r(A | B) + r(B | A) on all pairs of subspaces of F₂⁴, and the directed triangle inequality on 20000 random triples.
+- **Read:** matrices between legal sums via the two universal properties, the direct-sum functor as left and right adjoint to repetition, PP formulas on a common epimorphic cover (Def 7.11), and the extension of the action to short rationals on objects where integers act invertibly.
+- **My errors:** none.
+- **Script:** tools/sha_7_3_4_linear_systems.py (log in logs/). No gap.

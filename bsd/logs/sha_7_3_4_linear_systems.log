@@ -1,0 +1,6 @@
+PASS triangular rank bounds (300 random block matrices)
+PASS control: zero diagonal blocks do not force rank zero 295/300
+PASS partial products: identity-diagonal system invertible, unique solution, split lists agree
+PASS Horner action and the carry recursion E_i = 2E_{i-1}, E_0 = 0 (300 cases)
+PASS rho = r(A|B) + r(B|A) (all 67^2 pairs) and the directed triangle inequality
+ALL PASS
