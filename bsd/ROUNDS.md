@@ -3481,3 +3481,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** Morrow's reduction to surfaces (Lefschetz pencil choice, Katz–Messing multiplicities, the lifting criterion), the descent over finitely generated fields, the one-cycle case by hard Lefschetz, semisimplicity at roots of unity, and the appeal to Milne's Theorem 6.1 (with Illusie for characteristic 2).
 - **My errors:** the first exponent-0 control counted the 12 pairs with p | a − b as failures; those give integers, so the control now says so.
 - **Script:** tools/tate_14_artin_tate.py (log in logs/). No gap.
+
+## Round 184 — Ш §§16.1.3–16.1.4 (Defs 16.3–16.6, Example 16.7): slot slopes and shell integrals
+
+- **Grep first:** round 172 covered §16.3 (valuation lengths, node length in a discrete Witt model); §16.1's shell integrals had no script.
+- **Checked (numerical integration over the shell 1 < r < p, 40 random bands, p ∈ {2, 3, 5, 7, 11}):** Def 16.3's slope ν = t∫_I d log s/s = t(1/a − 1/b). Def 16.4: with the band cap λ ≤ .58 < log 2 ≤ log p at most one shift j has p^j r ∈ I (a band wider than log p has two shifts somewhere, control 40 of 40). Def 16.5: the module length ND·nt·nhρ integrated against dr/r² and normalized gives hµ on the station. Example 16.7: for I′ = p^d I the node length ∫tt′min(g_j, g_{j+d})dr/r², summed over shell pieces, equals tt′p^{−d}log p ∫_I d log s/s. The prefix identity of §16.1.3 (weights = products of the preceding bases) is a bijection onto [0, ∏b) and the widths add.
+- **Read:** Def 16.1's hypotheses, the matrix width bounds of Def 16.2, the canonical bundle S[w] with deg S[w] = wν + Δ and −µν ≤ Δ ≤ Ctν log(2/λ), Def 16.6's product tower and long bars, and Def 16.8's realization requirements.
+- **My errors:** none.
+- **Script:** tools/sha_16_1_shell_integrals.py (log in logs/). No gap.

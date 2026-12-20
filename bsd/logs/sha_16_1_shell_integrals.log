@@ -1,0 +1,7 @@
+PASS Def 16.3: nu = t(1/a - 1/b)
+PASS Def 16.4: at most one active shift when lambda <= .58
+PASS control: a band wider than log p has two shifts somewhere 40/40
+PASS Def 16.5: local length on the station = h*mu
+PASS Example 16.7: node length = t t' p^-d log p int_I dlog s/s
+PASS prefix identity is a bijection onto [0, prod b) and widths add
+ALL PASS
