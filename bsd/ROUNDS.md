@@ -3553,3 +3553,10 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the weighted product of diagrams (weights cᵢ = πᵢ/Lᵢ, sums with both universal properties, faithful local length), and §18.4's preservation of the joint flag laws under the product.
 - **My errors:** none.
 - **Script:** tools/sha_18_5_minimax.py (log in logs/). No gap.
+
+## Round 193 — Audit: which of BSD's citations of the Ш paper land in scripted sections
+
+- **Checked:** tools/bsd_sha_import_coverage.py reads BSD's 258 bracketed citations of [34] (hyphenation undone) and classifies each by a hand-kept table of the Ш sections scripted in rounds 84–192. 123 (48%) land in scripted sections, 61 (24%) name all of §7.3 or §7.5, of which §§7.3.6–7.3.8 and 7.5.3–7.5.4 are scripted, and 74 (29%) land only in read sections. Tonight's rounds 179–192 moved §§13.1/13.3, 14, 16.1, 17.1, 17.3/17.5/17.15 and 18.1/18.5 (together about 35 citations) from read to scripted. The most-cited read-only locations are §7.3.4 (5), §7.5.5 (5), §7.5.6 (5), §§15.2–15.3 (8), §17.4 (3), §§7.3.1, 7.3.3 (6) and §10.2 (3).
+- **Read:** nothing new.
+- **My errors:** the first version did not undo line-break hyphenation ("Sec- tion") and missed nested locations; fixed by normalizing the text and matching section-number prefixes.
+- **Script:** tools/bsd_sha_import_coverage.py (takes the BSD text path; log in logs/). An audit, not a gap test.
