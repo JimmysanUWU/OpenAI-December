@@ -118,7 +118,8 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | §7.5.3–7.5.4 (imported by BSD 27 times): poles, (s − t) rank f ≤ p(f), HN optimality and nesting, flag-pairing bound, clipping (Defs 7.50–7.51, tails, Lipschitz, poles, additivity) | rebuilt (filtered F₂ chart, brute force over F₂⁴) | C | 168 |
 | §7.3.7 (leakage, Defs 7.24–7.30: formulas, duality, submodularity, commutative squares (sharp), grading, integrated and truncated leakage, truncated distance, clipping) | rebuilt (exact F₂ linear algebra) | C | 169 |
 | §7.3.8 (hinges, squared excess, duality of pair laws, Lemma 7.35 quantiles along a chain with ascending-quantile control) | rebuilt (F₂ⁿ subspace lattices, pairwise laws only) | C | 170 |
-| rest of §7.3 (§§7.3.1–7.3.6, 7.3.9) (imported by BSD; four-point estimate Lemma 3.12 rebuilt in round 17), §§7.5.1–7.5.2, 7.5.5–7.5.6, 13–18 | untouched or read in passing | C | 17 |
+| §7.3.6 (Lemma 7.18 apartments, Def 7.20 cell masses, Def 7.21 degree concavity with submodular control, CAT(0) comparison with a third flag, Def 7.22 specialization, Example 7.23, indicator estimate) | rebuilt (F₂³, F₂⁴) | C | 158, 171 |
+| rest of §7.3 (§§7.3.1–7.3.5, 7.3.9: saturation, legality, PP formulas, strictification, pooling), §§7.5.1–7.5.2, 7.5.5–7.5.6, 13–18 | untouched or read in passing | C | 17 |
 
 ## Level 4. Tate for divisors (Tate paper, 79 pp)
 | Node | Status | Readers | Rounds |

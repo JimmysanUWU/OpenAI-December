@@ -1,0 +1,9 @@
+PASS Lemma 7.18: sum and intersection descriptions agree; unions, intersections and coordinates preserved (36 flag pairs, all upper sets)
+PASS Def 7.20: cell masses = cell lengths, nonnegative, total |V|
+PASS Def 7.21: flag degree homogeneous and superadditive on an apartment; pairing = degree of the tail function
+PASS control: a submodular h breaks superadditivity (68 of 150)
+PASS CAT(0) comparison with a third flag in general position (max lhs - rhs 0.000) and the interpolation Lipschitz bound
+PASS specialization: marginals kept, d contracts, interpolation defect <= t(1-t)(d^2 - d_S^2)
+PASS Example 7.23: three lines, d^2 = 1 and equal specializations along L3
+PASS d(X + cP, Y)^2 = c^2|P|^2 + 2c<P, X - Y> + e with 0 <= e <= d(X,Y)^2
+ALL PASS

@@ -3375,3 +3375,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the Lipschitz-test argument by summation by parts over upper tails, the contraction of hinges under adding a fixed flag, under the pair map (X ∧ (Y+c), (X−c) ∨ Y), and under meets and joins with a fixed flag for b ≥ 0, and the mixture versions.
 - **My errors:** none in the mathematics; a needlessly fine integration grid was coarsened.
 - **Script:** tools/sha_7_3_8_chain_quantiles.py (log in logs/). No gap.
+
+## Round 171 — Ш §7.3.6 (imported by BSD as [34, §7.3.6] and within [34, §7.3]): apartments, flag degree, the CAT(0) comparison, specialization
+
+- **Grep first:** round 158 checked the four-point inequality on random flags in F₂⁴ (BSD Lemma 8.26's version); Lemma 7.18, Defs 7.20–7.22, Example 7.23 and the CAT(0) comparison with a third flag had no script.
+- **Checked (subspaces of F₂³ and F₂⁴):** Lemma 7.18 for 36 pairs of flags and all upper sets of each index rectangle: the sum Σ_{U} X_i ∩ Y_j equals the intersection ∩_i(X_{i+1} + Y_{j_i}), A preserves unions and intersections, and coordinate upper sets give X and Y. Def 7.20: cell masses equal the cell lengths (X_i∩Y_j)/((X_{i+1}∩Y_j) + (X_i∩Y_{j+1})), are nonnegative and total |V|. Def 7.21: flag degree is homogeneous and superadditive on an apartment for supermodular h (isotone score functions that are not just sums), a submodular h breaks superadditivity in 68 of 150 cases (control), and the tail function of Y gives deg_h X = ⟨X,Y⟩. The CAT(0) comparison d(Z,[X,Y]_t)² ≤ (1−t)d(Z,X)² + t d(Z,Y)² − t(1−t)d(X,Y)² with Z in general position (400 triples) and the interpolation Lipschitz bound. Def 7.22: specialization keeps marginals, contracts d, and the interpolation defect is at most t(1−t)(d(X,Y)² − d(SX,SY)²). Example 7.23 exactly. The indicator estimate d(X + cP, Y)² = c²‖P‖² + 2c⟨P, X−Y⟩ + e with 0 ≤ e ≤ d(X,Y)².
+- **Read:** the proof of Lemma 7.18 by successive decompositions z = a_i + b_i, and the passage to the completion as a CAT(0) space.
+- **My errors:** removed three junk expressions (an unused h, a "+ 0·dim" term, a zero-variance noise term) and made the isotone score functions non-additive.
+- **Script:** tools/sha_7_3_6_apartments.py (log in logs/). No gap.
