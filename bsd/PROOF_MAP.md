@@ -115,3 +115,6 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Prices/SA core §§B–N | read only (dec14) | C | not load-bearing for RH: all citations are comparisons (round 20) |
 | ET, HC (Nov 24) | read in Dec 12 review | C | |
 | RH Lemma 6.101 (separating flags realized in Thm 5.29 neutral category, abstract over G) | rebuilt (consistency with round 29; obstruction uniform in dim U) | C | 34 |
+| RH Prop 4.130 proof §§4.45–4.49 (separating flags from Gaussian-width volumes) | rebuilt (numerics; Lemma 3.150, Prop 3.154 used as stated) | C | 31, 39–43 |
+| RH Thm 11.17 m ≥ 2 path (Peter–Weyl, (11.5) degree, CM ε_K) | rebuilt | C | 14, 38 |
+| Tate Cor 14.1 above surfaces (Morrow, Ambrosi Cor 1.2.3, Kummer) | read; reductions published | C | 37 |

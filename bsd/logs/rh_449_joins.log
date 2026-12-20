@@ -1,0 +1,1 @@
+interpolation formula max_u[min(0,z-u)+tu] = tz checked; worst mesh loss 0.2445 <= t*rho

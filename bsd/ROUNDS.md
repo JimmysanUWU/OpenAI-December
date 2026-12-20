@@ -881,3 +881,18 @@ Script: `tools/rh_447_mesh.py`. PASS.
     d(X_t, πX_t) ≥ tr; realizing π on the active index as τUτ with UY_t = Y_t gives tr ≤ 2d(Y_t, τY_t).
 - Only §4.49 (finite joins of literal rays) remains of Prop 4.130's proof. No gap.
 Script: `tools/rh_448_segment.py`. PASS.
+
+**Round 43, RH §4.49 (finite joins of literal rays): Prop 4.130 now read through.**
+- *Checked* (scalar model: scores as vectors, join = max, meet = min, valuation = mean, as in (4.1)–(4.2)):
+  - the interpolation formula max_u[min(0, z − u) + tu] = tz on [−20, 20], with mesh loss ≤ tρ (2000 random cases);
+  - the shift bookkeeping (diagonal ray s = t(u + 20), secondaries +40t, final −20t gives J₀ + tu on primaries and
+    C + 20t on secondaries), and that u = −20 returns the primary block because clipping keeps X₁ ≥ X₀ − 20;
+  - the valuation increment s/2 of (A ⊕ C) ∨ Δ((A ∧ C) + s) for equal blocks, which with (4.179) identifies the
+    literal ray;
+  - displacement of the regrouped array = primary displacement × √(primary fraction), since secondaries are fixed;
+  - discarded gates have 2√(log k/R) > 40, i.e. k > D⁴⁰⁰, where the scalar bound 40t suffices.
+- With rounds 31 and 39–42, every section of Prop 4.130's proof (§§4.45–4.49) has now been read by C, with the
+  numerical steps checked. Not rebuilt: Lemma 3.150's scored sector formula and Prop 3.154 itself (used as stated).
+  Queue item 1a narrows to Thm 4.41's proof (§§4.50–4.56: transfer along scales, Busemann limits, adjoining the tests)
+  and §6.40's Prop 6.123.
+Script: `tools/rh_449_joins.py`. PASS.
