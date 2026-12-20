@@ -65,7 +65,10 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 ## Level 3. Finite Ш (Sha paper), used by BSD 260 times
 | Node | Status | Readers | Rounds |
 |---|---|---|---|
-| Thm 1.1 strategy (finite descent + packing of multiples of one class, §§21–30) | outline | C | – |
+| Thm 1.1 strategy (finite descent + packing of multiples of one class, §§21–30) | read | C | 15 |
+| Lemma 1.3 reduction; proves-too-much test vs. Ш^S (needs solubility at every good place) | rebuilt | C | 15 |
+| §22 packing theorem, §§26–29 increment bound, Prop 2.4 height bound | outline | C | 15 |
+| Cor 1.10 (Brauer class with invariant sum 1/m) | consistent with Manin + Cassels–Tate | C | 15 |
 | §§7.3, 7.5, 13–18 (imported by BSD) | untouched | – | – |
 
 ## Level 4. Tate for divisors (Tate paper, 79 pp)

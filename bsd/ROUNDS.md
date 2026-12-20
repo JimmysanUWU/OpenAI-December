@@ -176,3 +176,25 @@ degree-n polynomials in the quaternion coordinates, sorting argument for subaddi
 now reduces to item 1 (the translation action exists on the constructed system).
 BSD Def 3.4 (jet evaluation on a torsion grid is an isomorphism): the kernel's divisor class is jd(b + da) up to
 sign, nonzero by the order hypothesis; checked.
+
+**Round 15, Sha paper: architecture and the proves-too-much test.** Strategy (§1.3): by finite descent pick
+ξ ∈ Ш(A/k) of large order M (A geometrically simple, principally polarised after Lemma 1.3, classical); take the
+2^{m₀} multiples ξ_u on a cube, labels q_v(u) ∈ A[D] at places above one prime p splitting completely, chosen
+after M with log p ~ (log M)^{1/102} (Chebotarev); mean flags Z_u; a packing step gives two vertices whose
+increment is |δ_e| ≤ P⁻⁴, while points H_{e,τ} of small height on the torsor T_e of class c_e ξ, with conjugates
+meeting two prescribed reductions, force δ_e ≥ c/P for every e ≠ 0, which is a contradiction. Lemma 1.3 (reduction to
+geometrically simple principally polarised A, Ш infinite over every finite extension) checked: restriction,
+corestriction and isogeny kernels are killed by fixed integers, so they are finite by (1.1).
+- *Proves-too-much test.* The weaker group Ш^S (classes locally trivial outside a fixed finite S) has elements of
+  unbounded order whenever S contains a finite place: local duality makes H¹(k_v, A) ≅ A^∨(k_v)^*, which contains
+  (Q_p/Z_p)^{g[k_v:Q_p]}, and Poitou–Tate leaves the global image large. An argument using only solubility above the
+  auxiliary prime p would refute this. The paper uses solubility at every place outside the fixed bad set S (good
+  models of the torsor at all good places, so the different and height bounds cost O(1) from the fixed primes in S;
+  §§2, 25–26 "use a local point of the torsor to obtain a good model"). At a place where a class of order M is not
+  soluble the torsor has no good model and the cost grows with the local order, i.e. with log M, which is fatal
+  against the margin P ~ (log M)^{1/102}. Test passed structurally.
+- Cor 1.10 (a single algebraic Brauer class with constant local evaluations and invariant sum 1/m) is what
+  Manin's comparison with the Cassels–Tate pairing gives once Ш is finite (non-degeneracy, then choose
+  β ∈ Ш(A^∨) pairing to 1/m), so it is consistent with known theory.
+- Not rebuilt (queue item 6): the packing theorem (§22), the increment lower bound (§§26–29), Prop 2.4's height
+  bound for H_{e,τ}.

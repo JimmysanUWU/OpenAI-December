@@ -21,7 +21,9 @@ Each item: where, why it carries weight, what a second read should test. Status 
    Status: deduction and weights checked; estimates themselves unread.
 5. **BSD Thm 15.1 core (Lemmas 15.9–15.17): vanishing ⇒ independent rational points.** Test: rationality of P*
    (Lemma 15.15) and independence from the Gram condition (15.1). Status: point packets checked; rest outline.
-6. **Sha paper, Thm 1.1 via §§22–30 (packing of multiples of one class).** No reader. Lean Comparator exists.
+6. **Sha paper, §22 packing theorem and §§26–29 increment bound δ_e ≥ c/P (with Prop 2.4).** The contradiction
+   |δ_e| ≤ P⁻⁴ vs δ_e ≥ c/P. Test: that c is independent of M and of the auxiliary field K, and that every use of
+   local solubility is at a good place (round 15's proves-too-much test). Lean Comparator exists.
 7. **Prices (Dec 14) core §§B–N, used by RH via Thm 10.6, Cor 15.21, Thm 15.5.** Read only in dec14.
 8. **Tate Thm 3.11(iv) via §§10–12 (Lemma 12.1 interpolation, (12.2), rounding in §12.2, sampling in §12.3).**
    This is where the transition matrices on X are shown to be approximable by a short list of small templates,
