@@ -1,0 +1,6 @@
+PASS G1: E[Hf | GF/sigma = X] = <f,F> X/(sigma Lambda) = <f,F> X/(T m)
+PASS G2: unit intervals realize (1 - |dx|/l)_+; [0,2] has variance 2 and covariance 1 with every score
+PASS G3: T=3.0: P(max >= T + z/T) = 3.390e-03 vs tilted E[...] = 3.456e-03 (exact identity)
+PASS G3: T=6.0: P(max >= T + z/T) = 4.947e-09 vs tilted E[...] = 4.871e-09 (exact identity)
+PASS G3: ratio P(max >= T + 1/T)/P(max >= T) moves toward e^{-1} = 0.368 as T grows (0.349 at T=3, 0.367 at T=6)
+ALL PASS

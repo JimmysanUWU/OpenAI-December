@@ -1419,3 +1419,17 @@ Script: `tools/rh_627_weighted_orders.py`. PASS.
   scores in a Euclidean cone, rank of a join of threshold cuts = probability of the union, and the ultrafilter on
   (N, scales) containing every sequence of events of probability → 1 (union bound). No gap.
 Script: `tools/rh_6128_gaussian_levels.py`. PASS.
+
+**Round 76, RH §6.30 continued: the score on a high level (6.107), groups of bands, (6.108) and the threshold shift.**
+- *Checked* (`tools/rh_631_group_tilt.py`): the conditional mean E[Hf | GF/σ = X] = ⟨f,F⟩X/(σΛ) = ⟨f,F⟩X/(Tm);
+  a group's covariance (1 − |Δx|/ℓ)₊ is realized by unit intervals in [0, 2], whose union gives the extra variable Z
+  (variance 2, covariance 1 with every score); the change of measure by exp(−zZ/T − z²/T²) shifts every standardized
+  score by −z/T, so P(max X_i ≥ T + z/T) = E[1{max X_i ≥ T}·exp(−zZ/T − z²/T²)] exactly. On a 21-band white-noise model
+  the two sides agree (3.39e−3 vs 3.46e−3 at T = 3; 4.95e−9 vs 4.87e−9 at T = 6), and the ratio to P(max ≥ T) is
+  0.349 at T = 3 and 0.367 at T = 6, against e^{−1} = 0.368 as (6.108) predicts.
+  My first Monte Carlo used a uniform drift on every cell as importance sampling; its likelihood ratio has variance
+  e^{2c²}, and it gave nonsense (a factor of 2 off at T = 4). A mixture of single-band drifts fixed it.
+- Read: the lower bound for p* via ε³T² well-separated bands (pair correlations ≤ 1 − cε⁻³/T², pairs negligible by the
+  averaged-score tail), the list sizes over K_i being N^{o(1)} and ≫ 1/ε, the height of P₀(0) made small by moving the
+  groups left, and Lemma 6.132's statement. No gap.
+Script: `tools/rh_631_group_tilt.py`. PASS.
