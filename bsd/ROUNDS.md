@@ -99,3 +99,39 @@ row main term 2 r e^{−r/λ} from ∫_I f = 2. One script failure was my own to
 pencil, kernel degree (w − 2c + r)K > 0 for c < (w + r)/2, H¹ vanishing on genus one, common annihilator = jets
 at rK[P]: classical, correct. Thm 15.1's criterion (Gram(μ) ⪰ 200a·diag(R) ⇒ a independent points) and the
 point-rationality argument (Lemmas 15.14–15.17) read in outline only.
+
+## Overnight decisions (20–21 Dec), taken under Jimmy's 12:11Z go-ahead
+- 12:15Z: review lives in `bsd/` on `main` of OpenAI-December, as dec14 did; one commit per round. Project-files
+  mirror at /mnt/project-files/openai-dec12/bsd kept in step.
+- Order for the night: Lean statements of the two function-field / Tate challenges first (definition checks are
+  cheap and high value), then RH construction (queue item 1–3), Tate paper, Sha, BSD estimates, symmetric-power
+  numerics.
+
+**Round 12, Lean statements for Tate (surfaces over F_q) and function-field BSD.** Both Comparator files build
+their own étale cohomology from Mathlib's small étale site (`Sheaf.H` = Ext from the constant sheaf) and quantify
+existentially over structures `Picard`, `Kummer`, `Adic`, `AdicOne`, `Restrictions`, `VolumeData`. I checked that
+each axiom list pins its object up to unique isomorphism, so the existentials cannot be filled degenerately:
+- `Picard`: surjective `cl` from transition-function line bundles, `cl L = cl M ↔ coboundary(L/M)`, group law via
+  `sub`: Pic is H¹(X, O*) as a set and group.
+- `Kummer`: `Gm` sections ≅ units, compatible with restriction (pins 𝔾_m); `incl : F n → 𝔾_m` mono with
+  F → 𝔾_m →ℓⁿ 𝔾_m exact (pins F n ≅ μ_{ℓⁿ}); `Adic.limit` (∃! compatible lift) pins HZ = lim H²(μ_{ℓⁿ});
+  `coeff` pinned by `canonical` because `incl` is mono; `InverseImage` is a left adjoint of pushforward (unique);
+  `c1_proj` is the Kummer boundary of the class of the extension in `picIso_cl`. Sign conventions cannot change a
+  range.
+- Tate statement: range of Q_ℓ ⊗ Pic(X) (X over k, not X̄) in H²(X̄, Q_ℓ(1)) equals the geometric-Frobenius
+  invariants, for smooth projective X over finite k of dimension ≤ 2. Frobenius invariants = Galois invariants
+  (dense cyclic subgroup, continuous action). This is the Tate conjecture for surfaces over finite fields, an open
+  problem before this release. The integral version is equivalent to the rational one: Hochschild–Serre and
+  Br(k) = 0 give Pic X → (Pic X̄)^G onto; Lang gives NS(X̄)^G = image; flatness of Z_ℓ; and (T_ℓ Br X̄)^G = 0
+  once (V_ℓ Br X̄)^G = 0. Faithful.
+- Function-field BSD: Ш = ker H¹_ét(K, A) → ∏_v H¹_ét(K_v, A) over all closed points (= Galois H¹, A smooth);
+  local polynomial det(1 − (t/q_v)Φ | H¹(A_K̄, Q_ℓ)^{I_v}) with Φ geometric Frobenius (σ acts as inverse q_v-power
+  on residues), the same rational polynomial for every ℓ ≠ p; Euler factor at q_v^{-s}; leading coefficient
+  |Ш|·Reg·q^{χ(Lie N)}·∏c_v/(|A(K)_tors||Â(K)_tors|) with c_v = Galois-fixed geometric components of the special
+  fibre of the Néron model, Reg = |det| of the Néron–Tate pairing with natural-log degrees. This matches
+  Kato–Trihan's formula; for E/K it reduces to Ulmer's τ = q^{1−g−deg ω}∏c_v since χ(ω⁻¹) = −deg ω + 1 − g, and
+  natural-log heights match the s-variable (each derivative in s brings log q). Faithful.
+- Static closure audit of `OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator`: 3,585 files, 737k lines, no sorry/
+  axiom/unsafe/native_decide; 4 harmless `opaque` definitions (logs/lean_closure_audit_ffbsd.log).
+Consequence for odds: the Tate paper's main surface case and function-field BSD for all abelian varieties have a
+Lean twin with a faithful statement. Like the Q side, it is unbuilt.

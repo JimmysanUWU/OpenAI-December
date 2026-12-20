@@ -1,0 +1,24 @@
+== OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator: 3585 local files, 736815 lines (comments stripped); external roots: {'Mathlib': 1048, 'Lean': 9, 'ValuedFieldTheory': 1}
+   sorry           0
+   axiom           0
+   opaque          4
+         OAI.NumberTheory.Transcendence.Tensor.Diagonal.BoundCore:37: opaque evalBundle : {f : G → ℕ // ∀ g, f g = g.c * s.T^g.t * s.B g.b * s.N^g.n} :=
+         OAI.NumberTheory.Transcendence.TateAlgebra.Basic:301: opaque liftData : {φ : T ι K r →L[K] A // ∀ f, φ f = ∑' d, coeff d f • g d} :=
+         OAI.NumberTheory.Transcendence.TateAlgebra.Basic:486: opaque toWData (hr : 1 < r) :
+         OAI.NumberTheory.Transcendence.TateAlgebra.Basic:658: opaque bindData :
+   extern          0
+   implemented_by  0
+   native_decide   0
+   unsafe          0
+   skipKernel      0
+   trustCompiler   0
+   elab/macro      60
+         OAI.NumberTheory.Transcendence.Eff.Search:109: elab &"eff_semi_via " q:term : tactic => holeTactic fun hole => do
+         OAI.NumberTheory.Transcendence.Eff.Search:131: macro &"eff_true_semi" : tactic => `(tactic| (eff_apply can_semi_of_decide; eff_true))
+         OAI.NumberTheory.Transcendence.Eff.Search:134: macro &"eff_false_semi" : tactic => `(tactic| (eff_apply can_semi_of_decide; eff_false))
+         OAI.NumberTheory.Transcendence.Eff.Search:260: macro &"eff_or " x:Lean.binderIdent " : " p:term " | "
+         OAI.NumberTheory.Transcendence.Eff.Search:391: macro &"eff_search" : tactic => `(tactic| eff_apply can_search)
+         OAI.NumberTheory.Transcendence.Eff.Search:395: macro &"eff_search_eq " p:term : tactic =>
+         OAI.NumberTheory.Transcendence.Eff.Steps:496: elab &"eff_start" : tactic => holeTactic fun hole => return [hole.goal]
+         OAI.NumberTheory.Transcendence.Eff.Steps:532: syntax inputPair := "(" binderIdent ", " binderIdent ")"
+   csimp           0
