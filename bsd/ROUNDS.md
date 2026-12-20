@@ -1539,3 +1539,31 @@ Script: `tools/rh_638_selection_mass.py`. PASS.
 - With rounds 34, 47, 66–69, 74–83, every part of queue item 1a (Thm 4.41, Prop 6.123, Prop 6.128, §6.40) has been read
   by C. What remains there is not a proof step but the open structural question of round 47 (whether honest separating
   flags exist in the rank metric), and a second reader.
+
+**Round 84, Sha §§24.1–24.3: surjectivity on the torsion grid (Lemma 24.3), clearing denominators (Lemma 24.5),
+truncated paths (Lemma 24.7).** Round 49 had checked only the counts in Lemma 24.3; this round tests the surjectivity
+itself on an actual curve.
+- *Checked* (`tools/sha_243_surjectivity.py`, exact arithmetic mod p and over Q):
+  - g = 1, d = 2, H = O(e·O) on y² = x(x − 1)(x − 4) over F_101 (#E = 120). The sections of [2]*H^J = O(eJ·ΣE[2]) are
+    spanned by y^b·Π(x − a_i)^{n_i} with the pole bounds, and the span has dimension 4eJ = N. The evaluation of the
+    packets (jets of order < e(J − 1)) at the four points t + E[2] has full rank m = 4e(J − 1) for e ≤ 3, J ≤ 4 and t of
+    order 60, 3, 4, 5. This is the lemma "for every t", here on a good fibre.
+  - Control: with jets of order < eJ (no margin J − g) the rank is 4eJ − 1 exactly when 4eJ·t = O (t of order 4 at
+    J = 2; order 3 at J = 3; order 5 at J = 5) and full otherwise. The kernel is L of a degree-0 divisor whose sum is
+    −4eJ·t. So the margin is what makes surjectivity hold for every t, which the proof needs (degree eg > 2g − 2).
+  - Lemma 24.5's height step on y² = x³ + 17, P = (−2, 3), frame b = X + Y + Z of H = O(3O):
+    Σ_v n_v log(1/min(1, ‖b([d]P)‖_v)) − d²ĥ_H(P) stays in [−0.77, 1.58] for d ≤ 64 (ĥ_H(P) ≈ 0.6819). The
+    truncation at one and the finite places are handled by the product formula, as in the proof.
+  - Scalar Minkowski over Q(√10) (two real places, class number 2): for 213 boxes |a|_v ≤ exp(B − λ_v + C_K) with
+    random λ_v at both real places, over 71 split prime ideals (43 non-principal), a nonzero a ∈ I always exists with
+    C_K = ½ log √disc. Control: boxes of area below covolume miss for some ideal, so C_K is genuinely needed.
+  - Lemma 24.7: the formal group law of y² = x³ + 17 in t = −x/y has integer coefficients to degree 13, so the
+    substitution u(δ(Y) + ξ(X)) is integral wherever the model is. With a parameter rescaled by 3 the denominators are
+    powers of 3 with exponent ≤ degree − 1, i.e. log size O(J + k) from a fixed set of primes, as stated. Control: the
+    formal logarithm has denominators at 5, 7, 13, 19, 31, so the lemma relies on Def 24.1's étale (algebraic)
+    parameters, which it has.
+- *My errors:* the first Minkowski run used the constant for the norm-form body (√disc/2) instead of the box
+  (covolume √disc), and 53 boxes failed. That was my bookkeeping, not the paper's. My first control for the formal
+  logarithm used too few terms.
+- No gap.
+Script: `tools/sha_243_surjectivity.py`. PASS.

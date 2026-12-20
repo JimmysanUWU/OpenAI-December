@@ -1,0 +1,62 @@
+curve y^2 = x(x-1)(x-4) over F_101, #E = 120; points of order 4,3,5: (2, 20), (37, 18), (23, 25)
+generic t of order 60
+PASS Lemma 24.3, e=1 J=2 t of order 60: N = 8 = 4eJ, rank 4 = m = 4e(J-1)
+PASS Lemma 24.3, e=1 J=2 t of order 3: N = 8 = 4eJ, rank 4 = m = 4e(J-1)
+PASS Lemma 24.3, e=1 J=2 t of order 4: N = 8 = 4eJ, rank 4 = m = 4e(J-1)
+PASS Lemma 24.3, e=1 J=2 t of order 5: N = 8 = 4eJ, rank 4 = m = 4e(J-1)
+PASS Lemma 24.3, e=1 J=3 t of order 60: N = 12 = 4eJ, rank 8 = m = 4e(J-1)
+PASS Lemma 24.3, e=1 J=3 t of order 3: N = 12 = 4eJ, rank 8 = m = 4e(J-1)
+PASS Lemma 24.3, e=1 J=3 t of order 4: N = 12 = 4eJ, rank 8 = m = 4e(J-1)
+PASS Lemma 24.3, e=1 J=3 t of order 5: N = 12 = 4eJ, rank 8 = m = 4e(J-1)
+PASS Lemma 24.3, e=1 J=4 t of order 60: N = 16 = 4eJ, rank 12 = m = 4e(J-1)
+PASS Lemma 24.3, e=1 J=4 t of order 3: N = 16 = 4eJ, rank 12 = m = 4e(J-1)
+PASS Lemma 24.3, e=1 J=4 t of order 4: N = 16 = 4eJ, rank 12 = m = 4e(J-1)
+PASS Lemma 24.3, e=1 J=4 t of order 5: N = 16 = 4eJ, rank 12 = m = 4e(J-1)
+PASS Lemma 24.3, e=2 J=2 t of order 60: N = 16 = 4eJ, rank 8 = m = 4e(J-1)
+PASS Lemma 24.3, e=2 J=2 t of order 3: N = 16 = 4eJ, rank 8 = m = 4e(J-1)
+PASS Lemma 24.3, e=2 J=2 t of order 4: N = 16 = 4eJ, rank 8 = m = 4e(J-1)
+PASS Lemma 24.3, e=2 J=2 t of order 5: N = 16 = 4eJ, rank 8 = m = 4e(J-1)
+PASS Lemma 24.3, e=2 J=3 t of order 60: N = 24 = 4eJ, rank 16 = m = 4e(J-1)
+PASS Lemma 24.3, e=2 J=3 t of order 3: N = 24 = 4eJ, rank 16 = m = 4e(J-1)
+PASS Lemma 24.3, e=2 J=3 t of order 4: N = 24 = 4eJ, rank 16 = m = 4e(J-1)
+PASS Lemma 24.3, e=2 J=3 t of order 5: N = 24 = 4eJ, rank 16 = m = 4e(J-1)
+PASS Lemma 24.3, e=2 J=4 t of order 60: N = 32 = 4eJ, rank 24 = m = 4e(J-1)
+PASS Lemma 24.3, e=2 J=4 t of order 3: N = 32 = 4eJ, rank 24 = m = 4e(J-1)
+PASS Lemma 24.3, e=2 J=4 t of order 4: N = 32 = 4eJ, rank 24 = m = 4e(J-1)
+PASS Lemma 24.3, e=2 J=4 t of order 5: N = 32 = 4eJ, rank 24 = m = 4e(J-1)
+PASS Lemma 24.3, e=3 J=2 t of order 60: N = 24 = 4eJ, rank 12 = m = 4e(J-1)
+PASS Lemma 24.3, e=3 J=2 t of order 3: N = 24 = 4eJ, rank 12 = m = 4e(J-1)
+PASS Lemma 24.3, e=3 J=2 t of order 4: N = 24 = 4eJ, rank 12 = m = 4e(J-1)
+PASS Lemma 24.3, e=3 J=2 t of order 5: N = 24 = 4eJ, rank 12 = m = 4e(J-1)
+PASS Lemma 24.3, e=3 J=3 t of order 60: N = 36 = 4eJ, rank 24 = m = 4e(J-1)
+PASS Lemma 24.3, e=3 J=3 t of order 3: N = 36 = 4eJ, rank 24 = m = 4e(J-1)
+PASS Lemma 24.3, e=3 J=3 t of order 4: N = 36 = 4eJ, rank 24 = m = 4e(J-1)
+PASS Lemma 24.3, e=3 J=3 t of order 5: N = 36 = 4eJ, rank 24 = m = 4e(J-1)
+PASS Lemma 24.3, e=3 J=4 t of order 60: N = 48 = 4eJ, rank 36 = m = 4e(J-1)
+PASS Lemma 24.3, e=3 J=4 t of order 3: N = 48 = 4eJ, rank 36 = m = 4e(J-1)
+PASS Lemma 24.3, e=3 J=4 t of order 4: N = 48 = 4eJ, rank 36 = m = 4e(J-1)
+PASS Lemma 24.3, e=3 J=4 t of order 5: N = 48 = 4eJ, rank 36 = m = 4e(J-1)
+PASS control e=1 J=2, ord t=60: rank 8 (4eJ t = O: False), so the margin J-g is needed for 'every t'
+PASS control e=1 J=2, ord t=3: rank 8 (4eJ t = O: False), so the margin J-g is needed for 'every t'
+PASS control e=1 J=2, ord t=4: rank 7 (4eJ t = O: True), so the margin J-g is needed for 'every t'
+PASS control e=1 J=2, ord t=5: rank 8 (4eJ t = O: False), so the margin J-g is needed for 'every t'
+PASS control e=1 J=3, ord t=60: rank 12 (4eJ t = O: False), so the margin J-g is needed for 'every t'
+PASS control e=1 J=3, ord t=3: rank 11 (4eJ t = O: True), so the margin J-g is needed for 'every t'
+PASS control e=1 J=3, ord t=4: rank 11 (4eJ t = O: True), so the margin J-g is needed for 'every t'
+PASS control e=1 J=3, ord t=5: rank 12 (4eJ t = O: False), so the margin J-g is needed for 'every t'
+PASS control e=2 J=2, ord t=60: rank 16 (4eJ t = O: False), so the margin J-g is needed for 'every t'
+PASS control e=2 J=2, ord t=3: rank 16 (4eJ t = O: False), so the margin J-g is needed for 'every t'
+PASS control e=2 J=2, ord t=4: rank 15 (4eJ t = O: True), so the margin J-g is needed for 'every t'
+PASS control e=2 J=2, ord t=5: rank 16 (4eJ t = O: False), so the margin J-g is needed for 'every t'
+PASS control e=1 J=5, ord t=60: rank 20 (4eJ t = O: False), so the margin J-g is needed for 'every t'
+PASS control e=1 J=5, ord t=3: rank 20 (4eJ t = O: False), so the margin J-g is needed for 'every t'
+PASS control e=1 J=5, ord t=4: rank 19 (4eJ t = O: True), so the margin J-g is needed for 'every t'
+PASS control e=1 J=5, ord t=5: rank 19 (4eJ t = O: True), so the margin J-g is needed for 'every t'
+PASS Lemma 24.5 height identity on y^2=x^3+17, P=(-2,3): hhat_3O ~ 0.681923; sum_v n_v log(1/rho_v) - d^2 hhat in [-0.772, 1.578] for d <= 64
+PASS scalar Minkowski over Q(sqrt10) (two real places, class number 2): 213 boxes, 43 non-principal ideals, a nonzero a in I always found with C_K = (1/2)log sqrt(disc)
+PASS control: with boxes of area below N(I) (71 ideals) no element exists, so C_K is needed
+PASS invariant differential of y^2=x^3+17 in t=-x/y is integral (omega = (1 + ...) dt)
+PASS formal group law F(Y,Z) of y^2=x^3+17 has integer coefficients to degree 13 (20 terms): substitution integral at every place for the integral parameter
+PASS rescaled parameter u = 3t: denominators are powers of 3 with exponent <= degree - 1 (max exponent/degree 0.846), i.e. log size O(J + k) from a fixed finite set of primes
+PASS control: the formal logarithm has denominators at primes [5, 7, 13, 19, 31], so Lemma 24.7 needs u etale algebraic (Def 24.1 takes etale parameters), not a logarithmic coordinate
+ALL PASS
