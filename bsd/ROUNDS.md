@@ -1796,3 +1796,23 @@ Script: `tools/sha_253_theta_localization.py`. PASS.
   configuration (V is a forward evaluation with motion [0, a]); the corrected model separates B's forward part from
   its rounding error.
 Script: `tools/sha_259_colors.py`. PASS.
+
+**Round 95, Sha §§26.1–26.2: switches (Def 26.2, Prop 26.3), the degree integral D (Def 26.4) and Lemma 26.5.**
+- *A possible problem, resolved from the PDF.* In the text extraction of Prop 24.9 the pole bound reads as either
+  C_Hν·st(J/n)·d²(max ĥ + log 2d) or C_Hν·st(J/n)(d²·max ĥ + log 2d). With the first reading the ordinary terms of
+  Def 26.2 (d = D, J/n ≍ sP^C/D², up to P^{A*} terms) would cost sP^{A*+C}·BL, far over the budget sP^{.6−.18/g} of
+  Lemma 26.9. I rendered printed page 542 of the PDF: it is the second form, d² on the height only, matching
+  Lemma 24.5's J(d²ĥ + log 2d). Then the ordinary terms cost sP^{A*+C}(P^{−B/2} + BL/D²), negligible, and the coarse
+  term sL⁵(P^{.1/g} + P^{.6−.3/g} + P^{201+.1/g}/D² + L) = O(sL⁵(P^{.6−.3/g} + L)) because .1/g ≤ .6 − .3/g for every
+  g ≥ 1. Lemma 26.9's count is right.
+- *Checked* (`tools/sha_262_degree_integral.py`, the arithmetic model of round 91 with deg = −log covol):
+  - deg is supermodular on subspaces of Q⁴ (200 pairs).
+  - Superadditivity of D for the cone sum: for 120 random pairs of flags with integer scores, the sum's cuts
+    ∨_{i+j=k}(A_i ∧ B_j) have total length equal to the sum of lengths and D(H₁ + H₂) ≥ D(H₁) + D(H₂) (strict in 109).
+    Control: with the sign of the degree flipped (submodular) superadditivity fails, so it rests on supermodularity,
+    which is the sorting argument of §26.2.
+  - Lemma 26.5: p^{H_p} with H_p = ⌈4ns⌉ has depth (4e^{−.1} − 1)P = 2.62P > P, so it acts by zero on [0, P]; and
+    H_p/k = 4/L² (k ≍ nsL²) is the O(L⁻²) rank loss of (26.10) (round 88). The last two are arithmetic remarks.
+- Read: Assumption 26.1, Def 26.2, Prop 26.3's four parts, (26.3), the d₁ facts (join contracts, two transports
+  differ by at most twice the range times the relative rank, a shift by ε moves d₁ by ≤ 2ε), Lemma 26.5's proof. No gap.
+Script: `tools/sha_262_degree_integral.py`. PASS.

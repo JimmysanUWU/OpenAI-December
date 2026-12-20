@@ -1,0 +1,8 @@
+PASS deg = -log covol is supermodular on subspaces of Q^4 (min slack -0.000, 200 pairs)
+PASS D(H1 + H2) >= D(H1) + D(H2) for 120 random pairs of flags with integer scores (strict in 109); the cone sum's cuts are joins of meets and its mean is the sum of means
+PASS control: with the sign of the degree flipped (submodular), superadditivity fails, so it rests on supermodularity of degree, as the sorting argument says
+PASS Def 26.2 table with Prop 24.9: ordinary terms give s P^{A*+C}(P^{-B/2} + L/D^2), negligible; the coarse term gives s L^5 (P^{.6-.3/g} + L) since d_F^2 = P^{.1/g} <= P^{.6-.3/g} for every g >= 1 (Lemma 26.9's count)
+PASS control: the alternative parenthesization d^2 (hhat + log 2d) would give s P^{A*+C} L for the ordinary terms, which no budget allows; the PDF has d^2 on the height only, as the proof needs
+PASS Lemma 26.5: depth factor 4e^-.1 - 1 = 2.619 > 1, so p^Hp acts by zero on the bar [0, P]
+PASS H_p/k = 4ns/(ns L^2) = 4/L^2 = O(L^-2), matching the rank bound st(H_p/k) = O(L^-2) in (26.10)
+ALL PASS
