@@ -1,0 +1,9 @@
+PASS l0 is nondecreasing, concave and 1-Lipschitz (25 random families supported through N)
+PASS (14.12) |G(t, w)| = l0(t) + (w - t) r0(t) with r0 the left increment, in all 1236 cases
+PASS control: without closure under substrings (14.12) fails (300 cases), so the proof's use of substring compatibility is needed
+PASS sum of log l/l over primes in (100000, 100000e^1] = 0.9984 -> 1.0: total duration / v_high -> (h_low - h_high)(l_low - l_high)
+PASS sum of log l/l over primes in (1000000, 1000000e^1] = 1.0001 -> 1.0: total duration / v_high -> (h_low - h_high)(l_low - l_high)
+PASS sum of log l/l over primes in (1000000, 1000000e^2] = 1.9998 -> 2.0: total duration / v_high -> (h_low - h_high)(l_low - l_high)
+PASS sum of log l/l over primes in (10000000, 10000000e^1] = 1.0000 -> 1.0: total duration / v_high -> (h_low - h_high)(l_low - l_high)
+PASS Lemma 14.16: for stable cuts I, |I_j| - |I_(j-1)| >= |I_1| and so |I_1| <= |I| a'/w (15 stationary families)
+ALL PASS

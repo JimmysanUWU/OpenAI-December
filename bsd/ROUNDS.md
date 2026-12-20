@@ -1859,3 +1859,22 @@ pass; this is the first full read of §14.2.
 - *My errors:* my first numerics used natural-log H in the grid step (off by (1/ln 2)¹⁰⁰, a constant the O absorbs)
   and tested the tree bounds at A′ = 10⁶, below where "large A′" starts.
 Script: `tools/bsd_1412_separating_cut.py`. PASS.
+
+**Round 98, BSD §14.3 (first part): stable cuts (Def 14.14–14.15), Lemma 14.16 (a cut on the tape), Lemma 14.19
+(equality for substring conditions).**
+- *Checked* (`tools/bsd_1419_substrings.py`, linear models over F₃ and real primes):
+  - Families supported through N (H_N closed under the left shift with zero fill, prefixes below N, zero padding
+    above): l₀ is nondecreasing, concave and 1-Lipschitz, and (14.12) |G(t, w)| = l₀(t) + (w − t)r₀(t) holds in all
+    1236 tested cases. Control: without closure under substrings (14.12) fails (300 cases), so the proof's use of
+    substring compatibility is essential.
+  - Def 14.15's crossing durations: Σ log ℓ/ℓ over primes in (X, Xe^c] is 0.9984, 1.0001, 1.9998, 1.0000 for
+    (X, c) = (10⁵, 1), (10⁶, 1), (10⁶, 2), (10⁷, 1), so the total duration over v_high tends to
+    (h_low − h_high)(l_low − l_high) as stated.
+  - Lemma 14.16's upper bound: for stable (stationary) cuts I, |I_j| − |I_{j−1}| ≥ |I₁| for the parts supported on
+    the first j blocks, hence |I₁| ≤ |I|a′/w (15 families).
+- Read: the lower bound (14.13) (high slots of total mass w, kernel lengths at p from the flag and the prefix, at p′
+  from the suffix, at the crossing primes for the H⁺ tests; Σ t_j d_j ≥ m′(f₁ − o(1)) after the full-width terms
+  cancel), the rigidity in the equality case (derivatives agree a.e., distance o(w) at every t, linear growth
+  γ⌊w/(t + m)⌋ if inclusion failed), and the proof of Lemma 14.16 (Cauchy net of approximate solutions, the
+  weak crossing estimate (1 + ε/2)wv₊k − o(1) ≤ wv₊k + O(1) forcing k → 0). No gap.
+Script: `tools/bsd_1419_substrings.py`. PASS.
