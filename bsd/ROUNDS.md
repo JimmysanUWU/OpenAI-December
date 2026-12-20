@@ -3224,3 +3224,21 @@ Script: `tools/bsd_13_cones_costs.py`. PASS.
 - *My errors:* my first (8.45) control (shrink V₋ₓ by 0.8) only confirmed the equality; I replaced it with the
   identity that explains it.
 Script: `tools/bsd_8_two_probes.py`. PASS.
+
+## Round 155 — BSD §§8.5–8.6: Lemma 8.38 (comparison at one vertex), Prop 8.39 (integration of a section)
+
+- *Grep first:* rounds 122 and 127 did §8.1, §8.14, (8.6) and §§8.8–8.10; §§8.5–8.6 had no round.
+- *Checked* (`tools/bsd_8_elimination.py`, 3 checks; check 2 is bookkeeping):
+  - Capacity H(X, u) = max over subcuts of d(Y) + u|Y| on subspace lattices of F₂⁴ with a supermodular degree
+    d ≤ 0: H(B ∩ C) − H(A ∩ C) ≤ H(B) − H(A) for A ≤ B (4800 cases), the inequality the proof of Lemma 8.38 uses to
+    change one profile at a time; and in u it vanishes for u ≤ 0 and is convex, nondecreasing and |X|-Lipschitz,
+    as Prop 8.39 states for the capacity in w_i.
+  - (8.18) for convolved atomic slope laws.
+  - Prop 8.39's volume rules on the determinant law F: the slope of V in k_i is exactly V₋ᵢ (the secant bound
+    holds with equality on F), V = 0 when a width vanishes, V ≤ ∏(k_i)₊, permutation invariance and
+    multiplicativity on disjoint systems (r = 1, 2, 3).
+- *Read:* Def 8.37 (focus sequences), Lemma 8.38's proof (the small quotient J with slopes concentrating at u, the
+  lift through the diagonals with loss ≤ −w·d_R((A_j)_cyl), the converse by projection, removal of regularity by
+  compact containment, (8.16)), the variant as R(z) → ∞, Prop 8.39's proof including the vanishing induction and
+  V ≤ |B₀|∏(k_i)₊, the projection-rank limit, (8.19)'s rectangles and (8.20). No gap.
+Script: `tools/bsd_8_elimination.py`. PASS.

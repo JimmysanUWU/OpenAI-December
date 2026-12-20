@@ -1,0 +1,4 @@
+PASS capacity: H(B n C) - H(A n C) <= H(B) - H(A) for A <= B (4800 cases); in u: zero for u <= 0, convex, nondecreasing, |X|-Lipschitz
+PASS (8.18): H(B (x) Y, t) = int H(Y, t + lam) d lam_B for convolved atomic slope laws
+PASS Prop 8.39 on F: slope in k_i equals V_{-i}, vanishing at k_i = 0, V <= prod k_i, permutation, multiplicativity
+ALL PASS
