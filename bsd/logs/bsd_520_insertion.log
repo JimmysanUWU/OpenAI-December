@@ -1,0 +1,8 @@
+PASS pencil sequence with Bezout (gcd(f, g) = 1, a invertible): l(plus) + l(minus) = 2 l(V) and (plus - minus)/2 = l(V + a^-1 cV) - l(V) (334 cases over F_11)
+PASS control: when f and g share a factor (no Bezout relation) the lengths need not add to 2 l(V)
+PASS expected height increment (b/2s)[(l + e) - (l - e)] = (b/s) e, and (b/s) 2 eta_h hC[e_i] <= hC[e_i] since s >= R, b = R/(2 eta_h)
+PASS midpoint: D = O(W^1.958), sqrt(2D) = O(W^0.979) 1-Lipschitz, a point within O(W^-0.98) changes D by O(W^-0.001)
+PASS 2 int_K^inf E[(T - t)_+ + (-T - t)_+] dt = E(|T| - K)_+^2 (K = 0 gives (1/2)E T^2 summed), and T^2 <= 4(|T| - K)_+^2 on |T| > 2K
+PASS lowering log C[l] by y costs squared distance >= y^2/2 (Jensen: l'e^S l >= e^{l'Sl}, |l'Sl| <= |S|_F), attained by S = -y l l' (3000 random cases)
+PASS x^2 + y^2/2 = z^2/3 + (3/2)(x - z/3)^2 for x + y = z, so the minimum is z^2/3 at x = z/3, y = 2z/3: penalty z^2/(6 tau)
+ALL PASS

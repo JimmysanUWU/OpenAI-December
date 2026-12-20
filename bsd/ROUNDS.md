@@ -2201,3 +2201,25 @@ definite forms into upper and lower bounds on the displacement of the main retur
 - *My errors:* the first Prop 5.16 test used a numerical minimizer of a nonsmooth J, too inexact for the 10^{−5}
   tolerance, and failed; replaced by exact proximal maps.
 Script: `tools/bsd_518_variational.py`. PASS.
+
+## Round 111 — BSD §5.4.1: Prop 5.20 (height and projection after insertion) and the scalar reduction behind (4.4)
+
+- *Checked* (`tools/bsd_520_insertion.py`, 7 checks):
+  - The pencil sequence 0 → V₋ → O ⊕ O → V₊ → 0 with maps (−c, a) and (a, c): for commuting a = f(T), c = g(T) with
+    gcd(f, g) = 1 (the Bézout relation of §3.3.1) and a invertible, the plus cut aV + cV and the minus cut
+    {v : cv, av ∈ V} have lengths adding to 2ℓ(V), and half their difference is the leakage ℓ(V + a⁻¹cV) − ℓ(V)
+    (334 cases over F₁₁). Control: with a common factor the lengths need not add up, so the Bézout coefficients
+    are what the construction uses.
+  - Height bookkeeping: the expected increment (b/2s)[(ℓ + ε) − (ℓ − ε)] = (b/s)ε, and (b/s)·2η_h hC[e_i] ≤ hC[e_i]
+    since s ≥ R and b = R/(2η_h); the midpoint error O(W^{−0.001}) from √(2D) = O(W^{0.979}) and displacement
+    O(W^{−0.98}).
+  - The law identity 2∫_K^∞ E[(T − t)₊ + (−T − t)₊]dt = E(|T| − K)₊², and T² ≤ 4(|T| − K)₊² on |T| > 2K.
+  - The scalar reduction: lowering log C[l] by y costs squared distance at least y²/2 (Jensen and |l′Sl| ≤ |S|_F),
+    attained by S = −y ll′; with x the drop in log v, x² + y²/2 = z²/3 + (3/2)(x − z/3)² for z = x + y, so the
+    minimum is z²/3 and the penalty is z²/(6τ), the h_τ of Thm 5.18.
+- Read: separation of the anchor lattice (change at most thickness·(2 log rd(K) + log 6)/s), integrality of the
+  inverse column on the kernel through the two enlargements at 2 and 3, the four follow-up comparisons, the sign
+  patterns (all-positive ≤ 2^{r_alg} × mean by nonnegativity), projection to the returns, the unsheared laws.
+  No gap.
+- *My errors:* none in the checks; a leftover placeholder line was removed before committing.
+Script: `tools/bsd_520_insertion.py`. PASS.
