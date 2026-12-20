@@ -2612,3 +2612,26 @@ include (rounds 120–126) pass separately. So 117 of 117 self-contained scripts
   FAIL there. Restricting to the cone, where (8.5) applies, all cases pass. (Outside the cone V and F may differ; the
   paper's §8.16 handles that region with V's own variation laws.)
 Script: `tools/bsd_8_volume_side.py`. PASS.
+
+## Round 128 — BSD §§10.26–10.27: the algebra inside the proof of Prop 10.78 (moment comparison)
+
+- *Checked* (`tools/bsd_10_moment_comparison.py`, 6 checks):
+  - Completing the square θ_B(t) + P(t, ny) = θ_B(t + nB⁻¹y) − θ_{n²B⁻¹}(y), so after translation the bundle has
+    type θ_{−B⁻¹}(y) and (10.83)'s score s = g − vB⁻¹.
+  - For B = D_N + T with T in a finite set: det B < 0 for large N, and tr(AB⁻¹) = η/N + O(N⁻²),
+    tr(B′B⁻¹) = −η/N + O(N⁻²) for the two tests of (10.84) (N² × error ≤ 4 at N up to 10⁵).
+  - The average of the squares of (1, ±b) is diag(1, b²); for p = (∓b, 1), perpendicular to the probe (1, ±b),
+    D_N(p) = N(b² − 1), so the sign is fixed before N is taken large; A = bB′ + cD₁ with b = (1 − η)/(1 + η);
+    B′ − A ⪰ 0 has trace 2η.
+  - (10.85)'s penalty −K dist(C, G) = 2K|C ∩ G| − K|C| − K|G| is supermodular on random subspaces; the image ranks of
+    Cⱼ ∩ Gⱼ in (Cⱼ/Cⱼ₋₁) ⊕ (Gⱼ/Gⱼ₋₁) telescope to r on random filtrations.
+  - (10.88): with √n + √p ≤ √(2(n + p)) the net loss is at most sup_z(4η√U₀ z − 0.3Kz²) = (40/3)η²U₀/K, below the
+    printed 14η²U₀/K.
+- *Read:* the surjection H⁰(L(Z)|_Z) ↠ H¹(L) for positive directions and the injection into H¹(L|_Z) for negative
+  ones (vanishing of H¹ by making the matrix definite), the crossing argument for the scalar composites, the modified
+  filtration of §10.27 (largest maximizer by supermodularity, slopes in [−K, K] on interior grades), (10.86) and
+  the kernel/cokernel estimates. No gap. The cohomological identification itself (rank −det B for an index-one line
+  bundle on an abelian surface) is classical (Mumford's index theorem) and was not recomputed.
+- *My errors:* none. (The "adjoin" part of the supermodularity check is the identity dist = |C| + |G| − 2|C ∩ G|
+  written out, so it is arithmetic, not a test.)
+Script: `tools/bsd_10_moment_comparison.py`. PASS.

@@ -1,0 +1,7 @@
+PASS theta_B(t) + P(t, ny) = theta_B(t + nB^-1 y) - theta_{n^2 B^-1}(y)
+PASS det B < 0 for large N; tr(A B^-1) = eta/N + O(N^-2), tr(B' B^-1) = -eta/N + O(N^-2) (max N^2 x error 4.0)
+PASS mean of squares of (1, +-b) = diag(1, b^2); D_N(p) = N(b^2 - 1) with p perpendicular to the probe; A = bB' + cD1; B' - A >= 0, trace 2 eta
+PASS (10.85): penalty 2K|C n G| - K|C| - K|G| is supermodular; adjoining rank l with image rank e changes the distance by -(l - 2e)
+PASS image ranks of C_j n G_j in (C_j/C_{j-1}) + (G_j/G_{j-1}) telescope to r (kernel C_{j-1} n G_{j-1})
+PASS (10.88): sup_z (4 eta sqrt(U0) z - 0.3 K z^2) = (40/3) eta^2 U0/K <= 14 eta^2 U0/K; sqrt n + sqrt p <= sqrt(2(n+p))
+ALL PASS
