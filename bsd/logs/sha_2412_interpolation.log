@@ -1,0 +1,16 @@
+PASS a0 = (pi, 1+2pi-2pi^2) lies on y^2 = x^3 + 32x - 62 over Q(cbrt 7)
+PASS the curve has good reduction at 7 (discriminant -3757760)
+PASS Thm 24.12 nodes v(c1)=1/3, v(c2-c1)=1/3 (same reduction); v(t1), v(t2) = 1/3, 1/3; divided differences v = 0/3, 0/3, 0/3 >= 0: integral
+PASS Thm 24.12 nodes v(c1)=1/3, v(c2-c1)=1/3 (same reduction); v(t1), v(t2) = 1/3, 1/3; divided differences v = 0/3, 0/3, 0/3 >= 0: integral
+PASS Thm 24.12 nodes v(c1)=1/3, v(c2-c1)=1/3 (same reduction); v(t1), v(t2) = 1/3, 1/3; divided differences v = 0/3, 0/3, 0/3 >= 0: integral
+PASS control: values pi^2, pi at nodes c1, c2 (each divisible by the node) give second divided difference of valuation -1/3 < 0, so integrality really uses the polynomial structure
+PASS Lemma 24.13 nodes [0, 5, 10] (k=4): one representative of degree 12 < k|C| reproduces every substitution mod X^k (tail T^400 divisible by 5^30)
+PASS Lemma 24.13 nodes [0, 5, 5] (k=4, coincident): one representative of degree 12 < k|C| reproduces every substitution mod X^k (tail T^400 divisible by 5^30)
+PASS Lemma 24.13 nodes [0, 25, 30, 5] (k=4): one representative of degree 16 < k|C| reproduces every substitution mod X^k (tail T^400 divisible by 5^30)
+PASS Lemma 24.13 Pascal rows: entries (h)^j C(j,i); multiplying the input by W^m gives row j+m
+PASS Lemma 24.14: A_<k(X+p) agrees with A(X+p) modulo p^Hp on output degrees < k - Hp (30 random integral 2x2 series, all Hp <= k); in fact also at degree k - Hp, so the stated loss is one row generous
+PASS control: at output degree k - Hp + 1 the agreement fails, so the loss of Hp rows is sharp up to that one row
+PASS Def 24.10: rk[[U, B], [-V, A]] - rk U = rk(A + V U^-1 B) (40 random cases over F_101)
+PASS replacing z padding rows of the pivot changes the rank of the block matrix by at most z
+PASS Prop 24.9 set-up: N/d^2g = eJ^g/g! integral; unused fraction <= (e/g!)/J^2 (worst ratio 0.914)
+ALL PASS

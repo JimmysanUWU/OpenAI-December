@@ -1567,3 +1567,33 @@ itself on an actual curve.
   logarithm used too few terms.
 - No gap.
 Script: `tools/sha_243_surjectivity.py`. PASS.
+
+**Round 85, Sha §§24.4–24.6: specialization (Lemma 24.8), the transfer (Prop 24.9, Def 24.10), integral inverses
+(Lemma 24.11), simultaneous paths (Thm 24.12), one polynomial for all substitutions (Lemma 24.13), loss of rows at p
+(Lemma 24.14).**
+- *Checked* (`tools/sha_2412_interpolation.py`, exact arithmetic in Q(ω, ∛7) and p-adically):
+  - Thm 24.12 on an actual ramified example. E: y² = x³ + 32x − 62 over Q (good at 7) has the point
+    a₀ = (π, 1 + 2π − 2π²) over Q(∛7); inertia at 7 acts by π ↦ ωπ (ω ∈ Z₇), and θ = 1 + π generates. For a₀, 2a₀,
+    3a₀ the parameters t_i of γ^i a₀ − a₀ (computed by the exact group law) sit at nodes c_i = γ^iθ − θ that all
+    reduce to zero (v = 1/3), yet both first and the second divided differences are integral (v ≥ 0). This is the
+    content of the proof's construction over O ⊗_{O₀} O: the values come from one polynomial over O in the node.
+    Control: values π², π at the two nodes, each divisible by its node, give a second divided difference of
+    valuation −1/3. So the integrality really uses the torsor structure, not just the size of the values.
+  - Lemma 24.13: the representative of an integral series modulo Π(T − c_σ)^k (nodes in 5Z₅, also with two equal
+    nodes) reproduces every substitution T = c_σ + h_σX modulo X^k, and the tail Tⁿ in the quotient tends to zero
+    5-adically (T nilpotent mod m), as the proof says. Pascal rows (h^j C(j, i)) and the shift j ↦ j + m checked.
+  - Lemma 24.14: for 30 random integral 2×2 matrix series, A_{<k}(X + p) ≡ A(X + p) mod p^{H_p} on output degrees
+    < k − H_p, for every H_p ≤ k. In fact degree k − H_p also agrees (the tail at degree i is divisible by p^{k−i}), and
+    degree k − H_p + 1 fails. So the stated loss of H_p rows is one row generous. That costs nothing.
+  - Def 24.10 block elimination rk[[U, B], [−V, A]] − rk U = rk(A + VU⁻¹B) (40 random cases over F₁₀₁), and replacing z
+    padding rows of the pivot moves the rank by at most z.
+  - Prop 24.9 set-up: N/d^{2g} = eJ^g/g! is an integer (e = g!·h⁰(H)), and the unused coordinates with a dyadic M in
+    [J^{g+2}, 2J^{g+2}) are a fraction ≤ (e/g!)/J² (worst ratio 0.91).
+- Read: Lemma 24.8 (scalar division via Assumptions 5.31–5.32 and Prop 5.68, CRT choice of a unit denominator at the
+  vertical place), Prop 24.9 (graph as a positive primitive formula, independence of the column basis by the join
+  argument, pole bound from Lemma 24.5 branchwise), Lemma 24.11 (completing rows complementary to a unit minor give
+  GL_N(O[[T]])), and Thm 24.12's degree reduction modulo D(T) with the integer multiple of D for a nonzero tangent.
+  No gap.
+- *My error:* my first sharpness control for Lemma 24.14 expected failure at degree k − H_p; it agrees there, so the
+  control moved to degree k − H_p + 1.
+Script: `tools/sha_2412_interpolation.py`. PASS.
