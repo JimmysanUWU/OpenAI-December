@@ -3449,3 +3449,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the Lindeberg replacement with Σ|aᵢ|^q ≲ f^{q+1}J^{1−q/2}, smoothing the half-line indicator, and the description-length condition on packet permutations (Example 13.4).
 - **My errors:** used np.trapz, removed in this numpy; switched to np.trapezoid.
 - **Script:** tools/sha_3_13_gaussian_flags.py (log in logs/). No gap.
+
+## Round 180 — RH Def 7.34 (Lorentz product, future cone), the direction-independence of B(p), and Thm 7.37's moment bound
+
+- **Grep first:** the "Def 7.34" of rounds 169–170 is the Ш paper's; no earlier script on RH Def 7.34, (7.24)–(7.25) or Thm 7.37.
+- **Checked (5000 random cases each, 0 < κ ≤ 1):** m²/2 = m_a m_b − κm_z², the parenthesis of (7.23). A unit future vector has p_a p_b = ½ + κp_z² > κp_z² ≥ κ²p_z², so p·c is a positive definite test. p·h ≥ 0 on the closed future cone (control: the past cone gives p·h < 0 every time), and q·p > 0 for unit future q, p. The key step of the independence proof: r − sp with s = q·r/q·p is Lorentz-orthogonal to q and has square ≤ 0, hence r²/2 ≤ s p·r − s²/2; with the z-sign flipped (signature (2,1)) the complement is not negative and the step fails (control, 1173 of 2000). q = (1, 1, 0)/√2 is a unit future vector with 2V(q) = V[x]+Y. A charge translates means along p and leaves m² − (p·m)² unchanged. (m_x, m_Y, m_xy) from a PSD matrix lies in the closed future cone for κ ≤ 1 (control κ > 1 leaves it). Thm 7.37's ‖c(xᵢ, y′ᵢ)‖_{L^j} ≤ 5j: degree-2 Gaussian chaos with unit L² norm has L^j norm ≤ j − 1 (exact for g₁g₂, Monte Carlo for random bilinear forms at most 0.08 of 5j), so the stated constant has room.
+- **Read:** the refinement by slope windows that makes V(q) small, the timelike-charge step (superadditivity on the common grid and the ½t²‖F′‖² term), the limit to null charges, the optimizer degree bound as t ↓ 0, and Def 7.36's three hypotheses with Theorem 7.37's statement. The rest of Thm 7.37's proof (the coupling of samples with independent and equal coefficients) is read only.
+- **My errors:** none.
+- **Script:** tools/rh_7_37_lorentz.py (log in logs/). No gap.

@@ -1,0 +1,14 @@
+PASS m^2/2 = m_a m_b - k m_z^2 (5000 random cases)
+PASS unit future p is a positive definite test (5000 random cases)
+PASS p.h >= 0 on future cone (5000 random cases)
+PASS q.p > 0 for future units (5000 random cases)
+PASS r - sp orthogonal to q, square <= 0, r^2/2 <= s p.r - s^2/2 (5000 random cases)
+PASS charge translation leaves m^2-(p.m)^2 (5000 random cases)
+PASS PSD gives closed future cone (k<=1) (5000 random cases)
+PASS control: past cone gives p.h < 0 5000/5000
+PASS control: with z positive (k=-1) the complement is not negative 1173/2000
+PASS control: k > 1 leaves the cone 2808/5000
+PASS q = (1,1,0)/sqrt2 unit future, 2V(q) = V[x]+Y
+PASS ||g1 g2||_j <= j-1 <= 5j for j = 2..12 (exact) max ratio to j-1 1.000
+PASS random bilinear chaos: Lj norm far below 5j (MC, j = 4,6,8) max ratio 0.076
+ALL PASS
