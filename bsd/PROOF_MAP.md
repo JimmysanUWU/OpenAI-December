@@ -94,8 +94,10 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Frobenius invariance used (proves-too-much test vs. E × E′) | rebuilt | C | 13 |
 | Part I: Thm 2.7, Lemma 2.12, Lemma 2.21, Cor 2.14 | rebuilt (Lemma 2.12 geometry scripted) | C | 13 |
 | Thm 2.20 (spectral functional on planar point sets over F_p) | = ET Thm 1.2, trunk | C, Astra (Dec 12) | – |
-| Lemma 5.5, Thm 5.1, §6 Frobenius graphs, §7 | outline | C | 13 |
-| Thm 3.11(iv) via §§8–12 (Hermitian comparison, interpolation, rounding, sampling) | outline | C | 13 |
+| Lemma 5.5 (opposite charges), (6.1) | rebuilt | C | 26 |
+| Thm 5.1, §6 Frobenius graphs (rest), §7 | outline | C | 13 |
+| Thm 3.11(iv) §12: Lemma 12.1, scales (12.1), rounding, sampling, list size, direction of reduction; §12.4 | rebuilt | C | 26 |
+| Thm 3.11 §§8–11 (tower, Hermitian end, Prop 10.7–10.8, Lemma 11.6) | outline | C | 13 |
 | §13 BSD formula from Tate; §14 main theorem | untouched | – | – |
 
 ## Level 5. Trunk (reviewed in `../` rounds 1–165 and `../dec14/`)

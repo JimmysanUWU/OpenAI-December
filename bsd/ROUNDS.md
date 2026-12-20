@@ -470,3 +470,39 @@ Scripts: `tools/rh_prop930_quaternion.py`, `tools/rh_prop940_haar.py`. PASS.
   quadratic bound ξ(P) ≤ Cν₋h² (cost O(ν₋h) per unit of level times the profile height h) is consistent with
   the "cost of the transition is quadratic in the thickness" that §9.8 announces.
 Scripts: `tools/rh_lemma921_residue.py`, `tools/rh_lemma935_lovasz.py`. PASS.
+
+**Round 26, Tate paper Part II: Lemma 5.5, (6.1), and §§11–12 (Thm 3.11(iv), queue item 8).**
+- Lemma 5.5 (opposite charges cannot both have sections on D = AH₁ + AH₂). The pieces:
+  - restriction to mH₁ (m = c + 1) is injective, by degree −m on H₂ and degree −A on H₁ (this uses H₁² = 0, "the
+    conormal line has degree zero");
+  - two nonzero sections have leading normal coefficients of order ≤ m − 1, so their product has order
+    ≤ 2m − 2 < A;
+  - for opposite signs the product extends to σ on X (H⁰ = H¹ = 0 for J(−D));
+  - σ ⊗ σ is swap-invariant on D (there σ is a pure tensor), hence on X (H⁰(J^{⊗2}(−D)) = 0), so all 2 × 2 minors
+    vanish and σ has generic rank one;
+  - the double dual of its image is a twisted line of charge b with bβ_t ≠ 0 in Br, which is impossible.
+  All checked; the swap-invariance ⇔ rank ≤ 1 equivalence was tested on random matrices.
+- (6.1): rk d₁ = Σ_{j≤1} (−1)^{1−j} dim C^j + h⁰ − h¹ for complexes with H^{<0} = 0. Checked on random complexes, and
+  so is the paper's example where h⁰ and h¹ drop together (which is why §6 must show that h⁰ − h¹ drops).
+- §12, the reduction to a polynomial template list.
+  - Lemma 12.1 (general L ∈ Pic^e(B): the bounds hold at L = O(D_i), are open by semicontinuity, and two nonempty
+    opens meet in the irreducible Pic^e; kernels in H⁰(F ⊗ L(−D_i)), cokernels in H¹). Correct.
+  - Comparison errors: 2c per arrow; meromorphic arrows v⁻¹u through a common target.
+  - Scales (12.1): J = Q, (Pd)² ≤ Q < q(Pd)², Q ≤ m < ℓQ, L = Q², P = least power of q ≥ t¹²d³. The first
+    interpolation error gb(Pd)³/(P²Jgb) ≤ d/P, the sampling error is exactly d/P, the rounding error
+    Q‖A₀/n − A₁/m‖ ≤ Q/(2m)Σ‖D_i′‖ = O(1), and η_t = O(d³/P) = O(t⁻¹²) ≤ t⁻¹⁰.
+  - The list has (m + 1)^{r₀}L^u = O((Pd)^{2r₀+4u}) entries of dimension P²Jm^κ = O(P²(Pd)^{2+2κ}), polynomial in t
+    as queue item 8 asked. The memory is P²gJbL^u = exp(O(t)).
+  - In the proof of Thm 1.1 (d = t¹⁴, R ≥ t¹³, s ∈ [t², 2t²)), qAR ≤ d holds once t ≥ q²A ("eventually"), and
+    Cs/R = O(t⁻¹¹).
+  All verified in exact integer arithmetic.
+- The *direction of reduction* (queue item 8's test): the paper's remark that J₂(1) specialises to I (conjugate by
+  diag(1, ε)) but I cannot specialise back is right, and (12.2) uses the left jet's associated graded in the right
+  direction ("ua^{⊕Jb} reduces to ⊕ v_{a,w}"); the right jets are rounded, not graded. Correct.
+- Pole order: Frobenius acts through a finite group on the algebraic span (semisimple), and surjectivity rules out
+  fixed vectors on the stable complement, hence also generalised 1-eigenvectors there (if (F − 1)²v = 0 then
+  (F − 1)v is fixed, so it is 0). So the multiplicity of 1 equals ρ_S. Correct.
+- Exposition nit (not a gap): §12.1 displays the first interpolation error as O(d/P), then calls it "relative
+  codimension O(d³/P)" two lines later; d/P ≤ d³/P, so the weaker statement is still true.
+Scripts: `tools/tate_lemma55_61.py`, `tools/tate_section12_scales.py`. PASS. The first runs failed on my own float
+overflow and on taking t below the "eventually" threshold; both fixed (exact fractions; t ≥ q²A).

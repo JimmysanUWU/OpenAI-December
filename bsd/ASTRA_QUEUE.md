@@ -48,5 +48,6 @@ Each item: where, why it carries weight, what a second read should test. Status 
    by comparing with the Hermitian end where the class is algebraic. Test: that "reduces to" (orbit closure) is
    used in the right direction at every step, and that the template list really stays polynomial in t (it uses
    (m+1)^{r₀} rounded divisors with m ≍ Q ≍ (Pd)², and L = Q² samples per coordinate). Also Lemma 5.5 (the product
-   of opposite-charge sections extends to a map L₋^∨ → L₊ of generic rank one). Status: Part I rebuilt (round 13),
-   Part II read in outline.
+   of opposite-charge sections extends to a map L₋^∨ → L₊ of generic rank one). Status: Part I rebuilt (round 13);
+   round 26 rebuilt Lemma 5.5 and all of §12 (scales, list size polynomial in t, direction of reduction correct).
+   What a second reader should still check: §§8–11 (tower to the Hermitian end, Prop 10.7–10.8, Lemma 11.6).
