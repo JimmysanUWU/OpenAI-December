@@ -1,0 +1,10 @@
+PASS Lemma 25.9: a matrix of motion in [-8w, -4w + a] has zero bracket, so the bracket is independent of the rounding
+PASS on matrices of motion in [-4w, 0] the bracket is multiplicative (20 random pairs)
+PASS control: with forward motion w/2 multiplicativity fails
+PASS e_v[B_v] = [e_v B_v] on I(w - a) for B of motion <= a (left multiplication)
+PASS [B_v]e_v = [B_v e_v] modulo I(a) (right multiplication)
+PASS control: without restricting to I(w - a), resp. passing to the quotient by I(a), the identities fail
+PASS rank [E] <= 20 rank E (the bound 20 rho, independent of the number of places)
+PASS (25.9): on I(w - a - c), V - [B]U = [E1] exactly (rank <= 20 rank E1), although V - BU itself differs (the backward rounding error of B drops out of the bracket)
+PASS I(x) has normalized length x/w
+ALL PASS

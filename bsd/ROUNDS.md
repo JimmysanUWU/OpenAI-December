@@ -1775,3 +1775,24 @@ Script: `tools/sha_2112_two_bits.py`. PASS.
   where every point is a boundary point. I replaced both before committing (the diagonal check now reports the
   lattice tail, 1.4·10⁻³ at N = 4π, and the cell sweep runs on a 12×12 grid).
 Script: `tools/sha_253_theta_localization.py`. PASS.
+
+**Round 94, Sha §25.4: compression by colors (Lemma 25.9) and the comparison of forward maps (25.9), (25.10).**
+- *Checked* (`tools/sha_259_colors.py`) in a finite model of the motion calculus: the register is functions on the
+  circle Z/(20W) with W = 12, a matrix has motion in [lo, hi] if it moves positions only by amounts in [lo, hi], the
+  colors are the twenty arcs of length W, I(x) the initial segments of length x, [A] = Σ_j P_jAP_j.
+  - A matrix of motion in [−8w, −4w + a] has zero bracket, which is why the bracket is independent of the rounding.
+  - The bracket is multiplicative on matrices of motion in [−4w, 0] (20 random pairs). Control: with forward motion
+    w/2 it is not.
+  - For E of motion ≤ 0 (a place indicator) and B of motion ≤ a: [EB] = [E][B] on I(w − a), and [BE] = [B][E] modulo
+    I(a), exactly the two one-sided statements in the proof of e_v[B_v] = [B_v] and [B_v]e_v = [B_v] mod I(a).
+    Control: both fail without the restriction to I(w − a), resp. the quotient by I(a).
+  - rank[E] ≤ 20·rank E.
+  - (25.9): with U of motion [0, c], V of motion [0, a], B = B₀ + B_neg (B_neg a rounding error of motion in
+    [−8w, −4w]) and V = B₀U + E₁ with E₁ of small rank, V − [B]U = [E₁] holds exactly on I(w − a − c), with no
+    commutation between U and the projections, as the proof says.
+- Read: Def 25.6–25.8 (colors, growth, rounding over q₀⁻⁴O_K with error of growth −4w), the escape count in (25.10)
+  ((2a + c)/w of the rank, then d² ≤ 2H₀d₁). No gap.
+- *My error:* my first model of (25.9) gave B backward motion and built V from it, which is not the paper's
+  configuration (V is a forward evaluation with motion [0, a]); the corrected model separates B's forward part from
+  its rounding error.
+Script: `tools/sha_259_colors.py`. PASS.
