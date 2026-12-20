@@ -24,6 +24,10 @@ Each item: where, why it carries weight, what a second read should test. Status 
 6. **Sha paper, §22 packing theorem and §§26–29 increment bound δ_e ≥ c/P (with Prop 2.4).** The contradiction
    |δ_e| ≤ P⁻⁴ vs δ_e ≥ c/P. Test: that c is independent of M and of the auxiliary field K, and that every use of
    local solubility is at a good place (round 15's proves-too-much test). Lean Comparator exists.
+   Also Sha §7.3 (flag calculus on internal score lists: Def 7.22 specialization, CAT(0) completion, four-point
+   estimate): the BSD paper imports its whole flag calculus from here ([34, §§7.3, 7.5, 16]), so a gap there hits
+   BSD and Ш at once (round 17). The CAT(0) and Reshetnyak steps are classical; the internal/legal-family and
+   strictification parts are new.
 7. **Prices (Dec 14) core §§B–N, used by RH via Thm 10.6, Cor 15.21, Thm 15.5.** Read only in dec14.
 8. **Tate Thm 3.11(iv) via §§10–12 (Lemma 12.1 interpolation, (12.2), rounding in §12.2, sampling in §12.3).**
    This is where the transition matrices on X are shown to be approximable by a short list of small templates,
