@@ -1,0 +1,9 @@
+PASS packing distance is additive on direct sums
+PASS grading keeps length
+PASS children of a meet lie in meets of children; grading contracts distance
+PASS Example 17.10
+PASS binary meet deficit bounds
+PASS two flags: marginals kept, tails grow, both costs drop
+PASS grading is strictly contracting in some cases 103/600
+PASS control: reversed weights make the graded cost larger somewhere 233/400
+ALL PASS

@@ -3489,3 +3489,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** Def 16.1's hypotheses, the matrix width bounds of Def 16.2, the canonical bundle S[w] with deg S[w] = wν + Δ and −µν ≤ Δ ≤ Ctν log(2/λ), Def 16.6's product tower and long bars, and Def 16.8's realization requirements.
 - **My errors:** none.
 - **Script:** tools/sha_16_1_shell_integrals.py (log in logs/). No gap.
+
+## Round 185 — Ш §17.1 (Thm 17.5's distance identity, Def 17.9 grading, Example 17.10, meets, graded costs)
+
+- **Grep first:** round 173 covered §17.2 (Lemma 17.11); §17.1 had no script. Round 158 checked pair masses by inclusion–exclusion in BSD's own flag calculus, not this grading.
+- **Checked (subspaces of F₂^{2k} = A ⊕ B, k = 2, 3; 600 random triples):** the packing distance d = |U + V| − |U ∩ V| is additive on direct sums, so the normalized distance at a parent is the lane-weighted mean of the children's (the telescoping step of Thm 17.5's uniqueness). Def 17.9: |U| = |pr_A U| + |U ∩ B|; the children of U ∩ V lie in the intersections of the children, so |U ∩ V| ≤ |pr_A U ∩ pr_A V| + |U ∩ V ∩ B| and grading contracts |U| + |V| − 2|U ∩ V| (strictly in 103 of 600). Example 17.10 exactly (diagonal and first summand meet in 0, both grade to (A, 0)). The binary-meet deficit bounds max ≤ deficit ≤ sum. For two flags (400 pairs): grading at one splitting keeps inclusions, the leaf tables keep the root's marginals and have joint upper tails at least the root's, and both the squared and the absolute cost of the leaves add to at most the root's; with oppositely ordered weights the comparison reverses in 233 of 400 (control), so the monotone-weights hypothesis is used.
+- **Read:** the binary-splitting construction, independence of the bit order by adjacent exchanges, equivariance by the Beneš decomposition into O(k) swap layers, padding to dyadic sizes, exactness on PP operations (Def 17.7, Example 17.8), and §17.1.7's change of scale.
+- **My errors:** removed two dead lines from the random-flag generator.
+- **Script:** tools/sha_17_1_grading.py (log in logs/). No gap.
