@@ -2160,3 +2160,14 @@ modularity). The rest of the proof is a counting argument, checked here at gener
 - *My errors:* the first threshold test used W ≤ 100, far below the true threshold for p₀ = 1.01 (≈ 6000), and
   failed; replaced by computing the threshold and checking beyond it.
 Script: `tools/atg_121_probes.py`. PASS.
+
+**Correction to rounds 108–109 (overlap with Dec 14 work).** I did not grep `../HUNT.md` before these two rounds, as
+the working rules say. HUNT round 26 and the T0 node had already enumerated G(2, 4) and G(3, 6), checked
+B_{r+s} ≤ B_r + B_s on random maps into R⁵ and trees with an ℓ¹ control, and noted that Grassmann distance is not a
+squared Euclidean distance. HUNT round 27 had checked that ATG's proof of Thm 12.1 uses only the three stated
+properties of Nov24 Lemma 9.5, and the six-point motif inequality (J = 31/16, ATG §10.2) was scripted there too
+(`tools/motif_cat0_check.py`). So round 108 is a second pass of the Grassmannian step and round 109 a second pass of
+Thm 12.1's coordinate step. What is new in them: the sharp Hilbert constants 2 − 2^{1−r} on G(m, 2m) for m up to 8,
+the counting inequalities of Thm 12.1 written out at general k with the actual W thresholds, and the PDF reading of
+the mean-data-distance bound. Those earlier rounds were framed around the plane; their arguments are k-general, which
+these two rounds confirm. The verdict (no gap) is unchanged.

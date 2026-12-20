@@ -20,7 +20,10 @@ Item 7 (SA, Dec 14) is not load-bearing for the RH paper but appears to be for t
    steps (rounds 55–65, no gap; Thm 3.27 is over Q̄). Still one reader, ATG above the plane still only C's Dec 12
    rounds. Round 71 traced the uniformity in d of Thm 3.5(2): it is the spanning-tree bound of §3.3.8, intrinsic to
    S, and ATG's d-dependent constants never reach RH (only existence of a flat for each d is used). What is left:
-   ATG Thm 5.8's existence above the plane.
+   ATG Thm 5.8's existence above the plane. *Rounds 108–109 (with Dec 14 HUNT rounds 26–27):* the two places where
+   the missing (k + 1)-flat is spent directly, the Grassmannian port graphs of §10.3 and the coordinates of Thm 12.1,
+   now have C passes at general k; the rest of §§9–15 uses k only through Θ_k constants fixed before h → ∞. A second
+   reader would add most by following one full pass of §§13–15 at k = 2 (the first dimension that matters only for RH).
 1a. **NEW, round 29: RH Thm 4.41, Prop 4.130 (§§4.45–4.46) and §6.40, where the system becomes non-classical.**
    **Round 47 correction:** the impossibility argument below is valid for a Hilbert–Schmidt metric only; for the
    paper's rank metric it is open whether honest separating flags exist (a Poincaré-inequality question for the
