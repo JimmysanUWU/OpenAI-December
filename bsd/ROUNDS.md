@@ -1040,3 +1040,10 @@ Script: `tools/rh_452_enlarged.py`. PASS.
 rerun with their own usage). `xref386.py` now checks 277 references (round 1 had 255, with fewer papers in the text
 folder) and raises the same two false alarms as round 1 (a "(11.8)" equation read as Lemma 11.8, and the external
 item Zhou); log in `logs/xref386.log`.
+
+**Round 52, exploratory probe of round 47's open question (no verdict).**
+- On one Schreier graph (3 random permutations of 12 points), the best ratio (average pair distance)/(average edge
+  distance) that hill climbing found for maps into 3-dimensional subspaces of F₂⁶ with the rank metric was 1.71,
+  below the exact L¹ cut maximum 1.80. So on this small case the rank metric did not beat the L¹ Poincaré bound.
+  This says nothing about the asymptotic question (D → ∞, large subspaces), which stays open; logged only so that
+  a later reader does not redo it. Script: `tools/rank_metric_poincare_probe.py` (exploratory, no PASS line).
