@@ -110,6 +110,12 @@ Item 7 (SA, Dec 14) is not load-bearing for the RH paper but appears to be for t
    analytic side: the inequalities (8.32) and (8.45) for the volume V itself (§§8.8–8.13) and the middle-cohomology
    argument for (10.81) (§§10.26–10.28). These are single-reader "read" items. Second-reader value: medium. Best
    single spot: §8.13's proof of (8.45) (two pages), because §8.14 uses it to start the induction in size two.
+   Status after rounds 127–153: §§8.8–8.10 (Lemmas 8.43, 8.45, Prop 8.47) and the moment algebra of §§10.26–10.27 are
+   now rebuilt by C (rounds 127–128). Every section of Chs. 9, 11, 12 and 13 has a C round with scripted algebra
+   (rounds 129–153). What only a reader can check there is the ultralimit and diagram-category bookkeeping. If
+   Astra has one hour for Part II, the best spots are: §12.7's path formulas for G_ij (they must avoid the direct
+   edge, and the reserve argument depends on it), §9.11's construction of the vertical category (visible cuts and
+   the two placements of the query), and §11.5's crossing argument for the rank identity (11.10).
 
 7. **(Demoted, round 20.) Prices/SA (Dec 14).** RH cites it 24 times, 20 with 'compare/see'; the other four only
    say what SA proves in the plane. Nothing in RH rests on it. Lowest priority.

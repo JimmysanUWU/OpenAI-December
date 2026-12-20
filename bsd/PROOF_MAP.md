@@ -36,11 +36,15 @@ Thm 1.1 ── Thm 1.2 ── Ch.2 mean of score → r_an ───────�
 | Chs. 10–14: one point per quaternionic axis (real direction via ±1 torsion matching; CM i-direction rejected by Lemma 15.15) | proves-too-much test passed | C | 32 |
 | Ch. 14 §§14.2–14.10: Prop 14.12, Cor 14.13, Lemmas 14.16, 14.19, Props 14.21, 14.23, Lemma 14.24 (§14.6 Gaussian limit and cost of the join), Prop 14.27, Lemma 14.29 (projectors computed on a real curve), Lemmas 14.30–14.31, completion of Thm 14.3 | rebuilt (numbers, lattice steps, controls); §14.1 and the generic-category steps read | C | 73, 97–100, 105–107 |
 | §7.8 proof of Prop 3.1 (r_alg ≤ r_an): numbers in (7.20)–(7.28), supersingular cancellation on y² = x³ + 1, column bound (Def 7.54, (7.29)), final chain | rebuilt | C | 120–121 |
-| Ch. 8 determinant side of Thm 8.21: (8.5) as Moore-minor germ, positivity and monotonicity on the PSD cone, (8.46), (8.48), §8.14 propagation logic, block limit (8.6) (quaternionic, 10 digits; control diverges) | rebuilt; volume side §§8.2–8.13, 8.15–8.16 read in part | C | 122 |
-| Ch. 9: C(q) in (9.1), Π = (1/55)[[13, 2], [2, 13]], pair interval §§9.16–9.18 ((9.49)–(9.61)) | rebuilt (algebra, with Ch. 8's volume); §§9.2–9.15, 9.19–9.23 outline | C | 123 |
-| Ch. 10: rank bound r ≤ 2r_an (end of §10.25), Lemma 10.80 and the 8C/m step, bases of a common space | rebuilt (moments, proves-too-much test with Example 10.79); Prop 10.78's proof outline | C | 124 |
-| Ch. 13: Example 13.5, (13.2), (13.4), Thm 13.6(5) factor 2, Def 13.8, §13.5 mixed square, Def 13.20 defect lemma (toy model) | algebra checked; Thms 13.12, 13.18 outline | C | 125 |
-| Chs. 11–12 proofs (Thm 11.16, Ch. 12 splitting beyond round 48) | outline | C | 48 |
+| Ch. 8 determinant side of Thm 8.21: (8.5) as Moore-minor germ, positivity and monotonicity on the PSD cone, (8.46), (8.48), §8.14 propagation logic, block limit (8.6) (quaternionic, 10 digits; control diverges) | rebuilt; volume side §§8.8–8.10 (Lemmas 8.43, 8.45, Prop 8.47) rebuilt in round 127; §§8.2–8.7, 8.11–8.13, 8.15–8.16 read in part | C | 122, 127 |
+| Ch. 9: C(q) in (9.1), Π = (1/55)[[13, 2], [2, 13]], pair interval §§9.16–9.18 ((9.49)–(9.61)) | rebuilt (algebra, with Ch. 8's volume) | C | 123 |
+| Ch. 9 §§9.2–9.15: spreading and critical lengths (9.8), Lemma 9.12 kernel, covariance rule (Lemma 9.14), Lemma 9.19, self-penalty degree (Def 9.21), Lemma 9.22, Gram construction, accumulated loss (Lemma 9.26) and decoupling (Prop 9.28, installation K′⁻¹ = K⁻¹ − diag(0, I/c)), quadratic recovery (Prop 9.30), Lemma 9.31, visible cuts, Prop 9.35, (9.45), Lemma 9.36 | rebuilt (matrix algebra exact, lattice steps by brute force over F₂ subspaces, controls); ultrafilter and category steps read | C | 129, 130, 141–145 |
+| Ch. 9 §§9.19–9.23: common interval, Prop 9.40 averaged second variation, vector field (9.70), query (9.71), the C(g) combination, §9.23 boundedness | rebuilt (algebra); distributional steps read | C | 146 |
+| Ch. 10: rank bound r ≤ 2r_an (end of §10.25), Lemma 10.80 and the 8C/m step, bases of a common space | rebuilt (moments, proves-too-much test with Example 10.79); Prop 10.78: the moment algebra of §§10.26–10.27 rebuilt, §10.28's cohomology read | C | 124, 128 |
+| Ch. 13: Example 13.5, (13.2), (13.4), Thm 13.6(5) factor 2, Def 13.8, §13.5 mixed square, Def 13.20 defect lemma (toy model) | algebra checked | C | 125 |
+| Ch. 13: Def 13.1 dual jets (four curves over F_p, boundary case kP + lQ = O), Thm 13.12 change of center, Thm 13.18 conservation and amplification ((13.18), (13.22), (13.23), defect calculus), §§13.8–13.10 proof of Thm 13.6 ((13.26), cost factor) | rebuilt (symbolic, exact over F_p, Monte Carlo); category steps read | C | 137, 140, 152, 153 |
+| Ch. 11 (Thm 11.16): §§11.1–11.3 elementary steps; §§11.4–11.7 induced cuts, (11.10), restriction sequences, (11.11), N/H identities; §§11.8–11.9 recovery of graphs, (11.23)–(11.25), a = p̄ by exact cancellation | rebuilt (algebra); limit steps read | C | 132, 147, 148 |
+| Ch. 12: Thm 12.6 splitting (polynomial evaluation (12.1) exact over Q, expander union bound and (12.2), edge induction, (12.9), Fitting, §12.7 spectral cocycle run on data), Lemma 12.12, Lemma 12.15 and §12.10, Lemmas 12.17–12.18 widths, §12.13 quaternion split, §12.14 | rebuilt in the parts listed; ultralimit and diagram-category steps read | C | 48, 131, 149–152 |
 | Def 15.3 point packets | rebuilt | C | 11 |
 | Thm 15.1: Lemmas 15.11, 15.12 ((15.8), Koszul), 15.15 (rationality, ideal count) | rebuilt | C | 18 |
 | Thm 15.1: Lemma 15.16 and the independence conclusion ((15.13)–(15.15), scaling v → kv) | rebuilt | C | 19 |
@@ -84,6 +88,7 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Lemma 11.11 (11.5) | read; uniformity reduced to Thm 10.19(i) translation rule | C | 14 |
 | (11.12) bounded B_m, m = 1..4, CM and non-CM; pole rule of Thm 1.3 | rebuilt (numerics with sharp controls) | C | 14 |
 | Section 6.1 rules: mutual consistency (degree/length windows), Example 6.23, Lemma 6.52, Thm 6.66 start, Example 7.3 | checked | C | 23 |
+| Thm 7.2: Example 7.3 and the probabilistic steps of Lemma 7.38 (from a permutation to a gap) | rebuilt (simulation with controls); rest of Thm 7.2 read | C | 136 |
 | Separating flags (4.16): HS-version impossible classically; rank-metric version open (round 47 correction) | proves-too-much test: no gap either way | C | 29, 47 |
 | Prop 4.130 entropy step and (4.180); Prop 9.14 bridge (honest counts × ρ₀, concavity, Schur complement) | rebuilt | C | 31 |
 | Section 6.1 rules satisfied by E's system (Thms 5.62, 6.50, 6.66, 7.2, 8.2) | outline | C | – |
@@ -101,6 +106,7 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | §21.6 Lemma 21.12 (two bits, table packing exact) and the balanced refinement for (21.4) | rebuilt | C | 92 |
 | §§21.2–21.3 (equality of squared norms, orthogonality on disjoint blocks, Lemma 21.9 on a non-flat CAT(0) cone with control), §23.1 (slots vs Thm 7.2's conventions, the binomial array G) | rebuilt (identities, model, exact arithmetic); Lemma 21.10 read | C | 126 |
 | §21.1 (extremal degree bounds), §21.5 (mean flag), §23.2 (common model), Prop 2.4 | outline | C | 15 |
+| §25.1 constants (cross-section consistency ‖f_y‖² = 200Bg² = k*), §26.6 branch degree bound and (26.10) | rebuilt (layer cake, supermodularity, exact integers) | C | 138, 139 |
 | §24 Taylor packets: Lemma 24.3 surjectivity (curve over F₁₀₁, margin control), Lemmas 24.5, 24.7, 24.8–24.11, Thm 24.12 (ramified 7-adic example), Lemmas 24.13–24.14 | rebuilt | C | 49, 84, 85 |
 | §25.5–25.7 bins, third reading (25.13), descent Lemma 25.13, Thm 25.5 exponent chain; §25.3 theta localization (actual theta sections), §25.4 colors (Lemma 25.9, (25.9)–(25.10)); §§25.1–25.2 | rebuilt; §§25.1–25.2 outline | C | 86, 93, 94 |
 | §26.5 Lemma 26.9 (Pascal blocks (26.8) exact), §§26.7–26.8 (two centers, charged reading, end of Prop 26.3); §§26.1–26.2 switches and degree integral (Prop 24.9 pole bound read from the PDF), §§26.3–26.4 one flag (Lemma 26.6); §26.6 | rebuilt; §26.6 outline | C | 87, 88, 95, 96 |

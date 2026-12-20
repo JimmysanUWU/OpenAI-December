@@ -1,6 +1,6 @@
-# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–126)
+# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–153)
 
-**Bottom line.** After 126 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
+**Bottom line.** After 153 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
 Andrew Sutherland (MIT) checked OpenAI's Lean exports at the commit this review reads, on standard axioms. His
 page, as I could fetch it (04:15 UTC), showed 31/40 checks passed and none failed, with Ш over Q complete (8/8);
 later write-ups report the weak BSD challenge 8/8 and the family at 38/40 or 40/40 with no failure (round 46). The
@@ -73,7 +73,27 @@ paper's non-classical step (queue item 1a) rest on prose alone.
   - Ch. 10's Lemma 10.80 (the trace spreads over 4r_an eigenvalues): every moment in its proof, and a
     proves-too-much test (Example 10.79's sign matrices violate the bound, as they must).
   - Ch. 13's cone numbers and the factor-2 claim in Thm 13.6(5) (worst case e^0.6 ≈ 1.82).
+- **BSD, the rest of Part II (Chs. 8–13), rounds 127–153.** Every section of Chs. 9, 11, 12 and 13 now has a
+  round; Ch. 8 and Prop 10.78 are covered in part.
+  - Ch. 8's volume side (§§8.8–8.10): Lemmas 8.43, 8.45 and Prop 8.47 hold for the determinant law, and a control
+    with energy |q|² in place of r|q|² fails (round 127). Prop 10.78's moment algebra (§§10.26–10.27, round 128).
+  - Ch. 9 (rounds 129–130, 141–146): the critical lengths and Lemma 9.12's kernel, the covariance rule, the
+    self-penalty degree and Lemma 9.22, the installation identity K′⁻¹ = K⁻¹ − diag(0, I/c) behind every change of
+    covariance, the derivative of an image (9.32)–(9.33), quadratic recovery, Lemma 9.36, and Prop 9.40's vector
+    field (9.70), whose correction term is exactly what produces the C(g) of (9.4). Lattice steps were checked by
+    brute force over all subspaces of F₂⁴.
+  - Ch. 11 (rounds 132, 147–148): the restriction sequences of §11.6 and the pairing a = p̄ of §11.9, where every
+    other term cancels exactly.
+  - Ch. 12 (rounds 131, 149–152): the cocycle-splitting theorem. Polynomial evaluation (12.1) holds exactly in
+    rational linear algebra; the expander's union bound; and §12.7's spectral synchronization, run on noisy U(d)
+    data, rounds to an exact unitary cocycle within 0.002 of the true frames.
+  - Ch. 13 (rounds 137, 140, 152–153): Def 13.1's dual jets on four curves over F_p (rank drops exactly when
+    kP + lQ = O at the boundary), Thm 13.12, Thm 13.18 ((13.22) symbolically, the defect calculus with a control
+    showing integrality matters), and the proof of Thm 13.6 ((13.26) and the final factor).
 - **RH.**
+  - Prop 3.154 (the two-wire estimate, rounds 133–135) is now rebuilt except for its one citation, ATG Thm B.1,
+    which the Dec 12 review checked with two readers. Example 7.3 and the probabilistic steps of Lemma 7.38 (round
+    136).
   - Cor 1.4 against LMFDB curves of ranks 0–4.
   - The endgame, energy ≥ 0, and Props 9.43 and 9.46.
   - The phase transport (9.2), which is right multiplication, as the quaternion identity requires.
@@ -132,6 +152,8 @@ paper's non-classical step (queue item 1a) rest on prose alone.
     log 2d)), and with the other reading Lemma 26.9 would fail.
   - §§21.2–21.3 (equality of squared norms, orthogonality on disjoint blocks) and Lemma 21.9 on a non-flat CAT(0)
     cone, with a control; §23.1's slots and the binomial array θ^j·binom(j, i) against Thm 7.2's conventions (round 126).
+  - §25.1's constants are mutually consistent (‖f_y‖² = 200Bg² = k*, round 138); §26.6's branch degree bound and
+    (26.10) in exact integers (round 139).
   - Two statements are one step generous: Lemma 24.14 (and (26.10)) lose H_p rows where H_p − 1 would do. That costs
     nothing.
 - **Tate.**
@@ -142,7 +164,8 @@ paper's non-classical step (queue item 1a) rest on prose alone.
     generated fields), Kummer (round 37).
 - **Lean route (round 33).** RH for L(E,s) is proved inside the weak BSD build (statement read, faithful), by a route
   with no quaternions and heavy use of the Dec 14 SA machinery.
-- **Scripts.** 124 in `tools/` (123 Python, 1 shell), each printing PASS or FAIL against a control. The logs are in `logs/`.
+- **Scripts.** 151 in `tools/` (150 Python, 1 shell), each printing PASS or FAIL, most against a control. The logs are
+  in `logs/`.
   Full rerun on 20 Dec (16:40 UTC): all 117 self-contained scripts pass; the other 6 are audits that take paper or
   Lean paths as arguments (hlcites, imports, lean_closure_audit, rh_honest_register_audit, rh_import_use_audit,
   xref386) and were run with those arguments in their own rounds.
@@ -158,26 +181,25 @@ Correction (round 47): round 29 claimed that separating flags cannot exist in ho
 argument works for a Hilbert–Schmidt metric but not for the paper's rank metric, so that claim is withdrawn and the
 question is open. If honest separating flags do exist, Part II might be simplified. Neither way is there a gap.
 ## Not checked
-- RH: the rest of §§6.4–6.20 (rounds 115–119 cover its arithmetic inputs); the proofs of Thm 7.2 (beyond Lemma 7.12)
-  and Thm 8.2 (Ch. 8 §§8.6–8.9 read only); Lemma 3.150 and Prop 3.154 (used as stated); ATG Thm 5.8 above the plane
-  beyond its two direct uses of cube exclusion (existence of the flat itself).
-- BSD: the volume side of Ch. 8 (§§8.2–8.13, 8.15–8.16), most of Ch. 9 (§§9.2–9.15, 9.19–9.23), Prop 10.78's
-  cohomological proof (§§10.26–10.28), Chs. 11–12 (beyond round 48) and §§13.3–13.10; the generic-category steps of
-  Ch. 14 (read, not scripted).
-- Ш §21.1, §§21.4–21.5 beyond Lemma 21.10, §23.2, §§25.1–25.2 and 26.6 (read in outline only; §§21.2–21.3 and
-  §23.1 now checked, round 126).
+- RH: the rest of §§6.4–6.20 (rounds 115–119 cover its arithmetic inputs); Thm 7.2 beyond Lemma 7.12 and the
+  probabilistic steps of Lemma 7.38; Thm 8.2 (Ch. 8 §§8.6–8.9 read only); ATG Thm 5.8 above the plane beyond its two
+  direct uses of cube exclusion (existence of the flat itself).
+- BSD: Ch. 8 §§8.2–8.7, 8.11–8.13, 8.15–8.16 (read in part), §10.28's cohomology, and throughout Part II the
+  ultralimit, diagram-category and distributional steps, which I read but cannot script; the generic-category steps
+  of Ch. 14 (read, not scripted).
+- Ш §21.1, §§21.4–21.5 beyond Lemma 21.10, §23.2 and §25.2 (read in outline only).
 - Tate §§8–11 (now covered by the Lean surface theorem, if one trusts the build).
 - The Lean build myself (cache blocked here; Sutherland's reported build covers it).
 
-## Odds (updated after round 125)
+## Odds (updated after round 153)
 | Claim | First pass | After r30 | Now |
 |---|---|---|---|
 | Weak BSD over Q is true (Lean, checked outside by Sutherland: BSD challenge 8/8 per write-ups) | ~85% | ~85% | ~97% |
 | RH for L(E,s), m = 1 (proved inside the same build, statement read) | ~85% | ~85% | ~97% |
 | Ш finite for abelian varieties over number fields (ShaAV challenge) | ~80% | ~80% | ~95% |
-| RH for all symmetric powers m ≥ 2 (paper only; same route as m = 1, round 38) | ~60% | ~62% (~70% local repairs) | ~68% (~75%) |
-| BSD paper's own proof as written | ~55% | ~60% (~68%) | ~71% (~77%) |
-| Sha paper as written | | ~58% | ~68% |
+| RH for all symmetric powers m ≥ 2 (paper only; same route as m = 1, round 38) | ~60% | ~62% (~70% local repairs) | ~69% (~76%) |
+| BSD paper's own proof as written | ~55% | ~60% (~68%) | ~73% (~79%) |
+| Sha paper as written | | ~58% | ~69% |
 | Tate for divisors in full generality is true (Lean surfaces + Ambrosi 2018, round 37) | ~60% | ~65% | ~92% |
 | BSD formula over function fields (FunctionFieldBSD challenge) | | | ~95% |
 
@@ -201,3 +223,10 @@ its block limit, the pair construction and the spectral concentration that makes
 it is consistent to many digits, and the one proves-too-much test there (Example 10.79) behaves as it must. The
 volume-side inequalities of Ch. 8 and the cohomology of Prop 10.78 are still read only, so the row stays well below
 the Lean-backed ones. The Sym^m row did not move: rounds 115–119 touched RH's set-up, not its non-classical step.
+Rounds 126–153 raised the BSD-paper row by two more points, the Sym^m row by one and the Sha row by one. Every
+section of BSD Chs. 9, 11, 12 and 13 now has a round, and the checkable algebra in them (changes of covariance,
+the vector field behind C(g), polynomial evaluation, spectral synchronization, the conservation identities) is
+exact. What keeps the BSD row below the Lean-backed rows is that these chapters have one reader and that their
+ultralimit and category steps can only be read, not scripted. The Sym^m row moved because Prop 3.154, which feeds
+the separating flags, now rests only on ATG Thm B.1, a result with two readers. Rounds 138–139 rechecked §§25.1 and
+26.6 of the Sha paper.
