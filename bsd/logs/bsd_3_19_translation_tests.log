@@ -1,0 +1,4 @@
+PASS (Y(P) - Y(Q))^2 = A^2 (X(P+Q) + X(P) + X(Q)) (999 cases, F_101, F_1009 and Q)
+PASS X(u) - X(v) vanishes exactly at u = +-v
+PASS orders of points mod q divide #E(F_q) <= q + 1 + 2 sqrt q (y^2 = x^3 + 17, q <= 43)
+ALL PASS

@@ -3633,3 +3633,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the construction of the random measures µ₀, …, µ_T with E‖µⱼ‖₁² ≤ 2 and E‖Bµⱼ − Aµⱼ₊₁‖₁ ≤ δ by independent groups of copies, the normalization Uᵢ = νᵢ/qᵢ with qᵢ ≥ p, and the support bound (rnM/ε)^{O(T)} that the hypothesis log R ≥ CT log(rnM/ε) pays for.
 - **My errors:** removed an unused line.
 - **Script:** tools/bsd_3_27_cost_comparison.py (log in logs/). No gap.
+
+## Round 203 — BSD Lemma 3.19 (translations and two sections): the explicit identities
+
+- **Grep first:** no earlier round names Lemma 3.19.
+- **Checked:** the addition formula the proof uses for the ordinate, (Y(p − b) − Y(2b))² = A²(X(p + b) + X(p − b) + X(2b)) with A = X(p − b) − X(2b), on 999 cases over F₁₀₁, F₁₀₀₉ and exactly on rational points of y² = x³ + 17. X(u) − X(v) vanishes exactly at u = ±v, the divisor fact behind a_{2b}/a₀ = X(p − b + w) − X(2b) up to a constant. The reduction argument for test units: on y² = x³ + 17 modulo every prime q ≤ 43 (q ≠ 2, 3, 17) the order of every point divides #E(F_q) ≤ q + 1 + 2√q, which is why an auxiliary torsion component of prime-power order above #E(F_q) cannot be cancelled. These are classical facts; the round confirms that the lemma uses them with the right signs.
+- **Read:** the height bookkeeping (constant line height h(z), pencil height h(2w)/2), the Bézout coefficients with loss 2H placed above 2 or 3, and the leading-coefficient comparison at p − b + w = 0.
+- **My errors:** none.
+- **Script:** tools/bsd_3_19_translation_tests.py (log in logs/). No gap.
