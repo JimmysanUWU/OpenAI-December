@@ -1,0 +1,201 @@
+atg_121_probes 0 ALL PASS
+bsd_10_29_gram_restriction 0 ALL PASS
+bsd_10_moment_comparison 0 ALL PASS
+bsd_10_28_moment_limit 0 ALL PASS
+bsd_11_extension_algebra 0 ALL PASS
+bsd_11_pairings 0 ALL PASS
+bsd_11_restriction_sequences 0 ALL PASS
+bsd_10_spectral 0 ALL PASS
+bsd_12_slope_law 0 ALL PASS
+bsd_12_basis_and_curve 0 ALL PASS
+bsd_12_spectral_cocycle 0 ALL PASS
+bsd_13_change_of_center 0 ALL PASS
+bsd_13_cone_algebra 0 ALL PASS
+bsd_13_cones_costs 0 ALL PASS
+bsd_13_conservation 0 ALL PASS
+bsd_12_splitting_tools 0 ALL PASS
+bsd_1412_separating_cut 0 ALL PASS
+bsd_1419_substrings 0 ALL PASS
+bsd_1423_common_comparison 0 ALL PASS
+bsd_13_dual_jets 0 ALL PASS
+bsd_1429_detection 0 ALL PASS
+bsd_1430_frobenius 0 ALL PASS
+bsd_1424_collision 0 ALL PASS
+bsd_15_9_15_10 0 ALL PASS
+bsd_3_19_translation_tests 0 ALL PASS
+bsd_3_21_division_points 0 ALL PASS
+atg_port_grassmann 0 ALL PASS
+bsd_3_24_shift_choice 0 ALL PASS
+bsd_3_26_parameters 0 ALL PASS
+bsd_3_23_collision_depth 0 ALL PASS
+bsd_3_27_cost_comparison 0 ALL PASS
+bsd_3_short_band_rounding 0 ALL PASS
+bsd_518_variational 0 ALL PASS
+bsd_144_balanced_readings 0 ALL PASS
+bsd_521_stage 0 ALL PASS
+bsd_514_lift_cost 0 ALL PASS
+bsd_784_column_bound 0 ALL PASS
+bsd_78_rank_inequality 0 ALL PASS
+bsd_53_prime_mass 0 ALL PASS
+bsd_8_elimination 0 ALL PASS
+bsd_8_determinant_law 0 ALL PASS
+bsd_8_penalty_masks 0 ALL PASS
+bsd_8_repeated_pivot 0 ALL PASS
+bsd_8_flag_calculus 0 ALL PASS
+bsd_8_tensor_boxes 0 ALL PASS
+bsd_8_two_probes 0 ALL PASS
+bsd_8_volume_side 0 ALL PASS
+bsd_9_covariance_rule 0 ALL PASS
+bsd_9_pair_interval 0 ALL PASS
+bsd_9_critical_lengths 0 ALL PASS
+bsd_9_quadratic_recovery 0 ALL PASS
+bsd_9_restrictions 0 ALL PASS
+bsd_9_return_parameter 0 ALL PASS
+bsd_9_penalties 0 ALL PASS
+bsd_9_second_variation 0 ALL PASS
+bsd_ch12_quaternion_split 0 PASS
+bsd_9_visible_stability 0 ALL PASS
+bsd_ch13_14_checks 0 PASS
+bsd_ch14_calls 0 ALL PASS
+bsd_lemma1512_15 0 PASS
+bsd_520_insertion 0 ALL PASS
+bsd_newton_matrix 0 PASS
+bsd_prop31_bookkeeping 0 negative control (misparsed (3.2) breaks (b)): PASS (11 violations)
+bsd_thm151_independence 0 PASS
+bsd_thm416_forms 0 PASS
+bsd_lemma713_shear 0 PASS
+rh_11_11_short_intervals 0 ALL PASS
+rh_310_sector_volume 0 ALL PASS
+rh_12_gaussian_clipping 0 ALL PASS
+rh_3154_transverse 0 ALL PASS
+rh_3211_functionals 0 ALL PASS
+rh_3213_rank_monotone 0 PASS
+rh_3154_two_wire 0 ALL PASS
+rh_3214_rigidity_midpoint 0 ALL PASS
+rh_3221_local_maxima 0 ALL PASS
+rh_3222_barycenters 0 PASS
+rh_3223_extraction 0 ALL PASS
+rh_332_height_condition 0 PASS
+rh_333_334_checks 0 PASS
+rh_335_cube_tensor 0 PASS
+rh_336_star_masks 0 PASS
+rh_337_additive 0 PASS
+rh_4178_classical_gain 0 PASS
+rh_447_mesh 0 PASS
+rh_447_transposition 0 PASS
+rh_448_segment 0 PASS
+rh_449_joins 0 PASS
+rh_450_transfer 0 ALL PASS
+rh_451_grades 0 ALL PASS
+rh_452_enlarged 0 PASS
+rh_454_rescaling 0 PASS
+rh_6112_subspaces 0 ALL PASS
+rh_611_point_sequences 0 ALL PASS
+rh_6128_gaussian_levels 0 ALL PASS
+rh_621_frobenius_jets 0 ALL PASS
+rh_624_sections 0 ALL PASS
+bsd_ch2_crossterm 0 OVERALL PASS
+rh_627_weighted_orders 0 ALL PASS
+rh_631_chebotarev_heights 0 ALL PASS
+rh_632_rank_comparison 0 ALL PASS
+rh_631_group_tilt 0 ALL PASS
+rh_633_test_laws 0 ALL PASS
+rh_635_decision_trees 0 ALL PASS
+rh_638_selection_mass 0 ALL PASS
+rh_658_sharp_isogenies 0 ALL PASS
+rh_662_jet_flag 0 ALL PASS
+rh_637_sprt 0 ALL PASS
+rh_6_59_canonical_height 0 ALL PASS
+rh_6_62_packet_join 0 ALL PASS
+rh_6_62_section_count 0 ALL PASS
+rh_666_evaluations 0 ALL PASS
+rh_7_11_volume_determinant 0 ALL PASS
+rh_7_32_gaussian_estimate 0 ALL PASS
+rh_738_gap 0 ALL PASS
+rh_7_37_lorentz 0 ALL PASS
+rh_7_71_score_bound 0 ALL PASS
+rh_8_positive_sum 0 ALL PASS
+rh_8_quaternion_traces 0 ALL PASS
+rh_922_toy 0 negative control (additive rule) detected as wrong: PASS
+rh_8_euler_averages 0 ALL PASS
+rh_9_39_modular_step 0 ALL PASS
+rh_bridge_checks 0 PASS
+rh_ch8_brackets 0 ALL PASS
+rh_943_area 0 OVERALL PASS
+rh_ch8_edge_laws 0 PASS
+rh_hermite_toy 0 negative control (distinct mod p): zero saving: PASS
+rh_lemma712_checks 0 PASS
+rh_lemma921_residue 0 PASS
+rh_lemma935_lovasz 0 PASS
+rh_lemma937_checks 0 PASS
+rh_prop6100_det 0 PASS
+rh_prop813_noncrossing 0 PASS
+rh_prop930_quaternion 0 PASS
+rh_prop940_haar 0 PASS
+rh_rules_consistency 0 PASS
+rh_separating_flags_uniform 0 PASS
+rh_separating_flags_vect 0 PASS
+rh_symm_bounded 0 OVERALL PASS
+rh_thm1117_reps 0 PASS
+rh_thm343_stars 0 PASS
+rh_thm35_uniformity 0 ALL PASS
+rh_thm35_width 0 PASS
+rh_thm72_classical_model 0 PASS
+rh_cor14_explicit 0 OVERALL PASS
+sha_14_1_activation 0 ALL PASS
+sha_15_21_scores 0 ALL PASS
+sha_15_2_basis_change 0 ALL PASS
+sha_16_1_shell_integrals 0 ALL PASS
+sha_16_3_witt_lengths 0 ALL PASS
+sha_17_15_leakage 0 ALL PASS
+sha_17_1_grading 0 ALL PASS
+sha_17_2_diagonal_layer 0 ALL PASS
+sha_17_5_benes 0 ALL PASS
+sha_18_5_minimax 0 ALL PASS
+sha_2112_two_bits 0 ALL PASS
+sha_21_23_orthogonality 0 ALL PASS
+sha_21_extremal_budget 0 ALL PASS
+sha_13_fano_overlap 0 ALL PASS
+sha_21_mean_flag 0 ALL PASS
+sha_2412_interpolation 0 ALL PASS
+sha_23_common_model 0 ALL PASS
+sha_24_taylor_packets 0 PASS
+sha_253_theta_localization 0 ALL PASS
+sha_243_surjectivity 0 ALL PASS
+sha_25_1_constants 0 ALL PASS
+sha_25_bins 0 ALL PASS
+sha_25_common_frame 0 ALL PASS
+sha_262_degree_integral 0 ALL PASS
+sha_263_one_flag 0 ALL PASS
+sha_265_pascal_blocks 0 ALL PASS
+sha_266_branches 0 ALL PASS
+sha_2678_two_centers 0 ALL PASS
+sha_259_colors 0 ALL PASS
+sha_278_block_counting 0 ALL PASS
+sha_2747_mask_flags 0 ALL PASS
+sha_28_tests_pairings 0 ALL PASS
+sha_4_packing_bookkeeping 0 ALL PASS
+sha_3_13_gaussian_flags 0 ALL PASS
+sha_4_packing_end 0 ALL PASS
+sha_4_packing_lemma419 0 ALL PASS
+sha_7_3_4_linear_systems 0 ALL PASS
+sha_7_3_5_strictification 0 ALL PASS
+sha_7_3_6_apartments 0 ALL PASS
+sha_4_packing_center 0 ALL PASS
+sha_7_3_9_pooling 0 ALL PASS
+sha_7_3_leakage 0 ALL PASS
+sha_7_5_5_rebate 0 ALL PASS
+sha_7_3_8_chain_quantiles 0 ALL PASS
+sha_7_5_6_modification 0 ALL PASS
+sha_7_5_bundles_clipping 0 ALL PASS
+sha_final_constants 0 PASS
+sha_packing_checks 0 PASS
+tate_13_leading_coefficient 0 ALL PASS
+tate_13_legendre 0 ALL PASS
+tate_14_artin_tate 0 ALL PASS
+tate_lemma212_geometry 0 negative control (fixed eps blows up): PASS
+tate_lemma55_61 0 PASS
+tate_section12_scales 0 PASS
+sha_7_6_simultaneous_selection 0 ALL PASS
+rh_3214_fermion_crossing 0 ALL PASS
+DONE

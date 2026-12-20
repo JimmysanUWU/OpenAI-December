@@ -251,6 +251,9 @@ paper's non-classical step (queue item 1a) rest on prose alone.
   their own rounds; rank_metric_poincare_probe prints a ratio; rh_3214_fermion_crossing hit the 400 s limit while two
   reruns shared the machine and passes when run alone (about ten minutes). The fifteen later scripts (rounds 197–213, less the reading rounds 199 and
   201) each ran in their own round, and all fifteen passed again in one batch at 19:16 UTC.
+  Third full rerun on 20 Dec (19:18–19:28 UTC, on the final commit, all 208 Python scripts): the 200 that run without
+  arguments all pass, rh_3214_fermion_crossing included (logs/third_full_rerun_1920.txt); the 7 path-taking audits and
+  the ratio probe were run in their own rounds.
 
 ## The structural picture (rounds 29, 39–42, 47)
 Thm 7.2 needs a positive mixed term κ > 0, and gets it from RH's separating flags (Def 4.19 / 6.18). The paper builds
