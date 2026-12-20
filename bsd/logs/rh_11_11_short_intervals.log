@@ -1,0 +1,6 @@
+PASS (u+v)/(k+1) <= W_k <= (u+v)/k and the counting formula (5000 cases)
+PASS pointwise sorting never increases the total of a submodular A (max, sqrt of positive linear)
+PASS max is subadditive (the conclusion)
+PASS control: a supermodular A ((sum U)^2) is increased by sorting 300/300
+PASS ||T^-1 - 1|| < c/(2C) and c <= H <= C give T^-1 H >= c/2
+ALL PASS

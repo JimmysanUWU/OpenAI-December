@@ -3673,3 +3673,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the cancellation of mixed terms by theta factors with arguments uᵢpᵢ − uⱼpⱼ − b, the third line's class 2Θ(p) + P(p, ψ̂α + τ) via ker ψ = {0, τ}, and the coefficient and degree bounds (2)–(3).
 - **My errors:** dropped a tautological "degree bookkeeping" check from the draft.
 - **Script:** tools/bsd_3_24_shift_choice.py (log in logs/). No gap.
+
+## Round 208 — RH Lemma 11.11 (short intervals; ASTRA_QUEUE item 3): subadditivity from submodularity, and positivity for (11.5)
+
+- **Grep first:** round 14 checked Lemma 11.11's uniformity numerically (symmetric powers, CM), not the steps of its proof.
+- **Checked:** sorting the 2N values u/j, v/j decreasingly, the k-th value satisfies (u + v)/(k + 1) ≤ W_k ≤ (u + v)/k for k ≤ N and the count of entries ≥ x is min(N, ⌊u/x⌋) + min(N, ⌊v/x⌋) (5000 cases), exactly as the proof states. Sorting by pointwise max/min never increases the total cost for submodular functionals (max, and Σ√(KU) with K ≥ 0), which is the step that turns submodularity into subadditivity through the harmonic-sum limit; the supermodular (ΣU)² is increased every time (control, 300 of 300). For (11.5): if c ≤ H ≤ C and ‖T⁻¹ − 1‖ < c/(2C) in sup norm then T⁻¹H ≥ c/2, so f = M⁻¹T⁻¹H is positive and bounded, as used.
+- **Read:** nonnegativity of A from ξ(P) ≥ −µ(P)ν(P) and Cauchy–Schwarz on a band of length < ℓ, the averaging operator T preserving restricted polynomials of degree ≤ n, the integral representation of R⁻¹H by translates of U, and (11.6).
+- **My errors:** my first control (a sum of squares) is modular, not supermodular, so it could not fail; replaced by (ΣU)². Removed a dead expression.
+- **Script:** tools/rh_11_11_short_intervals.py (log in logs/). No gap.
