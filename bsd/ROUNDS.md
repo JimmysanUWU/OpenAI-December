@@ -3712,3 +3712,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the family axioms for the pool, the descent of the Lipschitz operations of §§7.3.6–7.3.8 to the metric quotient, and the completion by countable saturation (the 2g^{−j} bounds, finite subsets satisfied by a late representative).
 - **My errors:** my first draft checked the mixture formula for the pooled pair law, which is an identity by construction; removed and listed as read.
 - **Script:** tools/sha_7_3_9_pooling.py (log in logs/). No gap.
+
+## Round 213 — Ш Thm 7.6 (simultaneous selection) and Example 7.7, which BSD Thm 3.26 restates
+
+- **Grep first:** no earlier round mentions Helly's theorem or Thm 7.6; round 202 checked BSD's restatement of Def 7.5 and round 210 checked BSD's parameters (the same S and N as Ш (7.1)) against Lemma 3.27.
+- **Checked (finite model: D the probability simplex in R⁷, S = 6, constraints xᵢ = 0 plus up to three xᵢ ≤ tᵢ, feasibility through S verified by LP on every subsystem):** Example 7.7 as stated (feasible through S but not S + 1; each coordinate answer is forced to 0, the sum answers 1, and no point realizes all answers). The Helly step of the proof: for N = 1 and N = 2 queries and R′ = ⌊S/(N+1)⌋, one LP with a point for every subsystem of at most R′ constraints finds a single answer vector that all of them realize, on 40 random instances, so prescribing it keeps feasibility through R′. The recursion R_{j+1} = ⌊√R_j⌋ with log N = (log S)^{.814}: (N+1)R_{j+1} ≤ R_j and R_{j+1} > N + 1 hold for j ≤ 20 once log S ≥ 10⁴⁰ and fail at 10⁸, so the proof's "for every standard j" with infinite log S is what makes it work. Controls: with R′ = S the common answer vector does not exist (each subsystem omits one vertex and the query separates the vertices), and with log N = log S the recursion fails at once.
+- **Read:** locality as a first-order condition, compactness for the elementary diagram over countable substructures, agreement of prescriptions on common queries, and countable saturation by a nonprincipal ultrapower with Łoś's theorem.
+- **My errors:** my first test of the recursion started at log S = 10⁸, where twenty halvings already outrun the margin; moved the test to 10⁴⁰ and kept 10⁸ as the finite-scale failure.
+- **Script:** tools/sha_7_6_simultaneous_selection.py (log in logs/). No gap.

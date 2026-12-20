@@ -1,0 +1,6 @@
+PASS 1. Example 7.7: feasible through S not S+1; coordinate answers 0, sum 1, no common point
+PASS 2. Helly step: one answer vector realizable by every subsystem of size <= S/(N+1) (40 instances, N = 1, 2)
+PASS 3. recursion (N+1)R_{j+1} <= R_j and R_{j+1} > N+1 for j <= 20 (a = 0.814; fails at log S = 1e8, where 20 halvings outrun the margin)
+PASS control: R' = S leaves no common answer vector
+PASS control: a = 1 fails the recursion
+ALL PASS
