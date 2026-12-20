@@ -1,0 +1,7 @@
+PASS (6.74) f(U) + f(Y) >= f(U cap A^-1 Y) + f(Y + AU) for Arakelov costs of saturated sublattices of Z^n, A the identity or a coordinate projection (597 cases)
+PASS illustration (weak control): an expanding arrow (A = 3I) raises the covolume of the unsaturated image by log 3 per rank; (6.74) itself is stated for saturated cuts, so this only shows where the arrow condition enters
+PASS Lemma 6.112: image length of (Z/p^D)^n is kD - sum min(v_p(d_i), D); sum v_p(d_i) <= v_p(any nonzero k-minor), so the deficiency is bounded independently of D and length/D -> generic rank
+PASS Example 6.113: dim(proj {A(x,y) = 0} cap proj {B(x,z) = 0}) = dim proj {A = 0, B = 0} over F_7 (separate auxiliary variables) (300 systems)
+PASS Lemma 6.69: subtracting w rho turns 2d(U(w+a)) - d(U(w+2a)) <= d(V) <= d(U(w+a)) - a rho into 2e(w+a) - e(w+2a) <= d(V) - w rho <= e(w+a)
+PASS Lemma 6.69 model: V(w, a) = ker(q^a, -p^a) = {(p^a z, q^a z)}, so the first projection has the kernel lengths of p^a at p and the second is a local isomorphism there
+ALL PASS

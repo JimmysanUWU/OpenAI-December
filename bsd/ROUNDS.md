@@ -2370,3 +2370,25 @@ theorem passes from ordinary length to evaluations.
   mesh 1/n with calls converging to (6.22); extremality forcing Δ = L′_Y − h_Y(0)L = 0. No gap.
 - *My errors:* none.
 Script: `tools/rh_666_evaluations.py`. PASS.
+
+## Round 119 — RH §§6.8 and 6.20: Lemma 6.69 (completion from large widths), the cost rule (6.74), Lemma 6.112 and Example 6.113
+
+- *Checked* (`tools/rh_6112_subspaces.py`, 6 checks):
+  - (6.74) f(U) + f(Y) ≥ f(U ∩ A⁻¹Y) + f(Y + AU) for Arakelov costs (log covolume of saturated sublattices of Zⁿ),
+    with A the identity (plain submodularity) or a coordinate projection (599 cases). The "control" in the script only
+    illustrates that an expanding arrow scales an unsaturated image; it is not a test that (6.74) fails, and I record
+    it as weak.
+  - Lemma 6.112: for an integer matrix of rank k the image of (Z/p^D)ⁿ has length kD − Σ min(v_p(d_i), D) with
+    Σ v_p(d_i) ≤ v_p(any nonzero k-minor), so the deficiency is bounded independently of D and length/D tends to the
+    generic rank, which is the proof's mechanism.
+  - Example 6.113 over F₇: with separate auxiliary variables, the intersection of the two projected solution spaces is
+    the projection of the joint system (300 systems, by dimension count).
+  - Lemma 6.69: the degree bounds 2e(w + a) − e(w + 2a) ≤ d(V) − wρ ≤ e(w + a) after subtracting wρ (exact algebra), and
+    the model V(w, a) = ker(q^a, −p^a) = {(p^a z, q^a z)}: the first projection carries the kernel lengths of p^a at p,
+    the second is a local isomorphism there.
+- Read: the rest of Lemma 6.69 (radices at other primes act by local isomorphisms above a threshold; l_p(Ns) ≤ N l_p(s)
+  and l_p(Ns) ≥ ρM_B(Ns − hP)₊ give l_p(s) = ρM_B s; the two-prime test for integrality; the period condition with
+  h′ < h); the rest of Lemma 6.112 (age prefixes and grades). No gap.
+- *My errors:* a "selection" arrow in the first version was the identity by construction (a probability-zero branch),
+  so it was removed; the control's wording was made accurate.
+Script: `tools/rh_6112_subspaces.py`. PASS.
