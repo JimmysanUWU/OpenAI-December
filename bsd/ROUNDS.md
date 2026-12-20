@@ -3201,3 +3201,26 @@ Script: `tools/bsd_13_dual_jets.py`. PASS.
   derivatives by interpolation. No gap.
 - With rounds 125, 137, 140, 152 and 153, every section of BSD Ch. 13 now has a round.
 Script: `tools/bsd_13_cones_costs.py`. PASS.
+
+## Round 154 — BSD §§8.11–8.13: Lemma 8.48, (8.44), the left differential, (8.45), on the determinant law
+
+- *Idea, as in round 127:* on the PSD cone Thm 8.21 says V = F (the determinant law), so each statement of
+  §§8.11–8.13 must hold for F. This is Astra-queue item 9's "best single spot" (§8.13's (8.45)).
+- *Checked* (`tools/bsd_8_two_probes.py`, 5 checks):
+  - (8.39) for F: F(D + c[x]) − F(D) = ∫₀ᶜ R(D + s[x], x) ds by Simpson's rule (relative error 4·10⁻¹¹), R ≥ 0.
+  - (8.44): with two probes and no edge between them, V₁₂ ≥ uV₁ + tV₂ − tuV on 431 PSD cases, r = 1, 2, 3.
+    Control: an edge between the probes breaks it in 268 of 305 cases, so "no edge between them" is used.
+  - §8.12: every PSD Hermitian matrix is a sum of forms [x] by the pivot construction (exact reconstruction, zero
+    diagonal ⇒ zero row), and F is nondecreasing in the PSD order.
+  - (8.45) holds for F in 728 PSD cases, with equality for every r, because F is affine in k_x with slope F(M₋ₓ);
+    so this is a consistency check rather than a sharp test (as with Lemma 8.45 in round 127). The factor
+    V₋ₓ(T)/(Tk_y) lies in [0, 1], as the paper says.
+  - The capacity bound of §8.13: H(b + λ) ≤ ((b + λ)₊/b)H(b) + wλ₊ for capacities with slopes in [0, w].
+- *Read:* Lemma 8.48's random step (layers from Lemma 8.42, the expected matrix change (8.42)–(8.43), where r_an in
+  the energy cancels the divisor r_an on the diagonal), the iteration with stopping rule and the two Fatou
+  arguments (the shift by −ηI for the upper bound); §8.12's two-probe modularity argument and the derivation of
+  monotonicity from (8.44); linearity and continuity of the left derivative; §8.13's step-by-step kernel
+  imposition, the supermodularity argument for an optimizer containing L, and the final limits. No gap.
+- *My errors:* my first (8.45) control (shrink V₋ₓ by 0.8) only confirmed the equality; I replaced it with the
+  identity that explains it.
+Script: `tools/bsd_8_two_probes.py`. PASS.

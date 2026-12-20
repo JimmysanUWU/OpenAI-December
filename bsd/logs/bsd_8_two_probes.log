@@ -1,0 +1,6 @@
+PASS (8.39) for F: integral identity along [x] (max rel err 3.7e-11), R >= 0
+PASS (8.44): V12 >= uV1 + tV2 - tuV with no probe-probe edge (431 PSD cases); control with an edge fails in 268/305
+PASS §8.12: PSD = sum of [x] by pivoting (exact), F nondecreasing in the PSD order
+PASS (8.45) on the determinant law: holds in 728 PSD cases (max excess 2.5e-14), with equality for every r, because dF/dk_x = F(M_{-x}); factor V_{-x}(T)/(T k_y) in [0,1]
+PASS H(b + lam) <= ((b + lam)_+/b) H(b) + w lam_+ for capacities with slopes in [0, w]
+ALL PASS
