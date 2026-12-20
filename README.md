@@ -6,6 +6,10 @@ Source under review: github.com/openai/math at commit `0a7d702ba75db81ba09de7600
 
 **Start here.** For the short version of where things stand, read `MORNING_SUMMARY.md`. This page lists what the release claims, what we checked and our verdict on each result.
 
+**Later reviews in this repo.**
+- `dec14/`: the Dec 14 release (Beal and primes of order three, Erdős–Mollin–Walsh, the height papers). Start at `dec14/SUMMARY.md`.
+- `bsd/`: the Dec 19 release (BSD rank over Q, RH for L(E,s) and its symmetric powers, finite Ш, Tate for divisors). Start at `bsd/README.md`; readers new to it should begin with `bsd/guides/README.md`.
+
 ## Verdict per result (2026-12-13, after round 9)
 
 No mathematical gap has been found anywhere in the release. "Two readers" means Claude (C) and Astra (A) each checked the load-bearing steps independently, writing their verdicts before reading each other's. "One reader" means C only. Everything is checked on paper. No Lean proof has been built.
