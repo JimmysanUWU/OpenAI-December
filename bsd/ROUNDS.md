@@ -3586,3 +3586,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** Def 7.54's windows and modified towers, commutation of modification with intervals, successive modifications telescoping, poles of the identity as the integral of the source lattice modulo the intersection, and modification in the mixture of Def 7.53.
 - **My errors:** the draft crashed on one-dimensional blocks (no unimodular shears exist there); fixed, and raised the sample count so that 44 cases survive the filter on degenerate X.
 - **Script:** tools/sha_7_5_6_modification.py (log in logs/). No gap.
+
+## Round 197 — Ш §15.2 (proof of the interpolation theorem): the change-of-basis bound and signed residues
+
+- **Grep first:** round 188 covered Prop 15.21 only; §15.2 had no script.
+- **Checked:** ‖C ⊗ I_N‖_∞ = ‖C‖_∞ for N = 1–6, so the number of lanes does not enter; for rectangular operators T on D·N₁ × D·N₂ lanes and T′ = (C⁻¹ ⊗ I)T(C ⊗ I), the log of the largest row norm clipped below at one moves by at most log⁺‖C‖_∞ + log⁺‖C⁻¹‖_∞ (400 cases, scales 10⁻³ to 30). The same bound fails for the smallest row norm in 3 of 400 cases (control), so it is a statement about the largest row, as used. Residues modulo m > 2B determine the signed outputs in [−B, B], and modulo 2B they do not (control), which is the paper's reason that cyclic residues determine signed outputs once the modulus bits exceed the output size.
+- **Read:** the normalization of entropy and height by nSWV and n²SWV, the transfer of bounded-type assertions about the pressure construction, §15.2.1's local equations by branch, and §15.2.2's probes on digits.
+- **My errors:** removed an unused line; reworded the control's description to say what it shows.
+- **Script:** tools/sha_15_2_basis_change.py (log in logs/). No gap.

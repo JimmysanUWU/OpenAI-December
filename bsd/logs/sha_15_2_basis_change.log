@@ -1,0 +1,6 @@
+PASS ||C (x) I||_inf = ||C||_inf (lanes do not matter)
+PASS clipped log row norm moves by at most log+||C|| + log+||C^-1|| (400 cases)
+PASS control: unclipped smallest-row norms can move by more 3/400
+PASS residues mod m > 2B determine signed values in [-B, B]
+PASS control: m = 2B does not
+ALL PASS
