@@ -2069,3 +2069,32 @@ Script: `tools/bsd_1424_collision.py`. PASS.
   condition with S(bkτ); the slope bound −s ≤ o(T)/(ηh₀/(8w) − o(1)). No gap.
 - *My errors:* none found in this round's script; the fraction check is plain arithmetic and says no more than that.
 Script: `tools/bsd_1429_detection.py`. PASS.
+
+## Round 107 — BSD §§14.9–14.10: Lemma 14.30 (replacement), the two transfers, Lemma 14.31 and the completion of Thm 14.3
+
+- *Checked* (`tools/bsd_1430_frobenius.py`, 29 checks, exact rational arithmetic since t = 10^{−300} and ℓ < 10^{−800}):
+  - The cone's two inclusions: 2h′ + 0.0009999e^ℓ + 10^{−8} < 0.001 for h′ = h and 0.9999h; d₀ = 3·2^{−40} < 10^{−10};
+    enumerating all pairs of the 2⁴⁰ labels of E[2²⁰] gives fewer than 2⁸⁰ < 10⁴⁰ inputs, within Lemma 14.30's
+    allowance.
+  - Lemma 14.30: the twenty auxiliary depths (1 − r)/20 lie in [t, 0.1]; 2h′ + e^ℓ(r + t²/2) < t; (14.33) with its
+    deviation 10ℓ < t²/2; the two inverse images meet in (1 − r + s)t − 21t², and the distance
+    2(2t − r(1 − s) − (1 − r + s)t + 21t²) equals 2(23 − s − t)t² ≤ 46t² exactly (the first-order terms cancel
+    because r = t − t²); 10⁴⁰ · 100t²/r < 10^{−180}; 10^{−170} · 10⁸² = 10^{−88}.
+  - Transfer at the origin: d₀ + 0.00100001 < 0.00100002, 0.00100002 + 10^{−8} < u₀, and the residual polarization stays
+    positive.
+  - Transfer to the Frobenius bracket: d₀ + 0.00100001 + ⌈ρK⌉/(nK) < 0.005; the identity
+    G_j[U, H^q] = U_j[G, H^q] − H_j^q[G, U] (500 random pencils); every term of the 0.03nK-th power has 0.005nK factors
+    of one bracket (control: 0.008nK would not), and 2·0.03·3 < 1; (y − a)^q = y^q − a^q over F_q, the Frobenius
+    step that puts y^q − x into (x − a^q) + (y − a)^q.
+  - Lemma 14.31 and §14.10: (14.34) gives su₀/w = 0.00100016 < 0.001001; s − h′ log p > D₁; e^ℓ − 1 < 2·10^{−800};
+    10^{−40}R = 10^{−27}D₁; g ≤ (10^{−23} + 10^{−25})/(1 − w/D₁) = 1.01·10^{−19} ≤ 2·10^{−19}; (14.35) keeps
+    0.0009999 − 10^{−27} − 10^{−24} − 2·10^{−19} ≥ 0.000999.
+  - Completion: E ≤ 2D₁n|Y_n|; ρ log q ≥ 2·10^{−7}Rn is exactly the 10^{−6} loss bound; the high grid keeps
+    0.9999·0.000999 − 10^{−6} ≥ 0.000997; the common part is 0.000995 and the relative gap 0.00599 < 0.02. Control:
+    if (14.34) gave only 0.002 the two intersections need not overlap, so (14.34) is what carries the argument.
+- Read: the two surjections Y ⊗ L₀ ← Δ → Y₀ ⊗ L and the direct-sum argument (packet completion and the rank rule);
+  the Koszul and theorem-of-the-cube vanishing in the origin transfer; Lemma 14.31's excess bounds through
+  Lemma I.6.55, Thm 13.6(5) and the intersection-excess inequality; cancelling the factor from J_n. No gap.
+- *My errors:* none in the script; the constants were set to admissible values (ℓ = 10^{−801}, h = 10^{−900}), not
+  scanned over their whole ranges, which only makes the inequalities easier.
+Script: `tools/bsd_1430_frobenius.py`. PASS.

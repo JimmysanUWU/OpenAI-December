@@ -1,0 +1,30 @@
+PASS origin rectangle in the cone: 2h' + 0.0009999 e^l + 1e-8 < 0.001 (h' = h)
+PASS origin rectangle in the cone: 2h' + 0.0009999 e^l + 1e-8 < 0.001 (h' = 0.9999h)
+PASS grid: d0 = 3 * 2^-40 < 1e-10 (largest physical grid depth below 1e-10 b)
+PASS expressions enumerating all pairs of the 2^40 labels of E[2^20] have < 2^80 < 10^40 inputs
+PASS the twenty auxiliary depths (1 - r)/20 lie between t and 0.1
+PASS the cone contains the rectangle of fraction r on one factor and t^2/2 on the other: 2h' + e^l (r + t^2/2) < t
+PASS (14.33): e^-l((s - 2h')(t - 2h') - (t - 2h')^2/2) >= st - t^2, deviation from st - t^2/2 at most 10 l < t^2/2 (s = t ... 0.1)
+PASS Lemma 14.30: the inverse images meet in (1 - r + s)t - 21t^2 and their distance 2(2t - r(1-s) - (1-r+s)t + 21t^2) = 2(23 - s - t)t^2 <= 46t^2 (exact, 200 rational (t, s)); first-order terms cancel because r = t - t^2
+PASS Lemma 14.30: 10^40 * 100 t^2/r < 1e-180
+PASS normalizing by both admissible ranks: 1e-170 * 1e82 = 1e-88
+PASS transfer at the origin: d0 + 0.00100001 < 0.00100002 and 0.00100002 + 1e-8 < u0 = 0.00100005
+PASS residual polarization stays positive definite: 1 - 2 * 0.00100002 - 1e-8 > 0
+PASS factors needed: d0 + 0.00100001 + ceil(rho K)/(nK) < 0.005 for rho < 1e-4 (n >= 1, K large)
+PASS determinant identity G_j[U, H^q] = U_j[G, H^q] - H_j^q[G, U] (500 random pencils, j = 0, 1)
+PASS (G_j[U,H^q])^{0.03nK}: every binomial term has >= 0.005nK factors of one bracket; widths 2 * 0.03 * 3 < 1
+PASS control: with exponent 0.008nK some term has fewer than 0.005nK of each
+PASS Frobenius step: (y - a)^q = y^q - a^q in F_q[y], so y^q - x lies in (x - a^q) + (y - a)^q (q = 3..13, all a)
+PASS (14.34): s u0/w = 0.001000160 < 0.001001
+PASS B receives the whole origin packet: s - h' log p > D1 since 1e-5 D1 > 1e-6 >= h log p (D1 >= 1)
+PASS e^l - 1 < 2e-800
+PASS admissibility: negative slope of T_b at most 1e-40 R b = 1e-27 D1 b
+PASS g <= (1e-23 + 1e-25)/(1 - w/D1) M = 1.010e-19 M <= 2e-19 M
+PASS (14.35): (0.0009999 - 1e-27) - 1e-24 - 2e-19 >= 0.000999
+PASS isogeny loss E <= n(w + 1e-90 D1)|Y_n| - n(w - 1)|J_n| <= 2 D1 n |Y_n| (0 <= |J_n| <= |Y_n|, D1 >= 1)
+PASS rho log q >= 2e-7 R n is exactly 2 D1 n/(rho log q) <= 1e-6
+PASS high grid: 0.9999 * 0.000999 - 1e-6 = 0.000997900 >= 0.000997
+PASS common part >= 0.000999 + 0.000997 - 0.001001 = 0.000995
+PASS relative gap 1 - (0.000995 - 1e-88)/0.001001 = 0.00599 < 0.02
+PASS control: if |J_b|/|Y_b| were only <= 0.002 the two intersections need not overlap, so (14.34) carries the argument
+ALL PASS
