@@ -2419,3 +2419,24 @@ Queue item 4 (BSD row and column estimates) had its deduction checked (round 10)
 - *My errors:* none in the checks; the interpretation of (2.1) as the Hecke relation at a trace-zero prime is mine
   and is stated as such.
 Script: `tools/bsd_78_rank_inequality.py`. PASS.
+
+## Round 121 — BSD §§7.8.4–7.8.5: from a common quotient to a prime coefficient, the column bound, and r_alg ≤ r_an
+
+- *Checked* (`tools/bsd_784_column_bound.py`, 10 checks):
+  - Def 7.54 and Example 7.55: M(u, v) = ∫₀^v min(u, z)dz = (v² − (v − u)₊²)/2, M(u, v) + M(v, u) = uv, M(2, 3) = 4,
+    M(3, 2) = 2; the offset average over v uniform on [0, 2D′] equals M(m, m′)/(2D′).
+  - (7.29): gg′E[mm′/(DD′)] = gg′ + E(YY′) when m/D = 1 + Y/g − (centred layer) with independent layers, so the
+    common jitter's covariance stays in the second term (Monte Carlo).
+  - The lost direction at a first power: M(m_low, m_high)/(D_low D_high) ≤ 2D_high/D_low = 2p^{−1/2}; Σ_pΣ_{k≥3}
+    (log p)p^{−k/2} converges (2.475 to 2·10⁶); Σ_{p≤e^L}(log p)/p = L + O(1) on real primes, giving the O(α) conflict
+    loss; log p ≥ 2 log P − L > L makes the partner unique at first powers joining the intervals.
+  - J₀/h² = O(L^{−7/8}) (with h ≫ L^{−3/200}) and B²α = O(L^{−9/100}), inside the stated O(L^{−2/25}).
+  - The final deduction: 2Σ_{j=1}^N h_j = N + 5 for h_j = (j + 2)/N; A_λ = λ(e^{2/λ} − 1)/2 ≥ 1 tends to 1; and
+    2r e^{−r/λ} ≤ ((N + 5)/N)(rA_λ + Q) for all large N and λ forces r ≤ Q, which tends to r_an. This is the paper's
+    "lower bound 2r_alg − r_alg = r_alg", so r_alg ≤ r_an.
+- Read: the priority rule for partners (active partner at s/p first, conflict probability ≤ 3hα), the discarded
+  squares on the translated interval O((e^{L/2} + L)/(LP²)) and O(1/P) for squares joining I′ and I, H and V as
+  h∫g e^{∓x/2}, and lim L = hN W_j. With rounds 10, 17 and 120 this gives one C pass of §7.8, the endgame of the
+  "points ⇒ vanishing" direction. No gap.
+- *My errors:* none.
+Script: `tools/bsd_784_column_bound.py`. PASS.
