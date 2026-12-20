@@ -85,8 +85,14 @@ Item 7 (SA, Dec 14) is not load-bearing for the RH paper but appears to be for t
    *Rounds 84–92:* C has now rebuilt the increment machinery §§24–28 (Taylor packets on a real curve, simultaneous
    paths on a ramified 7-adic example, bins and the descent inequality, Pascal blocks, block counting and Thm 27.6 in
    a linear model, Lemma 28.5 with reduction mod 3 as the test) and Lemma 21.12. No gap. Still one reader. A second
-   reader would add most at §§25.1–25.4 (the complex places) and §§26.1–26.4 (one flag for all changes of center),
-   which C has read only in outline.
+   reader would add most at §§25.1–25.4 (the complex places) and §§26.1–26.4 (one flag for all changes of center).
+   *Rounds 93–96:* C has since rebuilt §25.3 (localization on actual theta sections), §25.4 (colors), §§26.1–26.4
+   (switches, degree integral, one flag); no gap. *Rounds 101–104:* C rebuilt the whole proof of the packing
+   theorem Thm 4.4 (§§4.1–4.7: center, bookkeeping, Lemma 4.22 coupling, Lemmas 4.25, 4.27, 4.28 and Lemma 4.19);
+   no gap. *Rounds 97–100, 105–107:* the BSD side, Ch. 14 §§14.2–14.10 (Thm 14.3's proof, including the Gaussian
+   limit in Lemma 14.24 that feeds Thm 14.26), rebuilt; no gap. Everything in this item now has one C pass and no
+   second reader. Best single place for a second reader: the passage to Gaussian pair laws and the common rank
+   lattice in BSD §14.6 (read, not scripted), then Sha §4.3 (grading at the center, ultrafilter limits).
 7. **(Demoted, round 20.) Prices/SA (Dec 14).** RH cites it 24 times, 20 with 'compare/see'; the other four only
    say what SA proves in the plane. Nothing in RH rests on it. Lowest priority.
 8. **Tate Thm 3.11(iv) via §§10–12 (Lemma 12.1 interpolation, (12.2), rounding in §12.2, sampling in §12.3).**

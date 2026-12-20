@@ -1,6 +1,6 @@
-# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–92)
+# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–107)
 
-**Bottom line.** After 92 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
+**Bottom line.** After 107 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
 Andrew Sutherland (MIT) checked OpenAI's Lean exports at the commit this review reads, on standard axioms. His
 page, as I could fetch it (04:15 UTC), showed 31/40 checks passed and none failed, with Ш over Q complete (8/8);
 later write-ups report the weak BSD challenge 8/8 and the family at 38/40 or 40/40 with no failure (round 46). The
@@ -45,6 +45,17 @@ paper's non-classical step (queue item 1a) rest on prose alone.
   - The independence argument, with a margin of 2·10⁴¹.
   - Lemmas 15.9, 15.10, 15.13, 15.14 with exact constants (round 72), so every lemma of Thm 15.1 is now rebuilt. The
     tightest step needs ε ≲ 7·10⁻²⁶¹; the paper takes ε = 10⁻³⁰⁰.
+- **BSD, Ch. 14 (Thm 14.3, the Frobenius comparison that feeds Thm 15.1), rounds 97–100 and 105–107.**
+  - Prop 14.12's separating cut, Cor 14.13, Lemmas 14.16 and 14.19, Props 14.21 and 14.23 (the second-moment bound
+    is sharp, with equality at M = 2).
+  - Lemma 14.24: the Gaussian limit and the cost of the join (the e^{P/2} classes leave a factor e^{P/2} to spare),
+    and the step back to one word. A Gaussian model shows that the packing bound P/log N is reachable only through
+    the class structure, so the theorem is not being asked to prove too much.
+  - Lemma 14.29's interpolation projectors, computed on an actual curve over F₁₀₀₀₇: orthogonal idempotents summing
+    to one, with a control showing the binomial substitution is needed; "collisions force y ∈ E[(2l₀)!]" over every
+    point of three curves.
+  - Lemmas 14.30–14.31 and the completion of Thm 14.3 in exact arithmetic: the relative gap comes out at 0.006
+    against the needed 0.02, and (14.34) is the inequality that carries it.
 - **RH.**
   - Cor 1.4 against LMFDB curves of ranks 0–4.
   - The endgame, energy ≥ 0, and Props 9.43 and 9.46.
@@ -78,7 +89,10 @@ paper's non-classical step (queue item 1a) rest on prose alone.
     constants never reach RH (round 71).
 - **Ш.**
   - Lemma 1.3, with the proves-too-much test against Ш^S.
-  - The packing theorem: its sharpness example, and the fact that it is trivial on classical families.
+  - The packing theorem: its sharpness example, the fact that it is trivial on classical families, and now its whole
+    proof (§§4.1–4.7, rounds 101–104): the packing center in a non-classical lattice of lines, the bookkeeping, the
+    coupling Lemma 4.22, the contractions of Lemma 4.28 (strong convexity cancels the root term exactly) and the
+    numbers in the proof of Lemma 4.19, with log N ≤ P¹⁰⁵ shown to be the condition that bounds the step count.
   - The collision theorem (Thm 22.2).
   - The one-digit constant, which is independent of M, K and P.
   - The final contradiction and Cors 30.1–30.2.
@@ -89,6 +103,10 @@ paper's non-classical step (queue item 1a) rest on prose alone.
     the Pascal-block identity (26.8) exactly; Lemma 27.8 and Thm 27.6 in a linear model; Lemma 28.5 in an
     arithmetic model (reduction mod 3 on Q⁴), with a control showing its height-zero hypothesis is used.
   - Lemma 21.12's table packing, exactly (round 92).
+  - §25.3 on actual theta sections (the global error's relative rank equals the kernel fraction exactly), §25.4's
+    colors, and §§26.1–26.4 (switches, the degree integral, one flag for all changes of center), rounds 93–96. The
+    extracted text of Prop 24.9's pole bound was ambiguous; I read it from the PDF image (C_Hν st(J/n)(d² max ĥ +
+    log 2d)), and with the other reading Lemma 26.9 would fail.
   - Two statements are one step generous: Lemma 24.14 (and (26.10)) lose H_p rows where H_p − 1 would do. That costs
     nothing.
 - **Tate.**
@@ -99,7 +117,7 @@ paper's non-classical step (queue item 1a) rest on prose alone.
     generated fields), Kummer (round 37).
 - **Lean route (round 33).** RH for L(E,s) is proved inside the weak BSD build (statement read, faithful), by a route
   with no quaternions and heavy use of the Dec 14 SA machinery.
-- **Scripts.** 90 in `tools/` (89 Python, 1 shell), each printing PASS or FAIL against a control. The logs are in `logs/`.
+- **Scripts.** 105 in `tools/` (104 Python, 1 shell), each printing PASS or FAIL against a control. The logs are in `logs/`.
 
 ## The structural picture (rounds 29, 39–42, 47)
 Thm 7.2 needs a positive mixed term κ > 0, and gets it from RH's separating flags (Def 4.19 / 6.18). The paper builds
@@ -115,20 +133,20 @@ question is open. If honest separating flags do exist, Part II might be simplifi
 - RH: §§6.4–6.20 (the set-up before Props 6.123 and 6.128; both of those proofs are now read, rounds 68–69, 74–82); the proofs of Thm 7.2 (beyond
   Lemma 7.12) and Thm 8.2 (Ch. 8 §§8.6–8.9 read only); Lemma 3.150 and Prop 3.154 (used as stated); ATG Thm 5.8
   above the plane (existence of the flat itself).
-- BSD Chs. 5 and 8–14 (beyond rounds 22, 32, 73; Ch. 14 had only a light pass).
-- Ш §§21.1–21.5, 23, 25.1–25.4, 26.1–26.4 and 26.6 (read in outline only).
+- BSD Chs. 5 and 8–13 (beyond rounds 22, 32), and the generic-category steps of Ch. 14 (read, not scripted).
+- Ш §§21.1–21.5, 23, 25.1–25.2 and 26.6 (read in outline only).
 - Tate §§8–11 (now covered by the Lean surface theorem, if one trusts the build).
 - The Lean build myself (cache blocked here; Sutherland's reported build covers it).
 
-## Odds (updated after round 92)
+## Odds (updated after round 107)
 | Claim | First pass | After r30 | Now |
 |---|---|---|---|
 | Weak BSD over Q is true (Lean, checked outside by Sutherland: BSD challenge 8/8 per write-ups) | ~85% | ~85% | ~97% |
 | RH for L(E,s), m = 1 (proved inside the same build, statement read) | ~85% | ~85% | ~97% |
 | Ш finite for abelian varieties over number fields (ShaAV challenge) | ~80% | ~80% | ~95% |
 | RH for all symmetric powers m ≥ 2 (paper only; same route as m = 1, round 38) | ~60% | ~62% (~70% local repairs) | ~68% (~75%) |
-| BSD paper's own proof as written | ~55% | ~60% (~68%) | ~67% (~74%) |
-| Sha paper as written | | ~58% | ~65% |
+| BSD paper's own proof as written | ~55% | ~60% (~68%) | ~69% (~76%) |
+| Sha paper as written | | ~58% | ~68% |
 | Tate for divisors in full generality is true (Lean surfaces + Ambrosi 2018, round 37) | ~60% | ~65% | ~92% |
 | BSD formula over function fields (FunctionFieldBSD challenge) | | | ~95% |
 
@@ -142,3 +160,7 @@ rows because each of those parts has a single reader and the paper's non-classic
 Rounds 84–92 raised the Sha-paper row by five points: they rebuilt §§24–28, the part of the paper that turns two
 reductions modulo a prime into a lower bound on a pairing, on actual curves and in honest linear and arithmetic models,
 and none of the controls turned up a misused hypothesis.
+Rounds 93–107 raised the Sha-paper row by three more points and the BSD-paper row by two. They rebuilt the whole
+proof of the packing theorem, which both papers use, the rest of Ш §§25–26, and all of BSD Ch. 14, the chapter
+that turns the packing bound into the Frobenius comparison at a second prime. The RH rows did not move, because
+these rounds did not touch the RH paper and its non-classical step (queue 1a) is still open.

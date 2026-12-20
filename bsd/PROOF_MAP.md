@@ -33,12 +33,13 @@ Thm 1.1 ── Thm 1.2 ── Ch.2 mean of score → r_an ───────�
 | Lemma 7.13 leading term via (7.12) (row-form eigenvalues, 2 log h* log(a′/h*), four-point estimate = Sha Lemma 3.12) | rebuilt (leading term) | C | 17 |
 | Thm 4.16 existence (Ch. 5 choice of stage), Thms 3.82, 3.85, 6.8, Props 7.51–7.52; error terms of (7.5) | outline | C | – |
 | Chs. 10–14: one point per quaternionic axis (real direction via ±1 torsion matching; CM i-direction rejected by Lemma 15.15) | proves-too-much test passed | C | 32 |
-| Chs. 8–14 proofs (Thm 13.18, Thm 14.3, Lemma 14.29, Ch. 12 splitting) | outline | C | – |
+| Ch. 14 §§14.2–14.10: Prop 14.12, Cor 14.13, Lemmas 14.16, 14.19, Props 14.21, 14.23, Lemma 14.24 (§14.6 Gaussian limit and cost of the join), Prop 14.27, Lemma 14.29 (projectors computed on a real curve), Lemmas 14.30–14.31, completion of Thm 14.3 | rebuilt (numbers, lattice steps, controls); §14.1 and the generic-category steps read | C | 73, 97–100, 105–107 |
+| Chs. 8–13 proofs (Thm 13.6, Thm 13.18, Ch. 12 splitting) | outline | C | – |
 | Def 15.3 point packets | rebuilt | C | 11 |
 | Thm 15.1: Lemmas 15.11, 15.12 ((15.8), Koszul), 15.15 (rationality, ideal count) | rebuilt | C | 18 |
 | Thm 15.1: Lemma 15.16 and the independence conclusion ((15.13)–(15.15), scaling v → kv) | rebuilt | C | 19 |
 | Thm 15.1: Lemmas 15.9, 15.10, 15.13, 15.14 (constants exact; ε = 10⁻³⁰⁰ vs needed ~10⁻²⁶¹) | rebuilt | C | 72 |
-| Ch. 14 (14.1) fraction 0.98; Thms 13.6, 14.3 (hypotheses 1–3) | outline | C | 11 |
+| Ch. 14 (14.1) fraction 0.98; Thm 14.3 hypotheses 1–3 (its proof: row above); Thm 13.6 | 14.1 checked; Thm 13.6 outline | C | 11 |
 | Ch. 16 applications | untouched | – | – |
 
 ## Level 2. RH for L(E,s) and Sym^m (RH paper), used by BSD 216 times
@@ -88,14 +89,14 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Node | Status | Readers | Rounds |
 |---|---|---|---|
 | Thm 1.1 strategy (finite descent + packing of multiples of one class, §§21–30) | read | C | 15 |
-| Packing Thm 4.4 (also BSD Thm 14.26): interface, Example 4.3 sharpness, classical-case test | checked; proof of Thm 4.4 unread | C | 22 |
+| Packing Thm 4.4 (also BSD Thm 14.26): interface, Example 4.3 sharpness, classical-case test; whole proof §§4.1–4.7 (center, bookkeeping, coupling, Lemmas 4.22, 4.25, 4.27, 4.28, Lemma 4.19) | rebuilt | C | 22, 101–104 |
 | Lemma 1.3 reduction; proves-too-much test vs. Ш^S (needs solubility at every good place) | rebuilt | C | 15 |
 | Thm 22.2 collision, Thm 29.1 constant c_{X,F} independent of M, K, P; §30 contradiction, Cors 30.1–30.2 | checked | C | 27 |
 | §21.6 Lemma 21.12 (two bits, table packing exact) and the balanced refinement for (21.4) | rebuilt | C | 92 |
 | §§21.1–21.5 (tensorisation, extremal degree bounds, orthogonality), §23 (common model), Prop 2.4 | outline | C | 15 |
 | §24 Taylor packets: Lemma 24.3 surjectivity (curve over F₁₀₁, margin control), Lemmas 24.5, 24.7, 24.8–24.11, Thm 24.12 (ramified 7-adic example), Lemmas 24.13–24.14 | rebuilt | C | 49, 84, 85 |
-| §25.5–25.7 bins, third reading (25.13), descent Lemma 25.13, Thm 25.5 exponent chain; §§25.1–25.4 | rebuilt; §§25.1–25.4 outline | C | 86 |
-| §26.5 Lemma 26.9 (Pascal blocks (26.8) exact), §§26.7–26.8 (two centers, charged reading, end of Prop 26.3); §§26.1–26.4, 26.6 | rebuilt; rest outline | C | 87, 88 |
+| §25.5–25.7 bins, third reading (25.13), descent Lemma 25.13, Thm 25.5 exponent chain; §25.3 theta localization (actual theta sections), §25.4 colors (Lemma 25.9, (25.9)–(25.10)); §§25.1–25.2 | rebuilt; §§25.1–25.2 outline | C | 86, 93, 94 |
+| §26.5 Lemma 26.9 (Pascal blocks (26.8) exact), §§26.7–26.8 (two centers, charged reading, end of Prop 26.3); §§26.1–26.2 switches and degree integral (Prop 24.9 pole bound read from the PDF), §§26.3–26.4 one flag (Lemma 26.6); §26.6 | rebuilt; §26.6 outline | C | 87, 88, 95, 96 |
 | §27 Thm 27.6: Lemma 27.8, Example 27.9, Def 27.10, (27.9)–(27.12) in a linear model | rebuilt | C | 89, 90 |
 | §28 Thm 28.4: tests (28.1), Lemma 28.5 in an arithmetic model (reduction mod 3 on Q⁴), Example 28.6 | rebuilt | C | 91 |
 | Cor 1.10 (Brauer class with invariant sum 1/m) | consistent with Manin + Cassels–Tate | C | 15 |
