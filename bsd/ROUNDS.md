@@ -3286,3 +3286,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the rank-ultraproduct part (Defs 8.34–8.35 and the relaxation argument): exactness of the Serre quotient, nested recovery from supermodularity, capacity convergence on recovered intervals and weak convergence of laws. These are soft limit arguments that the finite models cannot test; the statement for arithmetic bundles is cited from [36, Thm 5.62]. The steps read correctly, with the order of limits (ultralimit first, then T → ∞ or the mesh → 0) as stated each time.
 - **My errors:** removed a placeholder loop and an unused line from the first draft.
 - **Script:** tools/bsd_8_tensor_boxes.py (log in logs/). No gap. With this round every section of BSD Ch. 8 has a round.
+
+## Round 160 — Ш §23, the common model (Definition 23.2, Proposition 23.4)
+
+- **Grep first:** earlier rounds read §22 (packing) and Theorem 7.2's statement; nothing had scripted the proof of Prop 23.4.
+- **Checked:** the binomial array of §23.1, exactly with symbolic θ: row j applied to the probe coefficients (column i ↔ degree k−1−i) is [X^{k−1}] (θ(1+X))^j f, multiplying f by (θ(1+X))^a advances the row index by a, and the diagonal entries of G are θ^i. The first threshold inequality l_{i′} − l_i ≤ (k₀Lr₀/k)(i′−i) + k₀(Lr₀+1)δ + 1 ≤ i′ − i + αk₀ in exact rationals at the paper's parameter sizes (k ∈ [nsL², 2nsL²], L ≥ r₀ = 64C₀, δ the largest reciprocal power of two with (Lr₀+1)δ ≤ α/2), 120 parameter sets with pairs straddling jumps of ξ; a control without the factor L² in k fails in 103 of 120. The second threshold inequality at x = −4C₀ and ξ_i ≥ 1/2 for i ≥ k/2; this uses that δ is a reciprocal power of two, and a mesh of 1/3 breaks it (control, 200 of 200). The constant C₀: about 5.4 for k* = 200, rising slowly with k*.
+- **Read:** the application of Theorem 21.3 (us ≤ 21 on good leaves, so each term ≤ 21sL³ ≤ sL⁴) and of Theorem 22.2 for the difference (log|Γ| = O(L) ≤ P, P^99 ≤ m₀ ≤ P^101, W ≥ P^30000); both match the stated hypotheses.
+- **My errors:** the first draft enumerated every column at k ≈ nsL² and did not finish; I sampled pairs of columns instead.
+- **Script:** tools/sha_23_common_model.py (log in logs/). No gap.
