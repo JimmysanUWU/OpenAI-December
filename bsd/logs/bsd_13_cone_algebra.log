@@ -1,0 +1,8 @@
+PASS Example 13.5: the cone's rank density is (e - Lu)_+ (nu a + c)/nu, linear in each width
+PASS (13.2) gives e < H_i(nu) for all nu >= nu_- (H_i increasing in nu), with a factor 4 to spare
+PASS (13.4) <=> H(nu_-; g, c + delta) > H(nu_-; a, c), and then for every nu >= nu_-
+PASS Thm 13.6(5): product <= 2 when g/h', delta/c <= .3/d (worst sampled 1.6854, bound e^0.6 = 1.8221); control with ratios 1: 4.000
+PASS Def 13.8: Q with marker block A > A0 dominates a grid width diag(A0 + eps, -M) for M large
+PASS Section 13.5: J = h(p + v/h)^2 adds hp^2, v^2/h, pv^T; P + V - 2J = h[[3,-2],[-2,3]] > 0, P + V - J > 0; steps of 5
+PASS Def 13.20 toy model (400 random triples of filtered maps, 286 with d(gf) > 0): d >= 0 and d(g) <= d(gf) <= d(f) + d(g)
+ALL PASS

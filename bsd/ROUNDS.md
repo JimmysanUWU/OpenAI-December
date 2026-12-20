@@ -2537,3 +2537,26 @@ Script: `tools/bsd_9_pair_interval.py`. PASS.
   cohomology of a line bundle on a surface), which is the input (10.81).
 - *My errors:* none.
 Script: `tools/bsd_10_spectral.py`. PASS.
+
+## Round 125 — BSD Ch. 13: the numbers in Thm 13.6, the cone of Def 13.3, and the mixed square of §13.5
+
+- *Grep first:* no earlier BSD Ch. 13 round (round 32 discussed which direction Ch. 13 can translate in; round 48
+  did Ch. 12's quaternion split).
+- *Checked* (`tools/bsd_13_cone_algebra.py`, 7 checks):
+  - Example 13.5: a₁c₁(e − Lu)₊/H₁(ν) = (e − Lu)₊(νa₁ + c₁)/ν, so the widths enter the cone's rank density linearly.
+  - (13.2) gives e < Hᵢ(ν) for every ν ≥ ν₋ (each Hᵢ increases in ν), with a factor 4 to spare, as Def 13.4 needs.
+  - (13.4) is equivalent to H(ν₋; g, c + δ) > H(ν₋; a, c), and then the same inequality holds at every ν ≥ ν₋.
+  - Thm 13.6(5): when gᵢ/h′ᵢ and δᵢ/cᵢ are at most .3/d, each factor nᵢ(gᵢ + h′ᵢ)(cᵢ + δᵢ)/(aᵢcᵢ) is at most
+    (1 + .3/d)², so the product is at most e^0.6 ≈ 1.82 < 2 for every nᵢ ≥ 2 (worst sampled 1.69). Control: ratios 1
+    allow values near 4.
+  - Def 13.8: any Q with marker block A > A₀ dominates a grid width diag(A₀ + ε, −M) for large M (Schur).
+  - §13.5: J = h(p + v/h)² adds hp², v²/h and pvᵀ; in coordinates (p, v/h), P + V − 2J = h[[3, −2], [−2, 3]] > 0
+    and P + V − J > 0; the σ and θ steps of 5 match P = 5hp² and V = 5v²/h.
+  - Def 13.20's defect inequalities d(g) ≤ d(gf) ≤ d(f) + d(g) in a toy model I chose: filtered real vector spaces,
+    filtration-preserving maps, call C_u = Σ(λ + u)₊ (400 random triples, 286 with positive defect).
+- *Read:* the paper's proof of the two defect inequalities (call inequality applied to ker(gf) → ker g and to
+  U ⊕ ker g → V), the reading of a pencil row's defect as a second difference of the call, the reduction of the mixed
+  step to a composite of pure rows, and the H¹-vanishing argument for O(P + V − 2J). Not read: §§13.3–13.4 (Thm 13.12
+  change of center, Thm 13.18 conservation) and §§13.6–13.10.
+- *My errors:* a leftover stub for a pencil-row check (it tested nothing) was removed before commit.
+Script: `tools/bsd_13_cone_algebra.py`. PASS.
