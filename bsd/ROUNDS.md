@@ -3568,3 +3568,12 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** matrices between legal sums via the two universal properties, the direct-sum functor as left and right adjoint to repetition, PP formulas on a common epimorphic cover (Def 7.11), and the extension of the action to short rationals on objects where integers act invertibly.
 - **My errors:** none.
 - **Script:** tools/sha_7_3_4_linear_systems.py (log in logs/). No gap.
+
+## Round 195 — Ш §7.5.5 (reduction at places, separation with rebate; cited by BSD 5 times)
+
+- **Grep first:** rounds 168–171 covered §§7.5.3–7.5.4 and §7.3; §7.5.5 had no script.
+- **Model:** an honest arithmetic one. Subspaces X ⊂ Qⁿ with lattices X ∩ Zⁿ, reduction modulo p with bars of duration 1, degree d(X) = −log covol(X ∩ Zⁿ), A the first a coordinates and f the projection to the rest (60 random lattices, with diagonal scalings so that f(X ∩ Zⁿ) is often imprimitive).
+- **Checked:** the defect δ_p = dim red_p(fX) − dim f(red_p X) is ≥ 0 and equals the excess of the local kernel over the reduced global kernel, the identity the text uses to feed the rebate into supermodularity. Separation with rebate, d(X) + Σ_p δ_p log p ≤ d(X ∩ A) + d(fX): δ_p is the number of invariant factors of f(X ∩ Zⁿ) divisible by p, so Σδ_p log p ≤ log I with I the saturation index, and d(X) ≤ d(X ∩ A) + d(fX) − log I because the projection is norm-decreasing on X/(X ∩ A). The rebate is positive in 49 of 60 cases, so the axiom has content here. Strictification: red(X ∩ Y) ⊆ red X ∩ red Y, so Δ contracts under reduction (100 pairs, p = 2, 3, 5).
+- **Read:** Def 7.52's weighted tests and shift action, the tower axioms on bars, Def 7.53's mixture of local categories, and the specialization of integral maps through the graph's source projection.
+- **My errors:** my first version asserted that the gap equals log I exactly; that holds only when the kernel and the projection are orthogonal, which the coordinate projection is not on X. The correct statement, gap ≥ log I ≥ rebate, is what the axiom needs and what now passes. Removed two dead lines.
+- **Script:** tools/sha_7_5_5_rebate.py (log in logs/). No gap.

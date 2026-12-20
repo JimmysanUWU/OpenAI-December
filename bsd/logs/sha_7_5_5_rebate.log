@@ -1,0 +1,5 @@
+PASS defect >= 0 and equals local minus reduced global kernel (60 lattices, p = 2, 3, 5, 7)
+PASS separation with rebate: d(X) + sum delta_p log p <= d(X cap A) + d(fX); gap >= log I >= rebate
+PASS the rebate is positive in many cases (the axiom has content) 49/60
+PASS red(X cap Y) in red X cap red Y, so Delta contracts under reduction
+ALL PASS
