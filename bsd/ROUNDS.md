@@ -506,3 +506,24 @@ Scripts: `tools/rh_lemma921_residue.py`, `tools/rh_lemma935_lovasz.py`. PASS.
   codimension O(d³/P)" two lines later; d/P ≤ d³/P, so the weaker statement is still true.
 Scripts: `tools/tate_lemma55_61.py`, `tools/tate_section12_scales.py`. PASS. The first runs failed on my own float
 overflow and on taking t below the "eventually" threshold; both fixed (exact fractions; t ≥ q²A).
+
+**Round 27, Sha paper endgame: Thm 22.2 (collision), Thm 29.1 (one-digit lower bound), §30 (queue item 6).**
+- Thm 22.2 applies the packing theorem to the 2^m vertex mean flags Z_i (log N = m log 2 ≤ P^{105}, as Thm 4.4
+  requires). There are at most |Γ| tags per place, which gives H = max(1, log|Γ|) ≤ √P, and translating by
+  x ← x − bj turns the near pair Z_i, Z_j into Z_{i−j} ≈ Z₀. With m ≥ P^{99} the bound (2 + 11/P)H log r/(m log 2)
+  is far below P⁻⁴ (an exponent margin of about 95). Read; the constants check.
+- Thm 29.1: δ_e ≥ c_{X,F}/P. The test here is that c depends only on X/F and not on M, the auxiliary field K or P;
+  otherwise §30's contradiction c/P ≤ P⁻⁴ would be empty. The constants:
+  - k* = 200Bg² (digits per symbol), h = .01L/g with L = log P, G_y = k* log r, so √(hG_y)/L → .01√k*/g;
+  - η = .04/(n_F|I|k*), where |I| is chosen from k* alone and n_F = [F : Q] is for the fixed field F, not K;
+  - the local weights [K_v : Q_p]/[K : Q] are normalised.
+  So c_{X,F} = (η/2k*)(.01√k*/g) depends on B, g and n_F only. Checked numerically across P = 10⁵⁰ to 10²⁰⁰. The
+  order of choices in the completion (N, then the cutoff A′, then P) is sound: 2/√N < η/4, 2k*τ₂(A′) < η/8,
+  k*A′ε_P < η/8.
+- §30: c/P ≤ |δ_e| ≤ P⁻⁴ ⇒ c ≤ P⁻³ → contradiction as M → ∞ (P → ∞). Cor 30.1 (stabilisation in descent) checked
+  on a toy group; Cor 1.8 is the standard Selmer/Tate module sequence. Cor 30.2 (parity) correctly cites
+  Dokchitser–Dokchitser (Ш[6^∞] finite over k(E[2]) suffices).
+- Not rebuilt: §§26–28 (transport of flags, counting common sections, the gain from repeated translations), §§21,
+  23–25.
+Script: `tools/sha_final_constants.py`. PASS. The first run failed on my own float overflow with P^99; I switched to
+logarithms.
