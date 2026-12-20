@@ -119,8 +119,9 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | §7.3.7 (leakage, Defs 7.24–7.30: formulas, duality, submodularity, commutative squares (sharp), grading, integrated and truncated leakage, truncated distance, clipping) | rebuilt (exact F₂ linear algebra) | C | 169 |
 | §7.3.8 (hinges, squared excess, duality of pair laws, Lemma 7.35 quantiles along a chain with ascending-quantile control) | rebuilt (F₂ⁿ subspace lattices, pairwise laws only) | C | 170 |
 | §7.3.6 (Lemma 7.18 apartments, Def 7.20 cell masses, Def 7.21 degree concavity with submodular control, CAT(0) comparison with a third flag, Def 7.22 specialization, Example 7.23, indicator estimate) | rebuilt (F₂³, F₂⁴) | C | 158, 171 |
+| §17.2 Lemma 17.11 (truncated products by node interpolation, wire-width step with degree control, growth inequality, parameter sizes to t = 10⁴); §17.1 read | rebuilt (exact over Z) | C | 173 |
 | §16.3 valuation lengths (station and digit quotients, node lengths ikm, (Θ_m) ⊆ (x, x′), the digit bound) | rebuilt in a discrete model Z_p[[T]] (perfectoid features not modelled) | C | 172 |
-| rest of §7.3 (§§7.3.1–7.3.5, 7.3.9: saturation, legality, PP formulas, strictification, pooling), §§7.5.1–7.5.2, 7.5.5–7.5.6, 13–15, 16.1–16.2, 16.4, 17–18 | untouched or read in passing | C | 17 |
+| rest of §7.3 (§§7.3.1–7.3.5, 7.3.9: saturation, legality, PP formulas, strictification, pooling), §§7.5.1–7.5.2, 7.5.5–7.5.6, 13–15, 16.1–16.2, 16.4, 17.3–17.4, 18 | untouched or read in passing | C | 17 |
 
 ## Level 4. Tate for divisors (Tate paper, 79 pp)
 | Node | Status | Readers | Rounds |

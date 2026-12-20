@@ -3392,3 +3392,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** coherence of the rectangle rings B_{d,H} by pivoting on minimal valuations, well-definedness of the length by Schreier refinement, the fiber-product description of the truncated product bar and the two factorizations by depth, and §16.3.3's branch generators β = π − [π_σ].
 - **My errors:** a guessed exact formula for the least d (a − 1 + ⌈c/g⌉) held in only 31 of 40 cases; I replaced it by the paper's sufficiency claim, which is all the proof uses, and report the guess as information.
 - **Script:** tools/sha_16_3_witt_lengths.py (log in logs/). No gap.
+
+## Round 173 — Ш §17.2, Lemma 17.11 (one diagonal layer; BSD imports §§17.1–17.4)
+
+- **Grep first:** no earlier script on §17. §17.1 (registers, packing, Theorem 17.5) is framework (Unroll, legality, the mod-n argument that replaces an external induction) and was read, not scripted.
+- **Checked:** step (1) of the proof exactly: the remainder of a·c modulo the monic node polynomial Π(r − z^i) has coefficients in Z[z], and at z = 0 it is the product truncated to n coefficients (n = 2…6). The wire-width step: from w_i = (x_{i+1} − r x_i)y with deg y < b, the formulas [r^j]v₀ = −[r^{b+j}]Σ r^{b−1−i}w_i and v_{i+1} = w_i + r v_i recover every x_i y (500 cases); with deg y = b the same formulas fail in 474 of 500 (control), so the degree bound is used. The growth inequality (b+1)⌊w/b⌋ − B ≥ (1 + 1/b)(w − B), exhaustively for b ≤ 40, w ≤ 4000. The parameters up to t = 10⁴: the wires reach e^t from width t⁵ in k steps; 2k log((1 + 1/(2b))(1 + 1/H)) − t is about 0.25 log t; log κ₀ is about 10t², so the lemma's hypothesis log κ ≥ Ct² needs C of about 10; and log(dim/(mκ₀)) is about 11 log t, polynomial as claimed.
+- **Read:** steps (2)–(3) (the z-weights that separate the two pencils), the extraction of one Laurent coefficient for the whole tensor, and the realization by signed partial permutations.
+- **My errors:** a garbled control block in the first draft was replaced by the degree-b control; removed an unused check.
+- **Script:** tools/sha_17_2_diagonal_layer.py (log in logs/). No gap.

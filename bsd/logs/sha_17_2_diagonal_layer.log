@@ -1,0 +1,6 @@
+PASS step (1): remainder modulo prod (r - z^i) lies in Z[z][r] and at z = 0 is the truncated product (n = 2..6)
+PASS wire-width step: the products x_i y are recovered exactly from the outputs (500 cases)
+PASS control: with deg y = b the recovery fails (474 of 500)
+PASS (b+1) floor(w/b) - B >= (1 + 1/b)(w - B), exhaustive for b <= 40, w <= 4000
+PASS parameters: wires reach e^t; (E - t)/log t, log kappa_0/t^2, log(dim/(m kappa_0))/log t bounded: [(20, 0.23, 10.96, 11.26), (50, 0.24, 10.21, 11.22), (100, 0.24, 9.99, 11.21), (300, 0.25, 9.8, 11.2), (1000, 0.25, 9.69, 11.19), (3000, 0.25, 9.67, 11.19), (10000, 0.25, 9.68, 11.19)]
+ALL PASS
