@@ -1,0 +1,7 @@
+PASS 1. Plancherel: k(0) = (1/2pi) int h = 1/a - 1/b', so the discriminant term is (1/2) m M R_K
+PASS 2. sum over zeros = archimedean terms, no prime term, for l < log 2 (worst relative error 0.0001, 1500 zeros)
+PASS 3. control: with b'/a = 2.5 the prime 2 contributes and the formula needs it (off by -0.1386 without it, 0.0000 with it)
+PASS 4. archimedean remainder <= C (1/a - 1/b') log(2/l) with C small and uniform (max C 0.723; without the log the ratio reaches 5.49)
+PASS control: without the log(2/l) the ratio grows as l -> 0
+PASS 5. sector step: relative increase of M is O(delta^8) and the enlarged band stays below .62
+ALL PASS
