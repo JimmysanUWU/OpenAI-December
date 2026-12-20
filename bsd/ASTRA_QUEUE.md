@@ -30,6 +30,10 @@ Item 7 (SA, Dec 14) is not load-bearing for the RH paper but appears to be for t
    finite von Neumann algebras: G must be non-Hilbertian. Check that no step of Chs. 6–11 picks a basis, inner product,
    Gram determinant or trace on the bare register or its copies, or realizes the register inside spaces of sections.
 
+   *Round 35 addition (open question, possible simplification):* Thm 7.2 needs only Lemma 7.12's three fixed tests
+   (Walsh shear, bit-string permutation, parity signs), not all of (4.16). Can an honest vector-space flag pass them
+   with transposition displacement ≥ 0.01? If yes, Thm 7.2 does not need the non-classical system at all.
+
 1. **RH Chs. 5–8, existence of the restriction system for E (Thms 5.62, 6.50, 6.66, 7.2, 8.2; Section 6.1 rules 1–9).**
    Every later step is formal once a system with these rules exists: energy ≥ 0 (Thm 10.19) and the local savings
    (Prop 9.46) are derived from the rules. Test: does the system built from E really satisfy rule 4 (two-prime radix

@@ -729,3 +729,23 @@ Script: `tools/bsd_ch13_14_checks.py`. PASS.
   lines, 27k, 32–33k); I found none of these moves, but have not read all uses in Chs. 7–9.
 - The Lean (round 33) proves RH m = 1 without this machinery, so this concerns the paper's route and m ≥ 2 only.
 Script: `tools/rh_separating_flags_uniform.py`. PASS.
+
+**Round 35, RH Thm 7.2's actual hypothesis and Lemma 7.12 (separating permutations).**
+- *Thm 7.2 needs less than (4.16).* Its "weaker hypothesis" asks only for three integral unimodular tests fixed before
+  the flag (Lemma 7.12: a Walsh shear on two repeats, a permutation of bit-string copies, a direct sum of parity signs),
+  with D = 2^{n r0}, displacement ≤ 10/√n + 10√(log j/log D) and transposition displacement ≥ 0.01. Round 29's
+  obstruction used three *random* permutations, which are not among these tests. So round 29 shows that the full
+  (4.16) is non-classical, not that Thm 7.2's hypothesis is. Whether an honest vector-space flag can pass the three
+  structured tests is open (I could not settle it tonight). If it can, the non-classical step could be bypassed for
+  Thm 7.2, which would be a real simplification; if it cannot, nothing changes. Logged for Astra under queue 1a.
+- *Checked by computation* (`tools/rh_lemma712_checks.py`):
+  - H² = D·I (so H⁻¹ = H/D) while the shear [[1, H], [0, 1]] is integral and unimodular;
+  - the transposition of F₂^m × F₂^m is three additions, and conjugating an addition by H on the changed index gives
+    the diagonal sign (−1)^{a·b} (m = 1, 2, 3), which is the step "10⁻⁴√n/42 ≤ 3d + O(1)";
+  - the greedy choice of D = 2^{n r0} block-preserving permutations pairwise differing on ≥ r0/2 positions:
+    available 2^{4n r0 − log₂(e) r0 + o}, each excludes ≤ 2^{r0 + 2n r0}, which works once 4n − 1.44 > 3n + 1, so for
+    n ≥ 3 (n = 2 fails, as a control; the lemma says "sufficiently large n");
+  - close Gaussian pairs: exact χ² probability below the density-times-ball-volume bound (C δ)^n, with effective
+    C → √(e/2) ≈ 1.166, so the union over 2^{8n} pairs in a block is small once δ < 1/(256 C) ≈ 0.0033.
+- Not rebuilt: the rest of Lemma 7.12 (the sign identity of Lemma 7.10 and condition 3, L = O(√(n/R))).
+Script: `tools/rh_lemma712_checks.py`. PASS.

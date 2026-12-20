@@ -1,0 +1,15 @@
+m=1: H^2=DI, shear unimodular, XOR-swap = transposition, Walsh-conjugated addition = diagonal sign
+m=2: H^2=DI, shear unimodular, XOR-swap = transposition, Walsh-conjugated addition = diagonal sign
+m=3: H^2=DI, shear unimodular, XOR-swap = transposition, Walsh-conjugated addition = diagonal sign
+n=2 r0=1024: log2 available 6736.0 = 4n r0 - 1456.0; need+exclude 7168
+   (n = 2 fails as expected: the lemma is for sufficiently large n; threshold n >= 3)
+n=3 r0=16384: log2 available 173000.2 = 4n r0 - 23607.8; need+exclude 163840
+n=4 r0=262144: log2 available 3816147.5 = 4n r0 - 378156.5; need+exclude 3407872
+n=10 delta=0.05: exact 7.906e-14 <= bound 7.947e-14, effective C = 0.980
+n=10 delta=0.1: exact 7.970e-11 <= bound 8.138e-11, effective C = 0.980
+n=40 delta=0.05: exact 3.650e-51 <= bound 3.738e-51, effective C = 1.097
+n=40 delta=0.1: exact 3.737e-39 <= bound 4.110e-39, effective C = 1.097
+n=160 delta=0.05: exact 1.266e-199 <= bound 1.397e-199, effective C = 1.143
+n=160 delta=0.1: exact 1.376e-151 <= bound 2.042e-151, effective C = 1.143
+effective C -> sqrt(e/2) = 1.1658; union over 2^{8n} pairs needs 256*C*delta < 1: delta < 0.0033 with C <= 1.170
+PASS
