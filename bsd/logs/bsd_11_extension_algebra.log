@@ -1,0 +1,7 @@
+PASS endpoint comparison: cokernel rank <= Delta(A, A'), kernel rank <= Delta(B, B') for both maps
+PASS mu(P_y) = mu(P) and nu(P_y) = R(y) nu(P) for right translation on R x G
+PASS Example 11.17: degree gain rho h (e^v - e^u) per unit width; squared norm (e^v - e^u)/(v - u) = mean frequency
+PASS (11.3): bracketing sums (t -+ h log p/n)R_-+ over a refining subdivision squeeze to t M(L)
+PASS Lemma 11.22: summation by parts and sign (decreasing t_i, partial sums <= 0, total 0)
+PASS Def 11.18: |s|^2 = R and the pairings of s with 1, i, j, ij are its four real coordinates
+ALL PASS

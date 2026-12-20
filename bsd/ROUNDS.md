@@ -2698,3 +2698,22 @@ Script: `tools/bsd_9_covariance_rule.py`. PASS.
   the final polarization (U isometric, Y spanning). No gap.
 - *My errors:* one check had an "or" escape clause; replaced by the exact inequality before commit.
 Script: `tools/bsd_12_slope_law.py`. PASS.
+
+## Round 132 — BSD Ch. 11: the elementary steps in the proof of Thm 11.16 (§§11.1–11.3)
+
+- *Checked* (`tools/bsd_11_extension_algebra.py`, 6 checks):
+  - The endpoint comparison: for B ⊆ A, B′ ⊆ A′ the maps A/B → (A + A′)/(B + B′) and A′/B′ → (A + A′)/(B + B′)
+    have cokernel rank ≤ Δ(A, A′) and kernel rank ≤ Δ(B, B′) (random subspaces of R⁸).
+  - µ(P_y) = µ(P) and ν(P_y) = R(y)ν(P) for right translation on R × G (numerical, G the circle).
+  - Example 11.17: on P = h1_{(u,v)×G} the degree gains ρh(e^v − e^u) per unit elliptic width, and the squared norm
+    (e^v − e^u)/(v − u) is the mean frequency on the band.
+  - (11.3): the bracketing sums from the depth bounds (t ∓ h log p/n)₊R_∓, weighted by ranks on a refining
+    subdivision, squeeze to tM(L) = t∫R dσ_L (band with a nonconstant density, 1024 pieces within 1%).
+  - Lemma 11.22's summation by parts and its sign (decreasing slice means, nonpositive partial sums, total zero).
+  - Def 11.18: |s|² = R(z) and the pairings of s = √R·γ with 1, i, j, ij are its four real coordinates.
+- *Read:* the two rank ultraproducts and the Serre quotient, termwise specialization (Lipschitz with the duration),
+  Def 11.19's refinement by max(P, min(Q, t1_{I×G})), the mask intertwining under crossings, Def 11.20 and the gain
+  argument (sharpness of radices passes to saturated subquotients), and Lemma 11.22's proof (tilts by ±n, slicing by
+  slope cuts, monotone convergence as n → ∞). No gap. Not read: §§11.4–11.9.
+- *My errors:* none.
+Script: `tools/bsd_11_extension_algebra.py`. PASS.
