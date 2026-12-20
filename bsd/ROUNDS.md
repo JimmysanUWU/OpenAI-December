@@ -2946,3 +2946,28 @@ Script: `tools/bsd_9_restrictions.py`. PASS.
 - *My errors:* a first draft had a trace check that was true by construction and a tolerance term that did nothing;
   both removed before logging.
 Script: `tools/bsd_9_quadratic_recovery.py`. PASS.
+
+## Round 143 — BSD §§9.11–9.12: visible cuts, Example 9.33, Prop 9.35 (vertical stability)
+
+- *Grep first:* no earlier round on §§9.11–9.12.
+- *Checked* (`tools/bsd_9_visible_stability.py`, 4 checks; lattice steps by brute force over all 67 subspaces of
+  F₂⁴):
+  - Example 9.33: for every K ≤ T the preimage of the graph of the identity on T/K is {(a, b) ∈ T ⊕ T : a − b ∈ K},
+    contains K ⊕ K, has dimension |T| + |K|, and is the diagonal modulo K ⊕ K.
+  - Prop 9.35's loss identity |V : A| = |D : A| + |(V/D) : ((A + D)/D)| for D ≤ V (6156 triples), resting on the
+    modular law V ∩ (A + D) = (V ∩ A) + D. Control: without D ≤ V it fails in 24131 triples.
+  - An objective of the shape degree minus weighted losses is supermodular, and the two near-optimizer steps of the
+    proof hold exactly: meet of a global optimizer with an optimizer below D is optimal below D; join with an
+    optimizer above D is optimal above D (480 cases).
+  - The v, h anchor block [[X, B, B],[B*, bI, 0],[B*, 0, bI]] is positive definite iff X − 2BB*/b > 0, so one b
+    serves a compact set of samples (the "same b" of §9.11).
+- *Read:* the ultrafilter order (selection, quadrature, n, w, then j innermost for the horizontal category), the
+  weights (9.43) and why tensor powers agree with concatenation, the isometric embedding of the completed lattice,
+  the vertical abelian category (Def 9.32), products of visible cuts, the two placements of the query with shift
+  (9.44) and the two claimed properties, closedness of the degree chart (Def 9.34), and Prop 9.35's whole-object
+  case (spectator adjoined to one position as a split extension), the restriction of the spectator by
+  g₁′ ≤ r₁g′, g₂′ ≥ r₂g′ integrated from opposite ends (the boundary values are right: bottom optimal at very
+  negative width, top at very positive width), and the final restriction of the left factor by (9.17). No gap.
+- *My errors:* a first control in the loss-identity check compared against a garbled formula, and a check that
+  integrated derivative inequalities I had built in by construction; the first was rewritten, the second removed.
+Script: `tools/bsd_9_visible_stability.py`. PASS.

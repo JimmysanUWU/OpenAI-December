@@ -1,0 +1,5 @@
+PASS Example 9.33: preimage of the identity graph has dim |T|+|K| and is the diagonal mod K+K (all K <= T in F_2^4)
+PASS loss identity |V:A| = |D:A| + |(V/D):((A+D)/D)| for D <= V (6156 triples); control without D <= V fails in 24131
+PASS objective supermodular (12000 pairs); meet/join of optimizers stays optimal below/above D (480 cases)
+PASS anchor block positive iff X - 2BB*/b > 0 (500 random cases), so a common large b exists on compact sets
+ALL PASS
