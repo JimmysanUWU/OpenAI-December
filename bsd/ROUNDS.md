@@ -3909,3 +3909,14 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read only:** §3.5.1's certificate framework, §3.5.4's pressure comparison for terminal bits and §§3.5.5–3.5.7.
 - **My errors:** in my first marker test, doubles lost the difference to cancellation at g = 20 (x_j ≈ τe^g while the difference is ≈ τe^{−g}). The model also had z₀ on a circle around bB instead of z₀ = x₀ + w₀. Both are fixed.
 - **Script:** tools/rh_3_5_gaussian_estimates.py (log in logs/). No gap.
+
+## Round 234 — RH §3.6.1 (Definition 3.112, the sharp estimate): the sum over zeros Q_D on actual zeros of three Dedekind zeta functions
+
+- **Grep first:** round 216 used 1500 zeros of ζ for Thm 3.24's leading term, and round 223 the two-profile formula. Neither checked the size claim Q_D = ½mµR + O(mµ log(2/λ)) or its dependence on the field.
+- **Reduction, exact:** for D = m·1_{maI}, Q_D = (m/(2ax))·T_K(λ) with T_K(λ) = (1/d)Σ_ρ |1 − e^{−λρ}|²/|ρ|². So the claim is T_K = R(1 − e^{−λ}) + O((1 − e^{−λ}) log(2/λ)).
+- **Where ½mµR comes from, exact:** ∫(1 + q² − 2q cos λγ)/(1/4 + γ²) dγ = 2π(1 − e^{−λ}) with q = e^{−λ/2}. So the log|disc| part of the zero density contributes exactly R(1 − e^{−λ}), which is exactly ½mµR, with no error term.
+- **Actual zeros:** I used 1500 zeros of ζ and computed all zeros of L(s, χ₋₄) and L(s, χ₅) up to height 300 (new tool tools/dirichlet_l_zeros.py; data in bsd/data/). That gives 203 and 214 zeros, matching Riemann–von Mangoldt, with first zeros 6.0209 and 6.6485. With the density tail added (cutting at 300 or 1980 changes the ζ sums by 0.08%), the normalized error (T_K − R(1 − e^{−λ}))/((1 − e^{−λ}) log(2/λ)) for Q, Q(i) and Q(√5) stays between −0.39 and 0.61 for λ from .62 down to .01. The three fields agree within 0.033 for λ ≤ .1, so the constant is absolute, as claimed. The smooth-density model gives 0.602 at λ = .01 (actual zeros: 0.606), and the error rises slowly toward 1, so the error term is sharp in form.
+- **Field dependence:** (T_K − T_Q)/(1 − e^{−λ}) tends to R: 0.684 against log 2 = 0.693 for Q(i), and 0.795 against log 5/2 = 0.805 for Q(√5), at λ = .01. That is the coefficient ½ of mµR, measured.
+- **Basis-box conversion:** log(16/ε + 3) ≤ log(16/ε) + ε/2 on (0, 1].
+- **My errors:** my first boundedness test assumed the error decreases as λ → 0, but it increases slowly to its limit 1. My first control compared quantities that are not comparable, so I dropped it; test 4 is the real control on the coefficient.
+- **Script:** tools/rh_3_6_1_sum_over_zeros.py DATA_DIR (log in logs/). No gap.

@@ -1,0 +1,18 @@
+PASS 3 zero counts to height 300 match Riemann-von Mangoldt (no zero missed)  203 vs 203.0 214 vs 213.7 138 vs 137.7
+PASS 1 |int D r^{-rho} dr/r|^2 = (m/(ax)) m |1 - e^{-lambda rho}|^2/|rho|^2 on Re rho = 1/2, so Q_D = (m/(2ax)) T_K
+PASS 2 int (1 + q^2 - 2q cos(lambda g))/(1/4 + g^2) dg = 2 pi (1 - e^{-lambda}): the log|disc| part gives exactly (1/2) m mu R
+PASS 3 density tail: zeta sums cut at height 300 and 1980 agree  max relative difference 0.0008
+     lam=0.62: E_Q=0.142 E_Q(i)=-0.257 E_Q(sqrt5)=-0.387
+     lam=0.4: E_Q=0.130 E_Q(i)=-0.057 E_Q(sqrt5)=-0.119
+     lam=0.2: E_Q=0.237 E_Q(i)=0.172 E_Q(sqrt5)=0.150
+     lam=0.1: E_Q=0.355 E_Q(i)=0.330 E_Q(sqrt5)=0.321
+     lam=0.05: E_Q=0.452 E_Q(i)=0.442 E_Q(sqrt5)=0.439
+     lam=0.02: E_Q=0.550 E_Q(i)=0.547 E_Q(sqrt5)=0.545
+     lam=0.01: E_Q=0.606 E_Q(i)=0.604 E_Q(sqrt5)=0.604
+     smooth-density model E at lambda = 1e-2, 1e-3, 1e-4: 0.602 0.720 0.767
+PASS 3 (T_K - R(1-e^-lambda)) / ((1-e^-lambda) log(2/lambda)) bounded (|E| < 1, tending to 1), same for 3 fields  max |E| = 0.606; spread between fields for lambda <= .1: 0.033
+     (T_Q(i) - T_Q)/(1-e^-lambda): 0.226 0.392 0.543 0.618 0.655 0.678 0.684  (R = 0.693)
+     (T_Q(sqrt5) - T_Q)/(1-e^-lambda): 0.185 0.405 0.605 0.705 0.755 0.785 0.795  (R = 0.805)
+PASS 4 the field dependence is the conductor term: (T_K - T_Q)/(1 - e^-lambda) -> R as lambda -> 0  at lambda = .01: 0.684 vs 0.693, 0.795 vs 0.805
+PASS 5 log(16/eps + 3) <= log(16/eps) + eps/2 on (0, 1]
+ALL PASS
