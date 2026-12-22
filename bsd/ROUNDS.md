@@ -3768,3 +3768,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the extension of local functionals to C_p by the sum estimate, stripping and lex limits (Defs 3.51–3.52), the local deficit D_v = C − C_v and the increment rule D_v^new − D_v^old ≥ de − Q_v(d).
 - **My errors:** a control in my draft compared the sum estimate with N·max c_i, which is always smaller and so tested nothing; removed.
 - **Script:** tools/rh_3_4_copying_bound.py (log in logs/). No gap.
+
+## Round 220 — RH §3.4.26 (entropy under successive observations), cited 13 times by the Ш paper
+
+- **Grep first:** no earlier round on RH §3.4; round 217 checked the lattice analogue of subadditivity (Lemma 2.15).
+- **Checked (classical model: Shannon entropy of a random symbol; the copying increment of a tuple of signals copied to distances dᵢ is the layer cake F(d) = ∫₀^∞ H(Aᵢ : dᵢ ≥ t) dt; 400 random joint laws per check):** Def 3.89's monotonicity, subadditivity and log-alphabet bound; Def 3.92's residual entropy e(X) − e(f) = H(X | f); Example 3.93 (log n left after revealing one coordinate of a full m × n alphabet, and no change on revealing it again); the subgradient inequality F(d) ≥ Σ dᵢeᵢ with eᵢ the entropy just before Aᵢ is revealed, for every order and every d ≥ 0; H(X + Y) ≥ max(H(X), H(Y)) for independent summands; and e(A + B) + e(C) ≤ e(A + C) + e(B − C) when (A, B) is independent of C. Controls: the four-term comparison fails in 193 of 400 cases when C depends on (A, B); H(X + Y) < H(X) in 376 of 400 when Y = −X; the subgradient inequality fails for the supermodular H² in 148 of 400. So each hypothesis the text states (independence, submodularity of entropy) is used.
+- **Read:** aligned entropy (Def 3.91) and its independence of interleaving, merging of ready stocks, simultaneous readiness of successive reveals, and the sensor observation that loses at most log(b/a) of entropy (not modelled: it needs the archimedean sensors).
+- **My errors:** none. The model is classical, so it tests the rules' consistency and the hypotheses they need, not the paper's pressure-based entropy itself.
+- **Script:** tools/rh_3_4_26_entropy_rules.py (log in logs/). No gap.

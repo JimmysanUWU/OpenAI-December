@@ -1,0 +1,10 @@
+PASS 1. monotone under determination, subadditive, at most log alphabet
+PASS 2. residual entropy after revealing f is e(X) - e(f) = H(X | f)
+PASS 3. Example 3.93: residual log n after revealing the first coordinate, unchanged on revealing it again
+PASS 4. subgradient inequality F(d) >= sum d_i e_i for every order of revelation
+PASS 5. independent summands: H(X + Y) >= max(H(X), H(Y))
+PASS 6. e(A+B) + e(C) <= e(A+C) + e(B-C) when (A, B) is independent of C
+PASS control: the four-term comparison fails when C depends on (A, B) (193 of 400)
+PASS control: H(X + Y) < H(X) without independence (Y = -X) (376 of 400)
+PASS control: the subgradient inequality fails for the supermodular H^2 (148 of 400)
+ALL PASS
