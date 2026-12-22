@@ -98,7 +98,7 @@ Roughly 500 of 988 pages are unexamined: Ch. 2, §§3.4–3.9, most of Ch. 4, mo
 | 5 | 72–106 | local conditions and the space of sections | unexamined | – |
 | 6 | 106–127 | Harder–Narasimhan filtration | §6.7 only | 168–169 |
 | 7 | 127–166 | existence theorem for the arithmetic square; flag calculus | rebuilt (§§7.3, 7.5, Thm 7.6) | 168–171, 194–196, 211–214 |
-| 8 | 166–227 | simultaneous congruences for products | **unexamined** (rests on RH §3.4) | – |
+| 8 | 166–227 | simultaneous congruences for products | Thm 8.19, Def 8.20, Example 8.21 checked in exact Witt arithmetic; the rest unexamined (rests on RH §3.4) | 245 |
 | 9 | 227–271 | compatible heights for products | **unexamined** (rests on RH §3.4) | – |
 | 10 | 271–293 | entropy to lengths | unexamined | – |
 | 11 | 293–327 | rank bounds from sampling | unexamined | – |

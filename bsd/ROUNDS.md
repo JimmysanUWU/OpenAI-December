@@ -4051,3 +4051,24 @@ is a set of curves x_i = x_j^k with vanishing orders m_k.
 - **Limit of the model:** it is the classical, split case, where volume equals the product; it checks the bookkeeping,
   not the paper's inequality V ≤ Π(u_i)₊ in its non-split generality. Cor 10.20 and Lemma 10.21 are read only.
 - **Script:** tools/rh_10_19_volumes_curve_model.py (log in logs/). No gap.
+
+## Round 245 — Ш Thm 8.19 (simultaneous divisibility), Def 8.20 (digit bars and probes), Example 8.21
+
+First round on Ш Ch. 8 (the grep found no earlier pass; DEPENDENCIES listed Chs. 8–9 as unexamined). Exact Witt
+arithmetic: W(F_3) as Z/3^N and W(F_4) as Z_2[ζ₃] mod 2^N, with [α] = ζ₃.
+
+- **Def 8.20, annihilators:** p^m c = 0 in R_k exactly when c ∈ p^{(k−m)₊}R_k, for Z_3 to k = 5 and Z_2[ζ₃] to k = 4.
+  Control: in Z_3 × F_3, where p is a zero divisor, (0, 1) is killed by p but not divisible, so "p regular in R_0" is
+  needed.
+- **Def 8.20, lifts:** the probe equation Σ c_i x_i = 0 in R_k/(Θ^{tρ}) is unchanged by shifting a lift by p^{m_i} or by
+  Θ^{b′_i}. Control: with probe depth t > b′_i the second shift changes it, so the bound t ≤ b′_i is needed.
+- **Example 8.21, first part:** m layers of length (b′ − a)ρ against ω dr/r on [1, p] give (b′ − a)ωm log p, and the
+  dilated shells [p^j, p^{j+1}) partition a band, so each record contributes its full log length.
+- **Example 8.21, second part (p = 2):** the row (−[α], 1) kills the graph of multiplication by [α]; no nonzero integer
+  row mod 2^k does, and its value at (1, [α]) is 2^j times a unit with j < k (all rows, k ≤ 5). Frobenius ζ ↦ ζ² moves
+  the graph to a complement (intersection 0, sum everything), since ζ − ζ² is a unit at 2. This is the paper's reason
+  for allowing Witt scalars even for cyclic digits.
+- **Thm 8.19's errors:** ε* = exp(−n^{.25}) ≤ n^{−.6} ≤ n^{−.5} holds for every n ≥ 2 (smallest log margin 0.30).
+- **Read only:** the mesh condition (automatic for rational positions), the entropy estimate of §8.2.6 and the image
+  and kernel estimate of §8.2.5. I dropped two checks of mine that were tautologies.
+- **Script:** tools/sha_8_19_digit_probes.py (log in logs/). No gap.

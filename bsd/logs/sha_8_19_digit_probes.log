@@ -1,0 +1,9 @@
+PASS 1 Def 8.20: p^m c = 0 in R_k iff c in p^{(k-m)+} R_k (R_0 = Z_3 to k = 5, Z_2[zeta] to k = 4)
+PASS 1c control: in Z_3 x F_3 (p a zero divisor) the element (0, 1) is killed by p but not divisible by p^{k-m}
+PASS 2 Def 8.20: the probe equation is independent of lifts (shifts by p^{m_i} and by Theta^{b'_i}, probe depth t <= b'_i)
+PASS 2c control: with probe depth t > b'_i a shift by Theta^{b'_i} changes the equation
+PASS 4 Example 8.21: m layers of length (b'-a)rho against omega dr/r on [1,p] give (b'-a) omega m log p; dilated shells partition a band
+PASS 5 Example 8.21: (-[alpha], 1) kills the graph; no nonzero integer row mod 2^k does (value 2^j * unit, j < k), k <= 5
+PASS 5b Frobenius moves the graph of [alpha] to the graph of [alpha]^2, a complement (zeta - zeta^2 a unit at 2)
+PASS 6 Thm 8.19: eps* = exp(-n^.25) <= n^-.6 <= n^-.5 for all n >= 2 (log grid to 1e40)  smallest log ratio n^.25 - .6 log n = 0.299
+ALL PASS
