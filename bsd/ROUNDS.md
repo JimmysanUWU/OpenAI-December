@@ -3826,3 +3826,15 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Real primes to 10⁷ for Q(i), Q(√5), Q(∛2):** ψ_F(x) − x is at most 0.01·x^{11/20} log² x (and within 0.02·√x log² x, as GRH predicts), the higher powers and higher residue degrees contribute 0.13–0.22·√x log x, and the degree-one sum obeys the same estimate. a_n ≤ [F:Q] log n, with equality at split primes. Control: a wrong splitting law gives 2x.
 - **My errors:** two of my first tests were wrong, not the paper. I first asked the zero sum to converge to (1/3) log(t/2π), but it only fluctuates around it, and the paper claims only ≪. My first check of the inverse Mellin transform used an oscillatory contour quadrature that did not converge, so I checked the forward transform instead.
 - **Script:** tools/rh_3_7_3_8_completed_zeta.py (log in logs/). No gap.
+
+## Round 227 — RH §3.4.33 (shell probes): projections, mesh bounds, the implications (1), (2), (5), convexity
+
+- **Grep first:** no earlier round on §3.4.33. Round 222 covered §§3.4.30–3.4.32 and round 221 the flow theorem that uses these probes.
+- **Item (5), exact:** if two idempotents have complements with the same range (ker e = ker e′), then ee′ = e and e′e = e′, and e restricted to the range of e′ is a bijection onto the range of e with inverse e′. This holds in 500 random cases; with the same range but different kernels the identity fails every time. That is the step the paper uses to show the probe does not depend on the apartment.
+- **Mesh bounds, in a cost model** (the pressure of a list is m ∫ max_i (required depth)₊ dΛ, on a shell 1 < r < 7 with a non-uniform Λ): probing to cellwise suprema costs at most m d₊∫_supp r dΛ + mε|d|Λ(shell). A condition that already holds costs only the mesh term. Two approximations satisfy Δ(B after A) ≤ Δ(A) + error(B) both ways, so the limit in Def 3.103 is well defined.
+- **Item (1), in a DVR model** (depth = valuation, capped at the precision): probing x through m digits is the same as probing p^k x through m + k digits, once the requirement is shifted by k. Without the shift, 1323 of 4000 cases differ. For a Teichmüller scalar of valuation h, the conditions rd′ ≥ rd − h and rd′ ≤ rd − h give the two implications, as stated.
+- **Item (2):** inf_U(rd) ≤ inf_U(r(d − s)) + sup_U(rs), in both directions, and the transport loss falls linearly with the mesh (2.1, 0.21, 0.021), which is the "arbitrarily fine subdivisions" equivalence.
+- **Convexity and continuity:** the joint increment, exact and on a mesh, is convex when d and the centers move affinely; a non-affine motion breaks it. Rows that agree off E have increments within m d₊∫_E r dΛ.
+- **Read only:** item (3), which reduces probes of integer rows to the copying of §3.4.17, and the passage to planes through zero. These are reductions to earlier sections, not new arithmetic.
+- **My errors:** I first required the transport loss to fall below 0.01 at mesh 0.005. It is 0.021 and linear in the mesh, which is what the paper needs.
+- **Script:** tools/rh_3_4_33_shell_probes.py (log in logs/). No gap.

@@ -1,0 +1,15 @@
+PASS 1 ker e = ker e' implies ee'=e, e'e=e', mutually inverse on the ranges (500 cases)
+PASS 1 control: same range, different kernels breaks ee'=e  500/500
+PASS 2 mesh cost <= m d_+ int_supp r dLambda + m eps|d| Lambda(shell)
+PASS 2 mesh costs converge to the exact increment as eps -> 0
+PASS 2 a condition that already holds costs only the mesh term
+PASS 3 Delta(A then B) <= Delta(A) + error(B) and symmetrically (30 lists)
+PASS 4 DVR model: x through m digits at D <=> p^k x through m+k digits at D+k (4000 cases)
+PASS 4 Teichmueller multiple: probe at d' with rd' >= rd - h implies the multiple's probe; division gives the converse
+PASS 4 control: without the shift by k the equivalence fails  1323/4000 differ
+PASS 5 transport: inf_U(rd) <= inf_U(r(d-s)) + sup_U(rs), both directions
+PASS 5 the transport loss vanishes under refinement (linearly in the mesh)  2.1000 0.2100 0.0210
+PASS 6 joint increment (exact and mesh-sup) convex under affine variation of d and centers
+PASS 6 control: a non-affine motion breaks convexity
+PASS 7 rows agreeing off E: increments differ by at most m d_+ int_E r dLambda
+ALL PASS
