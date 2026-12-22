@@ -1,0 +1,5 @@
+PASS 1 (5.10) d_L(X) = d_A(X) + (log p) J_p(X, L); J independent of bounds; J(X, L[t]) = J + t|X|; increments in [l, u]
+PASS 2 J_p(X, L_p(F)) >= <X, F> for every prime p < 60 (12 random flags in Q^3, Q^4)
+PASS 2 equality for all but finitely many p; exceptions divide the saturation index of X + F_s (excess intersection mod p)  exceptional primes per case: [2, 0, 0, 1, 0, 1, 0, 1, 2, 1, 2, 2]
+PASS 3 L_p(F (x) G) = L_p(F) (x) L_p(G); lower-set sums of saturated tensor pieces are saturated (Z^2(x)Z^2, Z^2(x)Z^3)
+ALL PASS

@@ -3997,3 +3997,14 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read only:** Lemma 5.4's saturation formulas (5.2)–(5.3) in an abelian category, pole degrees, the semistable subcategory's abelianness, and tensor compatibility in general.
 - **My errors:** my first slope-measure extraction counted float-duplicate breakpoints separately. My first semistability test had no semistable example, so it now includes one.
 - **Script:** tools/rh_5_2_slope_measures.py (log in logs/). No gap.
+
+## Round 241 — RH §5.3 (interval quotients, changes of lattice, Def 5.26, Prop 5.27) with actual primes
+
+- **Grep first:** round 218 checked Lemma 5.24's (5.8) in a lattice model. This round is about the lattice changes that follow it and the mechanism of Prop 5.27, which Thm 5.29 relies on.
+- **Model:** the classical one. Bundles are lattices in Qⁿ, the place p has weight log p, A[t] = p^{−t}Zⁿ, a lattice's degree is the log of its index over Zⁿ, and a rational cut X has saturated representative X ∩ L. Exact integer arithmetic (column Hermite reduction).
+- **(5.10) and J:** d_L(X) = d_A(X) + (log p)·J_p(X, L) for random lattices between p^{−l}Zⁿ and p^{−u}Zⁿ. J doesn't depend on the bounds, J(X, L[t]) = J + t|X|, and the increments of J along X ⊆ Y lie between l and u times the rank increment.
+- **Prop 5.27's mechanism, on 12 random scored flags in Q³ and Q⁴ and every prime below 60:** J_p(X, L_p(F)) ≥ ⟨X, F⟩, with equality except at 0–2 primes per case. Each exceptional prime divides the index of (X ∩ Zⁿ) + (F_s ∩ Zⁿ) in its saturation. These are the primes where reduction creates excess intersection, which Lemma 5.24's (5.8) bounds and which "g(X) → 0 as v leaves finite sets" says disappear. That is exactly what one sees.
+- **Def 5.26 and tensor products:** L_p(F ⊗ G) = L_p(F) ⊗ L_p(G) as lattices (Z² ⊗ Z² and Z² ⊗ Z³, p = 2, 3, 5). The lower-set sums of saturated tensor pieces are saturated, which is the product-grid fact the paper uses.
+- **Read only:** local objects and reduction (Defs 5.17–5.23) in the abstract, extended specialization, and the N-step limit and weak convergence in Prop 5.27.
+- **My errors:** NumPy integers raised to negative powers turned into floats and broke the exact lattice arithmetic. My first index computation used a square root of Gram determinants. Both are fixed.
+- **Script:** tools/rh_5_3_lattices_of_flags.py (log in logs/). No gap.
