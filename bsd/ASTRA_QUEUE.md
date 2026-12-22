@@ -13,7 +13,11 @@ further down keep their old numbers.
    leading term is checked (round 216: the explicit formula on 1500 zeros of ζ, with the band cap below log 2 keeping
    prime powers out). Test: the flow theorem's rules (§3.4.34, Defs 3.104–3.105: Q ≥ 0, convex in starts and depths,
    Q_v ≤ Q and Σ n_v(Q − Q_v) ≤ Σ h(X_i)) against a Shannon-entropy model; the sharp half-space excess estimate of
-   §3.6; the sector partition and Hall injections of §3.9.2. Status: leading term checked, proof unexamined.
+   §3.6; the sector partition and Hall injections of §3.9.2. Status: leading term checked (216); §§3.4.1–3.4.2, 3.4.26 and
+   3.4.34 rebuilt in honest models with a control for each hypothesis (219–221: planar width model, Shannon model,
+   classical cut model with ready witnesses). What a model cannot reach and a second reader should: the local
+   (place-by-place) rules, i.e. Q_v ≤ Q and Σ n_v(Q − Q_v) ≤ Σ h, the Witt projections of §§3.4.9–3.4.16, the
+   height division of §§3.4.18–3.4.24, the digit counts of §§3.4.30–3.4.33, and all of §§3.5–3.9.
 2. **Item 1a below: RH Thm 4.41 / Prop 4.130 / §6.40**, the paper's non-classical step. Status unchanged.
 3. **NEW: RH Ch. 5 (Thms 5.29, 5.39, 5.62, Lemma 5.24) and RH Thm 10.19 / Cor 10.20.** BSD's two heaviest RH imports
    (about 40 and 35 citations). Lemma 5.24 (loss of degree on reduction, (5.7)–(5.8)) is the RH form of Ш §7.5.5's

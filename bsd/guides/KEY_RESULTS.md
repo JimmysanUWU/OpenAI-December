@@ -27,7 +27,7 @@ Status as in `../DEPENDENCIES.md`: rebuilt / partly / read / outline / unexamine
 | RH Ch. 5 (Thms 5.29, 5.39, 5.62, 5.65; Lemma 5.24) | arithmetic vector bundles: realization, extension of the degree, limits of bundles, splitting after tensoring | RH pp. 487–546 | BSD ≈40 | mostly unexamined; §5.10 and §5.2 in part |
 | RH Lemma 3.20 | ERH for every ζ_F, and θ_F(x) = x + O(x^{.6}) | RH §§3.7–3.8, from [ERH] | BSD 5, RH | checked (round 20); Lean (Sutherland) |
 | RH Thm 3.5 (arithmetic tensor product formula) | AC Thm A.1 in every Euclidean dimension | RH §§3.2–3.3 | RH, Ш 5 | read with steps scripted: 21, 55–65, 71 |
-| RH Thm 3.24 (localized packet estimate) | packets of entropy ≥ Du − ml − εDm and height ≤ u + B_K + ½mR_K + … in a sector | RH §§3.4–3.9 | RH, Ш ≈155 (mostly §3.4) | leading term checked (216); proof unexamined |
+| RH Thm 3.24 (localized packet estimate) | packets of entropy ≥ Du − ml − εDm and height ≤ u + B_K + ½mR_K + … in a sector | RH §§3.4–3.9 | RH, Ш ≈155 (mostly §3.4) | leading term checked (216); §§3.4.1–3.4.2, 3.4.26, 3.4.34 rebuilt in honest models (219–221); the rest of the proof unexamined |
 | RH Prop 3.154 (two-wire estimate) | the Gaussian law for two wires that feeds the separating flags | RH §§3.10–3.11 | RH | rebuilt: 133–135 |
 | RH Thm 4.41 / Prop 4.130 (simultaneous approximation; separating flags) | a single generic system with separating flags of positive mixed term | RH Ch. 4, §§4.45–4.56 | RH Ch. 7 | partly: 29, 31, 39–50, 66, 67, 134–135; the paper's non-classical step |
 | RH Thm 6.50, 6.66 | existence of an arithmetic system with restrictions; local evaluations | RH Ch. 6 | RH, BSD 2 | partly: 23, 68–83, 115–119 |

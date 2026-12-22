@@ -84,7 +84,8 @@ On a first pass read the statements and the paragraphs right after them; skip th
   Thm A.1. Proof §§3.2–3.3 (pp. 125–180).
 - RH Defs 3.7–3.23 and Thm 3.24 (localized packet estimate, p. 122): the arithmetic input in the form both
   companions use. Its proof, §§3.4–3.9 (about 150 pages), is the most-cited part of the whole release (the Ш paper
-  cites §3.4 151 times) and had no round until round 216, which checked only its leading term. Skip it on a first
+  cites §3.4 151 times) and had no round until round 216 (its leading term); rounds 219–221 then rebuilt §§3.4.1–3.4.2, 3.4.26 and 3.4.34 in
+  honest models, which is a good way in: read those sections with the three scripts open. Skip it on a first
   read; come back to it last.
 - RH Thm 4.41 (simultaneous approximation, p. 339), with §§4.45–4.49 (Prop 4.130): where the separating flags come
   from. This is the paper's one non-classical step (ASTRA_QUEUE item 1a).
