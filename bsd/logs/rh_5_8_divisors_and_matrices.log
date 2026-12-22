@@ -1,0 +1,6 @@
+PASS 1 product formula sum_v n_v log|a|_v = 0 in Z[sqrt2] (300 random elements, all places)
+PASS 2 deg m(A) >= 0, positive part bounds negative part; m(AB) <= m(A)+m(B)+[inf]log n; m(A+B) <= max + [inf]log 2
+PASS 3 degree-zero divisor = divisor of z = prod pi^e eps^k: finite part exact, archimedean error <= log(eps)/2  max error 0.441 <= 0.441
+PASS 3 m(Q_h) = h[inf] - h[q] up to (log q)/K for Q_h = q^{ceil(hK/log q)}
+PASS 4 rectangles obey (5.1)/(5.13): <X (x) Y, F (x) G> = |Y|<X,F> + |X|<Y,G> (cells of the tensor flag agree), F_2^2 (x) F_2^3
+ALL PASS

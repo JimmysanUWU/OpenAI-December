@@ -4008,3 +4008,14 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read only:** local objects and reduction (Defs 5.17–5.23) in the abstract, extended specialization, and the N-step limit and weak convergence in Prop 5.27.
 - **My errors:** NumPy integers raised to negative powers turned into floats and broke the exact lattice arithmetic. My first index computation used a square root of Gram determinants. Both are fixed.
 - **Script:** tools/rh_5_3_lattices_of_flags.py (log in logs/). No gap.
+
+## Round 242 — RH §5.5 ((5.13), tensor-flag cells) and §5.8 (divisors at scale K, admissible matrices, Prop 5.53) with arithmetic in Z[√2]
+
+- **Grep first:** no earlier round on §§5.5 or 5.8.
+- **Arithmetic in Z[√2]:** valuations at split primes (generators by the Euclidean algorithm from √2 mod p), inert primes and √2. The product formula Σ_v n_v log|a|_v = 0, with n_v = local degree/2, holds for 300 random elements at all their places.
+- **Admissible matrices (Def 5.52) over Z[√2]:** deg m(A) ≥ 0, and the positive part of m(A) bounds the negative part in weighted norm, as the product formula argument says. Budgets work as stated: m(AB) ≤ m(A) + m(B) + [∞] log n and m(A + B) ≤ max + [∞] log 2. The archimedean corrections are the ones that vanish after dividing by K.
+- **Prop 5.53's degree-zero step:** take random degree-zero targets, with integer exponents at three split primes and arbitrary archimedean values. Then z = ∏π^e·ε^k hits the finite part exactly and the archimedean part within log(1 + √2)/2 = 0.441. That bound is attained, so it is half the regulator, as Dirichlet's theorem predicts. Normalized by K, the error tends to zero. m(Q_h) = h[∞] − h[q] up to (log q)/K.
+- **(5.13) and Def 5.15's cells:** in the F₂ model of round 240 (F₂² ⊗ F₂³), every rectangle X ⊗ Y satisfies ⟨X ⊗ Y, F ⊗ G⟩ = |Y|⟨X, F⟩ + |X|⟨Y, G⟩. So the tensor flag meets a rectangle in the tensor of the induced flags, which is what the paper calls the two flags agreeing on each cell, and the degree rule (5.1) holds.
+- **Read only:** §5.4's abelian envelope, §5.5's relaxed degrees and conditioning by trials (ultraproduct arguments), Lemma 5.54's integral-graph data.
+- **My errors:** a brute-force search for generators of large split primes ran too long, so I replaced it with the Euclidean algorithm.
+- **Script:** tools/rh_5_8_divisors_and_matrices.py (log in logs/). No gap.
