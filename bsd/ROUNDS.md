@@ -3897,3 +3897,15 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read only:** the quietness argument in §3.6.15 (steps (1)–(3)) and §3.6.16's height bound, which reuses §3.6.10's loss bookkeeping (round 230).
 - **My errors:** my first tail test asked for decay faster than the true e^{−(log 2/2)mg}. My first control for the bridge interval was too gentle to fail reliably.
 - **Script:** tools/rh_3_6_14_encoding_perturbations.py (log in logs/). No gap.
+
+## Round 233 — RH §§3.5.2–3.5.3 (the two Gaussian estimates; alphabets and baseline certificates)
+
+- **Grep first:** no earlier round on §3.5. Round 226 used Q(i) and Q(√5) for other purposes.
+- **Constants:** b(τ) + ν = (d/2) log(2πeτ²/r) holds symbolically. ν equals the log covolume of O in real and imaginary coordinates for Q, Q(i), Q(√−3), Q(√5), Q(√2) and the cubic field of discriminant 49, computed from integral bases. For exponential s of mean i, E[s log s] = i(log i + 1 − γ).
+- **The two gauges, exact:** in the complex case, ½(|z|² + |w|² + µ|y/τ|²) minus the real part of the gauged exponent equals |z − w̄ − d_u ȳ|²/2. In the real case it equals (α Re z + β Re w − √(µ/2) y/τ)² + (β Im z − α Im w)². Both hold to 1e−14 at random points, and a d_v off by 10% breaks the real identity.
+- **From the gauges to G(τ), exact:** E g_u + E g_v + µ/2, with g_i = ±(s log s − s)/2 − s log|d_i|, reproduces the displayed G(τ) in both cases (3000 random bands). The real case's extra f((u+v)/2) − (f(u)+f(v))/2 comes out of α, β exactly as the text says. G scales linearly in (u, v). In the Cauchy/Stirling step, the two half-weights ±(s log s − s)/2 combine to the coefficient of exp(tzw) up to O(log m).
+- **Alphabet size:** the per-lane log-volume of the RMS region is at most b + ν for every k and tends to it (Q, Q(i), real quadratic). Lattice counts in Z^k approach b(τ) from below (3.16 at k = 48 against 3.21).
+- **Marker:** B_j/B ≤ 2e^{−2g}; z₀ lies within (1 + Cgε)R₀ of bB on the circle R₀ = τ/ε_g; |x_j − (B_j/B)z₀ − y_j| ≤ 4τε_g (checked at 60 digits); the log R₀ terms cancel in expectation; (1/(2p)) log B + Σ_{j>0} G_j(τ) = V − G₀(τ/B) in both cases; the Newton polynomial is monic of degree m.
+- **Read only:** §3.5.1's certificate framework, §3.5.4's pressure comparison for terminal bits and §§3.5.5–3.5.7.
+- **My errors:** in my first marker test, doubles lost the difference to cancellation at g = 20 (x_j ≈ τe^g while the difference is ≈ τe^{−g}). The model also had z₀ on a circle around bB instead of z₀ = x₀ + w₀. Both are fixed.
+- **Script:** tools/rh_3_5_gaussian_estimates.py (log in logs/). No gap.

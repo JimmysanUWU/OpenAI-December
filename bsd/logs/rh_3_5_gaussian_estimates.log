@@ -1,0 +1,16 @@
+PASS 1 b(tau) + nu = (d/2) log(2 pi e tau^2/r)
+PASS 1 nu = log covolume of O in real/imaginary coordinates (6 fields incl. a cubic)  Q: nu=0.0000 log covol=0.0000; Q(i): nu=0.0000 log covol=0.0000; Q(sqrt-3): nu=-0.1438 log covol=-0.1438; Q(sqrt5): nu=0.8047 log covol=0.8047; Q(sqrt2): nu=1.0397 log covol=1.0397; Q(zeta7)^+: nu=1.9459 log covol=1.9459
+PASS 2 E[s log s] = i(log i + 1 - gamma) for exponential s of mean i
+PASS 3 complex gauge: difference = |z - conj w - d_u conj y|^2 / 2  7.1e-15
+PASS 3 real gauge: difference = (alpha Re z + beta Re w - sqrt(mu/2) y/tau)^2 + (beta Im z - alpha Im w)^2  5.3e-15
+PASS 3 control: d_v off by 10% breaks the real identity  8.84e-01
+PASS 4 E g_u + E g_v + mu/2 = G(tau) in both cases (3000 random bands)
+PASS 4 G scales linearly under (u, v) -> (cu, cv)
+PASS 5 coefficient of z^m w^m in exp(tzw): log t^m/m! = -t(s log s - s) - O(log m) (the two half-weights)
+PASS 6 per-lane log-volume of the RMS region <= b + nu for every k, and -> b + nu  Q: 2.5175 vs 2.5176; Q(i): 4.3419 vs 4.3420; real quadratic: 5.0350 vs 5.0351
+PASS 6 lattice counts in Z^k per lane approach b(tau) for Q from below as k grows  2.8840 3.0881 3.1585 -> b = 3.2107
+PASS 7 B_j/B <= 2e^{-2g}; z0 within (1+Cg eps)R0 of bB on the circle R0 = tau/eps_g; |x_j - (B_j/B) z0 - y_j| <= C tau eps_g (C = 4)
+PASS 7 log R0 terms cancel in expectation: (1/2)E s+ - E s- = 0
+PASS 7 (1/(2p)) log B + sum_{j>0} G_j(tau) = V - G_0(tau/B) (both cases)
+PASS 7 Newton polynomial (z0(z0-B))^{floor(m/2)} z0^{m mod 2}: degree m, leading coefficient 1
+ALL PASS
