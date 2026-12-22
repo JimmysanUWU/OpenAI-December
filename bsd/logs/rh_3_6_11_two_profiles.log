@@ -1,0 +1,6 @@
+PASS 1. two-profile explicit formula on 1500 zeros (three pairs) ratio 2: B-P = -0.03221, formula -0.03221, Euler 0.02388; ratio 4: B-P = -0.00991, formula -0.00991, Euler 0.00837; no integer ratio: B-P = -0.00851, formula -0.00851, Euler 0.00000
+PASS 2. control: without the Euler term the ratio-2 and ratio-4 pairs fail
+PASS 3. Example 3.134: J(D,E;1/3) = 1/9 (term -log3/9); J(D,E;1/4) = 1/36 also contributes; J(D,E;1/2) = 0 = J(E,D;x<=1) (J(1/3) = 0.111111, J(1/4) = 0.027778)
+PASS 4. separated frequencies: J vanishes as stated and int J(D,E;x) dx/x = l_D mu_E (0.022560 vs 0.022560)
+PASS 5. diagonal term: J(D,D;x)/x = (u - v/x)_+ and int_0^1 (mu - J/x)/(1 - x) dx = f(u) - f(v) - f(mu)
+ALL PASS
