@@ -3942,3 +3942,15 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read only:** §3.4.7's stripping of scales (convex, bounded, nonincreasing remainders) and the secant argument for the refined cap.
 - **My errors:** a crude Riemann sum for ∫_a^∞ dr/r² (now done by quadrature).
 - **Script:** tools/rh_3_4_5_mask_comparison.py (log in logs/). No gap.
+
+## Round 237 — RH §§3.4.10, 3.4.15–3.4.17 (the algebra of signals, Witt lifts, branches over a number field, copying digits)
+
+- **Grep first:** round 224 checked §3.4.14's Witt conventions (Teichmüller digits, Dwork integrality), so that is not repeated here.
+- **Order of composition in §3.4.16:** in K = Q(∛2, ω), with Galois group S₃, take the residue embedding u. Then Frob(u(σa)) = u(τσa) for every σ and every basis monomial at p = 5, 7 and 31. Here τ is the Frobenius of the prime u selects: a transposition at 5, a 3-cycle at 7, the identity at 31. That is the paper's φ(e_U W(z))_σ = (e_{pU} W(z))_{τσ}. The other order, u(στa), fails 16 times at p = 5 and 12 times at p = 7, so the order the paper wrote is the one that is right, and it matters because S₃ is not abelian.
+- **Physical recovery (§3.4.17):** for alphabets of m p-adic integers with distinct residues (p = 3, 5, 7, 11), the Lagrange indicators are p-integral and ∏_{a≠b}(b − a) is a unit. The w-degree-i coefficient of ∏_a (X − a)^i·H_{b′}(X) at X = b + w is H_{b′}(b)∏_{a≠b}(b − a)^i, as stated. The hinge comparison bounds the loss by (m − 1)hs/c ≤ smh/c.
+- **Bits good through all digits:** if B ≡ b mod p with b idempotent, then B^{p^m} ≡ b mod p^{m+1}. A residue that is not idempotent does not have this property. The lowest digit is Σ_c c·[z ≡ c], and subtracting it leaves a multiple of p.
+- **§3.4.10:** the tap rule's remainder loss is at most (m − 1)(b − a)/t, and v(x^m) = m·v(x).
+- **Probe sandwich (§3.4.17's last step):** sufficient minus necessary probe increments are at most k·s·mesh·Λ(shell), and both tend to the copy increment.
+- **Read only:** the construction of the algebra by deductions (§§3.4.10–3.4.11), transport on bounded bands (§3.4.12), reading a signal from its projections (§3.4.13), and the claim that E([t]) is a unit times ξ (perfectoid; not modelled).
+- **My errors:** none in the paper checks. I cleaned up a muddled first draft of the recovery test before running it.
+- **Script:** tools/rh_3_4_16_branches_and_digits.py (log in logs/). No gap.

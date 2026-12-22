@@ -1,0 +1,10 @@
+PASS 1 Frob(u(sigma a)) = u(tau sigma a) for all sigma in S3, p = 5, 7, 31 (paper's order tau sigma)  p=5: tau=(0, 2); p=7: tau=(2, 1); p=31: tau=(0, 1)
+PASS 1 control: the order sigma tau fails for non-central tau (p = 5, 7) and is harmless for tau = 1 (p = 31)  p=5: 16 failures; p=7: 12 failures; p=31: 0 failures
+PASS 2 Lagrange indicators p-integral, prod_{a != b}(b - a) a unit, H_b'(b) = [b = b'] (alphabets with distinct residues)
+PASS 2 hinge difference <= (m-1)h on r > c/s, zero below; (m-1)h s/c <= smh/c
+PASS 3 B = b mod p, b idempotent => B^{p^m} = b mod p^{m+1}; lowest digit = sum_c c [z = c]; (z - low)/p integral
+PASS 3 control: for a non-idempotent residue (2 mod 3) the powering does not stabilize to it
+PASS 4 remainder loss <= (m-1)(b-a)/t; v(x^m) = m v(x)
+PASS 5 sufficient minus necessary probe increments <= k s mesh Lambda(shell)
+PASS 5 both tend to the copy increment k s int r dLambda as mesh -> 0  24.5407 <= 24.5572 <= 24.5738
+ALL PASS
