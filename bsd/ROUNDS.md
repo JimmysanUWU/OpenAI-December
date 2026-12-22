@@ -4019,3 +4019,14 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read only:** §5.4's abelian envelope, §5.5's relaxed degrees and conditioning by trials (ultraproduct arguments), Lemma 5.54's integral-graph data.
 - **My errors:** a brute-force search for generators of large split primes ran too long, so I replaced it with the Euclidean algorithm.
 - **Script:** tools/rh_5_8_divisors_and_matrices.py (log in logs/). No gap.
+
+## Round 243 — RH §5.9 ((5.22), Example 5.60) and §5.10.1 (the permutation criterion for diffuseness)
+
+- **Grep first:** no earlier round on §§5.9–5.10.
+- **(5.22), in the F₂⁴ model:** sup_X (d(X) − mδ(X, Y)) decreases to d(Y) as m grows. It equals the tilted transform at m, for the flag with score 2m on Y and 0 on the quotient, minus m|Y|. That is how the paper shows strong extensions preserve every cut's degree.
+- **Example 5.60:** the measures (1 − 1/t)δ₀ + (1/t)δ_t converge weakly to δ₀ while their first moment stays 1 and ∫(|s| − a)₊ tends to 1. This is the reason for the uniform integrability condition (5.23) in Thm 5.62.
+- **Gradings and rescaling:** a grade t multiplies masses and degrees by t, and rescaling degrees by c multiplies slopes by c.
+- **§5.10.1, for vector spaces:** the normalized permutation character is τ(π) = d^{cyc(π) − n}. For A the average of l transpositions (i j), τ(A*A) = 1/l + (1 − 1/l)·b/d³ exactly in the group algebra, with b = trace of (1 2 3) on X^{⊗3} = dim X. That is the Okounkov–Olshanski identity the paper uses to show b ≥ 0. Since b = dim X > 0, no nonzero vector space is diffuse, as one expects (diffuse objects need the extension). Q[S_n] splits: the squared hook-length dimensions sum to n! for n ≤ 7.
+- **Read only:** Thm 5.62's ultraproduct construction, §§5.10.2–5.10.4 (exchanges of asymptotically full rank, removing the auxiliary factor), §5.4, §5.6 and §5.7.
+- **My errors:** I dropped one check of mine that was a tautology.
+- **Script:** tools/rh_5_9_limits_and_diffuse.py (log in logs/). No gap. With rounds 240–243, every section of RH Ch. 5 that has arithmetic or finite combinatorics has a round. What is left is the ultraproduct and extension machinery (§§5.4–5.7, Thm 5.62's proof, §§5.10.2–5.10.4).

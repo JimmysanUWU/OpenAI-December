@@ -1,0 +1,7 @@
+PASS 1 (5.22): sup_X (d(X) - m delta(X,Y)) decreases to d(Y); it equals the tilted transform at m less m|Y|
+PASS 2 Example 5.60: weak limit delta_0, first moment 1, int (|s| - a)_+ -> 1
+PASS 3 grading by R_>0 scales slope masses and degrees by t; rescaling degrees by c multiplies slopes by c
+PASS 4 tau(A* A) = 1/l + (1 - 1/l) b/d^3 with b = d for vector spaces (exact, d = 1,2,3,5; n = 4..6)
+PASS 4 b(X) = trace of (1 2 3) on X^(x)3 = dim X > 0, so no nonzero vector space is diffuse
+PASS 4 Q[S_n] is a product of matrix algebras: sum of squared Specht dimensions = n! (n <= 7)
+ALL PASS
