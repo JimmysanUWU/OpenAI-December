@@ -3871,3 +3871,17 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read only:** Steps 1–4 as constructions (prefix, token markers, specialization at 2, coupon protocol).
 - **My errors:** at first I asked for an absolute bound on the excess; it is about g₀², a fixed constant, so the right test is that it does not grow with t. My first test of the middle application looked at t ≤ 1600, where its effect is invisible. Floats overflowed until I worked in logarithms.
 - **Script:** tools/rh_3_6_10_three_applications.py (log in logs/). No gap.
+
+## Round 231 — RH §§3.6.12–3.6.13 (oscillators; estimates (S), (H), (O) and their deduction): the arithmetic
+
+- **Grep first:** no earlier round on §§3.6.12–3.6.13. Round 223 covered §3.6.11, which feeds the calibration used here.
+- **Definitions:** with E and δ as in Def 3.136, the identity aX + s(u − e/d) = m(E + sδ) + aQ_D + s(ν + ℓ)/d holds exactly, with X = h − µe/d (symbolic check).
+- **Sharp estimate from (H):** s = Aε^{−2} with A = 8 already makes F(s)/s < ε/2 for every ε ≤ 1, taking C = 1. On the band range, aµ/λ = (1/x − 1/y)/log(y/x) lies in [0.167, 2.0], so aµ ≍ λ as used. λ log(2/λ) ≤ 0.73, and log(2/λ) > 1.17, which absorbs the O(1) height error. |L^{1−ρ}|² = L on the critical line.
+- **Order one:** the calibration identity gives E ≤ aµ_low e^{−g}. With discrete Gaussians, the entropy rises by at most d log(1 + 2/A) when the rms goes from A e^v to (A+2)e^v, and e^{.62} = 1.86 < 2.
+- **Soft deduction:** (s − ρ²)∆ ≤ sρ/m + ρ² gives ∆ ≤ 2.11ρ whenever s ≥ ρ. Summing over dyadic slopes gives (S) with constant 2C. The inequalities for adding a tuple (u − b ≤ w − g, e^w + e^{u−b} ≤ e^{w+ρ}, b ≤ C₀mg in Soft) and the slope-change identity hold exactly.
+- **(H), middle range:** for g = 24 log(A₁/λ), tρ ≤ (λ/A₁)⁴ ≤ λ throughout 1 ≤ t ≤ (A₁/λ)²⁰.
+- **(H), large t (Hard: s = t^{.8}, g = 3 log t, η = t^{−.6}, ρ = t^{−3}):** the coefficient s − Cg²/η is at least s/2, and ∆ ≤ t^{−1.2} once t ≥ (A₁/λ)²⁰, with A₁ = 10 for C = 1 and A₁ = 32 for C = 10. Iterating t → t^{.8} gives F(t) ≤ C′λ(log(2/λ) + log t/m) with C′ ≤ 289 for λ from 10⁻⁶ to .62, m up to 10⁶ and log t up to 10⁴. C′ does not grow at the extremes (130 at λ = 10⁻¹², log t = 10⁶, m = 10⁹).
+- **Control:** Soft alone at large t keeps a log t term without the 1/m (16,656 against 186), which is the paper's stated reason for the Hard case.
+- **Read only:** the integration-lemma argument that almost every expansion is good (Fatou), and Lemma 3.138's proof in §§3.6.14–3.6.16.
+- **My errors:** I first asked for C′ < 200. The constant is 289 at λ near .62 (5·24·log(A₁/λ) against log(2/λ)), and (H) asserts only that it is absolute.
+- **Script:** tools/rh_3_6_12_oscillator_estimates.py (log in logs/). No gap.
