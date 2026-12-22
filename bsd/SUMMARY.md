@@ -1,6 +1,6 @@
-# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–237)
+# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–244)
 
-**Bottom line.** After 237 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
+**Bottom line.** After 244 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
 Andrew Sutherland (MIT) checked OpenAI's Lean exports at the commit this review reads, on standard axioms. His
 page, as I could fetch it (04:15 UTC), showed 31/40 checks passed and none failed, with Ш over Q complete (8/8);
 later write-ups report the weak BSD challenge 8/8 and the family at 38/40 or 40/40 with no failure (round 46). The
@@ -203,6 +203,14 @@ written are lowered by about four points each to reflect this.
   - Lemma 9.39 (round 209, the rest of ASTRA_QUEUE item 2): the frame-independence step is the modular law, checked
     over all subspaces of F₂⁴; in the non-modular pentagon lattice it fails (control), so the proof needs the
     modularity that subobject lattices have, and it has it.
+- **RH §3.9.2, Ch. 5 and Thm 10.19, rounds 238–244.** §3.9.2's sector masses, polars, slab constants (C₀ = 10) and cell
+  fitting, and the Hall matching on SO(2) arcs and on S₄ (238–239). Ch. 5 wherever it has arithmetic or finite
+  combinatorics (240–243): Lemmas 5.9 and 5.11 and (5.5) on F₂⁴ and F₂⁵ flags; (5.10) and Prop 5.27 with actual
+  primes, where J_p ≥ ⟨X, F⟩ with equality except at the primes dividing the saturation index; the product formula and
+  degree-zero divisors in Z[√2], whose error bound log(1 + √2)/2 is attained; (5.22), Example 5.60 and the permutation
+  criterion of §5.10.1. Thm 10.19's reversal, effective widths and volume bounds in the classical curve model, where
+  the volume is exactly Π(u_i)₊ and charging µ instead of ν on the target miscounts (244). Read only: §§5.4–5.7, Thm
+  5.62's ultraproduct construction, §§5.10.2–5.10.4, Cor 10.20, Lemma 10.21 and §§10.3–10.11.
 - **Ш.**
   - Lemma 1.3, with the proves-too-much test against Ш^S.
   - The packing theorem: its sharpness example, the fact that it is trivial on classical families, and now its whole
@@ -273,7 +281,7 @@ written are lowered by about four points each to reflect this.
     #Br = (a − b)², an integer square for all 717 pairs tried; with the exponent of q changed it is not.
 - **Lean route (round 33).** RH for L(E,s) is proved inside the weak BSD build (statement read, faithful), by a route
   with no quaternions and heavy use of the Dec 14 SA machinery.
-- **Scripts.** 235 in `tools/` (234 Python, 1 shell), each printing PASS or FAIL, most against a control. The logs are
+- **Scripts.** 242 in `tools/` (241 Python, 1 shell), each printing PASS or FAIL, most against a control. The logs are
   in `logs/`.
   Full rerun on 20 Dec (17:25–17:45 UTC, the 150 Python scripts as of round 153): 143 pass; 6 are audits that take
   paper or Lean paths as arguments (hlcites, imports, lean_closure_audit, rh_honest_register_audit,
@@ -299,9 +307,9 @@ argument works for a Hilbert–Schmidt metric but not for the paper's rank metri
 question is open. If honest separating flags do exist, Part II might be simplified. Neither way is there a gap.
 ## Not checked
 The full chapter-by-chapter list is in `DEPENDENCIES.md` §2. In short:
-- RH: Ch. 2; in Thm 3.24's proof §§3.4.9–3.4.13 (the algebra of signals, by deductions), §§3.4.27–3.4.29, §§3.5.4–3.5.7, §§3.6.2–3.6.3, 3.6.6–3.6.9, 3.6.16–3.6.17 and §3.9 (sector partitions) beyond what rounds 219–237 checked; about 40 of the 56 sections of Ch. 4; §§5.1, 5.3–5.9; §§6.4, 6.7–6.14
+- RH: Ch. 2; in Thm 3.24's proof §§3.4.9–3.4.13 (the algebra of signals, by deductions), §§3.4.27–3.4.29, §§3.5.4–3.5.7, §§3.6.2–3.6.3, 3.6.6–3.6.9, 3.6.16–3.6.17 and §3.9 beyond its sector and Hall steps (rounds 238–239); about 40 of the 56 sections of Ch. 4; Ch. 5's ultraproduct and extension machinery (§§5.4–5.7, Thm 5.62's proof, §§5.10.2–5.10.4); §§6.4, 6.7–6.14
   and the rest of §§6.4–6.20 beyond rounds 115–119; the rest of Thm 7.37's proof and the limit arguments around rounds
-  176–180; §§8.1–8.6 and (8.25) of Thm 8.2 (read only); §§10.3–10.11; ATG Thm 5.8 above the plane beyond its two
+  176–180; §§8.1–8.6 and (8.25) of Thm 8.2 (read only); §§10.3–10.11 beyond Thm 10.19's bookkeeping (round 244); ATG Thm 5.8 above the plane beyond its two
   direct uses of cube exclusion.
 - BSD: most of Chs. 3, 4, 6, 7 and 10 (outline); §10.28's cohomology (its algebra is rebuilt, round 174); Ch. 16;
   throughout Part II the ultralimit, diagram-category and distributional steps (read, not scriptable); the
@@ -312,17 +320,20 @@ The full chapter-by-chapter list is in `DEPENDENCIES.md` §2. In short:
 - Tate §§8–11 (covered by the Lean surface theorem, if one trusts the build) and §13.3's deformation of torsors.
 - The Lean build myself (cache blocked here; Sutherland's reported build covers it).
 
-## Odds (updated after round 237)
+## Odds (updated after round 244)
 | Claim | First pass | After r30 | Now |
 |---|---|---|---|
 | Weak BSD over Q is true (Lean, checked outside by Sutherland: BSD challenge 8/8 per write-ups) | ~85% | ~85% | ~97% |
 | RH for L(E,s), m = 1 (proved inside the same build, statement read) | ~85% | ~85% | ~97% |
 | Ш finite for abelian varieties over number fields (ShaAV challenge) | ~80% | ~80% | ~95% |
-| RH for all symmetric powers m ≥ 2 (paper only; same route as m = 1, round 38) | ~60% | ~62% (~70% local repairs) | ~68% (~76%) |
-| BSD paper's own proof as written | ~55% | ~60% (~68%) | ~74% (~80%) |
+| RH for all symmetric powers m ≥ 2 (paper only; same route as m = 1, round 38) | ~60% | ~62% (~70% local repairs) | ~69% (~77%) |
+| BSD paper's own proof as written | ~55% | ~60% (~68%) | ~75% (~81%) |
 | Sha paper as written | | ~58% | ~71% |
 | Tate for divisors in full generality is true (Lean surfaces + Ambrosi 2018, round 37) | ~60% | ~65% | ~92% |
 | BSD formula over function fields (FunctionFieldBSD challenge) | | | ~95% |
+
+Rounds 238–244 added about one point to the Sym^m and BSD-paper rows: the parts of RH Ch. 5 and Thm 10.19 that
+BSD cites about 75 times now have checks wherever they have arithmetic, and none failed.
 
 Rounds 219–237 raised the Sym^m, BSD-paper and Ш-paper rows by about two points: most of RH Thm 3.24's proof, which
 the Ш paper cites 151 times, now has checks on actual zeros, fields and primes, and none failed. The drop after

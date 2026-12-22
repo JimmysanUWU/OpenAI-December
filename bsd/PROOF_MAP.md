@@ -85,6 +85,7 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Prop 9.46 area inequality (9.43) | rebuilt | C | 7 |
 | Prop 9.43 / Lemma 6.55(2) shape (Hermite interpolation) | rebuilt (toy model) | C | 9 |
 | Thm 10.19(iii) energy ≥ 0 from (10.44); reversal identity; §10.10 rectangles | read | C | 8 |
+| Thm 10.19(iii)–(iv) reversal µ(P_ji) = ν(P_ij), effective widths, volume bounds (10.19), scaling R(z)V, (10.11) split remark | rebuilt in the classical curve model (exact dimension counts; µ-for-ν control) | C | 244 |
 | Thm 3.5 statement: w(S) = first intrinsic volume (segment, half perimeter, cube V₁ = 3); direct-sum rule is a spectral point | checked | C | 20 |
 | Thm 3.27 minimal-flat homogeneity, §3.2.2.3 lattice/Stone–Weierstrass contradiction, rounding; §3.3.8 normalisation | read (steps checked) | C | 21 |
 | Thm 3.43 on stars: consistency with Q̃(⟨2,2,2⟩) = 4, ω < 2.3714, quantum functionals | proves-too-much test passed | C | 21 |
@@ -104,7 +105,9 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | §§3.4.1–3.4.2 (pressure rules, copying bound by Lagrange interpolation, sum estimate), §3.4.26 (entropy rules, subgradient and four-term inequalities), §3.4.34 (flow theorem Rules 1–3, product desks) | rebuilt in honest models (planar width model; Shannon model; classical cut model with ready witnesses), controls for each hypothesis; the places-dependent rules read | C | 219–221 |
 | §§3.4.14 (Witt conventions), 3.4.18–3.4.24 (Chebotarev place weights with real primes, sensor-term optimum), 3.4.30–3.4.32 (pivot cuts, colength, collisions), §3.6.11 (two-profile explicit formula on 1500 zeros; Example 3.134) | rebuilt / checked with controls; order and limit arguments read | C | 222–225 |
 | §§3.7–3.8 (Ξ_F, de la Vallée Poussin, prime ideal sum with real primes to 10⁷); §3.6.1 (Q_D on zeros of ζ, L(χ₋₄), L(χ₅)); §§3.5.2–3.5.3 (Gaussian gauges, G(τ)); §§3.6.4–3.6.5 (power and token lemmas); §§3.6.10, 3.6.12–3.6.15 (parameter bookkeeping); §§3.4.3–3.4.8, 3.4.33 (ν_t, basis formula, mask comparison, shell probes); §§3.4.10, 3.4.15–3.4.17 (branch order in an S₃ field, digit copying) | checked on actual fields, zeros and primes where the text has arithmetic; models with controls elsewhere | C | 226–237 |
-| Rest of Ch. 2; in Thm 3.24's proof §§3.4.9–3.4.13 (algebra by deductions), 3.4.27–3.4.29, 3.5.4–3.5.7, 3.6.2–3.6.3, 3.6.6–3.6.9, 3.6.16–3.6.17, §3.9 (read or unexamined); about 40 of Ch. 4's 56 sections; Ch. 5 §§5.1, 5.3–5.9 (except Lemma 5.24, round 218) | unexamined (round 215 audit; see DEPENDENCIES.md) | – | – |
+| §3.9.2 (sector masses, polars, slab constants C₀ = 10, cell fitting, Hall matching on SO(2) and S₄) | rebuilt | C | 238–239 |
+| Ch. 5 §§5.2, 5.3, 5.5, 5.8, 5.9, 5.10.1 (slope measures, Prop 5.27 with actual primes, divisors in Z[√2], (5.22), permutation criterion) | rebuilt with controls | C | 240–243 |
+| Rest of Ch. 2; in Thm 3.24's proof §§3.4.9–3.4.13 (algebra by deductions), 3.4.27–3.4.29, 3.5.4–3.5.7, 3.6.2–3.6.3, 3.6.6–3.6.9, 3.6.16–3.6.17, §3.9 beyond §3.9.2 (read or unexamined); about 40 of Ch. 4's 56 sections; Ch. 5 §§5.4–5.7, Thm 5.62's proof, §§5.10.2–5.10.4; Cor 10.20, Lemma 10.21, §§10.3–10.11 | unexamined (round 215 audit; see DEPENDENCIES.md) | – | – |
 | Ch. 12 (Thm 12.3 Gaussian clipping: tail formula, quaternion projections, clip bounds; Cor 12.4 prime facts and second primitive; Cor 12.5; Example 12.6), with a control on the growth of the prime weights | rebuilt; §12.1's proof of Thm 11.4 read | C | 167 |
 
 ## Level 3. Finite Ш (Sha paper), used by BSD 260 times

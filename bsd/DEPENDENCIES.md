@@ -1,4 +1,4 @@
-# Dependency audit (round 215, 20 Dec 2026, 23:00 UTC; rows updated through round 237)
+# Dependency audit (round 215, 20 Dec 2026, 23:00 UTC; rows updated through round 244)
 
 This page answers two questions. Which results of which papers does each paper of the BSD release actually use?
 And which of those were checked in this review? It was produced by `tools/dependency_audit.py` (every bracketed
@@ -75,14 +75,14 @@ Roughly 430 of 896 pages are outline or unexamined, almost all in Chs. 3, 4, 6, 
 | Ch. | Pages | Subject | Status | Rounds |
 |---|---|---|---|---|
 | 2 | 17–112 | filtrations, specialization and height | Lemma 2.15 rebuilt (cited by both BSD and Ш); the rest unexamined | 217 |
-| 3 | 112–309 | adelic comparison and prescribed divisibility | §3.1 statements and Lemma 3.20 checked; §§3.2–3.3 (Thm 3.5's proof) read with steps scripted; Thm 3.24's leading term checked against 1500 zeros of ζ; in its proof §§3.4.1–3.4.8, 3.4.10, 3.4.14–3.4.26, 3.4.30–3.4.34, 3.5.2–3.5.3, 3.6.1, 3.6.4–3.6.5, 3.6.10–3.6.15, 3.7–3.8 checked (models with controls; real primes, actual fields and zeros of ζ, L(χ₋₄), L(χ₅) wherever the text has arithmetic), **§§3.4.9, 3.4.11–3.4.13, 3.4.27–3.4.29, 3.5.4–3.5.7, 3.6.2–3.6.3, 3.6.6–3.6.9, 3.6.16–3.6.17 and §3.9 still unexamined**; §§3.10–3.11 (Prop 3.154) rebuilt | 20, 21, 55–65, 71, 133–135, 216, 219–237 |
+| 3 | 112–309 | adelic comparison and prescribed divisibility | §3.1 statements and Lemma 3.20 checked; §§3.2–3.3 (Thm 3.5's proof) read with steps scripted; Thm 3.24's leading term checked against 1500 zeros of ζ; in its proof §§3.4.1–3.4.8, 3.4.10, 3.4.14–3.4.26, 3.4.30–3.4.34, 3.5.2–3.5.3, 3.6.1, 3.6.4–3.6.5, 3.6.10–3.6.15, 3.7–3.8 checked (models with controls; real primes, actual fields and zeros of ζ, L(χ₋₄), L(χ₅) wherever the text has arithmetic), **§§3.4.9, 3.4.11–3.4.13, 3.4.27–3.4.29, 3.5.4–3.5.7, 3.6.2–3.6.3, 3.6.6–3.6.9, 3.6.16–3.6.17 and §3.9 outside §3.9.2 (238–239) still unexamined**; §§3.10–3.11 (Prop 3.154) rebuilt | 20, 21, 55–65, 71, 133–135, 216, 219–237 |
 | 4 | 309–487 | simultaneous approximation | partly: Prop 4.130 and §4.45, §§4.9–4.12 steps, separating flags, Thm 4.41's completion read; about 40 of 56 sections unexamined | 29, 31, 39–50, 66, 67, 134–135 |
-| 5 | 487–546 | arithmetic vector bundles and reduction | §5.10 and §5.2 in part, Lemma 5.24 rebuilt; the rest of §§5.1, 5.3–5.9 unexamined (BSD cites them about 40 times) | 20, 23, 29, 30, 66, 82, 115–119, 218 |
+| 5 | 487–546 | arithmetic vector bundles and reduction | every section with arithmetic or finite combinatorics rebuilt (§§5.2, 5.3, 5.5, 5.8, 5.9, 5.10.1, Lemma 5.24); §§5.4–5.7, Thm 5.62's proof and §§5.10.2–5.10.4 read only | 20, 23, 29, 30, 66, 82, 115–119, 218, 240–243 |
 | 6 | 546–713 | evaluation on bands and at points | partly (26 of 40 sections named by a round) | 9, 23, 30, 34, 68–83, 115–119, 191, 198, 206 |
 | 7 | 713–818 | multiplication by sections | partly (Thm 7.2's checkable steps) | 20, 136, 176–180 |
 | 8 | 818–873 | quaternionic forms | partly (Thm 8.2's construction) | 28, 29, 35, 70, 164–166 |
 | 9 | 873–932 | Frobenius graphs | partly (Props 9.23–9.46, Lemma 9.39) | 7, 9, 24, 25, 54, 118, 209 |
-| 10 | 932–967 | symmetry of the two factors, global degree bound | Thm 10.19 read; §§10.3–10.11 unexamined (BSD cites Thm 10.19 and Cor 10.20 about 35 times) | 8, 9 |
+| 10 | 932–967 | symmetry of the two factors, global degree bound | Thm 10.19 read, its reversal, widths and volume bookkeeping rebuilt in the curve model; Cor 10.20, Lemma 10.21 and §§10.3–10.11 read only (BSD cites Thm 10.19 and Cor 10.20 about 35 times) | 8, 9, 14, 244 |
 | 11 | 967–979 | Frobenius traces and the critical line | rebuilt | 4–6, 14, 38, 208 |
 | 12 | 979–984 | analytic rank and prime sums | rebuilt | 167 |
 

@@ -20,13 +20,15 @@ further down keep their old numbers.
    coefficient measured), the Gaussian gauges, the power and token lemmas, the parameter bookkeeping of §§3.6.10–3.6.15,
    the matroid and graph steps of §§3.4.3–3.4.5, and the branch order in an S₃ field. No gap. What is left for a second
    reader: the construction of the algebra of signals by deductions (§§3.4.9–3.4.13), §§3.4.27–3.4.29, the terminal-bit
-   comparison §§3.5.4–3.5.7, §§3.6.6–3.6.9 and 3.6.16–3.6.17, and §3.9's sector partitions and Hall injections.
+   comparison §§3.5.4–3.5.7 and §§3.6.6–3.6.9, 3.6.16–3.6.17. §3.9.2's sector partition and Hall step were rebuilt in
+   rounds 238–239.
 2. **Item 1a below: RH Thm 4.41 / Prop 4.130 / §6.40**, the paper's non-classical step. Status unchanged.
 3. **NEW: RH Ch. 5 (Thms 5.29, 5.39, 5.62, Lemma 5.24) and RH Thm 10.19 / Cor 10.20.** BSD's two heaviest RH imports
    (about 40 and 35 citations). Lemma 5.24 (loss of degree on reduction, (5.7)–(5.8)) is the RH form of Ш §7.5.5's
    separation with rebate, which round 195 checked in a lattice model; Thm 10.19 was read in rounds 8, 9, 14 only.
-   Test: (5.8) in the mod-p lattice model of round 195; Thm 10.19(iii)'s reversal identity on a toy system.
-   Status: unexamined / read.
+   Status: Lemma 5.24 rebuilt (218); every Ch. 5 section with arithmetic or finite combinatorics rebuilt (240–243);
+   Thm 10.19's reversal, widths and volume bounds rebuilt in the classical curve model (244). Left for a second reader:
+   the ultraproduct and extension machinery (§§5.4–5.7, Thm 5.62's proof, §§5.10.2–5.10.4) and Cor 10.20 / §§10.3–10.11.
 4. **NEW: Ш Chs. 8–9 (Thms 8.19, 8.40, 8.45, 8.64, 9.6, 9.9, 9.27).** The consumers of RH §3.4 and part of the
    existence theorem for the arithmetic square; BSD uses Thms 8.19 and 9.27. Status: unexamined.
 5. **Item 0 below: ATG Thm 5.8 above the plane** (one reader). Status unchanged.
