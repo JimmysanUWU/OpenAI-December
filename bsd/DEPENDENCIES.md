@@ -1,4 +1,4 @@
-# Dependency audit (round 215, 20 Dec 2026, 23:00 UTC; rows updated through round 225)
+# Dependency audit (round 215, 20 Dec 2026, 23:00 UTC; rows updated through round 237)
 
 This page answers two questions. Which results of which papers does each paper of the BSD release actually use?
 And which of those were checked in this review? It was produced by `tools/dependency_audit.py` (every bracketed
@@ -75,7 +75,7 @@ Roughly 430 of 896 pages are outline or unexamined, almost all in Chs. 3, 4, 6, 
 | Ch. | Pages | Subject | Status | Rounds |
 |---|---|---|---|---|
 | 2 | 17–112 | filtrations, specialization and height | Lemma 2.15 rebuilt (cited by both BSD and Ш); the rest unexamined | 217 |
-| 3 | 112–309 | adelic comparison and prescribed divisibility | §3.1 statements and Lemma 3.20 checked; §§3.2–3.3 (Thm 3.5's proof) read with steps scripted; Thm 3.24's leading term checked against 1500 zeros of ζ; in its proof §§3.4.1–3.4.2, 3.4.14, 3.4.18–3.4.26, 3.4.30–3.4.34 and 3.6.11 checked (models, real primes, zeta zeros), **the rest of §§3.4–3.9 (§§3.4.3–3.4.13, 3.4.15–3.4.17, 3.4.27–3.4.29, 3.5, most of 3.6, 3.9) unexamined**; §§3.10–3.11 (Prop 3.154) rebuilt | 20, 21, 55–65, 71, 133–135, 216, 219–225 |
+| 3 | 112–309 | adelic comparison and prescribed divisibility | §3.1 statements and Lemma 3.20 checked; §§3.2–3.3 (Thm 3.5's proof) read with steps scripted; Thm 3.24's leading term checked against 1500 zeros of ζ; in its proof §§3.4.1–3.4.8, 3.4.10, 3.4.14–3.4.26, 3.4.30–3.4.34, 3.5.2–3.5.3, 3.6.1, 3.6.4–3.6.5, 3.6.10–3.6.15, 3.7–3.8 checked (models with controls; real primes, actual fields and zeros of ζ, L(χ₋₄), L(χ₅) wherever the text has arithmetic), **§§3.4.9, 3.4.11–3.4.13, 3.4.27–3.4.29, 3.5.4–3.5.7, 3.6.2–3.6.3, 3.6.6–3.6.9, 3.6.16–3.6.17 and §3.9 still unexamined**; §§3.10–3.11 (Prop 3.154) rebuilt | 20, 21, 55–65, 71, 133–135, 216, 219–237 |
 | 4 | 309–487 | simultaneous approximation | partly: Prop 4.130 and §4.45, §§4.9–4.12 steps, separating flags, Thm 4.41's completion read; about 40 of 56 sections unexamined | 29, 31, 39–50, 66, 67, 134–135 |
 | 5 | 487–546 | arithmetic vector bundles and reduction | §5.10 and §5.2 in part, Lemma 5.24 rebuilt; the rest of §§5.1, 5.3–5.9 unexamined (BSD cites them about 40 times) | 20, 23, 29, 30, 66, 82, 115–119, 218 |
 | 6 | 546–713 | evaluation on bands and at points | partly (26 of 40 sections named by a round) | 9, 23, 30, 34, 68–83, 115–119, 191, 198, 206 |

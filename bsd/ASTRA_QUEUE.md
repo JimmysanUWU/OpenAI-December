@@ -15,9 +15,12 @@ further down keep their old numbers.
    Q_v ≤ Q and Σ n_v(Q − Q_v) ≤ Σ h(X_i)) against a Shannon-entropy model; the sharp half-space excess estimate of
    §3.6; the sector partition and Hall injections of §3.9.2. Status: leading term checked (216); §§3.4.1–3.4.2, 3.4.26 and
    3.4.34 rebuilt in honest models with a control for each hypothesis (219–221: planar width model, Shannon model,
-   classical cut model with ready witnesses). What a model cannot reach and a second reader should: the local
-   (place-by-place) rules, i.e. Q_v ≤ Q and Σ n_v(Q − Q_v) ≤ Σ h, the Witt projections of §§3.4.9–3.4.16, the
-   height division of §§3.4.18–3.4.24, the digit counts of §§3.4.30–3.4.33, and all of §§3.5–3.9.
+   classical cut model with ready witnesses). Rounds 222–237 then checked the paper's own arithmetic across the
+   proof: §§3.7–3.8 on five fields with primes to 10⁷, Q_D on zeros of three Dedekind zeta functions (the ½mµR
+   coefficient measured), the Gaussian gauges, the power and token lemmas, the parameter bookkeeping of §§3.6.10–3.6.15,
+   the matroid and graph steps of §§3.4.3–3.4.5, and the branch order in an S₃ field. No gap. What is left for a second
+   reader: the construction of the algebra of signals by deductions (§§3.4.9–3.4.13), §§3.4.27–3.4.29, the terminal-bit
+   comparison §§3.5.4–3.5.7, §§3.6.6–3.6.9 and 3.6.16–3.6.17, and §3.9's sector partitions and Hall injections.
 2. **Item 1a below: RH Thm 4.41 / Prop 4.130 / §6.40**, the paper's non-classical step. Status unchanged.
 3. **NEW: RH Ch. 5 (Thms 5.29, 5.39, 5.62, Lemma 5.24) and RH Thm 10.19 / Cor 10.20.** BSD's two heaviest RH imports
    (about 40 and 35 citations). Lemma 5.24 (loss of degree on reduction, (5.7)–(5.8)) is the RH form of Ш §7.5.5's

@@ -1,6 +1,6 @@
-# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–225)
+# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–237)
 
-**Bottom line.** After 225 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
+**Bottom line.** After 237 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
 Andrew Sutherland (MIT) checked OpenAI's Lean exports at the commit this review reads, on standard axioms. His
 page, as I could fetch it (04:15 UTC), showed 31/40 checks passed and none failed, with Ш over Q complete (8/8);
 later write-ups report the weak BSD challenge 8/8 and the family at 38/40 or 40/40 with no failure (round 46). The
@@ -186,6 +186,17 @@ written are lowered by about four points each to reflect this.
     Chebotarev place weights with real primes (S₃ and Q(i)), and §3.6.11's two-profile explicit formula on 1500 zeros
     of ζ, which shows the off-diagonal sum measuring frequency coincidences in ratio p^j exactly as claimed. Example
     3.134 has a second Euler term (p = 2, j = 2) besides the one it names; exposition only.
+  - The rest of the proof, with the paper's own arithmetic wherever there is any (rounds 226–237). §§3.7–3.8:
+    Ξ_F's functional equation and Ξ_F(1) = 2^{r₁}hR/w on five fields, and the prime ideal sum ψ_F(x) = x + O(x^{11/20}
+    log² x) with real primes to 10⁷ in Q(i), Q(√5), Q(∛2); §3.6.1: the sum over zeros Q_D on actual zeros of ζ,
+    L(s, χ₋₄) and L(s, χ₅), where the conductor part gives exactly ½mµR and the measured field dependence matches R to
+    0.01; §§3.5.2–3.5.3: both Gaussian gauges and G(τ) exact; §§3.6.4–3.6.5: the power lemma's inclusion–exclusion and
+    slope test (it needs H ≥ 16, so "H sufficiently large" is real) and the token lemma's counts and slot fractions to
+    m = 10⁶; §§3.6.10, 3.6.12–3.6.15: the parameter bookkeeping of Lemma 3.130 (each of the three applications is
+    needed), of (S), (H), (O) (constants uniform; Soft alone would lose the 1/m) and of the perturbation encoding;
+    §§3.4.3–3.4.8 and 3.4.33: the measure ν_t, the basis formula's matroid steps, the mask comparison by graphic
+    ranks, shell probes; §3.4.16: the branch order τσ, which matters in an S₃ field (the other order fails at p = 5
+    and 7).
   - Lemma 11.11 (round 208, ASTRA_QUEUE item 3, partly a second pass over round 14): sorting the values u/j, v/j
     gives the stated bounds and counts exactly, sorting never raises a submodular cost (a supermodular control rises
     every time), and the positivity of f in (11.5) holds as used.
@@ -262,7 +273,7 @@ written are lowered by about four points each to reflect this.
     #Br = (a − b)², an integer square for all 717 pairs tried; with the exponent of q changed it is not.
 - **Lean route (round 33).** RH for L(E,s) is proved inside the weak BSD build (statement read, faithful), by a route
   with no quaternions and heavy use of the Dec 14 SA machinery.
-- **Scripts.** 222 in `tools/` (221 Python, 1 shell), each printing PASS or FAIL, most against a control. The logs are
+- **Scripts.** 235 in `tools/` (234 Python, 1 shell), each printing PASS or FAIL, most against a control. The logs are
   in `logs/`.
   Full rerun on 20 Dec (17:25–17:45 UTC, the 150 Python scripts as of round 153): 143 pass; 6 are audits that take
   paper or Lean paths as arguments (hlcites, imports, lean_closure_audit, rh_honest_register_audit,
@@ -288,7 +299,7 @@ argument works for a Hilbert–Schmidt metric but not for the paper's rank metri
 question is open. If honest separating flags do exist, Part II might be simplified. Neither way is there a gap.
 ## Not checked
 The full chapter-by-chapter list is in `DEPENDENCIES.md` §2. In short:
-- RH: Ch. 2; Thm 3.24's proof (§§3.4–3.9); about 40 of the 56 sections of Ch. 4; §§5.1, 5.3–5.9; §§6.4, 6.7–6.14
+- RH: Ch. 2; in Thm 3.24's proof §§3.4.9–3.4.13 (the algebra of signals, by deductions), §§3.4.27–3.4.29, §§3.5.4–3.5.7, §§3.6.2–3.6.3, 3.6.6–3.6.9, 3.6.16–3.6.17 and §3.9 (sector partitions) beyond what rounds 219–237 checked; about 40 of the 56 sections of Ch. 4; §§5.1, 5.3–5.9; §§6.4, 6.7–6.14
   and the rest of §§6.4–6.20 beyond rounds 115–119; the rest of Thm 7.37's proof and the limit arguments around rounds
   176–180; §§8.1–8.6 and (8.25) of Thm 8.2 (read only); §§10.3–10.11; ATG Thm 5.8 above the plane beyond its two
   direct uses of cube exclusion.
