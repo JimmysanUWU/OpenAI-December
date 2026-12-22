@@ -3885,3 +3885,15 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read only:** the integration-lemma argument that almost every expansion is good (Fatou), and Lemma 3.138's proof in §§3.6.14–3.6.16.
 - **My errors:** I first asked for C′ < 200. The constant is 289 at λ near .62 (5·24·log(A₁/λ) against log(2/λ)), and (H) asserts only that it is absolute.
 - **Script:** tools/rh_3_6_12_oscillator_estimates.py (log in logs/). No gap.
+
+## Round 232 — RH §§3.6.14–3.6.15 (encoding perturbations; recovering entropy by specialization): the arithmetic
+
+- **Grep first:** no earlier round on §§3.6.14–3.6.16.
+- **Width choice:** the paper takes exp w = NR₀2^J with N = P^{nL}, picks the largest n with nL log P + log R₀ + J₀ log 2 ≤ w*, and then raises J. That gives w* − 1 ≤ w ≤ w* and at most ⌈L log P/log 2⌉ extra positions (20,000 random cases).
+- **Error budget:** with t = 10g + c₀j/m, the bound 2^{−j}e^{Cmt} ≤ 2^{−j/2}e^{C′mg} holds exactly when c₀ ≤ log 2/(2C), so "c₀ sufficiently small" is a real condition (twice that fails). The Soft geometric sum is 2.41·e^{C′mg}, which is the Amg width allowance. In Hard the tail from C₁mg is exponentially small once C₁ log 2/2 > C′. The Top slot error is at most e^{−A₂g/2} once A₂g ≥ 4.
+- **Decoding:** take a bridge datum in [U+1, R₀−U−1], |Y₀| ≤ UN and o(N) errors. Then each coordinate of S lies in [0, e^w), and ⌊S/(NR₀)⌋ returns the J binary digits. A bridge interval reaching below U breaks this.
+- **Entropy bookkeeping (symbolic):** d log R₀ − ν + dJ log 2 = d(w − log N) − ν, and the final sum is dw − ν − Lℓ_low because L(v − v₀) = log N. Lℓ_low = ℓ + O(mc), with constant at most 3.9 on the band range. The Far list losses add up to at most mρ⁷.
+- **Fibers:** I counted lattice points exactly in Z², the hexagonal lattice and Z³. Each fiber over a residue mod P^n has log count at most dv₀ − ν + O(de^{−v₀}): the excess is 0.089 at v₀ = 3 and 0.008 at v₀ = 5 for Z².
+- **Read only:** the quietness argument in §3.6.15 (steps (1)–(3)) and §3.6.16's height bound, which reuses §3.6.10's loss bookkeeping (round 230).
+- **My errors:** my first tail test asked for decay faster than the true e^{−(log 2/2)mg}. My first control for the bridge interval was too gentle to fail reliably.
+- **Script:** tools/rh_3_6_14_encoding_perturbations.py (log in logs/). No gap.
