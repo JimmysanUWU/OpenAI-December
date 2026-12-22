@@ -3978,3 +3978,22 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read only:** the source estimates' disintegration over the source partition, and the flatness of the spectral extension (Section 3.4.14's torsion-freeness).
 - **My errors:** none.
 - **Script:** tools/rh_3_9_2_7_hall_and_lengths.py (log in logs/). No gap. With rounds 238–239 every subsection of §3.9.2 has a round.
+
+## Round 240 — RH §§5.1–5.2 (coherent arithmetic categories; slopes and filtrations) in subspace lattices
+
+- **Grep first:** RH Ch. 5 had only round 218 (Lemma 5.24). Round 217 checked Lemma 2.15's layer cost on F₂⁴ flags, which is related but not the same.
+- **Model:** the subobject lattices of F₂⁴ and F₂⁵ (67 and 374 subspaces), with length the dimension. The degree is a positive combination of Definition 5.14's scored-flag pairings plus a multiple of the length, which makes it supermodular with D(0) = 0, exactly as the paper's tilts are.
+- **Exact checks:**
+  - The path distance on the lattice (by BFS) is |X + Y| − |X ∩ Y|.
+  - The pairing (5.6) does not depend on the enclosing interval, is supermodular, and has increments between l and u times the rank increment.
+  - Lemma 5.9: H(x) = ∫(s − x)₊ dσ with σ of mass |B| and first moment D(B). The largest and smallest maximizers contain, and are contained in, every maximizer, decrease in x, and have lengths σ([x, ∞)) and σ((x, ∞)).
+  - Subdividing at a maximizer gives the prefix the upper part of σ and the quotient the lower part.
+  - (5.5)'s containment holds when the increments of D′ − D lie in [l, u]. An E outside those bounds breaks it 266 times.
+  - Lemma 5.11's two-sided bound holds, and the second difference integrates to c²|B|.
+  - Semistability (σ a point mass) holds exactly when D(X) ≤ µ|X|: true for D = µ|X|, false after a small tilt.
+  - Direct sums add slope measures.
+  - Definition 5.7's product grid, over Q with Kronecker products: lower-set dimensions are sums of graded products, unions go to sums and intersections to intersections.
+  - Definition 5.15's tensor flag has slope measure equal to the convolution (F₂² ⊗ F₂²).
+- **Read only:** Lemma 5.4's saturation formulas (5.2)–(5.3) in an abelian category, pole degrees, the semistable subcategory's abelianness, and tensor compatibility in general.
+- **My errors:** my first slope-measure extraction counted float-duplicate breakpoints separately. My first semistability test had no semistable example, so it now includes one.
+- **Script:** tools/rh_5_2_slope_measures.py (log in logs/). No gap.

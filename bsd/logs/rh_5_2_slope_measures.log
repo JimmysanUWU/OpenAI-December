@@ -1,0 +1,21 @@
+     F_2^4: 67 subspaces
+PASS 1 path distance = |X+Y| - |X cap Y| (BFS on the subspace lattice of F_2^4)
+PASS 2 n=4: pairing independent of [l,u], supermodular, increments in [l, u] x rank increment
+PASS 3 n=4: Lemma 5.9 (H = int (s-x)_+ dsigma, mass |B|, first moment D(B), extremal maximizers, nesting)
+PASS 4 n=4: subdivision at a maximizer: prefix gets the upper part, quotient the lower part
+PASS 5 n=4: (5.5) B_(x-l)(D) <= B_x(D') <= B_(x-u)(D)
+PASS 5 n=4: control: increments outside [l,u] break (5.5)  196 violations
+PASS 6 n=4: Lemma 5.11 two-sided bound and int of the second difference = c^2|B|
+PASS 7 n=4: semistable (sigma a point mass) iff D(X) <= mu|X| for all X (random, linear and perturbed D)
+     F_2^5: 374 subspaces
+PASS 2 n=5: pairing independent of [l,u], supermodular, increments in [l, u] x rank increment
+PASS 3 n=5: Lemma 5.9 (H = int (s-x)_+ dsigma, mass |B|, first moment D(B), extremal maximizers, nesting)
+PASS 4 n=5: subdivision at a maximizer: prefix gets the upper part, quotient the lower part
+PASS 5 n=5: (5.5) B_(x-l)(D) <= B_x(D') <= B_(x-u)(D)
+PASS 5 n=5: control: increments outside [l,u] break (5.5)  64 violations
+PASS 6 n=5: Lemma 5.11 two-sided bound and int of the second difference = c^2|B|
+PASS 7 n=5: semistable (sigma a point mass) iff D(X) <= mu|X| for all X (random, linear and perturbed D)
+PASS 8 direct sum: pairing with F1 + F2 has slope measure sigma_1 + sigma_2
+PASS 9 product grid: lower-set dimensions = sums of graded products; unions -> sums, intersections -> intersections
+PASS 9 Definition 5.15: the tensor flag pairing has slope measure the convolution (F_2^2 (x) F_2^2)
+ALL PASS
