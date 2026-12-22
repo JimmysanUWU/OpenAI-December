@@ -3808,3 +3808,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the tilt as the inverse limit under p-th powers and continuity of sharp, θ(Σpⁱ[xᵢ]) = Σpⁱxᵢ^♯ as a ring map, the ghosts θ_j = θφ^j determined by the strictly negative ones, ker θ = (ξ) with ξ = p − [p^♭] (Def 3.76(3)), convergence through ghosts, and the maps W(z) for held Z_p-valued functions. These are standard (Fontaine; Bhatt–Morrow–Scholze) and stated with the right conventions.
 - **My errors:** none.
 - **Script:** tools/rh_3_4_14_witt_conventions.py (log in logs/). No gap.
+
+## Round 225 — RH §§3.4.18–3.4.24 (dividing a height budget; entropy loss on installing a sensor; the lower bound for height): the arithmetic of the probe estimate
+
+- **Grep first:** nothing earlier on these sections.
+- **Checked:** §3.4.24's place count, with real primes in (10⁶, 3·10⁶): for K the splitting field of x³ − 2 (Gal = S₃, d = 6) and each class (identity, a transposition, a 3-cycle), Σ n_v log p over the places v | p whose Frobenius is σ⁻¹, with n_v = local degree/d, comes to 0.1669, 0.1668 and 0.1663 of the interval, i.e. (Y − X)/d, the class size cancelling as the text says ("retaining just the specified element cancels the factor given by the size of the class"); for Q(i), 0.4995 and 0.5003. Control: summing over the whole transposition class gives 0.5003, three times too much, so the normalization rests on keeping one element. Also: v(p − p^p) = log p, the tail bound √M·∫_{MT}^∞ T dr/r² = M^{−1/2}, the envelope ∫_{a′}^{b′} r dr/r² = log(b′/a′), the convexity step s(C(0) − C(−b′/s)) ≤ b′C′₊(0), and Def 3.78's sensor term α(w + β) + e^{−β}/a, minimized at β = log(1/(aα)) > 0 because α ≤ 1/a − 1/b < 1/a.
+- **Read:** stocks, recipes and expense (Defs 3.78–3.79), terminal contracts and extractors (Defs 3.80–3.81, minimality gives an extractor for every tolerance), motion of bare legs and simultaneous readiness (Defs 3.82–3.83), the division of the budget among replicas, §3.4.22's division among angular sectors, §3.4.23's entropy loss e − e′ ≤ min{b′α, log(b′/a′)} and gain D_v^new − D_v^old ≥ αZ, and §3.4.24's telescoping to the harvest inequality. These are order and limit arguments; I found nothing that a model could test beyond the arithmetic above.
+- **My errors:** none.
+- **Script:** tools/rh_3_4_24_chebotarev_weights.py (log in logs/). No gap.

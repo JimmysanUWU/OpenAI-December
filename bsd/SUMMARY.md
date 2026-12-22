@@ -1,6 +1,6 @@
-# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–221)
+# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–225)
 
-**Bottom line.** After 221 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
+**Bottom line.** After 225 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
 Andrew Sutherland (MIT) checked OpenAI's Lean exports at the commit this review reads, on standard axioms. His
 page, as I could fetch it (04:15 UTC), showed 31/40 checks passed and none failed, with Ш over Q complete (8/8);
 later write-ups report the weak BSD challenge 8/8 and the family at 38/40 or 40/40 with no failure (round 46). The
@@ -182,6 +182,10 @@ written are lowered by about four points each to reflect this.
     identity exact), §3.4.26's entropy rules in a Shannon model and §3.4.34's flow theorem in a classical cut model
     with ready witnesses. Each hypothesis the text states (independence, submodularity, readiness) has a control that
     fails without it.
+  - More of it (rounds 222–225): §§3.4.30–3.4.32's pivot cuts and collisions, §3.4.14's Witt conventions, §3.4.24's
+    Chebotarev place weights with real primes (S₃ and Q(i)), and §3.6.11's two-profile explicit formula on 1500 zeros
+    of ζ, which shows the off-diagonal sum measuring frequency coincidences in ratio p^j exactly as claimed. Example
+    3.134 has a second Euler term (p = 2, j = 2) besides the one it names; exposition only.
   - Lemma 11.11 (round 208, ASTRA_QUEUE item 3, partly a second pass over round 14): sorting the values u/j, v/j
     gives the stated bounds and counts exactly, sorting never raises a submodular cost (a supermodular control rises
     every time), and the positivity of f in (11.5) holds as used.
@@ -258,7 +262,7 @@ written are lowered by about four points each to reflect this.
     #Br = (a − b)², an integer square for all 717 pairs tried; with the exponent of q changed it is not.
 - **Lean route (round 33).** RH for L(E,s) is proved inside the weak BSD build (statement read, faithful), by a route
   with no quaternions and heavy use of the Dec 14 SA machinery.
-- **Scripts.** 218 in `tools/` (217 Python, 1 shell), each printing PASS or FAIL, most against a control. The logs are
+- **Scripts.** 222 in `tools/` (221 Python, 1 shell), each printing PASS or FAIL, most against a control. The logs are
   in `logs/`.
   Full rerun on 20 Dec (17:25–17:45 UTC, the 150 Python scripts as of round 153): 143 pass; 6 are audits that take
   paper or Lean paths as arguments (hlcites, imports, lean_closure_audit, rh_honest_register_audit,

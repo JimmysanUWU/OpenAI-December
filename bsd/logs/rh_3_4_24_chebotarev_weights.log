@@ -1,0 +1,6 @@
+PASS 1. place-weighted log p over retained Frobenius gives (Y - X)/d for every class (S_3 and Q(i)) (id 0.1669, transposition 0.1668, 3-cycle 0.1663; Q(i) 0.4995, 0.5003)
+PASS control: summing over the whole transposition class gives 3/6, not 1/6 (0.5003)
+PASS 3. 1 - p^{p-1} is a p-adic unit, so v(p - p^p) = log p
+PASS 4. tail bound M^{-1/2}, envelope log(b'/a'), and the convexity step for the lowered tent
+PASS 5. the optimal beta in the sensor term is log(1/(a alpha)) > 0, with minimum alpha (w + 1 + log(1/(a alpha)))
+ALL PASS
