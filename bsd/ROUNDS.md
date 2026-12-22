@@ -3920,3 +3920,14 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Basis-box conversion:** log(16/ε + 3) ≤ log(16/ε) + ε/2 on (0, 1].
 - **My errors:** my first boundedness test assumed the error decreases as λ → 0, but it increases slowly to its limit 1. My first control compared quantities that are not comparable, so I dropped it; test 4 is the real control on the coefficient.
 - **Script:** tools/rh_3_6_1_sum_over_zeros.py DATA_DIR (log in logs/). No gap.
+
+## Round 235 — RH §§3.4.3–3.4.4 (arrays of polynomial coefficients; the measure for linear signals)
+
+- **Grep first:** no earlier round on §§3.4.3–3.4.4. They import [ERH, §7.4], which the Dec 12 review read, but the RH paper restates the measure and the basis formula itself.
+- **The measure, exact:** U = √(2E)·G projects to the Laplace law, with density e^{−|r|}/2 and characteristic function 1/(1 + u²) (sampled and by quadrature of the mixture). ν_t has projected density (1/t²)Σ_n n e^{−n|r|/t} = 1/(2t sinh(|r|/2t))², which is at most 1/r² and tends to Λ's density 1/r².
+- **One row and one tap:** ∫A₊ dν_t = |x| log 1/(1 − e^{−a/(t|x|)}) in one to three dimensions (quadrature). The wire count max_d [log C(N+d−1, d) + d log z]/N stays below log 1/(1 − z) and tends to it (within 0.001 at N = 10⁴). That is the Markov step that turns the sum into its largest term.
+- **The universal increment's substitution:** [Z^n] f(Z + z) = Σ_j C(n+j, j) z^j [Z^{n+j}] f (exact, 20 random polynomials).
+- **Basis formula ingredients, on random matroids of integer vectors:** greedy attains the brute-force maximum basis weight and the rank at every threshold at once (Edmonds). Inserting a form at weight A raises the maximum basis weight by (A − g)₊, where g is the largest threshold whose old forms span the new one. Using the largest old weight in place of g fails in 82 of 138 cases. Extrusion by A raises the maximum basis weight by rank·A₊, and min(u, v) + (u − v)₊ = u.
+- **Read only:** the Hahn–Banach representation of one-row profiles, the reduction of several rows to one by extruding both lists, and the free tap operations (1)–(4).
+- **My errors:** none.
+- **Script:** tools/rh_3_4_4_linear_signals.py (log in logs/). No gap.

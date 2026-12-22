@@ -1,0 +1,12 @@
+PASS 1 projection of sqrt(2E)G is Laplace: density e^{-|r|}/2, c.f. 1/(1+u^2)  hist dev 0.0041, cf dev 0.0007, mixture quad 5.3e-16
+PASS 2 (1/t^2) sum n e^{-n|r|/t} = 1/(2t sinh(|r|/2t))^2 <= 1/r^2
+PASS 2 ... -> 1/r^2, the projected density of Lambda = 2 int Law(U/s) ds
+PASS 3 int A_+ dnu_t = |x| log 1/(1 - e^{-a/(t|x|)})
+PASS 3 max_d [log C(N+d-1,d) + d log z]/N <= log 1/(1-z) and -> it  z=0.2: 0.22265 vs 0.22314; z=0.6: 0.91567 vs 0.91629; z=0.9: 2.30181 vs 2.30259
+PASS 4 [Z^n] f(Z+z) = sum_j C(n+j, j) z^j [Z^{n+j}] f
+PASS 5a greedy = brute-force maximum basis weight, and attains the rank at every threshold
+PASS 5b insertion at A raises the maximum basis weight by (A - g)_+
+PASS 5b control: using the largest old weight in place of g breaks it  82/138 differ
+PASS 5c extrusion by A raises the maximum basis weight by rank * A_+
+PASS 5d min(u,v) + (u-v)_+ = u
+ALL PASS
