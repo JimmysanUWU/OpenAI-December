@@ -1,0 +1,10 @@
+PASS 1 rank difference = 1 exactly for g < theta <= f, so the increment bound integrates (f - g)_+ (400 reads)
+PASS 1 maximum spanning tree terminal path has minimum intercept g (bottleneck)
+PASS 1 every non-tree edge has intercept <= every edge on its tree path (strict model)
+PASS 2 z1 = -w multiplies the degree-j coefficient by (-1)^j
+PASS 3 support (a - eta/s, b + eta/s); increment <= eta(1/(a-eta/s) - 1/(b+eta/s)); min(A+eta,B) + (A+eta-B)_+ = A+eta
+PASS 3 the secant tends to 1/a - 1/b (t -> infinity, eta -> 0)  1.0015 1.0010 1.0019
+PASS 3 I/(Nt) bound: int_a^inf dr/r^2 = 1/a
+PASS 4 Frobenius scaling of reads, d log q = int d r dr/r^2, the residual leaves int f_+ dr/r^2, Vandermonde in F_q
+PASS 4 entropy term int_a^b dr/r = log(b/a)
+ALL PASS

@@ -3931,3 +3931,14 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read only:** the Hahn–Banach representation of one-row profiles, the reduction of several rows to one by extruding both lists, and the free tap operations (1)–(4).
 - **My errors:** none.
 - **Script:** tools/rh_3_4_4_linear_signals.py (log in logs/). No gap.
+
+## Round 236 — RH §§3.4.5–3.4.8 (mask comparison; the uniform height bound; ordered limits; equidistributed residues)
+
+- **Grep first:** no earlier round on §§3.4.5–3.4.8. Round 219's planar width model used the envelope bound that these sections prove, without checking the proof.
+- **Mask comparison, by graphs (400 random reads):** the paper makes the read a family of terminal-to-terminal paths, with parallel edges for the pairs of each summand, and adds the mask as a new path of k + 1 clauses. At each threshold θ, rank(old + new path) − rank(old) − rank(isolated cycle) equals 1 exactly when g < θ ≤ f, where g is the bottleneck. So the increment bound is ∫(f − g)₊, as claimed. A maximum spanning tree's terminal path has minimum intercept g, and every non-tree edge lies below every edge on its tree path, which is the strictness the proof needs.
+- **Example 3.62:** the substitution z₁ = −w gives the sign (−1)^j.
+- **§3.4.6:** raising both tent intercepts by η changes the positive part only on (a − η/s, b + η/s). The ν_t-integral of the change is at most η(1/(a − η/s) − 1/(b + η/s)), and the secant tends to 1/a − 1/b (ratio 1.002 at t = 10⁴). min(A + η, B) + (A + η − B)₊ = A + η, and ∫_a^∞ dr/r² = 1/a gives the bound I/(Nt) ≤ 1/a.
+- **§3.4.8:** in F_q, x^q = x turns a read to g(r) into one to q·g(r/q), so d·r on [a, qa] spreads to every [q^j a, q^{j+1}a]. Also d log q = ∫_a^{qa} d·r dr/r², the second-mask bound leaves exactly ∫ f₊ dr/r², the Vandermonde matrices over F_q (q = 2, 3, 5, 7) are invertible, and the entropy term is log(b/a).
+- **Read only:** §3.4.7's stripping of scales (convex, bounded, nonincreasing remainders) and the secant argument for the refined cap.
+- **My errors:** a crude Riemann sum for ∫_a^∞ dr/r² (now done by quadrature).
+- **Script:** tools/rh_3_4_5_mask_comparison.py (log in logs/). No gap.
