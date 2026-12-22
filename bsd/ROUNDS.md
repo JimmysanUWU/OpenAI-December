@@ -3838,3 +3838,12 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read only:** item (3), which reduces probes of integer rows to the copying of §3.4.17, and the passage to planes through zero. These are reductions to earlier sections, not new arithmetic.
 - **My errors:** I first required the transport loss to fall below 0.01 at mesh 0.005. It is 0.021 and linear in the mesh, which is what the paper needs.
 - **Script:** tools/rh_3_4_33_shell_probes.py (log in logs/). No gap.
+
+## Round 228 — RH §3.6.4 (the power lemma, Lemma 3.118): inclusion–exclusion and the slope test
+
+- **Grep first:** no earlier round on §3.6.4.
+- **Inclusion–exclusion, exact:** take the two rules for K(S): a low mark in S gives zero, and a high mark i in S can be removed. Under those rules U = Σ_{S⊊[k]} (−1)^{k−1−|S|} K(S) equals the prescribed value whenever some mark is high, for every pattern with k ≤ 6. Pairing S with S ∪ {i} leaves exactly the complement of the high mark, as the text says. When every mark is low, U = (−1)^{k+1}·(raw product), which is not zero. That is why the paper needs the slope test to choose between U and zero, and the text says so. Example 3.119 (P = 2): outside the tolerance, exactly one subtraction applies.
+- **Slope test, sampled adversarially** (fractions near a = 1/P with one mark off by more than h_k/4, true slopes binned to relative precision h_{k−1} = h_k/H, remainder slopes over five decades): whenever s ≤ 3L, s ≥ θ forces a mark above a + h_{k−1}, and s ≤ θ forces one below a − h_{k−1}. This holds for P = 2, 3, 5 and every k < P once H ≥ 16, and for 300,000 further samples at P = 5, k = 4, H = 128. At H = 2 the dichotomy fails in every case and at H = 4–8 in some, so "H sufficiently large depending only on P" is needed and means something. The two bounds Σb_i ≤ 3(L+t)/a and ≤ 6(L+t)/a hold with room (worst 1.57).
+- **Read only:** the level identity level(S) = P·level(x) for the test rings of Def 3.117 (reduced quotient by T), and the one formula for a batch.
+- **My errors:** my first version of the second bound's check was vacuous. It now tests the bound under the paper's own hypothesis that no mark is low.
+- **Script:** tools/rh_3_6_4_power_lemma_slope_test.py (log in logs/). No gap.

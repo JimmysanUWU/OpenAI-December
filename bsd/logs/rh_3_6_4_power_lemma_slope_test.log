@@ -1,0 +1,18 @@
+PASS 1 ideal model: U equals the prescribed value whenever some mark is high (k <= 6, all patterns)
+PASS 1 with every mark low, U = (-1)^{k+1} raw != 0, so the slope test must choose
+PASS 1 random values obeying the two rules: U = prescribed value K([k]) (2000 cases)
+PASS 1 pairing S <-> S+i leaves exactly the complement of the high mark
+PASS 2 Example 3.119: outside the tolerance exactly one subtraction applies
+     P=2 k=1: violations by H 2:2620 4:0 8:0 16:0 32:0 64:0 128:0  least safe H 4
+     P=3 k=1: violations by H 2:2597 4:0 8:0 16:0 32:0 64:0 128:0  least safe H 4
+     P=3 k=2: violations by H 2:1883 4:23 8:0 16:0 32:0 64:0 128:0  least safe H 8
+     P=5 k=1: violations by H 2:2734 4:0 8:0 16:0 32:0 64:0 128:0  least safe H 4
+     P=5 k=2: violations by H 2:1786 4:20 8:0 16:0 32:0 64:0 128:0  least safe H 8
+     P=5 k=3: violations by H 2:1509 4:54 8:0 16:0 32:0 64:0 128:0  least safe H 8
+     P=5 k=4: violations by H 2:1269 4:94 8:5 16:0 32:0 64:0 128:0  least safe H 16
+PASS 3 case s >= theta: sum b_i <= 3(L+t)/a  max 1.568
+PASS 3 no mark below a - h_{k-1} and s <= 3L: sum b_i <= 6(L+t)/a  max 1.568
+PASS 3 dichotomy holds for large H (no violation at H = 64, 128 in any (P, k))
+PASS 3 control: it fails for small H, so 'H sufficiently large' is needed
+PASS 3 P=5, k=4, H=128: 300000 adversarial samples, no violation  0
+ALL PASS
