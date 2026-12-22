@@ -1,0 +1,12 @@
+     degs (6, 9): dim 40 = (u+1)(u'+1) with u = (4, 7)
+     degs (7, 10): dim 42 = (u+1)(u'+1) with u = (5, 6)
+     degs (8, 12): dim 48 = (u+1)(u'+1) with u = (5, 7)
+     degs (5, 11): dim 28 = (u+1)(u'+1) with u = (3, 6)
+     degs (4, 5, 6): dim 60 = prod(u+1), u = [2, 3, 4]
+     degs (5, 6, 7): dim 90 = prod(u+1), u = [4, 2, 5]
+PASS 1-2 sections vanishing along curves x_i = x_j^k: dimension prod (u_i + 1), effective widths from mu (out) = nu (reversed)
+PASS 1c control: charging the target factor mu instead of nu miscounts (frequency k matters)  dim 42 vs wrong 54
+PASS 2 V = prod (u_i)_+: 0 <= V <= prod (u_i)_+, nondecreasing and convex in u_i, Lipschitz constant = volume without factor i
+PASS 3 scaling the frequency by c and the width by c multiplies the normalized volume by c (R(z) V = H(K[P_z], R(z) w))
+PASS 4 N equal tests of total mass b: sum b_i^2 = b^2/N
+ALL PASS

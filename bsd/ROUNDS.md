@@ -4030,3 +4030,24 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read only:** Thm 5.62's ultraproduct construction, §§5.10.2–5.10.4 (exchanges of asymptotically full rank, removing the auxiliary factor), §5.4, §5.6 and §5.7.
 - **My errors:** I dropped one check of mine that was a tautology.
 - **Script:** tools/rh_5_9_limits_and_diffuse.py (log in logs/). No gap. With rounds 240–243, every section of RH Ch. 5 that has arithmetic or finite combinatorics has a round. What is left is the ultraproduct and extension machinery (§§5.4–5.7, Thm 5.62's proof, §§5.10.2–5.10.4).
+
+## Round 244 — RH Thm 10.19(iii)–(iv) (reversal, effective widths, volumes) in the classical curve model
+
+Rounds 8 and 14 had read the reversal identity and energy ≥ 0; this round tests the volume statements in a model where
+everything is computable. Factors are affine lines with polynomials of degree ≤ w_i; a profile between factors i and j
+is a set of curves x_i = x_j^k with vanishing orders m_k.
+
+- **Reversal and effective widths:** seen from j the same curves have frequency 1/k, so µ(P_ji) = Σ k·m_k = ν(P_ij),
+  and the two formulas u_i = w_i − Σ_j µ(P_ji) = w_i − Σ_j ν(P_ij) agree.
+- **Volumes:** the space of sections vanishing to the given orders (exact integer linear algebra, rank mod a large
+  prime, on 6 cases with 2 and 3 factors, k up to 3, m up to 2) has dimension Π(u_i + 1) exactly. So the normalized
+  volume is Π(u_i)₊, which meets the bounds 0 ≤ V ≤ Π(u_i)₊ of (10.19) with equality and is nondecreasing and convex in
+  each u_i, with Lipschitz constant the volume with factor i removed.
+- **Control:** charging the target factor µ = Σ m instead of ν = Σ k·m gives the wrong count (54 against 42) once some
+  k > 1, so the frequency R(z) in the degree scaling is needed.
+- **Scaling:** multiplying a frequency and the matching width by c multiplies the normalized volume by c, as in
+  R(z)V = H(K[P_z], R(z)w).
+- **(10.11):** splitting a test of mass b into N equal tests reduces Σ b_i² from b² to b²/N.
+- **Limit of the model:** it is the classical, split case, where volume equals the product; it checks the bookkeeping,
+  not the paper's inequality V ≤ Π(u_i)₊ in its non-split generality. Cor 10.20 and Lemma 10.21 are read only.
+- **Script:** tools/rh_10_19_volumes_curve_model.py (log in logs/). No gap.
