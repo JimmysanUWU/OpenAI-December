@@ -3954,3 +3954,16 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read only:** the construction of the algebra by deductions (§§3.4.10–3.4.11), transport on bounded bands (§3.4.12), reading a signal from its projections (§3.4.13), and the claim that E([t]) is a unit times ξ (perfectoid; not modelled).
 - **My errors:** none in the paper checks. I cleaned up a muddled first draft of the recovery test before running it.
 - **Script:** tools/rh_3_4_16_branches_and_digits.py (log in logs/). No gap.
+
+## Round 238 — RH §§3.9.2.1–3.9.2.6 (sector mass and type; merging consecutive slabs; fitting rotated cells into a sector)
+
+- **Grep first:** no earlier round on §3.9. Round 216 checked Thm 3.24's sector-step constants only from the statement.
+- **Sector mass:** ω(S) = √(2π)∫_S r dγ gives mass 1 to the half-space and 1/2 to each side of a transverse cut (Example 3.142), in dimensions 2–4. In the plane a sector of angles [t₁, t₂] has mass (sin t₂ − sin t₁)/2, and masses add over subdivisions.
+- **Entropy bound of a type:** √(2π)E[(r − max(0, T max_i⟨n_i, x⟩))₊] decreases to ω(S) as T → ∞, for random polyhedral cones. That is the dominated-convergence step giving entropy ≤ ω log A.
+- **Polars:** (S₁ ∩ S₂)° = S₁° + S₂° for polyhedral cones, by LP on 3000 vectors. The paper uses this to intersect two types.
+- **Rescaling (§3.9.2.4):** ν_{t/g}(U/g) = g·ν_t(U) holds exactly. So do the score and baseline identities, and the axis-change enclosure r ∈ (r′/L, r′/l).
+- **Merging slabs (§3.9.2.5):** m₀ = ⌈100Je^u/τ⌉ gives (J − 1) log(1 + 2e^u/m₀) ≤ τ/50. With v ≥ u + 10 log(2J/τ), 2m₀e^{−v} ≤ τ/2, so C₀ = 10 works, for J up to 1000 and τ down to 10⁻⁴. The deficit bookkeeping closes. The residual cut at ⟨n, x′⟩ = ηa₀/2 leaves one pairing ≥ ηa₀/2 on each side, and Example 3.146's pieces sum to x.
+- **Fitting cells (§3.9.2.6):** a nonnegative affine function on a convex body in R^b has maximum at most (b + 1) times its average, with equality for a simplex with one facet at zero, as the homothety argument says. On the hemisphere, E[r] ≥ E[r²] = 1/(b + 1). The gnomonic chart's area element (1 + |x|²)^{−(b+1)/2} integrates to half the sphere. For a lower-triangular D with singular values within ε of 1, the strictly lower entries and |diag − 1| are bounded by ‖D − D^{−T}‖ ≤ 2ε/(1 − ε), which is the step that keeps the rotation from moving long sides into short ones. The fractional-linear identity holds symbolically.
+- **Read only:** aperture and its preservation under mergers, the two-ultrafilter remark, John's ellipsoid step, §3.9.2.7's common average and §3.9.2.8's simultaneous digit conditions.
+- **My errors:** my polytope sampler did not handle b = 1 (an interval) at first.
+- **Script:** tools/rh_3_9_2_sectors.py (log in logs/). No gap.

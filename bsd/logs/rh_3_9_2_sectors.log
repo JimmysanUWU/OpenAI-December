@@ -1,0 +1,17 @@
+PASS 1 plane: sector [t1,t2] has mass (sin t2 - sin t1)/2  0.6405 vs 0.6403
+PASS 1 dim 2: half-space mass 1, transverse half 1/2, subdivision masses add to 1  half 1.0008, piece 0.5008
+PASS 1 dim 3: half-space mass 1, transverse half 1/2, subdivision masses add to 1  half 1.0005, piece 0.4999
+PASS 1 dim 4: half-space mass 1, transverse half 1/2, subdivision masses add to 1  half 1.0005, piece 0.4996
+PASS 2 sqrt(2pi) E[(r - max(0, T max <n_i,x>))_+] decreases to omega(S) as T grows (dominated by r_+)  omega=0.1790: 0.4114 0.2001 0.1810 0.1790; omega=0.1480: 0.3586 0.1682 0.1500 0.1480; omega=0.3417: 0.5228 0.3613 0.3437 0.3418; omega=0.1607: 0.3737 0.1825 0.1628 0.1607
+PASS 3 (S1 cap S2)° = S1° + S2° for polyhedral cones (LP, 3000 vectors)  3000/3000
+PASS 4 nu_{t/g}(U/g) = g nu_t(U); the score and baseline identities; axis change l r <= r' <= L r
+PASS 5 (J-1) log(1 + 2e^u/m0) <= tau/50; 2 m0 e^{-v} <= tau/2 for v >= u + 10 log(2J/tau)
+PASS 5 deficit bookkeeping gives d u omega - e <= sum (d v omega_i - e_i) + d tau omega
+PASS 5 residual cut at <n,x'> = eta a0/2: one pairing >= eta a0/2 on each side; Example 3.146 pieces
+PASS 6 nonnegative affine function: max <= (b+1) average (random polytopes); equality for a simplex  max ratio/(b+1) = 1.002
+PASS 6 on the hemisphere E[r] >= E[r^2] = 1/(b+1)
+PASS 6 gnomonic chart area element (1+|x|^2)^{-(b+1)/2} integrates to half the sphere (b = 1,2,3)
+PASS 6 Bernoulli: 1 - (1-d)^b <= b d
+PASS 6 lower-triangular D, singular values within eps of 1: strictly lower entries and |diag - 1| <= |D - D^-T| <= 2eps/(1-eps)  max lower entry / eps = 0.09
+PASS 6 fractional linear map: f(x) - f(0) = c0/(c0 + <z,x>) Df(0) x
+ALL PASS
