@@ -312,17 +312,21 @@ The full chapter-by-chapter list is in `DEPENDENCIES.md` §2. In short:
 - Tate §§8–11 (covered by the Lean surface theorem, if one trusts the build) and §13.3's deformation of torsors.
 - The Lean build myself (cache blocked here; Sutherland's reported build covers it).
 
-## Odds (updated after round 215)
+## Odds (updated after round 237)
 | Claim | First pass | After r30 | Now |
 |---|---|---|---|
 | Weak BSD over Q is true (Lean, checked outside by Sutherland: BSD challenge 8/8 per write-ups) | ~85% | ~85% | ~97% |
 | RH for L(E,s), m = 1 (proved inside the same build, statement read) | ~85% | ~85% | ~97% |
 | Ш finite for abelian varieties over number fields (ShaAV challenge) | ~80% | ~80% | ~95% |
-| RH for all symmetric powers m ≥ 2 (paper only; same route as m = 1, round 38) | ~60% | ~62% (~70% local repairs) | ~66% (~74%) |
-| BSD paper's own proof as written | ~55% | ~60% (~68%) | ~72% (~79%) |
-| Sha paper as written | | ~58% | ~69% |
+| RH for all symmetric powers m ≥ 2 (paper only; same route as m = 1, round 38) | ~60% | ~62% (~70% local repairs) | ~68% (~76%) |
+| BSD paper's own proof as written | ~55% | ~60% (~68%) | ~74% (~80%) |
+| Sha paper as written | | ~58% | ~71% |
 | Tate for divisors in full generality is true (Lean surfaces + Ambrosi 2018, round 37) | ~60% | ~65% | ~92% |
 | BSD formula over function fields (FunctionFieldBSD challenge) | | | ~95% |
+
+Rounds 219–237 raised the Sym^m, BSD-paper and Ш-paper rows by about two points: most of RH Thm 3.24's proof, which
+the Ш paper cites 151 times, now has checks on actual zeros, fields and primes, and none failed. The drop after
+round 215 came from finding that proof unread, so these rows recover only part of it.
 
 The Lean's RH route is not the paper's (round 33): no quaternions in the RH branch, heavy use of the Dec 14 SA machinery.
 So the build certifies the theorems, not the papers' routes. Round 29's finding is about the RH paper's route only.
