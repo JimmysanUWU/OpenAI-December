@@ -1,0 +1,7 @@
+PASS 1. pivot cuts sum to the colength in every coordinate order; Example 3.100 (Example 3.100 with b = 9: cuts [0, 2])
+PASS 2. depth k: pivot cuts over (depth, coordinate) positions sum to the V-length, in both coordinate orders (160 cases)
+PASS 3. row divisibilities after an invertible change of rows cut the residue count to p^{sum(k - h_i)}
+PASS 4. shell translates partition the axis: sum_j int_a^{pa} D(p^j r) dlog r = int D dlog r (2.50000 vs 2.50000)
+PASS 5. collisions: 1 - p^{p^m - 1} is a p-adic unit, so (p - T, p - T^{p^m}) contains p and T; length L p^{-max(i,j)}
+PASS control: over Z the element is not a unit and 3 is not in (3 - T, 3 - T^3) (image (24) after T -> 3)
+ALL PASS
