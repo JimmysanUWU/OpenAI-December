@@ -3847,3 +3847,17 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read only:** the level identity level(S) = P·level(x) for the test rings of Def 3.117 (reduced quotient by T), and the one formula for a batch.
 - **My errors:** my first version of the second bound's check was vacuous. It now tests the bound under the paper's own hypothesis that no mark is low.
 - **Script:** tools/rh_3_6_4_power_lemma_slope_test.py (log in logs/). No gap.
+
+## Round 229 — RH §3.6.5 (token lemma, Lemmas 3.121–3.122): the combinatorics behind the bound uniform in the order
+
+- **Grep first:** no earlier round on §3.6.5.
+- **Bit identity, exact:** if the outputs in each arity sum to K = raw − Σ_i M_i(.9), then b² = b³ = b gives 3K₂ − 2K₃ = 3b − 2b − (3·2 − 2·3)M = b for every selector value. That is the paper's reason for the coefficients 3 and −2. Other coefficients leave a selector term.
+- **Two-slot telescoping:** put raw − M₂(.9) at t = .1 and M₁(t) at the other mesh points. The differences sum to K and each sits within 2h of its interval, even when the selectors take arbitrary values inside the tolerance gap.
+- **Compatibility estimate:** for zero-sum c and three points whose sup-distance to the hull of the other two is at least sep, max|c_i|·sep ≤ |Σc_i u_i|_∞ (3000 cases in 2–6 dimensions, ratio at most 1.0001). So two compatible vectors differ by at most 2·mesh/sep, as claimed.
+- **Token counts (k from 2 to 10⁶, arities 2 and 3, entries ≤ .95):** the counts sum to k, l ≤ k − 1, the largest coordinate gains at most 2 tokens, l_max/k ≤ .95 + 2/k, and every positive count has l/(kρ) in [0.5, 15.6].
+- **Slot fractions:** I followed paths from the root, with actual fractions adversarially within ce^{−g}/k² of ρ and masses rounded in log to step ce^{−g}/l. For Exact and High roots, m from 3 to 10⁶, the slot fraction matched u/m to relative error about 8.3·c·e^{−g}. So c = .01 gives the claimed e^{−g} with room. v/k stays in [0.012, 3.04] whatever m is, so v ≍ k and the slot indices u are bounded above and away from zero, as the lemma states.
+- **Whole trees:** every internal vertex has at least two children of positive count. A tree has at most 1.94m vertices, and Σ log k ≤ 1.44m.
+- **High version, exact:** y = Σ_{j<m}(−1)^j[t^j]A(1+t) equals A(0) on degree < m. On degree i in [m, 2m] the multiplier is (−1)^{m−1}C(i−1, m−1), at most 4^m, which is the paper's exp(O(m)).
+- **Read only:** the three-slot splitting on six axes, the reduction to bits in the Single and Global cases, and the width recursion iw + Cm(g + B).
+- **My errors:** a float endpoint (0.9 from np.arange) broke my telescoping test. I also first bounded v/k by 1, but transfers push it to about 3. The paper claims only that it stays bounded, and it does, uniformly in m.
+- **Script:** tools/rh_3_6_5_token_lemma.py (log in logs/). No gap.

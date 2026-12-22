@@ -1,0 +1,14 @@
+PASS 1 bit identity 3 sum G(b,b) - 2 sum G(b,b,b) = b for every selector value
+PASS 1 control: coefficients (2, -1) leave the selector terms (multiplicities 2*2 != 1*3)
+PASS 2 two-slot telescoping: differences sum to K and sit within 2h of their interval (adversarial gap values)
+PASS 3 zero-sum c: max|c| * sep <= |sum c_i u_i|_inf (so compatible vectors differ by <= 2 mesh/sep)  max ratio 1.0001
+PASS 4 sum = k, l_i <= k-1, largest gains <= 2 tokens, l_max/k <= .95 + 2/k  max gain 1.992
+PASS 4 positive counts l_i ~ k rho_i (absolute constants)  l/(k rho) in [0.500, 15.55]
+     relative error / e^-g by (g, c): (2.0, 0.05): 0.417  (2.0, 0.01): 0.066  (5.0, 0.05): 0.377  (5.0, 0.01): 0.057
+PASS 5 slot fraction agrees with u/m to relative error e^-g once c is small (c = .01)
+     v/k ranges: Exact m=100: [0.039,2.719]  m=1000000: [0.033,2.831] | High m=100: [0.014,1.401]  m=1000000: [0.012,1.439]
+PASS 5 slot masses u and v/k stay in a fixed range independent of m (v ~ k)  u in [0.0154, 3.0418], v/k in [0.0154, 3.0418] over m = 3..10^6
+PASS 5 the error is linear in c (so 'sufficiently small c' is an absolute constant)  error ~ 8.3 c e^-g
+PASS 6 internal vertices have >= 2 positive children; vertices = O(m); sum log k = O(m)  max vertices/m 1.94, max sum log k / m 1.45
+PASS 7 High: y = A(0) on degree < m; degree i in [m,2m] has multiplier (-1)^{m-1} C(i-1,m-1) <= 4^m  max |mult|^(1/m) 3.551
+ALL PASS
