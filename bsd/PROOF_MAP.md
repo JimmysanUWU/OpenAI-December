@@ -101,7 +101,8 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | Ch. 2 §2.1 Lemma 2.15 (layer cost: submodular g gives g(F + G) ≤ g(F) + g(G); grid of two flags distributive in a modular lattice) | rebuilt (F₂⁴ subspace flags, supermodular control) | C | 217 |
 | Thm 3.24 (localized packet estimate): leading term Q_I = ½mMR_K + O(mM log(2/l)), no prime powers for l < log 2, sector-step constants | checked (explicit formula on 1500 zeros of ζ, l > log 2 control); proof §§3.4–3.9 unexamined | C | 216 |
 | Ch. 5 Lemma 5.24 (5.8) loss of degree on reduction (lattices in Qⁿ mod p and p², coprime-places control) | rebuilt | C | 218 (cf. 195) |
-| Rest of Ch. 2; §§3.4–3.9 (pressure, projections, height: the proof of Thm 3.24, cited 151 times by Ш); about 40 of Ch. 4's 56 sections; Ch. 5 §§5.1, 5.3–5.9 (except Lemma 5.24, round 218) | unexamined (round 215 audit; see DEPENDENCIES.md) | – | – |
+| §§3.4.1–3.4.2 (pressure rules, copying bound by Lagrange interpolation, sum estimate), §3.4.26 (entropy rules, subgradient and four-term inequalities), §3.4.34 (flow theorem Rules 1–3, product desks) | rebuilt in honest models (planar width model; Shannon model; classical cut model with ready witnesses), controls for each hypothesis; the places-dependent rules read | C | 219–221 |
+| Rest of Ch. 2; the rest of §§3.4–3.9 (pressure, projections, height: the proof of Thm 3.24, cited 151 times by Ш); about 40 of Ch. 4's 56 sections; Ch. 5 §§5.1, 5.3–5.9 (except Lemma 5.24, round 218) | unexamined (round 215 audit; see DEPENDENCIES.md) | – | – |
 | Ch. 12 (Thm 12.3 Gaussian clipping: tail formula, quaternion projections, clip bounds; Cor 12.4 prime facts and second primitive; Cor 12.5; Example 12.6), with a control on the growth of the prime weights | rebuilt; §12.1's proof of Thm 11.4 read | C | 167 |
 
 ## Level 3. Finite Ш (Sha paper), used by BSD 260 times

@@ -1,0 +1,8 @@
+PASS 1. Rule 1: Q >= 0, empty list, reordering, translation, homogeneity, joint convexity
+PASS 1b. one read at depth one from start zero is the entropy
+PASS 2. Rule 2: adjoining observations cannot decrease Q; a determined read at depth d is free
+PASS 3. Rule 3: moving a ready input earlier by s with a read at its old start adds exactly s H(X)
+PASS 4. product desk: grouping inputs with a common start preserves Q
+PASS control: without witnesses (inputs not ready) Rule 3 fails
+PASS control: a non-submodular cut function breaks convexity (68 of 300)
+ALL PASS
