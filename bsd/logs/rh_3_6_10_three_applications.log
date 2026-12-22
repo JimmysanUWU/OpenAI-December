@@ -1,0 +1,11 @@
+PASS 1 t^3 <= m <= 2e^{t/2} contains a power of two for all t >= t0  t0 = 16.7
+PASS 2 three applications: A/(Cmt) bounded uniformly in t and m at both ends (about g0^2 + O(1))  max 405.98; t=40..60: 406.0, t=700..5000: 404.1
+PASS 2 final deficit m e^{-3t} <= e^{-t}  max ratio to e^-t 1.75e-26
+PASS 3 control: without the middle application A/(mt) grows with t  404.0 422.6 18954.4
+PASS 3 control: without the first application A/(mt) grows with t  104.4 404.1 1604.0
+PASS 3 last g = t fails, g = 2t already works (threshold 1.5t + log 2), so 3t has room
+PASS 3 control: with m = t (not >= t^3) A/(mt) grows like t  3105.2 11204.2 43604.1
+PASS 4 claim bookkeeping: b = O(mg), prefix bound, g^2(b+m)beta = O(mg), deficit below m e^-g, increment form
+PASS 5 marker within A'g e^{-A'g}; the High token output is within beta = e^{-10g} once A' >= 10C + 12 (any m >= 1, g >= 5)
+PASS 5 control: A' = 5 with C = 1 fails
+ALL PASS

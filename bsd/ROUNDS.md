@@ -3861,3 +3861,13 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read only:** the three-slot splitting on six axes, the reduction to bits in the Single and Global cases, and the width recursion iw + Cm(g + B).
 - **My errors:** a float endpoint (0.9 from np.arange) broke my telescoping test. I also first bounded v/k by 1, but transfers push it to about 3. The paper claims only that it stays bounded, and it does, uniformly in m.
 - **Script:** tools/rh_3_6_5_token_lemma.py (log in logs/). No gap.
+
+## Round 230 — RH §3.6.10 (Lemma 3.130, packets at high frequencies): the parameter bookkeeping
+
+- **Grep first:** no earlier round on §3.6.10.
+- **The iteration:** the proof applies its claim (aX ≤ A + C{mg + g²(H* + g)}, deficit ≤ me^{−g}) three times, with a fixed large g₀, then √t (read from the page image, p. 264; the text layer drops the root sign), then 3t. Starting from aX, H* ≤ Cmt, the final excess stays at about g₀²·Cmt for t from 40 to 5000 and for m at both ends of t³ ≤ m ≤ 2e^{t/2}, and the final deficit is far below e^{−t}.
+- **Each step is needed:** without the first application the excess grows like t·mt. Without the middle one it grows like 9t e^{−g₀}·mt, which shows only once t is near e^{g₀} (422 at t = 10⁹, 18,954 at t = 10¹², for g₀ = 20). Without m ≥ t³ the last step's 27t³ term is not O(mt). The last g must be at least 1.5t + log 2, so g = t fails and 3t has room. The range for m contains a power of two once t ≥ 16.7.
+- **Inside the claim:** b = O(mg) columns make the prefix bound 2^{mn}e^{Cmg} ≤ β·2^{mn+b} with β = e^{−10g}. Also g²(b + m)β = O(mg), the deficit O((b + m)β) stays below me^{−g}, and the marker count db = O(mg) with the loss bound gives the stated increment. The marker step needs A′ ≥ 10C + 12, so "A′ sufficiently large" is a real condition: A′ = 5 fails.
+- **Read only:** Steps 1–4 as constructions (prefix, token markers, specialization at 2, coupon protocol).
+- **My errors:** at first I asked for an absolute bound on the excess; it is about g₀², a fixed constant, so the right test is that it does not grow with t. My first test of the middle application looked at t ≤ 1600, where its effect is invisible. Floats overflowed until I worked in logarithms.
+- **Script:** tools/rh_3_6_10_three_applications.py (log in logs/). No gap.
