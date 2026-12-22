@@ -1,0 +1,6 @@
+PASS 1. Lagrange identity of the copying bound, and its constant term in 1/lam (15 cases)
+PASS 2. the limit gives (w(T) - w(S)) log M
+PASS 3. sum estimate: max of sum k c + w log multinomial <= N w log sum exp(c/w) (gap per copy at most 0.687)
+PASS 4. pressure rules in the planar diagonal model (one point, translation, homogeneity, convexity, copying, moving a leg, residue functional)
+PASS 5. the tent integral grows at rate s (1/a - 1/b) under symmetric expansion of the band (rate 28/45)
+ALL PASS
