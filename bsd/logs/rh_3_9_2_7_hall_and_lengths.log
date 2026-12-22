@@ -1,0 +1,10 @@
+PASS 1 circle: floor at source, ceil at target, neighbors under R0: a source-saturating injection exists (60 cases)  target/source length ratio in [1.012, 1.810]
+PASS 1 control: rounding up at the source and down at the target breaks Hall in some cases  60/60 fail
+PASS 1 finite group S4 with random blocks: right multiplication by R0^{-1} gives a perfect matching
+PASS 2 unit shifts are injective from the source box into the extended target box; ratio -> 1  (1,3):1.333 (1,10):1.100 (1,30):1.033 (2,3):1.778 (2,10):1.210 (2,30):1.068 (3,3):2.370 (3,10):1.331 (3,30):1.103
+PASS 3 deficit error / dm = O(delta^7) <= eps; U/m = O(delta^-2); band enlargement keeps lambda < .62, dM/M = O(delta^8)  max error/delta^7 = 0.000
+PASS 4 digit filtration of U: each step has length 0 or 1, total = log_p |U| (lengths add)
+PASS 4 Example 3.148: the diagonal in two copies of a rectangle has the length of one
+PASS 4 a new row on V0: |image| = |V0/V1|, so its cost is the length of V0/V1
+PASS 4 flatness: Tor_1^{Z/p^M}(Z/p, free) = 0; control Tor_1(Z/p, Z/p) != 0
+ALL PASS

@@ -3967,3 +3967,14 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read only:** aperture and its preservation under mergers, the two-ultrafilter remark, John's ellipsoid step, §3.9.2.7's common average and §3.9.2.8's simultaneous digit conditions.
 - **My errors:** my polytope sampler did not handle b = 1 (an interval) at first.
 - **Script:** tools/rh_3_9_2_sectors.py (log in logs/). No gap.
+
+## Round 239 — RH §§3.9.2.7–3.9.2.8 (the common finite average; Witt digit conditions on one cell): Hall matching and lengths
+
+- **Grep first:** no earlier round on §§3.9.2.7–3.9.2.8.
+- **Hall matching of frames:** I split the circle group into random arcs and gave each arc ⌊K·|arc|⌋ source copies and ⌈K·|arc|⌉ target copies. Source arc i joins target arc j when some pair of frames has A_t^{−1}A_s = R₀. In all 60 cases a source-saturating injection exists, which is the paper's Hall argument (right multiplication preserves Haar measure). A finite-group version (S₄ with random blocks) gives perfect matchings. Rounding the other way breaks Hall's condition every time, so the floor-at-source, ceil-at-target choice is what makes it work. The length ratio approaches 1 only as K grows (1.01 at the largest K here), which matches "the multiplier large enough".
+- **Scales:** unit shifts by a generator are injective from the source exponent box into the target box extended by one, and the length ratio tends to 1 as the box grows.
+- **Final bookkeeping:** with L and δ = e^{−L} as defined (C₁ = 20 here), R + (u + B)/m ≤ δ^{−1}, b ≤ δ^{−1} and U/m = O(δ^{−2}). The deficit error divided by dm is far below δ⁷ ≤ ε, over 20,000 random parameter sets. λ ≥ δ and λ + δ⁹ < .62. Enlarging the band changes M by a relative O(δ⁹/λ), and the band transfer comes out as (a e^{−δ⁹}, b) exactly.
+- **§3.9.2.8, in finite abelian p-groups** (the setting of Lemma 4.83): the digit filtration of a submodule U, with lower p-orders first, has steps of length 0 or 1 that add to log_p|U|. In Example 3.148 the diagonal has the length of one rectangle. A new row on V₀ costs exactly length(V₀/V₁). Flatness: Tor₁^{Z/p^M}(Z/p, free) = 0, while Tor₁(Z/p, Z/p) ≠ 0 as a control.
+- **Read only:** the source estimates' disintegration over the source partition, and the flatness of the spectral extension (Section 3.4.14's torsion-freeness).
+- **My errors:** none.
+- **Script:** tools/rh_3_9_2_7_hall_and_lengths.py (log in logs/). No gap. With rounds 238–239 every subsection of §3.9.2 has a round.
