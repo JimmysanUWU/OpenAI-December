@@ -3800,3 +3800,11 @@ Script: `tools/bsd_8_repeated_pivot.py`. PASS.
 - **Read:** the contour shift (Mellin transforms O(1/|t|), zero counts per unit height, horizontal sides at distance ≫ 1/log|t| from zeros), the archimedean factor per degree with the digamma and duplication integrals, a_A(p^j) at unramified primes, and the use at unramified primes of revealing digits of the difference of two packets. Not checked: general K (no Dedekind zeros at hand).
 - **My errors:** my first quadrature of the diagonal integral divided by zero at x = 0; the integrand has finite limits µ and v at the ends, now used there.
 - **Script:** tools/rh_3_6_11_two_profiles.py (needs the zeros file; log in logs/). No gap; one exposition remark (Example 3.134 has a second term).
+
+## Round 224 — RH §3.4.14 (the tilt and its Witt algebra): the conventions behind the Witt projections
+
+- **Grep first:** round 172 used a discrete Witt model for Ш §16.3, not these conventions; nothing on RH §3.4.14.
+- **Checked (sympy, universal polynomial rings):** Dwork's lemma as the text states it: solving g_n(S) = g_n(X) + g_n(Y) and g_n(P) = g_n(X)g_n(Y) with g_n(X) = Σ pⁱX_i^{p^{n−i}} gives integral polynomials (p = 2, 3, components 0–2); in characteristic p, the Witt sum of p copies of (z₀, z₁, z₂) is (0, z₀^p, z₁^p) mod p, the "shift right and raise to the p-th power" the text uses for completeness and regularity of p; W(F_p) = Z_p with unique Teichmüller-digit expansions and multiplicative lifts (p = 2, 3, 5, 7, mod p⁶); and multiplication by [a] multiplies each digit by a (Def 3.76(1)). Control: with non-p-typical exponents the solutions are not integral, so the p-typical choice matters.
+- **Read:** the tilt as the inverse limit under p-th powers and continuity of sharp, θ(Σpⁱ[xᵢ]) = Σpⁱxᵢ^♯ as a ring map, the ghosts θ_j = θφ^j determined by the strictly negative ones, ker θ = (ξ) with ξ = p − [p^♭] (Def 3.76(3)), convergence through ghosts, and the maps W(z) for held Z_p-valued functions. These are standard (Fontaine; Bhatt–Morrow–Scholze) and stated with the right conventions.
+- **My errors:** none.
+- **Script:** tools/rh_3_4_14_witt_conventions.py (log in logs/). No gap.

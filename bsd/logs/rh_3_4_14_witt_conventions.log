@@ -1,0 +1,6 @@
+PASS 1. Witt sum and product polynomials are integral (p = 2, 3; components 0-2)
+PASS 2. in characteristic p, p * (z0, z1, z2) = (0, z0^p, z1^p)
+PASS 3. W(F_p) = Z_p: unique Teichmueller-digit expansions, multiplicative lifts
+PASS 4. multiplying by [a] multiplies each Teichmueller digit by a
+PASS control: with exponents n - i + 1 in place of p^{n-i} the solutions are not integral
+ALL PASS
