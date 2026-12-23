@@ -1,0 +1,8 @@
+PASS 1 Example 8.54: log e_{j+1} >= 10 log e_j for the entries (e14, e15, e16, e18) iff log d >= 10  threshold log d = 10.0000
+PASS 1 m ~ d is o(L) = o(e_14): log d / (log d)^14 -> 0
+PASS 2 Thm 8.64 example: e_14 - 2(log d)^100 >= d^200 for log d >= x0 (so error per unit mass <= exp(-d^200))  x0 = log d = 1.5035, d >= 4.50
+PASS 2c control: just below x0 it fails
+PASS 3 w/v = 1 + O(e^-B) when signs agree and v e^L = o(eps)
+PASS 3c control: with opposite signs the ratio is near -1, so the sign agreement is used
+PASS 4 log-density gradient -(m+2)s/(1+|s|^2), norm <= (m+2)/2; small translations change sector masses by < factor 2
+ALL PASS

@@ -1,0 +1,14 @@
+     l=1 J=1 m=2 eta=0.0: E tr = 0.283 <= 2.414
+     l=1 J=1 m=4 eta=0.0: E tr = 0.309 <= 1.667
+     l=2 J=1 m=4 eta=0.0: E tr = 0.372 <= 3.414
+     l=3 J=2 m=4 eta=0.0: E tr = 0.913 <= 21.870
+     l=3 J=2 m=12 eta=0.0: E tr = 1.721 <= 8.165
+     l=4 J=4 m=8 eta=0.0: E tr = 4.627 <= 38.627
+     l=6 J=2 m=8 eta=0.0: E tr = 1.387 <= 30.928
+     l=6 J=2 m=24 eta=0.0: E tr = 2.478 <= 11.547
+     l=8 J=3 m=16 eta=0.0: E tr = 4.327 <= 35.482
+PASS 1 Wishart estimate: E tr(XX* - Y*Y)_+ <= lJA(eta + sqrt(J/l) + (B/A) sqrt(Jm)/l) at the hypothesis boundary  largest (E tr - bound)/(lJA) = -0.756
+PASS 2 control: m = l (hypothesis (m-l)B >= lA fails) with small B breaks the bound  5.914 > 2.474
+PASS 2 control: (m-l)B far below (1-eta)lA breaks the bound  5.657 > 2.582
+PASS 3 l = m = 1: E(sum|x_j|^2 - |y|^2)_+ = M - B + B prod(1 + A_j/B)^-1 <= M^2/B, so cost >= hM(1 - M/B)
+ALL PASS

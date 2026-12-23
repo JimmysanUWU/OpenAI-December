@@ -4072,3 +4072,44 @@ arithmetic: W(F_3) as Z/3^N and W(F_4) as Z_2[ζ₃] mod 2^N, with [α] = ζ₃.
 - **Read only:** the mesh condition (automatic for rational positions), the entropy estimate of §8.2.6 and the image
   and kernel estimate of §8.2.5. I dropped two checks of mine that were tautologies.
 - **Script:** tools/sha_8_19_digit_probes.py (log in logs/). No gap.
+
+## Round 246 — Ш Thm 8.40 (successive tests), parts (1) and (3), in the Shannon depth model
+
+The test value of reads at depths d_i is modelled by R(d) = ∫₀^∞ H(X_{i : d_i ≥ t}) dt, the Lovász extension of the
+entropy set function, on random joint laws (alphabets 2–4, four or five symbols). Rounds 219–221 used a similar model
+for RH §§3.4.26 and 3.4.34; this round tests Ш's own list of rules.
+
+- **Part (1):** R is jointly convex, homogeneous and zero at depth 0; monotone under appending a request and deepening a
+  read; Lipschitz in each depth with constant log|alphabet|. A request whose signal is a function of signals read at
+  least as deep is free, and two generators of one partition give the same values.
+- **Part (3):** values add on independent products, are invariant under permuting inputs, and an all-zero arena stays
+  initial.
+- **Control:** with H² in place of H (not submodular) joint convexity fails, so submodularity is what part (1) rests on.
+- **Read only:** part (2) (global minus local, savings) and the realization statement.
+- **Script:** tools/sha_8_40_successive_tests.py. No gap.
+
+## Round 247 — Ш Thm 8.45, the Wishart estimate (read from the page image, p. 204)
+
+- **Claim:** for J ≤ l, m ≥ l and (m − l)B ≥ (1 − η)lA, E tr(XX* − Y*Y)₊ ≤ lJA(η + √(J/l) + (B/A)√(Jm)/l). Monte
+  Carlo (4000 samples, 4σ) on 36 settings at the boundary of the hypothesis, l up to 8: holds everywhere, with
+  margin at least 0.75·lJA, so the bound is far from sharp there.
+- **Controls:** m = l with small B, and (m − l)B far below (1 − η)lA, both break the bound, so each hypothesis is needed.
+- **l = m = 1:** E(Σ|x_j|² − |y|²)₊ = M − B + B∏(1 + A_j/B)⁻¹ exactly (matched by Monte Carlo), and this is at most
+  M²/B, which gives the paper's cost ≥ hM(1 − M/B) for arbitrary X-masses.
+- **Read only:** the cost rules for pure tasks and the reduction of §8.6 from digits to the Wishart bound.
+- **Script:** tools/sha_8_45_wishart.py. No gap.
+
+## Round 248 — Ш Thm 8.64 (translation of depths), Example 8.54 and §8.7.4's arithmetic (page image, p. 223)
+
+With e_j = exp((log d)^j):
+
+- **Example 8.54:** (L, B, U, G) = (e₁₄, e₁₅, e₁₆, e₁₈) has each log dominating ten times the previous one exactly when
+  log d ≥ 10, so "large d" means d ≥ e¹⁰; m ~ d is o(L).
+- **Thm 8.64's example:** e₁₄ − 2(log d)¹⁰⁰ ≥ d²⁰⁰ holds from log d ≥ 1.5035 (d ≥ 4.5) and fails just below, so with
+  |a|, |t|, |f| ≤ e₁₀₀² the error per unit mass is at most exp(−d²⁰⁰), as stated.
+- **§8.7.4 multiplier share:** w/v = 1 + O(e^{−B}) when the signs agree and ve^L = o(ε); with opposite signs the ratio
+  is near −1 (control), so the sign agreement is used.
+- **§8.7.4 masses:** the log-gradient of (1 + |s|²)^{−(m+2)/2} is −(m + 2)s/(1 + |s|²), of norm at most (m + 2)/2, so a
+  translation with (m + 2)εe^B small changes sector masses by less than a factor 2 (exact integrals in m = 1, 2).
+- **Read only:** Lemma 8.63 and the linearity and reverse-translation arguments.
+- **Script:** tools/sha_8_64_translation_parameters.py. No gap.

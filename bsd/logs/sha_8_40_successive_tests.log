@@ -1,0 +1,7 @@
+PASS (1) R jointly convex, homogeneous, R(0) = 0
+PASS (1) monotone under appending a request and deepening a read; Lipschitz with constant log|alphabet|
+PASS (1) a request that is a function of signals read at least as deep is free
+PASS (1) the entropy of a signal is independent of the generator (two generators of one partition)
+PASS (3) values add on independent products; invariant under permuting inputs; an all-zero arena stays initial
+PASS control: with H^2 (not submodular) joint convexity fails
+ALL PASS
