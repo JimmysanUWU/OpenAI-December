@@ -108,6 +108,7 @@ Existence of the restriction system for E (Section 6.1 rules 1–9): Thms 5.62, 
 | §3.9.2 (sector masses, polars, slab constants C₀ = 10, cell fitting, Hall matching on SO(2) and S₄) | rebuilt | C | 238–239 |
 | Ch. 5 §§5.2, 5.3, 5.5, 5.8, 5.9, 5.10.1 (slope measures, Prop 5.27 with actual primes, divisors in Z[√2], (5.22), permutation criterion) | rebuilt with controls | C | 240–243 |
 | Ш Ch. 8: Thm 8.19 / Def 8.20 / Ex 8.21 (Witt arithmetic over W(F₄)), Thm 8.40 (Shannon depth model), Thm 8.45 Wishart estimate (Monte Carlo, l = m = 1 exact), Thm 8.64 with Example 8.54 and §8.7.4 | rebuilt with controls; proofs of §§8.2.5–8.2.6, 8.6, Lemma 8.63 read | C | 245–248 |
+| Ш Ch. 9: Thm 9.6 tensorization (all subspaces of F₂⁴, F₂⁶; block-mixing control), triangle rule, Examples 9.5, 9.13, Thm 9.27 units and k ≤ exp L | rebuilt with controls; Thm 9.9 and Thm 9.27 realization read | C | 249 |
 | Rest of Ch. 2; in Thm 3.24's proof §§3.4.9–3.4.13 (algebra by deductions), 3.4.27–3.4.29, 3.5.4–3.5.7, 3.6.2–3.6.3, 3.6.6–3.6.9, 3.6.16–3.6.17, §3.9 beyond §3.9.2 (read or unexamined); about 40 of Ch. 4's 56 sections; Ch. 5 §§5.4–5.7, Thm 5.62's proof, §§5.10.2–5.10.4; Cor 10.20, Lemma 10.21, §§10.3–10.11 | unexamined (round 215 audit; see DEPENDENCIES.md) | – | – |
 | Ch. 12 (Thm 12.3 Gaussian clipping: tail formula, quaternion projections, clip bounds; Cor 12.4 prime facts and second primitive; Cor 12.5; Example 12.6), with a control on the growth of the prime weights | rebuilt; §12.1's proof of Thm 11.4 read | C | 167 |
 

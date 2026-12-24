@@ -1,0 +1,10 @@
+PASS 1 Thm 9.6 joint upper bound: sup of the joint score <= sum of the optimal scores (block tests, coupled or independent)
+PASS 1 Thm 9.6 converse: independent products attain the sum
+PASS 1c control: a test mixing the blocks (reads x1 + x2) breaks tensorization
+PASS 2 triangle inequality e(A, B + C) >= e(A) + e(C) with separate inputs; capacity bounds every output
+PASS 2c control: with shared inputs (A = C = I, B = 0) the inequality fails
+PASS 3 Example 9.5 score = -h (max 0 at the zero input); Example 9.13 e(u1 - u2) = full entropy of a wire (Z/2^3)
+PASS 4 Def 9.28: raw entropy r w k log 2 over n r W equals the capacity (w/W) k log 2 / n for every r
+PASS 4 cross-chapter: Thm 9.27's k satisfies Def 8.55's k <= exp L (L = e_14 of Example 8.54) once log d >= x0  x0 = log d = 1.2489; Example 8.54 itself needs log d >= 10
+PASS 4 record: M = exp(d^.001) exceeds e_101 >= n only for log d >= about this value  log d >= 1.432e+06
+ALL PASS

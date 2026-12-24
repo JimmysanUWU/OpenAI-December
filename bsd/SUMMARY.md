@@ -1,6 +1,6 @@
-# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–248)
+# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–249)
 
-**Bottom line.** After 248 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
+**Bottom line.** After 249 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
 Andrew Sutherland (MIT) checked OpenAI's Lean exports at the commit this review reads, on standard axioms. His
 page, as I could fetch it (04:15 UTC), showed 31/40 checks passed and none failed, with Ш over Q complete (8/8);
 later write-ups report the weak BSD challenge 8/8 and the family at 38/40 or 40/40 with no failure (round 46). The
@@ -217,6 +217,10 @@ written are lowered by about four points each to reflect this.
   convexity); Thm 8.45's Wishart estimate by Monte Carlo at the boundary of its hypotheses (holds with wide margin; each
   hypothesis has a failing control) and its l = m = 1 case exactly; Thm 8.64's parameters (Example 8.54 needs
   log d ≥ 10) and §8.7.4's multiplier and mass estimates. Read only: the proofs in §§8.2.5–8.2.6, 8.6 and Lemma 8.63.
+- **Ш Ch. 9, round 249.** Thm 9.6's tensorization of optimal scores, brute-forced over every subspace of F₂⁴ and F₂⁶:
+  the joint optimum with block tests (coupled or not) is the sum of the parts, and a test mixing blocks breaks it; the
+  triangle inequality for separate inputs; Examples 9.5 and 9.13; Thm 9.27's units, and its k fits Def 8.55's bound
+  k ≤ exp L. Read only: Thm 9.9 and Thm 9.27's realization.
 - **Ш.**
   - Lemma 1.3, with the proves-too-much test against Ш^S.
   - The packing theorem: its sharpness example, the fact that it is trivial on classical families, and now its whole
@@ -287,7 +291,7 @@ written are lowered by about four points each to reflect this.
     #Br = (a − b)², an integer square for all 717 pairs tried; with the exponent of q changed it is not.
 - **Lean route (round 33).** RH for L(E,s) is proved inside the weak BSD build (statement read, faithful), by a route
   with no quaternions and heavy use of the Dec 14 SA machinery.
-- **Scripts.** 246 in `tools/` (245 Python, 1 shell), each printing PASS or FAIL, most against a control. The logs are
+- **Scripts.** 247 in `tools/` (246 Python, 1 shell), each printing PASS or FAIL, most against a control. The logs are
   in `logs/`.
   Full rerun on 20 Dec (17:25–17:45 UTC, the 150 Python scripts as of round 153): 143 pass; 6 are audits that take
   paper or Lean paths as arguments (hlcites, imports, lean_closure_audit, rh_honest_register_audit,

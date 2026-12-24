@@ -4113,3 +4113,24 @@ With e_j = exp((log d)^j):
   translation with (m + 2)εe^B small changes sector masses by less than a factor 2 (exact integrals in m = 1, 2).
 - **Read only:** Lemma 8.63 and the linearity and reverse-translation arguments.
 - **Script:** tools/sha_8_64_translation_parameters.py. No gap.
+
+## Round 249 — Ш Thm 9.6 (tensorization of optimal scores), Defs 9.2–9.4, Examples 9.5 and 9.13, Thm 9.27's units
+
+First round on Ш Ch. 9. Linear model over F₂: an input is uniform on a subspace V, e(x) = log|V|, a test output Mx has
+e = log|MV|, and the score of Def 9.4 is Le(x) − 2LE e(Mx) at height 0.
+
+- **Tensorization (Thm 9.6's joint upper bound):** over all 67 subspaces of F₂⁴ and 2825 of F₂⁶ (shapes 2+2, 2+4, 3+3),
+  the best joint score with block-diagonal tests, block choices coupled or independent, never exceeds the sum of the two
+  optimal scores, and independent products attain the sum. The reason is the chain rule: conditioning on the first
+  block leaves a valid input for the second. Control: a test that reads x₁ + x₂ breaks tensorization (the antidiagonal
+  scores n₁ log 2 > 0), so the block structure of the tests is what the theorem uses.
+- **Rules:** the triangle inequality e(A, B + C) ≥ e(A) + e(C) holds whenever C's inputs are separate (300 random cases);
+  with shared inputs (A = C = I, B = 0) it fails. Capacity bounds every output.
+- **Examples:** 9.5's padding test has score −h, maximum 0 at the zero input; 9.13's e(u₁ − u₂) for independent copies
+  is the full entropy of a wire.
+- **Thm 9.27 / Def 9.28:** the raw entropy rωk log 2 divided by nrW is the capacity (ω/W)k log 2/n for every r. Across
+  chapters, Thm 9.27's k = ⌈n/log 2⌉2^{⌈log₂ e₂₅⌉} with n ≤ e₁₀₁ satisfies Def 8.55's k ≤ exp L with L = e₁₄
+  (Example 8.54) once log d ≥ 1.25, well inside Example 8.54's own log d ≥ 10. For the record, M = exp(d^{.001})
+  overtakes e₁₀₁ only for log d ≥ about 1.4 × 10⁶; "sufficiently large d" there is very large, as the paper allows.
+- **Read only:** Thm 9.9 (simultaneous feasibility of Q1–Q7, H1–H5) and the realization argument of Thm 9.27.
+- **Script:** tools/sha_9_6_9_27_tensorization.py. No gap.
