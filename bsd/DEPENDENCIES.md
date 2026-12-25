@@ -98,7 +98,7 @@ Roughly 500 of 988 pages are unexamined: Ch. 2, §§3.4–3.9, most of Ch. 4, mo
 | 5 | 72–106 | local conditions and the space of sections | unexamined | – |
 | 6 | 106–127 | Harder–Narasimhan filtration | §6.7 only | 168–169 |
 | 7 | 127–166 | existence theorem for the arithmetic square; flag calculus | rebuilt (§§7.3, 7.5, Thm 7.6) | 168–171, 194–196, 211–214 |
-| 8 | 166–227 | simultaneous congruences for products | Thms 8.19, 8.40, 8.45 (Wishart estimate), 8.64 and Example 8.54 checked (Witt arithmetic, Shannon depth model, Monte Carlo, exact parameters); proofs of §§8.2.5–8.2.6, 8.6 and Lemma 8.63 read only (rests on RH §3.4) | 245–248 |
+| 8 | 166–227 | simultaneous congruences for products | Thms 8.19, 8.40, 8.45 (Wishart estimate), 8.64 and Example 8.54 checked (Witt arithmetic, Shannon depth model, Monte Carlo, exact parameters); the arithmetic of §§8.2.5–8.2.6 checked (r250); §8.6 and Lemma 8.63 read only (rests on RH §3.4) | 245–248, 250 |
 | 9 | 227–271 | compatible heights for products | Thm 9.6 tensorization (brute force over F₂ subspaces), Defs 9.2–9.4, Examples 9.5 and 9.13, Thm 9.27 units and its k against Def 8.55 checked; Thm 9.9 and Thm 9.27's realization read only (rests on RH §3.4) | 249 |
 | 10 | 271–293 | entropy to lengths | unexamined | – |
 | 11 | 293–327 | rank bounds from sampling | unexamined | – |

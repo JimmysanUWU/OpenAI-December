@@ -1,0 +1,9 @@
+PASS 1 a = b mod p => a^{p^N} = b^{p^N} mod p^{N+1}; x^{p^{K-1}} is the Teichmuller lift mod p^K
+PASS 2 R_1 over R_M: ker p = im p^{M-1} and ker p^{M-1} = im p (Z_p, Z_2[zeta_3]), so the periodic resolution is exact
+PASS 2c control: over Z_3 x F_3 (p a zero divisor) ker p != im p^{M-1}
+PASS 3 successive digit layers of U sum to length U
+PASS 3 image and kernel lengths of a row map add up to the source length
+PASS 4 revealing f(X): residual entropy H(X | f(X)) = H(X) - H(f(X))
+PASS 5 a ramified prime contributes >= (e-1)/e log p >= (log p)/2 to log rd (exact cyclotomic discriminants, m <= 400)
+PASS 5 primes in (n, 2n] outnumber the possible ramified ones while R < (pi(2n)-pi(n)) log n / 2, about n/2  R_max/n = 0.466, 0.476, 0.483, 0.487
+ALL PASS

@@ -4134,3 +4134,24 @@ e = log|MV|, and the score of Def 9.4 is Le(x) − 2LE e(Mx) at height 0.
   overtakes e₁₀₁ only for log d ≥ about 1.4 × 10⁶; "sufficiently large d" there is very large, as the paper allows.
 - **Read only:** Thm 9.9 (simultaneous feasibility of Q1–Q7, H1–H5) and the realization argument of Thm 9.27.
 - **Script:** tools/sha_9_6_9_27_tensorization.py. No gap.
+
+## Round 250 — Ш §8.2.5 (local cost of simultaneous Witt equations) and §8.2.6 (entropy under divisibility conditions)
+
+The proofs behind Thm 8.19, which rounds 245–248 had only read.
+
+- **§8.2.5, powering:** a ≡ b mod p gives a^{p^N} ≡ b^{p^N} mod p^{N+1}, and x^{p^{K−1}} is the Teichmüller lift mod p^K
+  (p = 2, 3, 5, 7): the step "successive powering improves the congruence modulo p to one modulo p^{N+1}".
+- **§8.2.5, flatness:** R₁ over R_M has the periodic resolution by p and p^{M−1} (ker p = im p^{M−1}, ker p^{M−1} =
+  im p) over Z_p and the unramified Z₂[ζ₃]. Control: over Z₃ × F₃, where p is a zero divisor, exactness fails, so
+  "regularity before truncation" is used.
+- **§8.2.5, killing digits:** for random submodules U of sums of Z/p^{k_i}, the successive digit layers sum to length U,
+  and image and kernel lengths of a row map add to the source length; these are the two facts behind "the two lengths
+  add up to the total length of the input rectangles".
+- **§8.2.6, revealing:** the residual entropy is H(X) − H(f(X)).
+- **§8.2.6, an unramified prime in (n, 2n]:** a ramified prime contributes at least (e − 1)/e·log p ≥ (log p)/2 to the
+  log root discriminant (exact cyclotomic discriminants, m ≤ 400). With real prime counts to 2·10⁶, the primes in
+  (n, 2n] outnumber the possible ramified ones as long as R < about n/2; Thm 9.27's R ≤ d^{.0001} is far below
+  e₉₉ ≤ n, so the step holds with room to spare.
+- **Read only:** the shell construction and filtration argument imported from RH §§3.4.33 and 3.9.2.8, the moving of
+  starts, and the fiber-size count in §8.2.6.
+- **Script:** tools/sha_8_2_5_witt_cost_and_primes.py. No gap.
