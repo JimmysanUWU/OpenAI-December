@@ -30,7 +30,9 @@ further down keep their old numbers.
    Thm 10.19's reversal, widths and volume bounds rebuilt in the classical curve model (244). Left for a second reader:
    the ultraproduct and extension machinery (§§5.4–5.7, Thm 5.62's proof, §§5.10.2–5.10.4) and Cor 10.20 / §§10.3–10.11.
 4. **NEW: Ш Chs. 8–9 (Thms 8.19, 8.40, 8.45, 8.64, 9.6, 9.9, 9.27).** The consumers of RH §3.4 and part of the
-   existence theorem for the arithmetic square; BSD uses Thms 8.19 and 9.27. Status: unexamined.
+   existence theorem for the arithmetic square; BSD uses Thms 8.19 and 9.27. Status: rounds 245–252 checked Thms 8.19, 8.40, 8.45, 8.64, 9.6 and Thm 9.27's units,
+   plus the arithmetic of §§8.2.5–8.2.6, §8.6.1 and Lemma 8.63's proof; no gap. Left for a second reader: §§8.6.2–8.6.3, Thm 9.9,
+   Thm 9.27's realization and the RH §3.4 imports.
 5. **Item 0 below: ATG Thm 5.8 above the plane** (one reader). Status unchanged.
 6. **NEW: BSD Chs. 4 and 6 (Thms 4.16, 4.45, 4.74, 4.121, 6.8).** The comparison of translated flags in the
    r_alg ≤ r_an direction, about 245 pages mostly in outline. Status: outline.
