@@ -1,0 +1,6 @@
+PASS 1 tangents affine; own tangent strictly largest on its trimmed bin; slot scores >= probe score, equality iff same bin
+PASS 1c control: on the untrimmed bin boundary two tangents tie, so strictness needs the trim
+PASS 2 share w = v(1 + O(Delta)); normalized coordinates within O(e^{-B/2}) of r
+PASS 3 c_m = Gamma((m+2)/2)/pi^{m/2} normalizes the angular law; far cube mass ~ c_m h^m R^{-(m+2)}
+PASS 4 A/M <= e^{-30L}: G/4 >= 31 L with (L, G) = (e_14, e_18) from log d >= x0  x0 = 1.1454
+ALL PASS

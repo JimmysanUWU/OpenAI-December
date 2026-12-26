@@ -1,6 +1,6 @@
-# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–250)
+# Summary (20 Dec 2026): OpenAI's BSD rank release, after the overnight pass (rounds 1–252)
 
-**Bottom line.** After 250 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
+**Bottom line.** After 252 rounds I have found no gap. Since round 33 the theorems themselves are on firm ground:
 Andrew Sutherland (MIT) checked OpenAI's Lean exports at the commit this review reads, on standard axioms. His
 page, as I could fetch it (04:15 UTC), showed 31/40 checks passed and none failed, with Ш over Q complete (8/8);
 later write-ups report the weak BSD challenge 8/8 and the family at 38/40 or 40/40 with no failure (round 46). The
@@ -211,12 +211,21 @@ written are lowered by about four points each to reflect this.
   criterion of §5.10.1. Thm 10.19's reversal, effective widths and volume bounds in the classical curve model, where
   the volume is exactly Π(u_i)₊ and charging µ instead of ν on the target miscounts (244). Read only: §§5.4–5.7, Thm
   5.62's ultraproduct construction, §§5.10.2–5.10.4, Cor 10.20, Lemma 10.21 and §§10.3–10.11.
-- **Ш Ch. 8, rounds 245–248.** The four theorems BSD and Ш use from Ch. 8, the main consumer of RH §3.4: Thm 8.19 and
-  Example 8.21 in exact Witt arithmetic over W(F₄) (no integer row cuts out the graph of [α]; Frobenius moves it to a
-  complement); Thm 8.40's rules for successive tests in the Shannon depth model (a non-submodular control breaks
-  convexity); Thm 8.45's Wishart estimate by Monte Carlo at the boundary of its hypotheses (holds with wide margin; each
-  hypothesis has a failing control) and its l = m = 1 case exactly; Thm 8.64's parameters (Example 8.54 needs
-  log d ≥ 10) and §8.7.4's multiplier and mass estimates. Round 250 then checked the arithmetic of §§8.2.5–8.2.6 (powering to the Teichmüller lift, the periodic resolution behind flatness, digit-layer lengths, and the count that finds an unramified prime in (n, 2n]). Read only: §8.6 and Lemma 8.63.
+- **Ш Ch. 8 in one place, rounds 245–252.** Ch. 8 is where the Ш paper takes in RH §3.4 (simultaneous congruences for
+  products), and BSD uses its Thm 8.19. What holds:
+  - Thm 8.19 and Example 8.21 in exact Witt arithmetic over W(F₄): no integer row cuts out the graph of [α], and
+    Frobenius moves it to a complement, which is why Witt scalars are allowed (245). Its proof's arithmetic in
+    §§8.2.5–8.2.6: powering to the Teichmüller lift, the periodic resolution behind flatness (fails when p is a zero
+    divisor), digit-layer lengths, and the count that finds an unramified prime in (n, 2n], which needs only
+    R < about n/2 (250).
+  - Thm 8.40's rules for successive tests in the Shannon depth model; a non-submodular control breaks convexity (246).
+  - Thm 8.45's Wishart estimate by Monte Carlo at the edge of its hypotheses, with wide margin, and its l = m = 1 case
+    exactly (247); §8.6.1's digit-depth bookkeeping, where (1 − b)a_{i−1} = D_i is an identity and the final factor
+    (1 − (b − a)a₁)₊ is essentially 1 at the shares Lemma 8.63 supplies (251).
+  - Thm 8.64's parameters (Example 8.54 needs log d ≥ 10) and §8.7.4's estimates (248); Lemma 8.63's proof, where the
+    tangent scores l_c(t) = 2ct − c² make the Jensen rule keep exactly the same-bin product, and A/M ≤ e^{−30L} (252).
+  - Still read only: the parts imported from RH §§3.4.33, 3.9.2.8, §§8.6.2–8.6.3, the summation behind Lemma 8.63's
+    1 − e^{−20L}, and the leakage bound by tangent and secant comparisons.
 - **Ш Ch. 9, round 249.** Thm 9.6's tensorization of optimal scores, brute-forced over every subspace of F₂⁴ and F₂⁶:
   the joint optimum with block tests (coupled or not) is the sum of the parts, and a test mixing blocks breaks it; the
   triangle inequality for separate inputs; Examples 9.5 and 9.13; Thm 9.27's units, and its k fits Def 8.55's bound
@@ -291,7 +300,7 @@ written are lowered by about four points each to reflect this.
     #Br = (a − b)², an integer square for all 717 pairs tried; with the exponent of q changed it is not.
 - **Lean route (round 33).** RH for L(E,s) is proved inside the weak BSD build (statement read, faithful), by a route
   with no quaternions and heavy use of the Dec 14 SA machinery.
-- **Scripts.** 248 in `tools/` (247 Python, 1 shell), each printing PASS or FAIL, most against a control. The logs are
+- **Scripts.** 250 in `tools/` (249 Python, 1 shell), each printing PASS or FAIL, most against a control. The logs are
   in `logs/`.
   Full rerun on 20 Dec (17:25–17:45 UTC, the 150 Python scripts as of round 153): 143 pass; 6 are audits that take
   paper or Lean paths as arguments (hlcites, imports, lean_closure_audit, rh_honest_register_audit,

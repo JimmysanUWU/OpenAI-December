@@ -4155,3 +4155,37 @@ The proofs behind Thm 8.19, which rounds 245–248 had only read.
 - **Read only:** the shell construction and filtration argument imported from RH §§3.4.33 and 3.9.2.8, the moving of
   starts, and the fiber-size count in §8.2.6.
 - **Script:** tools/sha_8_2_5_witt_cost_and_primes.py. No gap.
+
+## Round 251 — Ш §8.6.1 (the proof of Prop 8.43: replacing a factor, separating digits by depth, fresh inputs)
+
+Mostly deductions, checked symbolically; the digit gate exactly.
+
+- **Digit depths:** with a_i = (k − i)/(1 − b) and D_i = 1 + (1 − b)a_i, the identity (1 − b)a_{i−1} = D_i holds
+  identically and (1 − b)a_j − D_i = i − 1 − j ≥ 0 for j < i, which is why the lower digits' products are free at D_i.
+  Control: a_i = k − i (without the division by 1 − b) breaks the overlap.
+- **Depth rule:** moving digit i up to a_i gives the output residue free at (1 − b)a_i; moving back costs at most
+  (1 − a)a_i; the final depths are 1 − (b − a)a_i, least at i = 1, so the factor is (1 − (b − a)a₁)₊. When (b − a)a₁ ≥ 1
+  the factor is 0 and the comparison gives only nonnegativity, as the paper says. Control: a share above b breaks the
+  free read. Cross-check with Lemma 8.63's shares v(1 ± e^{−B/2}): (b − a)a₁ ≤ 4e^{L−B/2}, so the factor is essentially 1
+  where the paper uses it.
+- **Digit gate:** subtracting the lower-digit products leaves p^{i−1}x_i y mod p^i, and multiplication by p^{i−1} is
+  injective on Z/p (exact, p = 2, 3, 5, k ≤ 4); the k digit records encode one p^k-valued record bijectively.
+- **Fresh inputs:** A* − A_p ≤ (C_y − e(y))/a = L/a follows from the two evaluations of the shifted test.
+- **Read only:** the leakage upper bound by tangent and secant comparisons back to the initial arena.
+- **Script:** tools/sha_8_6_1_digit_depths.py. No gap.
+
+## Round 252 — Ш Lemma 8.63 (output of a single hop), the steps of its proof
+
+- **Keeping one product per probe:** the tangent l_c(t) = 2ct − c² is affine, and t² − l_c(t) = (t − c)², so on a trimmed
+  bin its own tangent is strictly the largest. Deduction: the slot scores satisfy (1 − v)l_{c₁}(t) + v·l_{c₂}(s) ≥
+  (1 − v)l_c(t) + v·l_c(s) = l_c((1 − v)t + vs), the probe score, with equality only when both factors come from the
+  probe's bin. So the Jensen rule of Thm 8.45 deletes exactly the cross-bin products. Checked on 2000 random bin grids.
+  Control: on an untrimmed bin boundary two tangents tie, so the trims of η∆ are needed for strictness.
+- **Shares:** w = vs/((1 − v)t + vs) = v(1 + O(∆)) for t, s in one bin; with w within v(1 ± e^{−B/2}) the normalized
+  coordinates are within O(e^{−B/2}) of r.
+- **Angular mass:** c_m = Γ((m + 2)/2)/π^{m/2} normalizes c_m(1 + |s|²)^{−(m+2)/2} (m = 1–4), and a small far cube has
+  mass c_m h^m R^{−(m+2)}, the formula behind log mass = −G + o(G).
+- **A/M ≤ e^{−30L}:** needs G/4 ≥ 31L with (L, G) = (e₁₄, e₁₈), true from log d ≥ 1.15, so the scalar Wishart bound
+  hA(1 − A/M) is within e^{−30L} of hA.
+- **Read only:** the summation of subslot masses against probe depths (the 1 − e^{−20L} claim) and §§8.6.2–8.6.3.
+- **Script:** tools/sha_8_63_single_hop.py. No gap.
