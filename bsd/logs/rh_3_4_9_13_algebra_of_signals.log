@@ -1,0 +1,10 @@
+PASS 1 Def 3.63 (1)-(2): e_U e_V = e_{U cap V}, refinement additive, contractive, scalars off central cell, product rule
+PASS 2 transport on a cell changes valuations by at most sup_U <q, d> (slab: between a and b)
+PASS 3 LP duality: d bounded on U gives d <= C + sum c_i g_i, and t max g_i - d >= -C off U once t >= sum c_i  209 bounded cases
+PASS 3c control: a direction unbounded on U has no nonnegative certificate
+PASS 4 Example 3.73: width (t^{1/3} - b)/t, excess integral (t^{1/3} - b)^2/t = O(t^{-1/3})
+PASS 5 mask bound: refining the arrangement can only lower sum_U int_U (f - v(e_U x))_+ dLambda
+PASS 6 phi e_U = e_{pU} phi (so theta_i e_U = e_{p^i U} theta_i); xi = (T - [t])(T + [t]) mod T^2 - p
+PASS 7 Frobenius shells: (s r - v) dr / r^2 is invariant under r -> p r, v -> p v, so each shell contributes equally
+PASS 7 numeric: equivariant profile gives equal contributions on successive shells  0.5024, 0.5024, 0.5024; 1.7723, 1.7723, 1.7723
+ALL PASS

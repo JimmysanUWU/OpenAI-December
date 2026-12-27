@@ -18,8 +18,8 @@ further down keep their old numbers.
    classical cut model with ready witnesses). Rounds 222–237 then checked the paper's own arithmetic across the
    proof: §§3.7–3.8 on five fields with primes to 10⁷, Q_D on zeros of three Dedekind zeta functions (the ½mµR
    coefficient measured), the Gaussian gauges, the power and token lemmas, the parameter bookkeeping of §§3.6.10–3.6.15,
-   the matroid and graph steps of §§3.4.3–3.4.5, and the branch order in an S₃ field. No gap. What is left for a second
-   reader: the construction of the algebra of signals by deductions (§§3.4.9–3.4.13), §§3.4.27–3.4.29, the terminal-bit
+   the matroid and graph steps of §§3.4.3–3.4.5, and the branch order in an S₃ field. No gap. Round 253 checked the algebra of
+   signals (§§3.4.9–3.4.13) step by step. What is left for a second reader: §§3.4.27–3.4.29, the terminal-bit
    comparison §§3.5.4–3.5.7 and §§3.6.6–3.6.9, 3.6.16–3.6.17. §3.9.2's sector partition and Hall step were rebuilt in
    rounds 238–239.
 2. **Item 1a below: RH Thm 4.41 / Prop 4.130 / §6.40**, the paper's non-classical step. Status unchanged.

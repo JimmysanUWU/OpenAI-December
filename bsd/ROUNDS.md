@@ -4189,3 +4189,22 @@ Mostly deductions, checked symbolically; the digit gate exactly.
   hA(1 − A/M) is within e^{−30L} of hA.
 - **Read only:** the summation of subslot masses against probe depths (the 1 − e^{−20L} claim) and §§8.6.2–8.6.3.
 - **Script:** tools/sha_8_63_single_hop.py. No gap.
+
+## Round 253 — RH §§3.4.9, 3.4.11–3.4.13 (the algebra of signals): a step-by-step proof check
+
+These sections are deductions, so this round checks the argument step by step; the write-up is
+nodes/rh_3_4_9_13_algebra_of_signals.md. Each step is also tested in a classical model: Laurent polynomials with the
+3-adic Gauss norm, frequency = exponent, e_U = truncation.
+
+- **§3.4.11:** cut-mask clauses, uniqueness of summands, idempotence, refinement without boundary terms, product rule
+  and agreement across apartments all follow as written. Example 3.73's excess integral is exactly (t^{1/3} − b)²/t.
+- **§3.4.12:** the LP step works, and its "for large t" means t ≥ Σ c_i. Off U, Σ c_i g_i ≤ (Σ c_i)·max g, so
+  t·max g − d ≥ −C once t ≥ Σ c_i (checked on 209 random polygons; an unbounded direction has no certificate). The
+  slab estimates and transport follow.
+- **§3.4.9.2:** θ_i e_U = e_{p^i U} θ_i follows from θ intertwining projections and φe_V = e_{pV}φ. On Z_p[√p],
+  ξ = (T − [t])(T + [t]), so ξ_σ = T − [t] divides ξ.
+- **§3.4.9.3, §3.4.13:** (sr − v)₊ dr/r² is invariant under r ↦ pr, v ↦ pv, so each Frobenius shell contributes the
+  same, which is why one interval suffices. The mask bound only decreases under refinement, and the order of two probes
+  doesn't matter.
+- **Cited, not re-derived:** Fontaine's ker θ = (ξ), and RH §3.4.3's infimal-convolution read.
+- **Script:** tools/rh_3_4_9_13_algebra_of_signals.py. No gap.
