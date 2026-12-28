@@ -1,0 +1,12 @@
+PASS 1 sublinear + linear on two independent lines => linear (hand proof in the note; no random sublinear counterexample)
+PASS 1c control: linear on one line only (x1 + |x2|), or on rays only, does not give linearity
+PASS 2 reveal: response u e(X) + (v - u) e(f); residual entropy e(X) - e(f) = H(X | f(X))
+PASS 3 e(A+C) + e(B-C) >= e(A+B, A+C) >= e(A+B) + e(C) with C independent; e(S+T) >= e(T)
+PASS 3c control: with C = A (dependent) the second inequality fails
+PASS 4 Eisenstein components: pi^e = p * unit (so powers of T separate)
+PASS 5 min{h,b}_+ <= h_+ 1_{b>0}; sqrt(2 pi) E[(g.H)_+] = 1 (so a copy along H costs log M)
+PASS 6 slope density (1/2)(1+t^2)^{-3/2}: from (1/2) cos theta, mass 1, max 1/2; Monte Carlo weighted by g_H
+PASS 7 splitting: total weight <= 1 + eps; with m = ceil(10B/delta), eps = delta/(4(m+2B)) the loss is <= delta  largest loss/delta = 0.234
+PASS 7c control: with eps = 0 the confinements (slope <= a, slope >= a) meet at a, so the cuts need eps > 0
+PASS 8 compactification: tails 1 - T/sqrt(1+T^2) <= 1/(2T^2); T = 1 + q(2B+1)/delta gives loss <= delta
+ALL PASS

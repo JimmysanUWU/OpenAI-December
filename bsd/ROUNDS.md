@@ -4208,3 +4208,20 @@ nodes/rh_3_4_9_13_algebra_of_signals.md. Each step is also tested in a classical
   doesn't matter.
 - **Cited, not re-derived:** Fontaine's ker θ = (ξ), and RH §3.4.3's infimal-convolution read.
 - **Script:** tools/rh_3_4_9_13_algebra_of_signals.py. No gap.
+
+## Round 254 — RH §§3.4.27–3.4.29 (operations on the observed tuple, vanishing of entropy, splitting): proof check
+
+Grep found no earlier pass. Deductions checked step by step in nodes/rh_3_4_27_29_operations_splitting.md (11 steps);
+explicit constants and controls in the script.
+
+- **§3.4.27:** subadditivity and the recipe comparison are both sublinearity. The reveal step uses a lemma the text
+  states in one sentence: a sublinear function that is linear on two spanning lines is linear. I wrote out its
+  two-line proof. It needs linearity on whole lines, which the paper's motions give. Controls: one line only, or rays
+  only, is not enough. The Ruzsa-type inequality e(A + C) + e(B − C) ≥ e(A + B, A + C) ≥ e(A + B) + e(C) holds on
+  random laws over Z/m, and dependent C (C = A) breaks it.
+- **§3.4.28:** the vanishing criterion and the micro argument follow; π^e = p·unit in Eisenstein components.
+- **§3.4.29:** min{h, b}₊ ≤ h₊1_{b>0}, and the √(2π) normalization makes a copy along H cost at most log M. The slope
+  density is ½(1 + t²)^{−3/2}. In splitting, the weights total at most 1 + ε, and with the paper's m and ε the loss is at
+  most δ/5 + δ/4 (worst 0.23δ over a grid). Compactification tails are 1 − T/√(1 + T²) ≤ 1/(2T²), and the paper's T
+  gives loss ≤ δ/(2T).
+- **Script:** tools/rh_3_4_27_29_operations_splitting.py. No gap.
