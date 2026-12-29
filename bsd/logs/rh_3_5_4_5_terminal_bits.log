@@ -1,0 +1,9 @@
+PASS 1c control: max(x_1..x_m, 0) is linear on rays only; diagonal slope 1 < sum of axis slopes 4
+PASS 2 concavity: (z_l' - z_l)_+ <= (l - l')/(l'' - l')(|z_l'| + |z_l''|)
+PASS 2c control: a convex sequence violates it
+PASS 3 wire value: H - (s/T) E[deg] = log Z_s exactly; truncation at 10gT costs <= 2 exp(-10gs)
+PASS 4 tent integral = log(9/8) for every p; Z1 Z2/Z_{3/2}^2 -> 9/8; Z1/Z2 = 1 + e^{-1/T}; strips O(eta^2)
+PASS 5 [z(z-1)]^h P_i(z) at z = b + w: zero below w^h, P_i(b) = [i = b] at w^h (b in {0,1}, h <= 6)
+PASS 5c control: at b = 1/2 the w^h coefficient is not 1 (b^2 = b is used)
+PASS 6 diagonal score -(4h+1)l/T = wire score - l/T per bit; second sensor matches its wire exactly
+ALL PASS

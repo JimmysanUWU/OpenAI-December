@@ -4225,3 +4225,19 @@ explicit constants and controls in the script.
   most δ/5 + δ/4 (worst 0.23δ over a grid). Compactification tails are 1 − T/√(1 + T²) ≤ 1/(2T²), and the paper's T
   gives loss ≤ δ/(2T).
 - **Script:** tools/rh_3_4_27_29_operations_splitting.py. No gap.
+
+## Round 255 — RH §§3.5.4–3.5.5 (pressure comparison for terminal bits; recovering the bits and the wires): proof check
+
+Round 237's note listed §3.5.4 and §§3.5.5–3.5.7 as read only; this round checks §§3.5.4–3.5.5 step by step
+(nodes/rh_3_5_4_5_terminal_bits.md, 11 steps).
+
+- **§3.5.4:** the scale coefficient α equals the sum of the terminal entropies. The text says "by sublinearity", which
+  gives only ≤. Equality uses round 254's lemma on m axes: sublinear and linear on each coordinate line implies
+  linear. Control: max(x₁, …, x_m, 0) has diagonal slope 1, not m. The concavity bound
+  (z_{l′} − z_l)₊ ≤ (l − l′)/(l″ − l′)(|z_{l′}| + |z_{l″}|) holds, and a convex control fails. The wire value is the
+  Gibbs identity H − (s/T)E[deg] = log Z_s, exact. The tent integral is exactly l log(9/8) for every p,
+  Z₁Z₂/Z_{3/2}² → 9/8, Z₁/Z₂ = 1 + e^{−1/T} ≤ 2, and the η-strips cost (5/4)lη².
+- **§3.5.5:** (b + w)(b + w − 1) = (2b − 1)w + w² for b ∈ {0, 1}, and [z(z − 1)]^h P_i(z) is triangular in w with
+  diagonal P_i(b) = [i = b] (h ≤ 6). At b = ½ this fails, so b² = b is used. The scores match the paper: diagonal
+  −(4h + 1)l/T against wire −4hl/T, and the second sensor is exact.
+- **Script:** tools/rh_3_5_4_5_terminal_bits.py. No gap.
