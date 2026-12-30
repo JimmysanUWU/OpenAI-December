@@ -9,6 +9,7 @@ Source under review: github.com/openai/math at commit `0a7d702ba75db81ba09de7600
 **Later reviews in this repo.**
 - `dec14/`: the Dec 14 release (Beal and primes of order three, Erdős–Mollin–Walsh, the height papers). Start at `dec14/SUMMARY.md`.
 - `bsd/`: the Dec 19 release (BSD rank over Q, RH for L(E,s) and its symmetric powers, finite Ш, Tate for divisors). Start at `bsd/README.md`; readers new to it should begin with `bsd/guides/README.md`.
+- `dec25/`: the Dec 25 release (full BSD for abelian varieties over number fields). In progress: core of paper IV checked, most imports unread. Start at `dec25/SUMMARY.md`.
 
 ## Verdict per result (2026-12-13, after round 9)
 

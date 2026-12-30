@@ -1,0 +1,8 @@
+S1 parsed 467 matched 464 missing [('Definition', '8.2'), ('Lemma', '23.5'), ('Theorem', '31.5')]
+S2 parsed 663 matched 663 missing []
+S3 parsed 608 matched 605 missing [('Definition', '14.1'), ('Definition', '40.1'), ('Definition', '55.5')]
+S4 parsed 260 matched 260 missing []
+Ell parsed 156 matched 156 missing []
+BSD parsed 95 matched 95 missing []
+Hol parsed 27 matched 15 missing [('Definition', '1.1'), ('Definition', '2.4'), ('Definition', '3.4'), ('Definition', '3.5'), ('Definition', '3.8'), ('Definition', '6.7'), ('Example', '3.6'), ('Example', '6.10'), ('Example', '6.4'), ('Lemma', '6.5'), ('Lemma', '6.6'), ('Lemma', '6.9')]
+Art parsed 203 matched 203 missing []

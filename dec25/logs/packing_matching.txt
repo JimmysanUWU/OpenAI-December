@@ -1,0 +1,8 @@
+(2, 1) sources tested 12755 colour clashes 0 | control clashes None
+(3, 1) sources tested 15598 colour clashes 0 | control clashes 275
+(4, 1) sources tested 16121 colour clashes 0 | control clashes 126
+(3, 2) sources tested 5768 colour clashes 0 | control clashes 275
+(5, 2) sources tested 14437 colour clashes 0 | control clashes 300
+(5, 3) sources tested 7563 colour clashes 0 | control clashes 300
+(7, 4) sources tested 8444 colour clashes 0 | control clashes 307
+PASS

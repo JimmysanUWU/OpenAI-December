@@ -1,0 +1,9 @@
+quadrature of Lean omegaIntegral, 11a1 (one real component)        L-side 1.269209304  formula 1.269209304  ratio 1.0000000 PASS
+quadrature of Lean omegaIntegral, 37a1 (two real components)       L-side 5.986917292  formula 5.986917292  ratio 1.0000000 PASS
+11a1/Q: L(1) = Om*5/5^2                                            L-side 0.253841861  formula 0.253841861  ratio 1.0000000 PASS
+37a1/Q: L'(1) = Om*R, R = lim h(x(2^j P))/4^j                      L-side 0.305999774  formula 0.305999773  ratio 1.0000000 PASS
+11a1/Q(i): 4^(-1/2) * 2 covol * c=5 / 5^2                          L-side 0.370308725  formula 0.370308725  ratio 1.0000000 PASS
+11a1/Q(sqrt5): 5^(-1/2) * Om^2 * 5*5 / 5^2                         L-side 0.720412919  formula 0.720412919  ratio 1.0000000 PASS
+37a1/Q(i): 4^(-1/2) * 2 covol * (2R), height summed over K         L-side 0.750124596  formula 0.750124595  ratio 1.0000000 PASS
+control: Lebesgue instead of twice Lebesgue would give ratio 2; h/[K:Q] would give ratio 2 on the last line
+ALL PASS

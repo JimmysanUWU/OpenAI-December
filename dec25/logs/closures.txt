@@ -1,0 +1,320 @@
+== S4:26.3
+closure: 1371 nodes, statements by paper: Counter({'S3': 410, 'S2': 317, 'S1': 223, 'Ell': 95, 'S4': 33, 'Hol': 6})
+most cited inside the closure:
+    48 depth  1 S3:24.2   theorem     Integral operations
+    38 depth  1 S3:3.1    proposition Local lifts
+    36 depth  1 S2:7.8    theorem     Realizations and their kernels
+    33 depth  3 S1:11.23  theorem     Forest bound
+    30 depth  2 S3:7.12   definition  Integral model of the coefficient diagrams
+    30 depth  2 S2:55.3   lemma       Composition, summation and small ranks
+    30 depth  3 S1:11.17  proposition Incidence and restriction
+    28 depth  2 S1:9.7    lemma       Testing the amplitude of a complex
+    27 depth  2 S2:4.6    proposition Dimension from shrinking costs
+    27 depth  3 S1:6.3    definition  Local cost
+    27 depth  7 S1:15.12  theorem     Translation and sections at finite Galois levels
+    26 depth  1 S2:9.15   theorem     Integral section lattices
+    26 depth  2 S2:2.5    lemma       Diagonal tests
+    26 depth  2 S3:11.7   theorem     The frame with coefficients
+    26 depth  3 S1:5.13   theorem     Positive interpolation with prescribed support
+    25 depth  2 S3:9.4    theorem     Lattices for de Rham coefficients
+    25 depth  3 S1:11.7   definition  Frames
+    25 depth  3 S2:27.3   lemma       Cohomology of boxes
+    24 depth  2 S3:11.8   theorem     Integral edge comparison
+    24 depth  3 S1:11.19  lemma       Propagation with one-sided support
+    23 depth  1 S3:29.2   theorem     Filtered coefficient projectives
+    23 depth  2 S2:2.4    proposition Capacity rules
+    23 depth  3 S1:6.4    lemma       Bounds and change of level
+    23 depth  5 S1:11.2   definition  Allowances
+    22 depth  3 S3:86.4   proposition Curvature and the marked central limit
+    21 depth  5 S2:13.7   theorem     Formal restriction and delayed transfer
+    18 depth  1 S2:8.13   corollary   Rank from reduction
+    17 depth  1 S3:26.5   theorem     Simultaneous integral coefficient model
+    17 depth  2 S3:27.3   theorem     Cutoff intervals as divisors
+    17 depth  2 S3:11.11  theorem     Jets and the cutoff quotient
+    17 depth  2 S3:87.1   proposition Common choices
+    16 depth  1 S3:30.7   theorem     Horizontal transport and the cutoff quotient
+    16 depth  2 S2:8.4    lemma       Sums, matrices and compositions
+    16 depth  3 S1:11.16  lemma       Regularity and intersections
+    16 depth  4 S1:4.3    lemma       Limit of length categories
+    15 depth  2 S2:38.5   theorem     Scalar action on local cuts
+    15 depth  2 S3:11.15  theorem     Realization of wide sections
+    15 depth  3 S1:11.9   lemma       Finite \v{C}ech comparison
+    15 depth  3 S3:11.13  proposition Local comparison
+    15 depth  3 S1:14.6   theorem     Section counts and local evaluation
+    15 depth  3 S3:40.5   theorem     Global and Laurent sections
+    15 depth  4 S3:42.9   theorem     Rectangle law
+    14 depth  2 S1:12.3   theorem     Perfect scalar frames
+    14 depth  2 S2:4.2    proposition Automatic continuity
+    14 depth  2 S1:47.4   proposition Entropy topology
+    14 depth  2 S3:30.4   proposition Comparison on high sections
+    14 depth  3 S1:11.18  proposition Recovery of restriction diagrams
+    14 depth  3 S3:26.6   corollary   One system for all positive samples
+    14 depth  4 S1:13.1   theorem     Synthetic Riemann--Roch for a star
+    14 depth  5 S2:23.6   lemma       Compactly supported Galois cohomology
+    13 depth  1 S3:28.5   theorem     Packing in every realization
+    13 depth  1 S2:7.5    proposition Exact completion
+    13 depth  1 S2:39.2   theorem     Matching on all finite blocks
+    13 depth  1 S2:8.3    definition  Controlled lattices and tame maps
+    13 depth  2 S2:3.2    theorem     Haar volume
+    13 depth  3 S3:48.4   theorem     Simultaneous recurrence
+    13 depth  3 S3:44.2   theorem     Layers of sections
+    13 depth  4 S3:s7.5   subsection  Marks for positive Tate twists
+    13 depth  4 S3:58.8   proposition Imposing local depths
+    13 depth  5 S2:s58.6  subsection  The disk identity
+strongly connected components: 21 [2, 2, 3, 3, 62, 7, 2, 30, 7, 2, 4, 2, 9, 3, 8, 9, 225, 2, 4, 6, 7]
+== S4:26.5
+closure: 1350 nodes, statements by paper: Counter({'S3': 410, 'S2': 316, 'S1': 223, 'Ell': 95, 'S4': 20, 'Hol': 6})
+most cited inside the closure:
+    43 depth  3 S3:24.2   theorem     Integral operations
+    33 depth  3 S2:7.8    theorem     Realizations and their kernels
+    33 depth  3 S1:11.23  theorem     Forest bound
+    31 depth  2 S3:3.1    proposition Local lifts
+    30 depth  4 S2:55.3   lemma       Composition, summation and small ranks
+    30 depth  4 S1:11.17  proposition Incidence and restriction
+    29 depth  2 S3:7.12   definition  Integral model of the coefficient diagrams
+    28 depth  2 S1:9.7    lemma       Testing the amplitude of a complex
+    27 depth  3 S2:4.6    proposition Dimension from shrinking costs
+    27 depth  4 S1:6.3    definition  Local cost
+    27 depth 10 S1:15.12  theorem     Translation and sections at finite Galois levels
+    26 depth  5 S1:5.13   theorem     Positive interpolation with prescribed support
+    25 depth  3 S3:11.7   theorem     The frame with coefficients
+    25 depth  3 S1:11.7   definition  Frames
+    25 depth  4 S2:27.3   lemma       Cohomology of boxes
+    25 depth  4 S2:2.5    lemma       Diagonal tests
+    24 depth  3 S3:11.8   theorem     Integral edge comparison
+    24 depth  4 S1:11.19  lemma       Propagation with one-sided support
+    23 depth  3 S2:9.15   theorem     Integral section lattices
+    23 depth  4 S1:6.4    lemma       Bounds and change of level
+    23 depth  7 S1:11.2   definition  Allowances
+    22 depth  6 S3:86.4   proposition Curvature and the marked central limit
+    21 depth  3 S3:9.4    theorem     Lattices for de Rham coefficients
+    21 depth  7 S2:13.7   theorem     Formal restriction and delayed transfer
+    20 depth  4 S2:2.4    proposition Capacity rules
+    17 depth  2 S3:29.2   theorem     Filtered coefficient projectives
+    17 depth  4 S2:8.13   corollary   Rank from reduction
+    16 depth  2 S3:27.3   theorem     Cutoff intervals as divisors
+    16 depth  3 S3:26.5   theorem     Simultaneous integral coefficient model
+    16 depth  3 S2:8.4    lemma       Sums, matrices and compositions
+    16 depth  4 S1:11.16  lemma       Regularity and intersections
+    16 depth  6 S1:4.3    lemma       Limit of length categories
+    15 depth  2 S3:11.11  theorem     Jets and the cutoff quotient
+    15 depth  4 S2:38.5   theorem     Scalar action on local cuts
+    15 depth  4 S3:40.5   theorem     Global and Laurent sections
+    15 depth  5 S3:87.1   proposition Common choices
+    15 depth  5 S1:11.9   lemma       Finite \v{C}ech comparison
+    15 depth  5 S1:14.6   theorem     Section counts and local evaluation
+    15 depth  7 S3:42.9   theorem     Rectangle law
+    14 depth  2 S3:11.15  theorem     Realization of wide sections
+    14 depth  4 S3:26.6   corollary   One system for all positive samples
+    14 depth  5 S2:4.2    proposition Automatic continuity
+    14 depth  5 S1:12.3   theorem     Perfect scalar frames
+    14 depth  5 S1:11.18  proposition Recovery of restriction diagrams
+    14 depth  5 S1:47.4   proposition Entropy topology
+    14 depth  6 S1:13.1   theorem     Synthetic Riemann--Roch for a star
+    14 depth  7 S2:23.6   lemma       Compactly supported Galois cohomology
+    13 depth  2 S3:30.7   theorem     Horizontal transport and the cutoff quotient
+    13 depth  3 S3:30.4   proposition Comparison on high sections
+    13 depth  3 S3:11.13  proposition Local comparison
+    13 depth  4 S2:3.2    theorem     Haar volume
+    13 depth  4 S3:s7.5   subsection  Marks for positive Tate twists
+    13 depth  6 S3:44.2   theorem     Layers of sections
+    13 depth  6 S3:48.4   theorem     Simultaneous recurrence
+    13 depth  7 S3:58.8   proposition Imposing local depths
+    13 depth  8 S2:s58.6  subsection  The disk identity
+    13 depth 10 S1:15.7   definition  Finite-label hypotheses
+    12 depth  3 S2:43.5   lemma       Modification by matrices
+    12 depth  3 S2:8.3    definition  Controlled lattices and tame maps
+    12 depth  3 S3:24.3   theorem     Inversion on a finite pin
+strongly connected components: 20 [2, 2, 3, 3, 62, 2, 7, 30, 7, 2, 4, 2, 9, 8, 9, 3, 225, 4, 2, 6]
+== S4:1.2
+closure: 1573 nodes, statements by paper: Counter({'S3': 413, 'S2': 320, 'S1': 231, 'S4': 104, 'Ell': 100, 'BSD': 35, 'Hol': 6})
+most cited inside the closure:
+    55 depth  4 S3:24.2   theorem     Integral operations
+    41 depth  4 S3:7.12   definition  Integral model of the coefficient diagrams
+    38 depth  4 S3:3.1    proposition Local lifts
+    38 depth  4 S2:7.8    theorem     Realizations and their kernels
+    37 depth  4 S2:55.3   lemma       Composition, summation and small ranks
+    33 depth  5 S1:11.23  theorem     Forest bound
+    32 depth  5 S2:8.13   corollary   Rank from reduction
+    32 depth  5 S1:9.7    lemma       Testing the amplitude of a complex
+    31 depth  3 S2:4.6    proposition Dimension from shrinking costs
+    31 depth  5 S1:5.13   theorem     Positive interpolation with prescribed support
+    30 depth  4 S3:11.7   theorem     The frame with coefficients
+    30 depth  5 S1:11.17  proposition Incidence and restriction
+    29 depth  5 S3:11.8   theorem     Integral edge comparison
+    28 depth  4 S2:9.15   theorem     Integral section lattices
+    28 depth  4 S3:9.4    theorem     Lattices for de Rham coefficients
+    28 depth  5 S1:6.3    definition  Local cost
+    27 depth  2 S3:86.4   proposition Curvature and the marked central limit
+    27 depth  4 S2:2.5    lemma       Diagonal tests
+    27 depth  5 S1:11.7   definition  Frames
+    27 depth  8 S1:15.12  theorem     Translation and sections at finite Galois levels
+    26 depth  5 S2:27.3   lemma       Cohomology of boxes
+    26 depth  5 S1:6.4    lemma       Bounds and change of level
+    25 depth  5 S1:11.19  lemma       Propagation with one-sided support
+    25 depth  5 S1:11.2   definition  Allowances
+    24 depth  3 S3:29.2   theorem     Filtered coefficient projectives
+    24 depth  4 S2:2.4    proposition Capacity rules
+    23 depth  3 S3:87.1   proposition Common choices
+    23 depth  4 S3:26.5   theorem     Simultaneous integral coefficient model
+    21 depth  5 S2:13.7   theorem     Formal restriction and delayed transfer
+    19 depth  4 S3:40.5   theorem     Global and Laurent sections
+    19 depth  5 S2:8.4    lemma       Sums, matrices and compositions
+    17 depth  3 S2:66.4   lemma       Action on the union
+    17 depth  4 S3:50.2   theorem     Arithmetic star systems
+    17 depth  4 S3:11.11  theorem     Jets and the cutoff quotient
+    17 depth  4 S3:11.15  theorem     Realization of wide sections
+    17 depth  4 S3:27.3   theorem     Cutoff intervals as divisors
+    17 depth  5 S1:14.6   theorem     Section counts and local evaluation
+    17 depth  5 S1:4.3    lemma       Limit of length categories
+    16 depth  2 S2:7.10   theorem     Product formula
+    16 depth  4 S3:30.7   theorem     Horizontal transport and the cutoff quotient
+    16 depth  4 S3:26.6   corollary   One system for all positive samples
+    16 depth  4 S3:11.13  proposition Local comparison
+    16 depth  5 S2:38.5   theorem     Scalar action on local cuts
+    16 depth  5 S3:24.3   theorem     Inversion on a finite pin
+    16 depth  6 S1:3.9    proposition Pair laws and addition
+    16 depth  6 S1:11.16  lemma       Regularity and intersections
+    15 depth  2 S4:6.8    proposition Fixed arithmetic systems
+    15 depth  3 S3:78.6   theorem     The analytic system of open ports
+    15 depth  4 S2:4.2    proposition Automatic continuity
+    15 depth  4 S3:42.9   theorem     Rectangle law
+    15 depth  4 S2:s58.6  subsection  The disk identity
+    15 depth  5 S1:12.3   theorem     Perfect scalar frames
+    15 depth  5 S2:43.5   lemma       Modification by matrices
+    15 depth  6 S1:11.9   lemma       Finite \v{C}ech comparison
+    15 depth  8 S1:15.7   definition  Finite-label hypotheses
+    14 depth  2 S3:5.3    theorem     The two punctured volumes
+    14 depth  4 S2:39.2   theorem     Matching on all finite blocks
+    14 depth  4 S3:30.4   proposition Comparison on high sections
+    14 depth  4 S3:s7.5   subsection  Marks for positive Tate twists
+    14 depth  4 S2:8.3    definition  Controlled lattices and tame maps
+strongly connected components: 23 [2, 2, 3, 3, 62, 7, 2, 30, 7, 2, 4, 2, 9, 3, 8, 9, 225, 31, 4, 2, 6, 7, 50]
+== S4:1.3
+closure: 1573 nodes, statements by paper: Counter({'S3': 413, 'S2': 320, 'S1': 231, 'S4': 104, 'Ell': 100, 'BSD': 35, 'Hol': 6})
+most cited inside the closure:
+    55 depth  2 S3:24.2   theorem     Integral operations
+    41 depth  3 S3:7.12   definition  Integral model of the coefficient diagrams
+    38 depth  2 S2:7.8    theorem     Realizations and their kernels
+    38 depth  2 S3:3.1    proposition Local lifts
+    37 depth  3 S2:55.3   lemma       Composition, summation and small ranks
+    33 depth  4 S1:11.23  theorem     Forest bound
+    32 depth  2 S2:8.13   corollary   Rank from reduction
+    32 depth  3 S1:9.7    lemma       Testing the amplitude of a complex
+    31 depth  2 S2:4.6    proposition Dimension from shrinking costs
+    31 depth  4 S1:5.13   theorem     Positive interpolation with prescribed support
+    30 depth  3 S3:11.7   theorem     The frame with coefficients
+    30 depth  4 S1:11.17  proposition Incidence and restriction
+    29 depth  3 S3:11.8   theorem     Integral edge comparison
+    28 depth  2 S2:9.15   theorem     Integral section lattices
+    28 depth  3 S3:9.4    theorem     Lattices for de Rham coefficients
+    28 depth  4 S1:6.3    definition  Local cost
+    27 depth  3 S2:2.5    lemma       Diagonal tests
+    27 depth  3 S3:86.4   proposition Curvature and the marked central limit
+    27 depth  4 S1:11.7   definition  Frames
+    27 depth  7 S1:15.12  theorem     Translation and sections at finite Galois levels
+    26 depth  4 S2:27.3   lemma       Cohomology of boxes
+    26 depth  4 S1:6.4    lemma       Bounds and change of level
+    25 depth  4 S1:11.19  lemma       Propagation with one-sided support
+    25 depth  6 S1:11.2   definition  Allowances
+    24 depth  2 S3:29.2   theorem     Filtered coefficient projectives
+    24 depth  3 S2:2.4    proposition Capacity rules
+    23 depth  2 S3:26.5   theorem     Simultaneous integral coefficient model
+    23 depth  3 S3:87.1   proposition Common choices
+    21 depth  5 S2:13.7   theorem     Formal restriction and delayed transfer
+    19 depth  3 S2:8.4    lemma       Sums, matrices and compositions
+    19 depth  4 S3:40.5   theorem     Global and Laurent sections
+    17 depth  3 S3:11.11  theorem     Jets and the cutoff quotient
+    17 depth  3 S3:27.3   theorem     Cutoff intervals as divisors
+    17 depth  3 S3:11.15  theorem     Realization of wide sections
+    17 depth  4 S2:66.4   lemma       Action on the union
+    17 depth  4 S3:50.2   theorem     Arithmetic star systems
+    17 depth  4 S1:14.6   theorem     Section counts and local evaluation
+    17 depth  5 S1:4.3    lemma       Limit of length categories
+    16 depth  1 S2:7.10   theorem     Product formula
+    16 depth  2 S3:30.7   theorem     Horizontal transport and the cutoff quotient
+    16 depth  3 S2:38.5   theorem     Scalar action on local cuts
+    16 depth  3 S3:24.3   theorem     Inversion on a finite pin
+    16 depth  4 S3:26.6   corollary   One system for all positive samples
+    16 depth  4 S1:11.16  lemma       Regularity and intersections
+    16 depth  4 S3:11.13  proposition Local comparison
+    16 depth  5 S1:3.9    proposition Pair laws and addition
+    15 depth  2 S4:6.8    proposition Fixed arithmetic systems
+    15 depth  3 S2:4.2    proposition Automatic continuity
+    15 depth  3 S1:12.3   theorem     Perfect scalar frames
+    15 depth  4 S3:78.6   theorem     The analytic system of open ports
+    15 depth  4 S1:11.9   lemma       Finite \v{C}ech comparison
+    15 depth  4 S2:43.5   lemma       Modification by matrices
+    15 depth  5 S3:42.9   theorem     Rectangle law
+    15 depth  5 S2:s58.6  subsection  The disk identity
+    15 depth  7 S1:15.7   definition  Finite-label hypotheses
+    14 depth  2 S2:8.3    definition  Controlled lattices and tame maps
+    14 depth  2 S2:39.2   theorem     Matching on all finite blocks
+    14 depth  3 S3:5.3    theorem     The two punctured volumes
+    14 depth  3 S1:47.4   proposition Entropy topology
+    14 depth  3 S3:30.4   proposition Comparison on high sections
+strongly connected components: 23 [2, 2, 3, 3, 62, 7, 2, 30, 7, 2, 4, 9, 2, 8, 3, 9, 225, 31, 2, 4, 6, 7, 50]
+== BSD:1.1
+closure: 1573 nodes, statements by paper: Counter({'S3': 413, 'S2': 320, 'S1': 231, 'S4': 104, 'Ell': 100, 'BSD': 35, 'Hol': 6})
+most cited inside the closure:
+    55 depth  3 S3:24.2   theorem     Integral operations
+    41 depth  3 S3:7.12   definition  Integral model of the coefficient diagrams
+    38 depth  3 S3:3.1    proposition Local lifts
+    38 depth  3 S2:7.8    theorem     Realizations and their kernels
+    37 depth  4 S2:55.3   lemma       Composition, summation and small ranks
+    33 depth  4 S1:11.23  theorem     Forest bound
+    32 depth  3 S2:8.13   corollary   Rank from reduction
+    32 depth  4 S1:9.7    lemma       Testing the amplitude of a complex
+    31 depth  3 S2:4.6    proposition Dimension from shrinking costs
+    31 depth  4 S1:5.13   theorem     Positive interpolation with prescribed support
+    30 depth  3 S3:11.7   theorem     The frame with coefficients
+    30 depth  5 S1:11.17  proposition Incidence and restriction
+    29 depth  3 S3:11.8   theorem     Integral edge comparison
+    28 depth  3 S2:9.15   theorem     Integral section lattices
+    28 depth  3 S3:9.4    theorem     Lattices for de Rham coefficients
+    28 depth  4 S1:6.3    definition  Local cost
+    27 depth  3 S3:86.4   proposition Curvature and the marked central limit
+    27 depth  4 S1:11.7   definition  Frames
+    27 depth  4 S2:2.5    lemma       Diagonal tests
+    27 depth  6 S1:15.12  theorem     Translation and sections at finite Galois levels
+    26 depth  4 S1:6.4    lemma       Bounds and change of level
+    26 depth  4 S2:27.3   lemma       Cohomology of boxes
+    25 depth  4 S1:11.19  lemma       Propagation with one-sided support
+    25 depth  5 S1:11.2   definition  Allowances
+    24 depth  2 S3:29.2   theorem     Filtered coefficient projectives
+    24 depth  4 S2:2.4    proposition Capacity rules
+    23 depth  2 S3:87.1   proposition Common choices
+    23 depth  2 S3:26.5   theorem     Simultaneous integral coefficient model
+    21 depth  4 S2:13.7   theorem     Formal restriction and delayed transfer
+    19 depth  3 S3:40.5   theorem     Global and Laurent sections
+    19 depth  4 S2:8.4    lemma       Sums, matrices and compositions
+    17 depth  3 S3:50.2   theorem     Arithmetic star systems
+    17 depth  3 S3:11.11  theorem     Jets and the cutoff quotient
+    17 depth  3 S3:27.3   theorem     Cutoff intervals as divisors
+    17 depth  3 S3:11.15  theorem     Realization of wide sections
+    17 depth  4 S2:66.4   lemma       Action on the union
+    17 depth  4 S1:14.6   theorem     Section counts and local evaluation
+    17 depth  4 S1:4.3    lemma       Limit of length categories
+    16 depth  2 S2:7.10   theorem     Product formula
+    16 depth  3 S3:26.6   corollary   One system for all positive samples
+    16 depth  3 S3:30.7   theorem     Horizontal transport and the cutoff quotient
+    16 depth  3 S3:24.3   theorem     Inversion on a finite pin
+    16 depth  4 S2:38.5   theorem     Scalar action on local cuts
+    16 depth  5 S1:3.9    proposition Pair laws and addition
+    16 depth  5 S3:11.13  proposition Local comparison
+    16 depth  5 S1:11.16  lemma       Regularity and intersections
+    15 depth  3 S3:78.6   theorem     The analytic system of open ports
+    15 depth  3 S4:6.8    proposition Fixed arithmetic systems
+    15 depth  4 S1:12.3   theorem     Perfect scalar frames
+    15 depth  4 S2:4.2    proposition Automatic continuity
+    15 depth  4 S2:43.5   lemma       Modification by matrices
+    15 depth  5 S1:11.9   lemma       Finite \v{C}ech comparison
+    15 depth  5 S2:s58.6  subsection  The disk identity
+    15 depth  5 S3:42.9   theorem     Rectangle law
+    15 depth  6 S1:15.7   definition  Finite-label hypotheses
+    14 depth  2 S3:5.3    theorem     The two punctured volumes
+    14 depth  3 S2:39.2   theorem     Matching on all finite blocks
+    14 depth  3 S2:8.3    definition  Controlled lattices and tame maps
+    14 depth  4 S3:s7.5   subsection  Marks for positive Tate twists
+    14 depth  4 S2:55.6   theorem     Products and limits of depth matrices
+strongly connected components: 23 [2, 2, 2, 3, 3, 62, 7, 30, 7, 2, 2, 4, 9, 8, 3, 9, 225, 31, 4, 2, 6, 7, 50]

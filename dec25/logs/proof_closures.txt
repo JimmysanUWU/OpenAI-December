@@ -1,0 +1,19 @@
+proof-only closure of ['S4:26.3'] 399 Counter({'S3': 150, 'S2': 139, 'S1': 85, 'S4': 20, 'Hol': 5})
+
+proof-only closure of ['S4:26.5'] 246 Counter({'S2': 97, 'S1': 81, 'S3': 50, 'S4': 13, 'Hol': 5})
+
+proof-only closure of ['S4:1.2'] 776 Counter({'S3': 355, 'S2': 261, 'S1': 86, 'Ell': 62, 'S4': 6, 'Hol': 6})
+SCC 2
+    S3:64.5 proposition | The marked Selmer triangle -> ['S3:64.8']
+    S3:64.8 corollary | Integral change of condition -> ['S3:64.5']
+
+proof-only closure of ['S4:1.3'] 882 Counter({'S3': 362, 'S2': 262, 'S1': 135, 'Ell': 69, 'S4': 28, 'BSD': 20, 'Hol': 6})
+SCC 2
+    S3:64.5 proposition | The marked Selmer triangle -> ['S3:64.8']
+    S3:64.8 corollary | Integral change of condition -> ['S3:64.5']
+
+proof-only closure of ['BSD:1.1'] 887 Counter({'S3': 362, 'S2': 262, 'S1': 135, 'Ell': 69, 'S4': 30, 'BSD': 23, 'Hol': 6})
+SCC 2
+    S3:64.5 proposition | The marked Selmer triangle -> ['S3:64.8']
+    S3:64.8 corollary | Integral change of condition -> ['S3:64.5']
+
