@@ -1,8 +1,8 @@
 # Proof map
 
-Counts come from `tools/depgraph.py` (citations read from the LaTeX) and `tools/cycles.py` (citations made inside proofs of numbered
-statements). Statement numbers were compared with the PDFs: 2,461 of 2,479 numbered statements in the eight papers match
-(`logs/pdfcheck.txt`); every miss in S1 to S3 is a layout effect as far as seen, and numbers in Hol after §2 may be off.
+Counts come from `tools/depgraph.py` (citations read from the LaTeX), `tools/cycles.py` (citations made inside proof environments) and `tools/deferred.py`
+(also proofs that stand in running text). Statement numbers were compared with the PDFs: 2,487 of 2,493 numbered statements in the eight papers match
+(`logs/pdfcheck.txt`), and the six misses are layout effects as far as seen.
 
 ## Shape of the argument
 
@@ -18,23 +18,32 @@ Dec 11–12 trunk ─┬─ Dec 19 H (RH, symmetric powers) ── S1 15.12, S1 
  BSD Thm 1.3 (Frobenius cancellation) ── sign ──────────────► BSD Thm 1.1: full BSD over K
 ```
 
-## Size of what each result rests on (proof citations only)
+## Size of what each result rests on
 
-| Result | Statements | S1 | S2 | S3 | S4 | Ell | BSD | Hol | L-function of A, or Ш |
-|---|---|---|---|---|---|---|---|---|---|
-| S4 26.5 simultaneous approximation | 246 | 81 | 97 | 50 | 13 | 0 | 0 | 5 | none |
-| **S4 26.3 arithmetic Lie coordinates** | **399** | 85 | 139 | 150 | 20 | 0 | 0 | 5 | **none** |
-| S4 1.2 error is δ | 776 | 86 | 261 | 355 | 6 | 62 | 0 | 6 | FullSha Thm 1.1 at S3 4.5, 5.3; Kato's zeta elements |
-| S4 1.3 δ = 0 | 882 | 135 | 262 | 362 | 28 | 69 | 20 | 6 | as 1.2, with H Thm 1.1 and R Thm 1.1 |
-| BSD 1.1 full BSD | 887 | 135 | 262 | 362 | 30 | 69 | 23 | 6 | as above |
+| Result | In proof environments | With proofs in running text | S1 | S2 | S3 | S4 | Ell | BSD | Hol | L-function of A, or Ш |
+|---|---|---|---|---|---|---|---|---|---|---|
+| S4 26.5 simultaneous approximation | 256 | 401 | 217 | 103 | 56 | 13 | 0 | 0 | 12 | none |
+| **S4 26.3 arithmetic Lie coordinates** | 417 | **556** | 220 | 140 | 164 | 20 | 0 | 0 | 12 | **none** |
+| S4 1.2 error is δ | 827 | 1,029 | 220 | 311 | 381 | 37 | 68 | 0 | 12 | FullSha Thm 1.1 at S3 4.5, 5.3; Kato's zeta elements |
+| S4 1.3 δ = 0 | 933 | 1,066 | 221 | 311 | 384 | 39 | 75 | 24 | 12 | as 1.2, with H Thm 1.1 and R Thm 1.1 |
+| BSD 1.1 full BSD | 938 | 1,071 | 221 | 311 | 384 | 41 | 75 | 27 | 12 | as above |
 
-Limits of this table: it is built from explicit citations inside proofs. See *Hidden inputs* below for what that misses.
+The per-paper columns are for the larger count. That count follows every citation in the rest of the section for the 34 results that have no proof environment, so it is an upper bound.
+The first version of this page gave 399 for S4 26.3. It skipped those proofs, and credited a few proofs to the wrong statement.
+Both counts come from explicit citations. See *Hidden inputs* below for what that misses.
 
 ## Cycles
-Three among all proof citations, none a circular argument in this closure:
+Cycles under S4 26.3, all read, none a circular argument:
+- **S3 24.2 → 24.7 → 24.3 → 24.2.** Part (4) of 24.2 uses 24.7 and 24.3. These use only part (2) of 24.2, which is proved first.
+- **S1 53.1 → 56.1 → 53.1.** 53.1 comes first. The citation of 56.1 is an outlook at the end of its section.
+- **Hol 6.4 ↔ 6.11.** 6.11 is one step of the proof of 6.4 and refers to 6.4 only for the shape of its estimates.
+
+Further cycles under S4 1.2 and full BSD:
 - **S3 64.5 ↔ 64.8.** 64.5 only announces that vanishing in Q itself needs 64.8.
-- **S1 2.9 ↔ 53.4.** 2.9 is the introduction's statement of 53.1. The proof of 53.4 cites it for a length formula that 53.1 gives; 53.4 is not used for 53.1.
-- **Art 7.2 → 7.11 → 7.9.** Outside this closure. Not looked at.
+- **S2 1.5, 1.6 and 23.4 with 29 others.** 1.5 and 1.6 are the introduction's statements and point to applications in S3 and S4; 23.4 mentions 52.9 as an outlook. Without these three citations there is no cycle.
+- **Ell 16.3 with 17.2, 17.6, 17.8, 18.1, 1.7.** 16.3 has no proof environment. The citations seen are remarks after the result. *Not checked further.*
+- **S1 2.9 ↔ 53.4.** Outside these closures. 2.9 states 53.1 in the introduction; 53.4 cites it for a length formula that 53.1 gives.
+- **Art 7.2 → 7.11 → 7.9.** Outside these closures. Not looked at.
 
 Forward citations: S4 3.1 cites BSD 1.2, 1.4 and §1.1 for continuation and nonvanishing. That part of BSD does not use Theorem 1.2 or 1.3 of S4.
 
@@ -48,7 +57,7 @@ of S4 26.3 followed the statements, definitions and section text as well (660 it
 3. **S3 87.1 → 86.4.** For elliptic samples of positive rank, 86.4 assumes full marks at one prime and a nonzero real period determinant. No point marks are placed on G in 26.3, so it does not enter.
 4. **S3 83.8.** The definition of c_v uses only G over Q_v and one rational basis of Lie(G). It does not assume that the c_v come from one map.
 
-Not excluded: a hidden use in the 277 statements not read. Details on 3 and 4 are in [nodes/gateways.md](nodes/gateways.md).
+Not excluded: a hidden use in the 428 statements not read. Details on 3 and 4 are in [nodes/gateways.md](nodes/gateways.md).
 
 ## Status of the load-bearing results
 
@@ -68,7 +77,8 @@ Not excluded: a hidden use in the 277 statements not read. Details on 3 and 4 ar
 | S1 9.7, 11.19, 11.21, 47.6; S2 27.4, 27.5 | Splitting by width, propagation constants, cost of a cut, grid detection | re-derived |
 | S1 11.9–11.23, 5.6, 5.13, 47.9; S2 3.2, 8.4, 27.3, 35, 37.3, 43.5, 43.10, 55.3; S3 9.4, 11.7–11.15, 42.5 | Forest bound, explicit formula, lengths, windows, jets, legs | read; ranges of integrals and valuations redone |
 | S3 87.1, 83.8 | One system for everything; the local coordinates | read; [details](nodes/gateways.md) |
-| S2 25.11, 39.2, 47.3, 8.3; S3 24.2, 26.5, 27.3; S1 47.4, 53.1, 54.6, 54.13 | Supports, matching, integral operations | statement |
+| S3 24.2, 24.3, 24.7, 26.5, 26.6 | Lifting operations to integral ones; one model for all primes | read; the scaled inverse in 24.3 and the coprime-denominator step in 24.2(4) redone |
+| S2 25.11, 39.2, 47.3, 8.3; S3 27.3; S1 47.4, 53.1, 54.6, 54.13 | Supports, matching, integral operations | statement |
 | S1 15.12 | Extends H Thm 10.19 to finite Galois levels. A new proof on H's pattern, not a quotation | read |
 | S1 17.6 | Second gateway to H. Redoes H §§6.29–6.40 for pencils | read; [details](nodes/gateways.md) |
 | everything else in the closure | | not read; ranked in `logs/coverage.txt` |

@@ -1,7 +1,4 @@
-{'S1': 725, 'S2': 994, 'S3': 985, 'S4': 473, 'Ell': 276, 'BSD': 161, 'Hol': 53, 'Art': 350} 11536 edges 2363 external 9 unresolved
-  ? ('S1:s2.4', 'missing', 'Hol:6.14', 'Example~6.14 and Corollary~6.5')
-  ? ('S1:5.13', 'missing', 'Hol:6.13', 'proof of Corollary~6.13')
-  ? ('S1:13.11', 'missing', 'Hol:6.14', 'Example~6.14')
+{'S1': 725, 'S2': 994, 'S3': 985, 'S4': 473, 'Ell': 276, 'BSD': 161, 'Hol': 67, 'Art': 350} 11551 edges 2363 external 6 unresolved
   ? ('S1', 'nolabel', '#1')
   ? ('S2', 'nolabel', '#1')
   ? ('S3', 'nolabel', '#1')

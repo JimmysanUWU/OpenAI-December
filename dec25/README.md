@@ -24,5 +24,5 @@ Hol = Artin holomorphy; Art = Artin twists. H, R, FullSha = the Dec 19 papers on
 
 **Running the tools.** Put the LaTeX files as `S1.tex … Hol.tex` in a folder `SRC`, then
 `python3 -I tools/depgraph.py SRC graph.json`, `tools/cycles.py graph.json S4:26.3`, `tools/closure.py graph.json S4:26.3`,
-`tools/coverage.py graph.json logs/status.json S4:26.3`, `tools/pdfcheck.py graph.json S4=S4.txt`.
+`tools/deferred.py SRC graph.json S4:26.3`, `tools/coverage.py graph.json logs/status.json --src SRC S4:26.3`, `tools/pdfcheck.py graph.json S4=S4.txt`.
 `tools/bsd_normalization.py` and `tools/packing_matching.py` need no input.

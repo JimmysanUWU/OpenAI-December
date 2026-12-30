@@ -25,7 +25,7 @@ keeps heights and local charges in the iterated limit.
 - *Maps.* A geometric map acts by its integral Betti matrix, the same for every coefficient prime. Relations among maps lift because finite coefficients detect them.
 - *A hypothesis that is not used here.* 87.1 cites S3 86.4. For elliptic samples of positive rank, 86.4 assumes marks that are full at one prime and a nonzero real period determinant. Theorem 26.3 puts no point marks on G, so this does not enter.
 
-*Status: read with proof. S3 26.5, 26.6, 24.2 and S2 39.2, on which it rests, are at "statement".*
+*Status: read with proof, and so are S3 24.2, 26.5 and 26.6 on which it rests. S2 39.2 is at "statement", and S1 53.1 (whose proof fills most of paper I) is not read.*
 
 ## S3 83.8 (the local coordinates c_v)
 

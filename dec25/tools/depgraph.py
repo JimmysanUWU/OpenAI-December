@@ -9,6 +9,7 @@ import re, sys, json, os
 KEY = {'II':'S1','III':'S2','IV':'S3','V':'Ell','VI':'S4','VII':'BSD','VIII':'Art','I':'Hol','ArtinI':'Hol'}
 THM = {'theorem','lemma','proposition','corollary','claim','definition','convention','construction',
        'notation','assumption','example','remark'}
+ALIAS = {'thm':'theorem','prop':'proposition','cor':'corollary','rem':'remark'}   # names used in Hol.tex
 EQ = {'equation','align','gather','multline','alignat','flalign','eqnarray'}
 def strip(t):
     return '\n'.join(re.sub(r'(?<!\\)%.*','',l) for l in t.split('\n'))
@@ -44,7 +45,7 @@ def parse(paper, path):
             else: eq=v(eq)
             continue
         if g[0]=='begin':
-            env=g[1]; e=env.rstrip('*')
+            env=ALIAS.get(g[1],g[1]); e=env.rstrip('*')
             if e in THM and not env.endswith('*'):
                 thm+=1; nid=f'{paper}:{secname()}.{thm}'
                 title=re.match(r'\s*\[((?:[^\[\]]|\[[^\]]*\])*)\]', t[m.end():m.end()+400])
@@ -54,7 +55,7 @@ def parse(paper, path):
                 mm=re.match(r'\s*\[((?:[^\[\]]|\[[^\]]*\]|\{[^}]*\})*)\]', t[m.end():m.end()+400])
                 target=('?',last)
                 if mm:
-                    r=re.search(r'\\[Cc]ref\{([^}]*)\}', mm.group(1))
+                    r=re.search(r'\\(?:[Cc]|auto)?ref\{([^}]*)\}', mm.group(1))
                     if r: target=('lab',r.group(1).split(',')[0])
                 stack.append(('proof',target))
             elif env in EQ:

@@ -1,8 +1,11 @@
-proof-only closure of [] 4017 Counter({'S2': 994, 'S3': 985, 'S1': 725, 'S4': 473, 'Art': 350, 'Ell': 276, 'BSD': 161, 'Hol': 53})
+proof-only closure of [] 4031 Counter({'S2': 994, 'S3': 985, 'S1': 725, 'S4': 473, 'Art': 350, 'Ell': 276, 'BSD': 161, 'Hol': 67})
 SCC 3
     Art:7.11 lemma |  -> ['Art:7.9']
     Art:7.2 theorem | Individual rank equality -> ['Art:7.11']
     Art:7.9 proposition |  -> ['Art:7.2']
+SCC 2
+    Hol:6.11 lemma | One step of the construction -> ['Hol:6.4']
+    Hol:6.4 theorem | Positive Hermite interpolation -> ['Hol:6.11']
 SCC 2
     S3:64.5 proposition | The marked Selmer triangle -> ['S3:64.8']
     S3:64.8 corollary | Integral change of condition -> ['S3:64.5']

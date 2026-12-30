@@ -21,3 +21,9 @@ the transport of coefficient lattices in S4 27.3, the support step in S4 §29, a
 S1 §5.1 (Artin holomorphy and RH for Artin L-functions, used throughout). *Correction to round 1:* "no L-value input" is right for L-functions of A only. Artin L-functions are an input.
 
 **8. Imports, second batch.** S1 17.6, 9.7, §11, 5.13, 47.9; S2 27.3–27.5, 35, 37.3, 38.5, 43.5, 43.10, 55.3; S3 9.4, 11.7–11.15, 42.5, 69, 70, 87.1. The frequency rule (S3 69.7) and digit recovery (S3 70.7) were redone, because the inverse in 26.3 depends on them. No gap.
+
+**9. Correction to the counts.** S3 24.2 has no proof environment: its proof is the running text of its section. A search found 34 such results in the eight papers. The parser had skipped their proofs, and it also credited proofs titled
+"Proof of Theorem …" to the wrong statement when the title used a plain reference. After both fixes, and with Hol's own environment names read, the count for Theorem 26.3 went from 399 to between 417 and 556. Most of the increase is S1 53.1, which rests on most of paper I.
+New cycles appeared. Those under 26.3 were read, and none is circular.
+
+**10. Integral operations.** S3 24.2 to 24.7, 26.5 and 26.6 read. Two steps redone: the scaled inverse Σ q^{m−1−j}(−JN)^jJ in 24.3 telescopes to q^m, and in 24.2(4) two rational inverses with coprime denominators agree, so their common value is integral. No gap.

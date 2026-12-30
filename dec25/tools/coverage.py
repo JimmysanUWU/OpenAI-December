@@ -1,13 +1,19 @@
-"""coverage.py graph.json status.json [ROOT ...] : how much of a proof-citation closure has been checked.
-status.json maps a status word to a list of statements or ranges ("S2:4.2-4.11")."""
+"""coverage.py graph.json status.json [--src SRC_DIR] [ROOT ...] : how much of a proof-citation closure has been checked.
+status.json maps a status word to a list of statements or ranges ("S2:4.2-4.11").
+With --src, proofs standing in running text are followed too (deferred.py)."""
 import json,sys,collections,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from closure import closure
+SRC=None
+if '--src' in sys.argv: i=sys.argv.index('--src'); SRC=sys.argv[i+1]; del sys.argv[i:i+2]
 g=json.load(open(sys.argv[1])); N=g['nodes']; st=json.load(open(sys.argv[2])); roots=sys.argv[3:] or ['S4:26.3']
 isst=lambda x: x in N and N[x]['kind'] not in('section','subsection')
 adj=collections.defaultdict(set)
 for a,b,k in g['edges']:
     if k=='proof' and isst(a) and isst(b): adj[a].add(b)
+if SRC:
+    from deferred import adjacency
+    adj,_=adjacency(SRC,g)
 S={}
 for w,l in st.items():
     for r in l:
