@@ -1,7 +1,7 @@
 # Summary (2026-12-31, Sydney)
 
 **No gap found so far, and no circular step in the citations.** The core argument of paper IV holds, given the results it imports.
-About three quarters of those imports have not been read, so this is a check of the core and not yet of the whole proof.
+All of paper I has now been read. Large parts of papers II and III have not, so this is a check of the core and of paper I, not yet of the whole proof.
 
 ## What was asked
 Paper IV proves that a certain error term δ is zero (Theorem 1.3). That turns "BSD up to an unknown factor depending only on the
@@ -20,19 +20,21 @@ whether that map really has a two-sided inverse, and whether the argument quietl
 3. **It does not prove too much.** Rescaling the coordinate at a single prime breaks the argument, because p and infinity are linked by
    evaluating the same algebraic number at both.
 4. **The core of paper I holds given its inputs.** Its main theorem builds one category containing the sections at every pole. The top layer, S1 §§50–53, is [written out](nodes/paper_I_sections.md):
-   rigidity of the jet laws, the entropy inequality, and independence from a maximal model. No gap. Its weakest unread input is S1 48.4, on products of sections.
+   rigidity of the jet laws, the entropy inequality, and independence from a maximal model. No gap. Everything below it has been read too:
+   [products of sections](nodes/paper_I_products.md), and [frames, counts, rigid places and integral labels](nodes/paper_I_frames_and_places.md). No gap there either.
+   **An outside test:** its energy formula and its convolution inequality together imply that an irreducible orthogonal Artin L-function has no simple zero at 1/2, while a symplectic one may.
+   That is what is known from root numbers (Fröhlich–Queyranne; Armitage, Serre). A wrong constant in either result would have failed this test.
 5. **The Lean statement of full BSD matches Theorem 1.1 of the general paper.** Every ingredient was compared, and the normalizations pass a numeric
    test on 11a1 and 37a1 over Q, Q(i) and Q(√5). Sutherland's build passes this statement, with two author patches to solution files.
 6. **The Dec 25 correction to Prop 18.3 of the finite-Ш paper is sound.** The old sentence was false; only the logarithm of the count is used.
 
 ## What is not checked
-- Of the 556 statements under Theorem 26.3, 32 are re-derived, 96 read with proof, 21 compared by statement and **407 not read**.
+- Of the 556 statements under Theorem 26.3, 58 are re-derived, 255 read with proof, 11 compared by statement and **232 not read**. All 220 from paper I are covered.
   *Correction:* the first version counted 399. Some theorems are proved in running text, with no proof environment, and the parser had skipped those proofs. The main one is S1 53.1, which brings in most of paper I.
-- The largest unread blocks: S3 §§24–26 and 30–51 (integral coefficient model, bundles over the matching), S2 §§3, 8, 28–31 and 41–47 (rank, markers, matching),
-  S1 §§8, 13–49 (counting sections, extension of functionals, spectral packets).
+- The largest unread blocks: S3 §§7–27 and 30–51 (finite coefficients, integral coefficient model, bundles over the matching), and S2 §§3, 8, 25–31, 34–50 and 69 (rank, markers, matching).
 - Theorem 26.3 rests heavily on the Dec 19 RH paper: 29 statements of paper I cite its proofs, not only S1 15.12 and 17.6 as the first version said. So it inherits that paper's status.
 - The sign of the leading coefficient (Frobenius cancellation in the general paper), Ell and Art were not reviewed.
 - No Lean was built here.
 
 ## Next
-In order of weight: S1 48.4 with 38.2 and 39.3, S1 14.6, 33.1, 6.3, 3.9, 4.3; S1 47.4, 54.6; S3 27.3, 21.3, 30.4, 40.5, 45.5; S2 25.11, 39.2, 47.3, 31.2–31.4.
+Paper II by weight: 8.3, 3.6–3.11, 25.11, 29.1, 30.4–30.10, 31.2–31.4, 41.3, 43.21, 46.1, 47.3, 69. Then paper III: 7.12, 27.3, 21.3, 30.4, 40.5, 45.5, 15.2.

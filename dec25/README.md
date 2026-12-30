@@ -10,6 +10,8 @@ Source: github.com/openai/math at `0364b3e`. Eight papers, about 2,480 pages. Ev
 | [nodes/theorem_26_3.md](nodes/theorem_26_3.md) | The two-sided inverse in paper IV, written out in full |
 | [nodes/frequency_rule.md](nodes/frequency_rule.md) | The rule on frequencies and digit recovery, on which the inverse depends |
 | [nodes/paper_I_sections.md](nodes/paper_I_sections.md) | Paper I's main theorem on sections: rigidity, entropy inequality, maximal model |
+| [nodes/paper_I_products.md](nodes/paper_I_products.md) | Paper I, how sections are multiplied; compared stage by stage with the Dec 19 RH paper |
+| [nodes/paper_I_frames_and_places.md](nodes/paper_I_frames_and_places.md) | The rest of paper I: explicit formula, counts, rigid places, integral labels, and a test on central zeros |
 | [nodes/gateways.md](nodes/gateways.md) | The link to the Dec 19 RH paper (S1 17.6), the common system (S3 87.1) and the local coordinates (S3 83.8) |
 | [nodes/lean_statement.md](nodes/lean_statement.md) | The Lean statement of full BSD against Theorem 1.1, field by field |
 | [nodes/sha_prop_18_3.md](nodes/sha_prop_18_3.md) | The Dec 25 correction to the finite-Ш paper |

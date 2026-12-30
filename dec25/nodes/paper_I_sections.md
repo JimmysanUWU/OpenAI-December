@@ -4,7 +4,7 @@ S1 53.1 says that one tensor category contains section objects Γ(p) for all pol
 About half of the results under S4 26.3 sit below it. The proof has three layers. This page covers the top one, §§50–53, where the jet laws are shown to be rigid and the category is built. It takes from below:
 
 - **A local system (S1 49.1):** commuting operators on grids and spectral packets with products. The proof of 49.1 was read; what it rests on (§§36–48) was not.
-- **Laws of sections (S1 14.6, 14.9) and the first sharp system (S1 33.1, 34.1, 41.4).** 34.1 and 41.4 read, the others not. The link to the Dec 19 RH paper sits here (17.6, 15.12).
+- **Laws of sections (S1 14.6, 14.9) and the first sharp system (S1 33.1, 34.1, 41.4).** All read. The link to the Dec 19 RH paper sits here (17.6, 15.12).
 - **Limits (S1 4.3, 4.5) and stability of sharpness (35.3).** Statement only.
 
 ## 1. The entropy inequality (S1 51.2)
@@ -79,10 +79,10 @@ ones on ordinary sections. This is what lets step 3.1 pass to new systems cut ou
 4. *Equality.* If f and g have the reference laws, f + g has the reference mean, and its upper tails dominate, so they are equal. Applied to min(f − s, 0) + min(g − t, 0) ≥ 0, this gives every joint tail [f ≥ s] ∩ [g ≥ t]. Induct on the expression.
 5. *From local scores to jets (50.13).* Put [J ≥ s] = ∩_v [f_v ≥ s] over infinitely many primes v. If a reference section meets the local tests at k primes with kβ(s − s')/(2[F:Q]) > C, its Taylor coefficients up to depth s' would have total valuation too large for the product formula, so they vanish. So finitely many primes approximate the jet uniformly, and the laws pass to the limit.
 
-*Status: re-derived given the counts S1 14.6 and the certificates 14.12–14.13, which are at "statement" or not read.*
+*Status: re-derived given the counts S1 14.6 and the certificates 14.12–14.13, which are read.*
 
 ## 5. What to press
 
-- **Products without nilpotents.** The entropy inequality needs a commutative algebra of sections with no nilpotents and with exact bands. It comes from S1 48.4, which rests on the tensor functional of §§36–39 and, below that, on the Dec 19 RH paper. **Not read.** This is now the weakest point of paper I in this review.
+- **Products without nilpotents.** The entropy inequality needs a commutative algebra of sections with no nilpotents and with exact bands. It comes from S1 48.4, which rests on the tensor functional of §§36–39 and, below that, on the Dec 19 RH paper. Now read, with the key steps redone: [paper_I_products.md](paper_I_products.md). No gap. It remains the longest chain of estimates in the paper.
 - **The two systems are not circular.** The first sharp system (34.1) gives lengths, the operators are built on copies of it, and 53.1 builds a second system. Nothing in §§50–53 uses 53.1, except an outlook to 56.1.
 - **The places enter through the product formula twice,** in step 4.5 and in the scalars T(α, r). A system in which one place carried a wrong weight would fail the second hypothesis of 50.4, since T(α, r) must be an isomorphism onto an object of the same width.

@@ -30,3 +30,8 @@ New cycles appeared. Those under 26.3 were read, and none is circular.
 
 **11. Paper I's main theorem.** S1 §§50–53 worked through and written out in `nodes/paper_I_sections.md`. The counting in 50.12, the packing in 51.8, the maximality step in 52.6 and the assembly were redone. No gap.
 *Correction:* earlier rounds named S1 15.12 and 17.6 as the two routes to the Dec 19 RH paper. There are 29 statements in S1 that cite it. The largest unread ones are 38.2 and 39.3, which use its Theorem 4.41.
+
+**12. Products of sections.** S1 §§36–49 read, with the rank criterion, the window estimate, the grid law and the algebra without nilpotents redone. The list of construction stages in S1 38.2 was compared with the proof of H Thm 4.41: complete. No gap. See `nodes/paper_I_products.md`.
+
+**13. The rest of paper I.** S1 §§2–7, 12–33 and 54–56 read, so every numbered statement of the paper is now covered. Redone: exact frames, detection at one place (20.2), the convolution inequality, the energy formula, rigidity of the archimedean density,
+the lower bound uniform in the Galois level, and the integral labels. No gap. New outside test: the energy formula with the convolution inequality forbids simple central zeros of orthogonal Artin L-functions, in agreement with root numbers. See `nodes/paper_I_frames_and_places.md`.

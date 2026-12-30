@@ -57,7 +57,7 @@ of S4 26.3 followed the statements, definitions and section text as well (660 it
 3. **S3 87.1 → 86.4.** For elliptic samples of positive rank, 86.4 assumes full marks at one prime and a nonzero real period determinant. No point marks are placed on G in 26.3, so it does not enter.
 4. **S3 83.8.** The definition of c_v uses only G over Q_v and one rational basis of Lie(G). It does not assume that the c_v come from one map.
 
-Not excluded: a hidden use in the 407 statements not read. Details on 3 and 4 are in [nodes/gateways.md](nodes/gateways.md).
+Not excluded: a hidden use in the statements not yet read (`logs/coverage.txt` has the current list). Details on 3 and 4 are in [nodes/gateways.md](nodes/gateways.md).
 
 ## Status of the load-bearing results
 
@@ -78,9 +78,13 @@ Not excluded: a hidden use in the 407 statements not read. Details on 3 and 4 ar
 | S1 11.9–11.23, 5.6, 5.13, 47.9; S2 3.2, 8.4, 27.3, 35, 37.3, 43.5, 43.10, 55.3; S3 9.4, 11.7–11.15, 42.5 | Forest bound, explicit formula, lengths, windows, jets, legs | read; ranges of integrals and valuations redone |
 | S3 87.1, 83.8 | One system for everything; the local coordinates | read; [details](nodes/gateways.md) |
 | S3 24.2, 24.3, 24.7, 26.5, 26.6 | Lifting operations to integral ones; one model for all primes | read; the scaled inverse in 24.3 and the coprime-denominator step in 24.2(4) redone |
-| S2 25.11, 39.2, 47.3, 8.3; S3 27.3; S1 47.4, 54.6, 54.13 | Supports, matching, integral operations | statement |
+| S2 25.11, 39.2, 47.3, 8.3; S3 27.3 | Supports, matching, integral operations | statement |
 | S1 50.4, 51.2, 52.6, 53.1 | Rigidity, entropy inequality, maximal model, one category of sections | re-derived given imports; [details](nodes/paper_I_sections.md) |
-| S1 48.4, 38.2, 39.3 | Spectral packets with products; extension of tensor functionals (cites H Thm 4.41) | not read |
+| S1 36.7, 37.11, 38.2, 38.8, 38.11, 44.1, 45.3, 47.4 | Tensor functionals, one Gaussian functional for all sections, products by restriction to a diagonal | re-derived given imports; [details](nodes/paper_I_products.md) |
+| S1 37.6, 39.3, 40.1, 41, 48.4, 49.1 | Moment formula; algebra of sections with exact bounds and no nilpotents | read, estimates redone |
+| S1 12, 13, 16, 18, 20, 26, 27.1, 32.13–32.15 | Frames, Riemann–Roch, detection at one place, energy = spectral form | key results re-derived, rest read; [details](nodes/paper_I_frames_and_places.md) |
+| S1 5.7–5.10, 54.6, 54.12, 55.1, 55.4 | Lower bound at every Galois level, displacement densities, integral labels | re-derived given imports |
+| everything else in S1 | | read |
 | S1 15.12 | Extends H Thm 10.19 to finite Galois levels. A new proof on H's pattern, not a quotation | read |
 | S1 17.6 | Second gateway to H. Redoes H §§6.29–6.40 for pencils | read; [details](nodes/gateways.md) |
 | everything else in the closure | | not read; ranked in `logs/coverage.txt` |
