@@ -1,0 +1,32 @@
+citations of the Dec 19 RH paper (H) under S4 26.3
+S1:15.12 (49): (10.11); (10.17); (10.18); (10.21); (10.25); (10.25)--(10.27); (10.27); (10.28); (10.30); (10.32); (10.33); (10.35); (10.36); (10.36)--(10.38); (10.38); (10.39); (10.41); (10.7); (9.33); (9.34); (9.41); (9.42); (9.43); Chapter~10; Corollary~10.20; Definition~10.16; Definition~10.24 and \S10.7; Definition~9.33; Lemma~10.23; Lemma~5.24; Lemma~6.55; Lemma~6.55(1); Lemma~6.55(2); Lemma~9.42 and
+Proposition~9.43; Proposition~9.46; Section~10.2; Section~9.8; Theorem~10.19; Theorem~10.19\textup{(i)--(iv)}; Theorem~6.66; \S10.11; \S10.4; \S10.7; \S10.7, proof of (10.38); \S10.8; \S10.9; \S\S10.10--10.11; proofs of Lemma~6.55 and Proposition~6.111, pp.~569, 652
+S1:17.6 (36): ; (6.103)--(6.105); (6.117)--(6.122); (6.96); Definition~6.131; Equation~(6.101); Equation~(6.103); Lemma~6.101; Lemma~6.118; Lemma~6.132; Lemma~6.135; Lemma~6.85(2); Proposition~6.111; Proposition~6.128(1); Proposition~6.87; Sections~6.37--6.38; Section~6.13; Section~6.29; Section~6.30; Section~6.31; Section~6.33; Section~6.34; Section~6.35; Section~6.36; Section~6.39; Section~6.40; Section~6.9; Theorem~4.41 and Proposition~6.111; Theorem~4.41(3); \S6.35; p.~334, Proposition~2.95 and (4.23); pp.~703, 706--707
+S1:38.2 (15): Lemma~2.124 and proof of Proposition~4.18, p.~324; Lemma~4.45 and Section~2.6.3; Lemma~4.47; Proposition~4.11; Proposition~4.136 and Section~4.54; Proposition~4.14 and Section~2.6.1.4; Proposition~4.142 and Sections~4.55--4.56; Sections~4.2 and~5.6; Sections~4.8--4.11; Section~4.11; Section~4.52; Section~5.6; Theorem~4.41; proof of Lemma~4.47, p.~347
+S1:48.8 (10): Definitions~3.54--3.55; Definition~3.25; Definition~3.57 and following calculation; Section~3.2.1.2; Section~3.4.11; Section~3.4.2; Section~3.4.3; Section~3.4.4, following Definition~3.58; \S3.4.10, rule~(3); \S3.4.3, p.~178
+S1:19.6 (8): Lemma~6.101; Lemma~6.55; Lemma~6.55(1); Lemma~6.69; Lemma~6.85; Proposition~6.100; \S6.16, p.~634; proof of Proposition~6.100
+S1:39.3 (6): Definition~5.59 and Theorem~5.62; Lemmas~6.85(1) and~6.101; Lemma~6.101, proof, p.~639; Section~5.6; Theorem~4.41; Theorem~5.29(1)--(2)
+S1:15.15 (5): Definition~5.16; Proposition~5.27; Theorem~8.21; Theorem~8.30(1); Theorem~8.30(2)
+S1:22.8 (5): (10.17); Definition~10.16; Lemma~5.24, Equation~(5.7); Theorem~6.66; proof of Lemma~6.55, (6.10)
+S1:20.2 (4): Lemma~6.101; Proposition~5.50; Proposition~5.53; Proposition~5.53 and Corollary~5.55
+S1:27.4 (4): Definition~6.25, rule~8; Equation~(6.4) and Lemma~6.55; Equation~(9.43); Lemma~5.24, Equation~(5.8)
+S1:52.6 (4): Definition~8.16; Definition~8.19; \S8.6, p.~855; proof of Proposition~8.18
+S1:21.3 (3): Proposition~5.50; Section~5.2; Section~5.3 and Proposition~5.53
+S1:30.4 (3): Definition~5.13; Definition~6.25, rule~4; Lemma~5.9
+S1:28.3 (2): (5.22); Equation~(10.16)
+S1:29.3 (2): Lemma~5.24; Theorem~8.30(2)
+S1:34.1 (2): Section~5.9 and Theorem~5.62; Theorem~5.29 and Section~5.6
+S1:15.7 (1): Proposition~6.111
+S1:15.9 (1): Definitions~10.11--10.12
+S1:20.4 (1): Lemma~5.24
+S1:21.2 (1): Definition~5.26, pp.~497--498
+S1:22.4 (1): (10.15)
+S1:23.5 (1): Theorem~5.62
+S1:24.4 (1): Theorem~5.62
+S1:26.2 (1): Theorem~5.62
+S1:27.6 (1): Definition~6.25, rule~4
+S1:28.6 (1): Definition~6.25, rule~5, and Lemma~5.24
+S1:3.9 (1): Lemma~2.6
+S1:4.3 (1): Definition~5.41 and the argument following it
+S1:42.4 (1): Lemma~6.125, pp.~669--670
+S1:s48.3 (1): \S3.6.3, pp.~244--246

@@ -1,6 +1,6 @@
 # Gateways and common choices: S1 17.6, S3 87.1, S3 83.8
 
-## S1 17.6 (second gateway to the Dec 19 RH paper)
+## S1 17.6 (a gateway to the Dec 19 RH paper)
 
 **Statement.** For a pencil on a curve and each large N one can choose a number field K₀(N), two registers, one Gaussian lift and a finite list of scales, so that restricting to one common cut C_z gives an operation S_z on tests that respects order, shifts, dilations and joins of flags, keeps pair laws, and
 keeps heights and local charges in the iterated limit.
@@ -12,7 +12,7 @@ keeps heights and local charges in the iterated limit.
 - *New geometry.* The jet row bounds and the contact lemma replace H's computations by ones on a curve of genus g, with T = N^{100(g+1)} and Λ = T·N^{−2−g/2+o(1)}.
 - *Lower and upper rank bounds.* Both are proved at the same cut, so the law is recovered from equality. No gap seen.
 
-*Status: read with proof. Together with S1 15.12 it is one of the two ways Theorem 26.3 rests on H, so 26.3 inherits H's status in `bsd/PROOF_MAP.md`.*
+*Status: read with proof. With S1 15.12 it is one of the two largest routes to H, but not the only other one: 29 statements of S1 under 26.3 cite H. So 26.3 inherits H's status in `bsd/PROOF_MAP.md`.*
 
 ## S3 87.1 (one system for everything)
 
@@ -25,7 +25,7 @@ keeps heights and local charges in the iterated limit.
 - *Maps.* A geometric map acts by its integral Betti matrix, the same for every coefficient prime. Relations among maps lift because finite coefficients detect them.
 - *A hypothesis that is not used here.* 87.1 cites S3 86.4. For elliptic samples of positive rank, 86.4 assumes marks that are full at one prime and a nonzero real period determinant. Theorem 26.3 puts no point marks on G, so this does not enter.
 
-*Status: read with proof, and so are S3 24.2, 26.5 and 26.6 on which it rests. S2 39.2 is at "statement", and S1 53.1 (whose proof fills most of paper I) is not read.*
+*Status: read with proof, and so are S3 24.2, 26.5 and 26.6 on which it rests. S2 39.2 is at "statement", and S1 53.1 has [its own page](paper_I_sections.md).*
 
 ## S3 83.8 (the local coordinates c_v)
 

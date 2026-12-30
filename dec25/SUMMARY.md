@@ -19,18 +19,20 @@ whether that map really has a two-sided inverse, and whether the argument quietl
    depends on a [rule on frequencies](nodes/frequency_rule.md): an operation with slope θ can only move scale s to s' if θs/s' is a power of p. Its proof was redone too.
 3. **It does not prove too much.** Rescaling the coordinate at a single prime breaks the argument, because p and infinity are linked by
    evaluating the same algebraic number at both.
-4. **The Lean statement of full BSD matches Theorem 1.1 of the general paper.** Every ingredient was compared, and the normalizations pass a numeric
+4. **The core of paper I holds given its inputs.** Its main theorem builds one category containing the sections at every pole. The top layer, S1 §§50–53, is [written out](nodes/paper_I_sections.md):
+   rigidity of the jet laws, the entropy inequality, and independence from a maximal model. No gap. Its weakest unread input is S1 48.4, on products of sections.
+5. **The Lean statement of full BSD matches Theorem 1.1 of the general paper.** Every ingredient was compared, and the normalizations pass a numeric
    test on 11a1 and 37a1 over Q, Q(i) and Q(√5). Sutherland's build passes this statement, with two author patches to solution files.
-5. **The Dec 25 correction to Prop 18.3 of the finite-Ш paper is sound.** The old sentence was false; only the logarithm of the count is used.
+6. **The Dec 25 correction to Prop 18.3 of the finite-Ш paper is sound.** The old sentence was false; only the logarithm of the count is used.
 
 ## What is not checked
-- Of the 556 statements under Theorem 26.3, 22 are re-derived, 88 read with proof, 18 compared by statement and **428 not read**.
+- Of the 556 statements under Theorem 26.3, 32 are re-derived, 96 read with proof, 21 compared by statement and **407 not read**.
   *Correction:* the first version counted 399. Some theorems are proved in running text, with no proof environment, and the parser had skipped those proofs. The main one is S1 53.1, which brings in most of paper I.
 - The largest unread blocks: S3 §§24–26 and 30–51 (integral coefficient model, bundles over the matching), S2 §§3, 8, 28–31 and 41–47 (rank, markers, matching),
-  S1 §§8, 13–52 (counting sections, the full grid, spectral laws).
-- Theorem 26.3 also rests on the Dec 19 RH paper through S1 15.12 and S1 17.6, so it inherits that paper's status. Both are now read; no gap seen.
+  S1 §§8, 13–49 (counting sections, extension of functionals, spectral packets).
+- Theorem 26.3 rests heavily on the Dec 19 RH paper: 29 statements of paper I cite its proofs, not only S1 15.12 and 17.6 as the first version said. So it inherits that paper's status.
 - The sign of the leading coefficient (Frobenius cancellation in the general paper), Ell and Art were not reviewed.
 - No Lean was built here.
 
 ## Next
-In order of weight: S1 53.1 with 6.3, 3.9, 4.3, 14.6 and §§41–52; S1 47.4, 54.6; S3 27.3, 21.3, 30.4, 40.5, 45.5; S2 25.11, 39.2, 47.3, 31.2–31.4.
+In order of weight: S1 48.4 with 38.2 and 39.3, S1 14.6, 33.1, 6.3, 3.9, 4.3; S1 47.4, 54.6; S3 27.3, 21.3, 30.4, 40.5, 45.5; S2 25.11, 39.2, 47.3, 31.2–31.4.

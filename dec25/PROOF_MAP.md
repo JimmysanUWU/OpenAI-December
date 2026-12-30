@@ -7,7 +7,7 @@ Counts come from `tools/depgraph.py` (citations read from the LaTeX), `tools/cyc
 ## Shape of the argument
 
 ```
-Dec 11–12 trunk ─┬─ Dec 19 H (RH, symmetric powers) ── S1 15.12, S1 17.6 ─┐
+Dec 11–12 trunk ─┬─ Dec 19 H (RH, symmetric powers) ── S1 15.12, 17.6, 38.2 …┐
                  └─ Dec 19 FullSha (Ш finite) ── S3 4.5, 5.3 ──┐          │
                                                                │   S1 ─ S2 ─ S3 (sections, comparison, periods)
                                                                │          │
@@ -57,7 +57,7 @@ of S4 26.3 followed the statements, definitions and section text as well (660 it
 3. **S3 87.1 → 86.4.** For elliptic samples of positive rank, 86.4 assumes full marks at one prime and a nonzero real period determinant. No point marks are placed on G in 26.3, so it does not enter.
 4. **S3 83.8.** The definition of c_v uses only G over Q_v and one rational basis of Lie(G). It does not assume that the c_v come from one map.
 
-Not excluded: a hidden use in the 428 statements not read. Details on 3 and 4 are in [nodes/gateways.md](nodes/gateways.md).
+Not excluded: a hidden use in the 407 statements not read. Details on 3 and 4 are in [nodes/gateways.md](nodes/gateways.md).
 
 ## Status of the load-bearing results
 
@@ -78,10 +78,13 @@ Not excluded: a hidden use in the 428 statements not read. Details on 3 and 4 ar
 | S1 11.9–11.23, 5.6, 5.13, 47.9; S2 3.2, 8.4, 27.3, 35, 37.3, 43.5, 43.10, 55.3; S3 9.4, 11.7–11.15, 42.5 | Forest bound, explicit formula, lengths, windows, jets, legs | read; ranges of integrals and valuations redone |
 | S3 87.1, 83.8 | One system for everything; the local coordinates | read; [details](nodes/gateways.md) |
 | S3 24.2, 24.3, 24.7, 26.5, 26.6 | Lifting operations to integral ones; one model for all primes | read; the scaled inverse in 24.3 and the coprime-denominator step in 24.2(4) redone |
-| S2 25.11, 39.2, 47.3, 8.3; S3 27.3; S1 47.4, 53.1, 54.6, 54.13 | Supports, matching, integral operations | statement |
+| S2 25.11, 39.2, 47.3, 8.3; S3 27.3; S1 47.4, 54.6, 54.13 | Supports, matching, integral operations | statement |
+| S1 50.4, 51.2, 52.6, 53.1 | Rigidity, entropy inequality, maximal model, one category of sections | re-derived given imports; [details](nodes/paper_I_sections.md) |
+| S1 48.4, 38.2, 39.3 | Spectral packets with products; extension of tensor functionals (cites H Thm 4.41) | not read |
 | S1 15.12 | Extends H Thm 10.19 to finite Galois levels. A new proof on H's pattern, not a quotation | read |
 | S1 17.6 | Second gateway to H. Redoes H §§6.29–6.40 for pencils | read; [details](nodes/gateways.md) |
 | everything else in the closure | | not read; ranked in `logs/coverage.txt` |
 
-The Dec 19 imports at S1 15.12 and 17.6 (H Thm 10.19, Cor 10.20, Lemmas 5.24, 6.55, 6.85–6.135, Thm 6.66, Props 6.111, 9.46) have the status
+29 statements of S1 under Theorem 26.3 cite H, eleven of them more than three times: 15.12 (49 citations), 17.6 (36), 38.2 (15), 48.8 (10), 19.6 (8), 39.3 (6), 15.15 and 22.8 (5 each), and 20.2, 27.4, 52.6 (4 each). The list is in `logs/h_citations.txt`.
+The imports (H Thms 4.41, 5.29, 5.62, 10.19, Cor 10.20, Lemmas 5.24, 6.55, 6.85–6.135, Thm 6.66, Props 6.111, 9.46) have the status
 given in `bsd/PROOF_MAP.md`. H Thm 10.19 is modelled there only in the split case.

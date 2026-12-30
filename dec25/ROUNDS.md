@@ -27,3 +27,6 @@ S1 §5.1 (Artin holomorphy and RH for Artin L-functions, used throughout). *Corr
 New cycles appeared. Those under 26.3 were read, and none is circular.
 
 **10. Integral operations.** S3 24.2 to 24.7, 26.5 and 26.6 read. Two steps redone: the scaled inverse Σ q^{m−1−j}(−JN)^jJ in 24.3 telescopes to q^m, and in 24.2(4) two rational inverses with coprime denominators agree, so their common value is integral. No gap.
+
+**11. Paper I's main theorem.** S1 §§50–53 worked through and written out in `nodes/paper_I_sections.md`. The counting in 50.12, the packing in 51.8, the maximality step in 52.6 and the assembly were redone. No gap.
+*Correction:* earlier rounds named S1 15.12 and 17.6 as the two routes to the Dec 19 RH paper. There are 29 statements in S1 that cite it. The largest unread ones are 38.2 and 39.3, which use its Theorem 4.41.
