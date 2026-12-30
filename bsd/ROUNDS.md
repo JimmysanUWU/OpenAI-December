@@ -4241,3 +4241,16 @@ Round 237's note listed §3.5.4 and §§3.5.5–3.5.7 as read only; this round c
   diagonal P_i(b) = [i = b] (h ≤ 6). At b = ½ this fails, so b² = b is used. The scores match the paper: diagonal
   −(4h + 1)l/T against wire −4hl/T, and the second sensor is exact.
 - **Script:** tools/rh_3_5_4_5_terminal_bits.py. No gap.
+
+## Round 256 — RH §§3.5.6–3.5.7 (archimedean norm of the retained tensor; simultaneous approximation at infinity)
+
+Grep: only round 237's "read only" note. Checked step by step in nodes/rh_3_5_6_7_norm_and_approximation.md (9 steps).
+
+- **§3.5.6:** the move count (NT/η)(H_l + 4δ + m/T) follows from the cutoff and round 255's final group score. The
+  binomial bound C(n, k) ≤ e^{gk}(1 + ε_g)^n is (1 + x)^n ≥ C(n, k)x^k at x = ε_g = e^{−g}; a smaller ε fails. The
+  histograms tend to exponential laws with means ½ and 1, and unused wires cost log(1 + 10gT)/t → 0.
+- **§3.5.7:** the error on orthogonal blocks is E(Σ|c_ι|²)^{1/2}, and aligned errors exceed it (control). Rounding a
+  value prescribed at one archimedean place in 2^{−h}O_F has error ≤ 1.09·2^{−h} in Z[√2], Z[(1+√5)/2] and Z[√3]. The
+  margins z_l − 2δl and the final split with constant C + 1 hold, and the G₀ terms cancel since Σ n_σ = 1.
+- **Read only:** the Cauchy bound for the inverse Gaussian change of basis.
+- **Script:** tools/rh_3_5_6_7_norm_and_approximation.py. No gap. All of §3.5 is now checked.

@@ -19,8 +19,8 @@ further down keep their old numbers.
    proof: §§3.7–3.8 on five fields with primes to 10⁷, Q_D on zeros of three Dedekind zeta functions (the ½mµR
    coefficient measured), the Gaussian gauges, the power and token lemmas, the parameter bookkeeping of §§3.6.10–3.6.15,
    the matroid and graph steps of §§3.4.3–3.4.5, and the branch order in an S₃ field. No gap. Round 253 checked the algebra of
-   signals (§§3.4.9–3.4.13) step by step. Round 254 checked §§3.4.27–3.4.29 and round 255 §§3.5.4–3.5.5 the same way. What is left for a second reader:
-   §§3.5.6–3.5.7 and §§3.6.6–3.6.9, 3.6.16–3.6.17. §3.9.2's sector partition and Hall step were rebuilt in
+   signals (§§3.4.9–3.4.13) step by step. Round 254 checked §§3.4.27–3.4.29 and rounds 255–256 all of §§3.5.4–3.5.7 the same way. What is left for a second reader:
+   §§3.6.2–3.6.3, 3.6.6–3.6.9, 3.6.16–3.6.17. §3.9.2's sector partition and Hall step were rebuilt in
    rounds 238–239.
 2. **Item 1a below: RH Thm 4.41 / Prop 4.130 / §6.40**, the paper's non-classical step. Status unchanged.
 3. **NEW: RH Ch. 5 (Thms 5.29, 5.39, 5.62, Lemma 5.24) and RH Thm 10.19 / Cor 10.20.** BSD's two heaviest RH imports

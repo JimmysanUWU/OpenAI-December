@@ -1,0 +1,10 @@
+PASS 1 moves <= (N T/eta)(H + 4 delta + m/T), from the cutoff and round 255's final group score
+PASS 2 C(n, k) <= e^{gk}(1 + eps_g)^n with eps_g = e^{-g}, n <= 40gT
+PASS 2c control: with (1 + e^{-2g})^n in place of (1 + e^{-g})^n the bound fails somewhere
+PASS 3 h/T -> Exp(mean 1/2), (2h+1)/T -> Exp(mean 1) (means and Kolmogorov distance O(1/T))
+PASS 4 unused wire: log(1 + 10 g t/p)/t -> 0
+PASS 5 orthogonal blocks: total error <= E (sum |c_i|^2)^{1/2}
+PASS 5c control: aligned (non-orthogonal) errors add linearly and exceed it
+PASS 6 full lattice: (v, 0) approximated in 2^{-h} O_F with error <= C 2^{-h} (Z[sqrt2], Z[(1+sqrt5)/2], Z[sqrt3])  max error * 2^h = 1.086
+PASS 7 margins z - 2 delta l; (H + m eps)/eta split with constant C + 1; G_0 terms cancel by sum n_sigma = 1
+ALL PASS
