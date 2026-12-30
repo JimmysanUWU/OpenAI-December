@@ -52,5 +52,5 @@ The subsections of H §3.6 that had not been read before (3.6.2, 3.6.3, 3.6.7–
 Hol also spells out two points of H: one functional can be chosen for all tests at once, and which entries a rounding correction may use.
 
 ## Not done
-- A numerical test of (3.2) against zeros of L-functions was planned and not carried out.
+- The numerical test of (3.2) against zeros of L-functions was carried out later: `tools/hol_interval_test.py`. It tests normalizations, not the proof.
 - The estimates cited from outside the release (Barr, Shih, Müntz, Burnol) were taken as cited.

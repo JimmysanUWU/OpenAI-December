@@ -10,6 +10,9 @@ geometric isogeny class" (Theorem 1.2) into full BSD. The proof rests on Theorem
 tangent-space object of A with W^g and has the right local coordinates at every prime and at infinity at once. The worry was
 whether that map really has a two-sided inverse, and whether the argument quietly assumes what it proves.
 
+**How light a "read" is.** Of the 556 statements under Theorem 26.3, 488 were only read, about 400 of them in one short stretch. "Read" means that no error was noticed in one pass.
+It is not a check, and "none unread" must not be taken for "checked". Only the 68 re-derived statements were redone, and those take their cited inputs as given.
+
 ## What was found
 1. **No circular step in the citations.** Theorem 26.3 rests on up to 556 numbered statements (the first version said 399, see below). None is about the L-function of A, its leading coefficient or
    finiteness of Ш. Finiteness of Ш enters only Theorem 1.2, through the Dec 19 theorem as stated. This comes from parsing explicit citations.
@@ -31,6 +34,9 @@ whether that map really has a two-sided inverse, and whether the argument quietl
    The same page covers the input on Artin L-functions. Its proof reduces to one arithmetic inequality, and that inequality comes from the Dec 19 RH paper.
 7. **The Lean statement of full BSD matches Theorem 1.1 of the general paper.** Every ingredient was compared, and the normalizations pass a numeric
    test on 11a1 and 37a1 over Q, Q(i) and Q(√5). Sutherland's build passes this statement, with two author patches to solution files.
+   **A numerical test of that inequality** ([script](tools/hol_interval_test.py), [output](logs/hol_interval_test.txt)): for Q(i), Q(√5) and an S₃ field with a 2-dimensional Artin representation, the two sides of the
+   explicit formula agree within the truncation bound for every label, and the inequality holds on 200,000 lists for each quadratic field with a small constant. Three controls fail as they should: a forgotten Frobenius label, a zero moved off the line, and a pole in place of a zero.
+   This tests the normalizations and shows which hypotheses matter. It does not test the proof, because the zeros used are already known to lie on the line.
 8. **The Dec 25 correction to Prop 18.3 of the finite-Ш paper is sound.** The old sentence was false; only the logarithm of the count is used.
 
 ## What is not checked
@@ -42,4 +48,6 @@ whether that map really has a two-sided inverse, and whether the argument quietl
 - No Lean was built here.
 
 ## Next
+The planned re-derivation of the 15 or so heaviest read-only statements has **not** been done. The session that began it was stopped early, and nothing from it is counted here.
+
 What full BSD needs outside the core, by weight: S2 13.7 and 23.6, S3 86.4, 33.3 and 66.10, S2 66.4, S3 58.8, then the list in `logs/coverage.txt`. Before that, a re-derivation of the parts of paper III that are only read would add the most to the core.

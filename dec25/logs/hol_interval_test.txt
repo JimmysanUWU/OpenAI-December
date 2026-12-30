@@ -1,0 +1,51 @@
+== Q(i) | degree 2
+   tau    label          from primes   from zeros   difference   bound for the zeros left out
+     3.0  1                 0.115110     0.115064     0.000046   0.0128
+     3.0  c                -0.039523    -0.039474    -0.000049   0.0128
+     8.1  1                 0.021496     0.021531    -0.000035   0.0128
+     8.1  c                -0.011269    -0.011328     0.000059   0.0128
+    16.0  1                -0.026361    -0.026496     0.000136   0.0128
+    16.0  c                 0.019149     0.019286    -0.000137   0.0128
+   min of Y over 3 <= tau <= 16.0, all labels: -0.1252 at tau=7.32, c;  max 0.1248
+   control, Frobenius label forgotten: Y = -0.46 -3.67 -27.25 -201.45 (grows like -e^{tau/2})
+== Q(sqrt 5) | degree 2
+   tau    label          from primes   from zeros   difference   bound for the zeros left out
+     3.0  1                 0.079252     0.079279    -0.000026   0.0131
+     3.0  c                 0.020220     0.020197     0.000023   0.0131
+     8.1  1                -0.082593    -0.082475    -0.000118   0.0131
+     8.1  c                 0.099491     0.099349     0.000143   0.0131
+    16.0  1                 0.068662     0.068820    -0.000158   0.0131
+    16.0  c                -0.075810    -0.075966     0.000156   0.0131
+   min of Y over 3 <= tau <= 16.0, all labels: -0.1152 at tau=14.13, c;  max 0.1273
+   control, Frobenius label forgotten: Y = -0.48 -3.66 -27.25 -201.45 (grows like -e^{tau/2})
+== splitting field of x^3-x-1 (S3, conductor 23) | degree 6
+   zeros to 90: 69 for the sign character, 92 for the 2-dimensional type; first 2.871340, 5.115683
+   tau    label          from primes   from zeros   difference   bound for the zeros left out
+     3.0  1                 0.037935     0.037537     0.000397   0.0548
+     3.0  transposition    -0.003421    -0.003378    -0.000043   0.0139
+     3.0  3-cycle           0.083623     0.083759    -0.000136   0.0344
+     8.1  1                -0.137286    -0.137481     0.000195   0.0548
+     8.1  transposition     0.059385     0.059507    -0.000122   0.0139
+     8.1  3-cycle          -0.016153    -0.016250     0.000097   0.0344
+    16.0  1                 0.082136     0.082564    -0.000428   0.0548
+    16.0  transposition    -0.011616    -0.011288    -0.000328   0.0139
+    16.0  3-cycle          -0.027243    -0.027948     0.000705   0.0344
+   min of Y over 3 <= tau <= 16.0, all labels: -0.1539 at tau=14.41, 1;  max 0.1836
+   control, Frobenius label forgotten: Y = -0.82 -6.13 -45.42 -335.75 (grows like -e^{tau/2})
+
+== The inequality: smallest value of sum_{j<i}(P/d - C) / (1 + sum_{i>0} t_i b_i^2), prime side only
+   Q(i): -0.01745 over 200000 lists, at t=[16.0, 22.22, 25.28, 29.53], b=[1.374, 0.245, 0.106, 0.101], labels=[0, 1, 1, 1]
+   Q(sqrt 5): -0.01716 over 200000 lists, at t=[16.0, 22.09, 27.82], b=[1.374, 0.262, 0.119], labels=[0, 0, 0]
+
+== Controls on the zero side for Q(i): plant a wrong divisor and use long lists (gaps >= 3)
+   order -1 instead of +1 at the first zero of L(chi_-4), t_i in step with it, b_i = 10/t_i:
+   intervals   log(t_N/t_1)   true zeros: W-ratio     planted pole: W-ratio
+         10         0.99               0.0306                  -0.0250
+        100         2.97               0.0789                  -0.0764
+       1000         5.24               0.1362                  -0.1344
+      10000         7.54               0.1946                  -0.1933
+   first zero of L(chi_-4) moved to real part 0.6 (with its mirror images): Y_1(tau) dips without bound
+      tau near 10: min Y_1 = -0.272   (true zeros -0.090)
+      tau near 20: min Y_1 = -0.614   (true zeros -0.089)
+      tau near 40: min Y_1 = -4.459   (true zeros -0.100)
+      tau near 60: min Y_1 = -35.756   (true zeros -0.112)

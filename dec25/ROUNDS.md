@@ -41,3 +41,6 @@ the block inverse of a long product, the descent to one lattice, and the bound f
 
 **15. Paper III and Artin L-functions.** Every remaining statement of S3, S4 and Hol under Theorem 26.3 read with its proof, so the closure has no unread statement: 68 re-derived, 488 read. Re-derived: S3 18.3, 20.8, 34.4. Key steps of about twenty others were redone.
 Also read: the seven subsections of H §3.6 that Hol's inequality uses and that had no earlier reading. No gap. A numerical test of that inequality was planned and not carried out. See `nodes/paper_III_integral_model.md`.
+
+**16. Numerical test of Hol's arithmetic inequality.** The test planned in round 15 was run. The pair terms were computed from primes up to about 2.3·10⁷ and from zeros of ζ, L(χ₋₄), L(χ₅), L(χ₋₂₃) and the 2-dimensional S₃ representation of conductor 23; they agree within the truncation bound.
+The inequality was tested directly on lists meeting the stated hypotheses (smallest ratio about −0.017). Three controls fail as expected. The summary now says how light a "read" is. No status in the proof map changed. The re-derivation of the heaviest read-only statements was started and stopped; nothing from it is recorded.
