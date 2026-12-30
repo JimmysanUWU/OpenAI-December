@@ -13,3 +13,11 @@ Coverage of the 399 statements is in `logs/coverage.txt`. The list behind it, `l
 **4. Lean statement.** NumberFieldBSD.lean and StrongBSD.lean read in full against Theorem 1.1, plus a numeric test of normalizations. They match.
 
 **5. Prop 18.3 of the finite-Ш paper.** The correction is sound and nothing else depended on the old sentence.
+
+**6. Theorem 26.3 written out.** `nodes/theorem_26_3.md` now carries the argument and not only its claims, with a status line for each part. Writing it out lowered three statuses from re-derived to read:
+the transport of coefficient lattices in S4 27.3, the support step in S4 §29, and the interpolation tables behind S4 26.5. No gap.
+
+**7. Hidden uses.** The closure was rebuilt with statements, definitions and section text. Two standing inputs were missing from the citation count: S3 §2 (finiteness of Ш, stated but not used for 26.3) and
+S1 §5.1 (Artin holomorphy and RH for Artin L-functions, used throughout). *Correction to round 1:* "no L-value input" is right for L-functions of A only. Artin L-functions are an input.
+
+**8. Imports, second batch.** S1 17.6, 9.7, §11, 5.13, 47.9; S2 27.3–27.5, 35, 37.3, 38.5, 43.5, 43.10, 55.3; S3 9.4, 11.7–11.15, 42.5, 69, 70, 87.1. The frequency rule (S3 69.7) and digit recovery (S3 70.7) were redone, because the inverse in 26.3 depends on them. No gap.

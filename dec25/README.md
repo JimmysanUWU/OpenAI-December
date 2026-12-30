@@ -7,7 +7,9 @@ Source: github.com/openai/math at `0364b3e`. Eight papers, about 2,480 pages. Ev
 | File | What it holds |
 |---|---|
 | [PROOF_MAP.md](PROOF_MAP.md) | How the papers depend on each other, what each load-bearing result rests on, and how far each was checked |
-| [nodes/theorem_26_3.md](nodes/theorem_26_3.md) | The two-sided inverse in paper IV, step by step |
+| [nodes/theorem_26_3.md](nodes/theorem_26_3.md) | The two-sided inverse in paper IV, written out in full |
+| [nodes/frequency_rule.md](nodes/frequency_rule.md) | The rule on frequencies and digit recovery, on which the inverse depends |
+| [nodes/gateways.md](nodes/gateways.md) | The link to the Dec 19 RH paper (S1 17.6), the common system (S3 87.1) and the local coordinates (S3 83.8) |
 | [nodes/lean_statement.md](nodes/lean_statement.md) | The Lean statement of full BSD against Theorem 1.1, field by field |
 | [nodes/sha_prop_18_3.md](nodes/sha_prop_18_3.md) | The Dec 25 correction to the finite-Ш paper |
 | [ROUNDS.md](ROUNDS.md) | Log of what was done, in order, with corrections |
