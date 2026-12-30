@@ -38,3 +38,6 @@ the lower bound uniform in the Galois level, and the integral labels. No gap. Ne
 
 **14. Paper II.** Every statement of S2 under Theorem 26.3 read with its proof (§§3–11, 24–31, 34–50, 53.4, 55, 56, 69, 72, 73). Re-derived: the loss of a covering equation, descent by digits, gluing across seams, integral descent of a cutoff,
 the block inverse of a long product, the descent to one lattice, and the bound for measures on inertia. No gap. See `nodes/paper_II_local_operations.md`.
+
+**15. Paper III and Artin L-functions.** Every remaining statement of S3, S4 and Hol under Theorem 26.3 read with its proof, so the closure has no unread statement: 68 re-derived, 488 read. Re-derived: S3 18.3, 20.8, 34.4. Key steps of about twenty others were redone.
+Also read: the seven subsections of H §3.6 that Hol's inequality uses and that had no earlier reading. No gap. A numerical test of that inequality was planned and not carried out. See `nodes/paper_III_integral_model.md`.

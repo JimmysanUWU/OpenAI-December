@@ -57,7 +57,7 @@ of S4 26.3 followed the statements, definitions and section text as well (660 it
 3. **S3 87.1 → 86.4.** For elliptic samples of positive rank, 86.4 assumes full marks at one prime and a nonzero real period determinant. No point marks are placed on G in 26.3, so it does not enter.
 4. **S3 83.8.** The definition of c_v uses only G over Q_v and one rational basis of Lie(G). It does not assume that the c_v come from one map.
 
-Not excluded: a hidden use in the statements not yet read (`logs/coverage.txt` has the current list). Details on 3 and 4 are in [nodes/gateways.md](nodes/gateways.md).
+All statements under 26.3 have since been read, and no further hidden use was seen. Details on 3 and 4 are in [nodes/gateways.md](nodes/gateways.md).
 
 ## Status of the load-bearing results
 
@@ -80,7 +80,9 @@ Not excluded: a hidden use in the statements not yet read (`logs/coverage.txt` h
 | S3 24.2, 24.3, 24.7, 26.5, 26.6 | Lifting operations to integral ones; one model for all primes | read; the scaled inverse in 24.3 and the coprime-denominator step in 24.2(4) redone |
 | S2 6.4, 25.9, 28.4, 47.4, 49.4, 50.3, 72.2 | Covolume, digits, gluing across seams, integral descent of a cutoff, inverting a long product, one lattice for all primes, continuity in the ramification quotient | re-derived given imports; [details](nodes/paper_II_local_operations.md) |
 | everything else in S2 under 26.3 | | read; [details](nodes/paper_II_local_operations.md) |
-| S3 27.3 | Integral operations | statement |
+| S3 18.3, 20.8, 34.4 | Integral vanishing, integral limit of projectors, dimension of a band | re-derived given imports; [details](nodes/paper_III_integral_model.md) |
+| S3 21.3, 22, 27.3, 36.8, 37.9, 45.5, 52.2 | All words at once, cutoff intervals, time multipliers, division, recurrence, residues | read, key steps redone; [details](nodes/paper_III_integral_model.md) |
+| Hol 1.1, §6 | Artin holomorphy with RH, and positive interpolation | read; rests on H §§3.4–3.6 |
 | S1 50.4, 51.2, 52.6, 53.1 | Rigidity, entropy inequality, maximal model, one category of sections | re-derived given imports; [details](nodes/paper_I_sections.md) |
 | S1 36.7, 37.11, 38.2, 38.8, 38.11, 44.1, 45.3, 47.4 | Tensor functionals, one Gaussian functional for all sections, products by restriction to a diagonal | re-derived given imports; [details](nodes/paper_I_products.md) |
 | S1 37.6, 39.3, 40.1, 41, 48.4, 49.1 | Moment formula; algebra of sections with exact bounds and no nilpotents | read, estimates redone |
@@ -89,7 +91,7 @@ Not excluded: a hidden use in the statements not yet read (`logs/coverage.txt` h
 | everything else in S1 | | read |
 | S1 15.12 | Extends H Thm 10.19 to finite Galois levels. A new proof on H's pattern, not a quotation | read |
 | S1 17.6 | Second gateway to H. Redoes H §§6.29–6.40 for pencils | read; [details](nodes/gateways.md) |
-| everything else in the closure | | not read; ranked in `logs/coverage.txt` |
+| everything else in S3, S4 and Hol under 26.3 | | read |
 
 29 statements of S1 under Theorem 26.3 cite H, eleven of them more than three times: 15.12 (49 citations), 17.6 (36), 38.2 (15), 48.8 (10), 19.6 (8), 39.3 (6), 15.15 and 22.8 (5 each), and 20.2, 27.4, 52.6 (4 each). The list is in `logs/h_citations.txt`.
 The imports (H Thms 4.41, 5.29, 5.62, 10.19, Cor 10.20, Lemmas 5.24, 6.55, 6.85–6.135, Thm 6.66, Props 6.111, 9.46) have the status
