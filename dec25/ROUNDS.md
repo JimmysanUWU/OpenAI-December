@@ -35,3 +35,6 @@ New cycles appeared. Those under 26.3 were read, and none is circular.
 
 **13. The rest of paper I.** S1 §§2–7, 12–33 and 54–56 read, so every numbered statement of the paper is now covered. Redone: exact frames, detection at one place (20.2), the convolution inequality, the energy formula, rigidity of the archimedean density,
 the lower bound uniform in the Galois level, and the integral labels. No gap. New outside test: the energy formula with the convolution inequality forbids simple central zeros of orthogonal Artin L-functions, in agreement with root numbers. See `nodes/paper_I_frames_and_places.md`.
+
+**14. Paper II.** Every statement of S2 under Theorem 26.3 read with its proof (§§3–11, 24–31, 34–50, 53.4, 55, 56, 69, 72, 73). Re-derived: the loss of a covering equation, descent by digits, gluing across seams, integral descent of a cutoff,
+the block inverse of a long product, the descent to one lattice, and the bound for measures on inertia. No gap. See `nodes/paper_II_local_operations.md`.

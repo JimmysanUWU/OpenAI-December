@@ -78,7 +78,9 @@ Not excluded: a hidden use in the statements not yet read (`logs/coverage.txt` h
 | S1 11.9–11.23, 5.6, 5.13, 47.9; S2 3.2, 8.4, 27.3, 35, 37.3, 43.5, 43.10, 55.3; S3 9.4, 11.7–11.15, 42.5 | Forest bound, explicit formula, lengths, windows, jets, legs | read; ranges of integrals and valuations redone |
 | S3 87.1, 83.8 | One system for everything; the local coordinates | read; [details](nodes/gateways.md) |
 | S3 24.2, 24.3, 24.7, 26.5, 26.6 | Lifting operations to integral ones; one model for all primes | read; the scaled inverse in 24.3 and the coprime-denominator step in 24.2(4) redone |
-| S2 25.11, 39.2, 47.3, 8.3; S3 27.3 | Supports, matching, integral operations | statement |
+| S2 6.4, 25.9, 28.4, 47.4, 49.4, 50.3, 72.2 | Covolume, digits, gluing across seams, integral descent of a cutoff, inverting a long product, one lattice for all primes, continuity in the ramification quotient | re-derived given imports; [details](nodes/paper_II_local_operations.md) |
+| everything else in S2 under 26.3 | | read; [details](nodes/paper_II_local_operations.md) |
+| S3 27.3 | Integral operations | statement |
 | S1 50.4, 51.2, 52.6, 53.1 | Rigidity, entropy inequality, maximal model, one category of sections | re-derived given imports; [details](nodes/paper_I_sections.md) |
 | S1 36.7, 37.11, 38.2, 38.8, 38.11, 44.1, 45.3, 47.4 | Tensor functionals, one Gaussian functional for all sections, products by restriction to a diagonal | re-derived given imports; [details](nodes/paper_I_products.md) |
 | S1 37.6, 39.3, 40.1, 41, 48.4, 49.1 | Moment formula; algebra of sections with exact bounds and no nilpotents | read, estimates redone |
